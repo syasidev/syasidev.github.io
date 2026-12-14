@@ -4,6 +4,9 @@
 개인 GitHub Pages 사이트 "샤시데브": 게임과 도구 모음.
 예전 장난용 사이트는 지우고 새로 만들었다. 옛 코드는 git 커밋 `00d4dd0`에 남아 있다.
 
+**목표: 미니게임 모음이 아니라 대형 게임과 대형 도구를 담는 곳.**
+지금 있는 미니게임 4개와 도구 5개는 그대로 둔다 (사용자 결정). 지우거나 바꾸지 않는다.
+
 ## 구조
 
 - `index.html` — 메인 화면. 왼쪽 사이드바(검색, 전체/즐겨찾기/최근 본 것, 게임/도구. 세부 분류는 두지 않는다)와 오른쪽 목록. 모바일에서는 사이드바가 위쪽 가로 칩으로 바뀐다. 목록은 `catalog.js`를 읽어 그린다.
@@ -14,7 +17,16 @@
 - `games/` — reaction(반응속도), memory(카드 짝 맞추기), number-touch(숫자 순서 터치), color-eye(다른 색 찾기).
 - `tools/` — picker(랜덤 뽑기), lotto(로또), pickup(뽑기 확률), qrcode(QR코드), encoder(URL/Base64).
 
-## 새 페이지 추가하기
+## 대형 프로젝트 추가하기
+
+- 프로젝트마다 폴더 하나: `games/<이름>/` 또는 `tools/<이름>/` 안에 `index.html`, `js/`, `css/`, `assets/`.
+- 코드는 빌드 없이 네이티브 ES 모듈(`<script type="module">`)로 나눈다. 빌드가 꼭 필요해지면 그 프로젝트만 GitHub Actions 빌드를 붙이는 방향으로 사용자와 상의한다.
+- 공용 테마·헬퍼(`base.css`, `common.js`)는 써도 되고, 프로젝트 고유 디자인이 필요하면 프로젝트 폴더 안에서 따로 만든다.
+- 저장은 브라우저 안(localStorage, 큰 데이터는 IndexedDB). 서버가 필요한 기능(멀티플레이, 계정, 전체 랭킹)은 외부 서비스가 필요하므로 사용자와 먼저 상의한다.
+- GitHub Pages 한도: 사이트 1GB, 파일당 100MB.
+- `catalog.js`에 등록한다 (`href`는 `games/<이름>/`).
+
+## 작은 페이지 추가하기 (기존 방식)
 
 1. 기존 페이지 하나를 복사해서 `games/` 또는 `tools/`에 만든다 (상단 바, `page-head`, base.css/common.js 링크 유지).
 2. `assets/js/catalog.js`의 `items`에 한 줄 추가한다 (group, color, keywords). 게임 최고 기록은 페이지에서 `Syasi.set('<이름>-best', 값)`으로 저장하고, 항목에 `best`/`fmt`를 단다.
