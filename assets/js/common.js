@@ -30,6 +30,16 @@
     });
   });
 
+  // 게임/도구 페이지를 열면 '최근 본 것'에 기록 (최대 12개)
+  var visited = location.pathname.match(/(games|tools)\/[^\/]+\.html$/);
+  if (visited) {
+    try {
+      var list = JSON.parse(localStorage.getItem('syasidev:recent') || '[]').filter(function (h) { return h !== visited[0]; });
+      list.unshift(visited[0]);
+      localStorage.setItem('syasidev:recent', JSON.stringify(list.slice(0, 12)));
+    } catch (e) {}
+  }
+
   var toastEl, toastTimer;
 
   window.Syasi = {

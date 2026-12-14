@@ -8,249 +8,352 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <script src="assets/js/common.js"></script>
+  <script src="assets/js/catalog.js"></script>
   <style>
-    .hero { max-width: 1080px; margin: 0 auto; padding: 48px 20px 20px; text-align: center; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: var(--surface); border: 1px solid var(--line);
-      font-size: 13px; font-weight: 700; color: var(--muted);
-      box-shadow: var(--shadow);
+    .layout { display: grid; grid-template-columns: 272px 1fr; min-height: 100vh; }
+
+    /* ---------- 사이드바 ---------- */
+    .side {
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 18px;
+      padding: 22px 16px 20px;
+      border-right: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 55%, transparent);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
     }
-    .hero h1 {
-      font-size: clamp(38px, 9vw, 68px); font-weight: 900; margin: 18px 0 12px;
-      letter-spacing: -.04em;
-    }
-    .hero h1 .grad {
-      background: linear-gradient(120deg, #7c6cff 10%, #ff6fa5 55%, #ffb36b 95%);
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .search {
-      position: relative; max-width: 520px; margin: 8px auto 0;
-    }
+    .side-head { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+    .brand { font-size: 19px; }
+
+    .search { position: relative; }
     .search input {
-      width: 100%; padding: 16px 52px 16px 50px;
-      border-radius: 999px; border: 1px solid var(--line);
-      background: var(--surface); box-shadow: var(--shadow);
-      font-size: 17px; outline: none;
+      width: 100%; padding: 11px 36px 11px 38px;
+      border-radius: 12px; border: 1px solid var(--line);
+      background: var(--surface); outline: none; font-size: 15px;
       transition: border-color .2s, box-shadow .2s;
     }
-    .search input:focus { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
-    .search input::-webkit-search-cancel-button { cursor: pointer; }
-    .search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 17px; opacity: .7; pointer-events: none; }
+    .search input:focus { border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: .65; pointer-events: none; }
     .search-key {
-      position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
-      min-width: 24px; padding: 2px 7px; border-radius: 7px;
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      min-width: 22px; padding: 1px 6px; border-radius: 6px;
       border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
-      font: 700 13px/1.4 ui-monospace, Menlo, Consolas, monospace; text-align: center; pointer-events: none;
+      font: 700 12px/1.4 ui-monospace, Menlo, Consolas, monospace; text-align: center; pointer-events: none;
     }
     .search input:focus ~ .search-key, .search input:not(:placeholder-shown) ~ .search-key { display: none; }
-    body.filtering .tile { animation-delay: 0s !important; animation-duration: .25s; }
-    .empty-result { text-align: center; color: var(--muted); padding: 48px 20px 8px; font-weight: 600; }
-    .empty-result[hidden], .tile[hidden] { display: none; }
 
-    .filters { display: flex; justify-content: center; gap: 8px; margin: 32px 0 8px; flex-wrap: wrap; }
-    .chip {
-      border: 1px solid var(--line); background: var(--surface); cursor: pointer;
-      padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--muted);
-      transition: all .2s;
+    .nav { display: flex; flex-direction: column; gap: 2px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px;
+      width: 100%; padding: 9px 12px; border: 0; border-radius: 11px;
+      background: transparent; cursor: pointer; text-align: left;
+      font-size: 15px; font-weight: 600; color: var(--muted);
+      transition: background-color .15s, color .15s;
     }
-    .chip:hover { color: var(--text); }
-    .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-    .chip .count { opacity: .6; margin-left: 4px; font-weight: 600; }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item[aria-current="true"] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+    .nav-item .ico { width: 20px; text-align: center; flex: none; }
+    .nav-item .count { margin-left: auto; font-size: 12px; font-weight: 700; opacity: .7; font-variant-numeric: tabular-nums; }
+    .nav-item.group { color: var(--text); font-weight: 800; margin-top: 14px; }
+    .nav-item.group[aria-current="true"] { color: var(--accent); }
+    .nav-item.sub { padding-left: 22px; font-size: 14.5px; }
+    .nav-item.sub .ico { font-size: 14px; }
+    .side-foot { margin-top: auto; padding: 0 8px; font-size: 12px; color: var(--muted); }
 
-    .section { max-width: 1080px; margin: 0 auto; padding: 20px 20px 0; }
-    .section-title { display: flex; align-items: baseline; gap: 10px; margin: 18px 4px 14px; }
-    .section-title h2 { font-size: 22px; margin: 0; }
-    .section-title span { color: var(--muted); font-size: 14px; }
-    .section[hidden] { display: none; }
+    /* ---------- 본문 ---------- */
+    .content { padding: 40px clamp(20px, 4vw, 48px) 72px; max-width: 1100px; width: 100%; }
+    .content-head { margin-bottom: 22px; }
+    .content-head h1 { font-size: clamp(26px, 4vw, 32px); font-weight: 900; margin: 0; }
+    .content-head p { margin: 4px 0 0; color: var(--muted); font-weight: 600; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
-    .tile {
-      position: relative; display: flex; flex-direction: column; gap: 14px;
-      padding: 22px; border-radius: var(--radius);
-      background: var(--surface); border: 1px solid var(--line);
-      text-decoration: none; box-shadow: var(--shadow);
-      transition: transform .25s cubic-bezier(.2, .8, .3, 1.2), box-shadow .25s, border-color .25s;
-      animation: rise .5s both;
+    .group-title { display: flex; align-items: center; gap: 10px; font-size: 21px; margin: 34px 0 4px; }
+    .group-title:first-child { margin-top: 0; }
+    .cat-title {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: .02em;
+      margin: 18px 0 8px; padding: 0 12px;
     }
-    .tile:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
-    .tile:active { transform: translateY(-2px) scale(.99); }
-    .tile-icon {
-      width: 56px; height: 56px; border-radius: 18px;
-      display: grid; place-items: center; font-size: 28px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
-      transition: transform .35s cubic-bezier(.2, .8, .3, 1.4);
-    }
-    .tile:hover .tile-icon { transform: rotate(-8deg) scale(1.08); }
-    .tile h3 { margin: 0; font-size: 18px; }
-    .tile p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
-    .tile-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
-    .tag { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-weight: 700; }
-    .best { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
-    .best b { color: var(--text); }
-    .tile .arrow { position: absolute; top: 22px; right: 22px; color: var(--muted); opacity: 0; transform: translateX(-6px); transition: all .25s; font-size: 20px; }
-    .tile:hover .arrow { opacity: 1; transform: translateX(0); }
+    .cat-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 4px 12px; }
+    .item { position: relative; border-radius: 16px; transition: background-color .15s, box-shadow .15s; animation: fadein .25s both; }
+    .item:hover { background: var(--surface); box-shadow: var(--shadow); }
+    .item-link { display: flex; align-items: center; gap: 14px; padding: 12px 48px 12px 12px; text-decoration: none; border-radius: inherit; }
+    .item-icon {
+      width: 46px; height: 46px; border-radius: 14px; flex: none;
+      display: grid; place-items: center; font-size: 23px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .1);
+      transition: transform .3s cubic-bezier(.2, .8, .3, 1.4);
+    }
+    .item:hover .item-icon { transform: scale(1.08) rotate(-6deg); }
+    .item-text { min-width: 0; display: flex; flex-direction: column; }
+    .item-name { font-weight: 700; font-size: 15.5px; }
+    .item-desc { color: var(--muted); font-size: 13.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .item-best { font-size: 12px; font-weight: 700; color: var(--accent); margin-top: 1px; font-variant-numeric: tabular-nums; }
+    .star {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+      font-size: 17px; line-height: 1; color: var(--muted);
+      opacity: 0; transition: opacity .15s, background-color .15s;
+    }
+    .item:hover .star, .star:focus-visible, .star[aria-pressed="true"] { opacity: 1; }
+    .star:hover { background: var(--surface-2); }
+    .star[aria-pressed="true"] { color: #f5b800; }
+    .star.bump { animation: starpop .35s; }
+
+    .empty { padding: 48px 20px; text-align: center; color: var(--muted); font-weight: 600; }
+    .empty .big { font-size: 40px; margin-bottom: 6px; }
+
+    @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    @keyframes starpop { 0% { transform: translateY(-50%) scale(.5); } 70% { transform: translateY(-50%) scale(1.25); } 100% { transform: translateY(-50%) scale(1); } }
+
+    @media (hover: none) { .star { opacity: 1; } }
+
+    /* ---------- 모바일 ---------- */
+    @media (max-width: 860px) {
+      .layout { display: block; }
+      .side {
+        position: static; height: auto; overflow: visible;
+        gap: 12px; padding: 14px 16px 10px;
+        border-right: 0; border-bottom: 1px solid var(--line);
+      }
+      .side-head { padding: 0; }
+      .search-key { display: none; }
+      .nav {
+        flex-direction: row; gap: 6px; overflow-x: auto;
+        margin: 0 -16px; padding: 2px 16px 6px;
+        scrollbar-width: none;
+      }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav-item, .nav-item.group, .nav-item.sub {
+        width: auto; flex: none; margin: 0; padding: 7px 13px; gap: 6px;
+        border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+        font-size: 14px; font-weight: 700; white-space: nowrap;
+      }
+      .nav-item .ico { width: auto; }
+      .nav-item .count { margin-left: 2px; }
+      .nav-item[aria-current="true"], .nav-item.group[aria-current="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+      .side-foot { display: none; }
+      .content { padding: 24px 16px 56px; }
+      .list { grid-template-columns: 1fr; gap: 8px; }
+      .item { background: var(--surface); border: 1px solid var(--line); }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="./"><span class="brand-mark">S</span>샤시데브</a>
-      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
-    </div>
-  </header>
+  <div class="layout">
+    <aside class="side">
+      <div class="side-head">
+        <a class="brand" href="./"><span class="brand-mark">S</span>샤시데브</a>
+        <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+      </div>
+      <div class="search">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="search" type="search" placeholder="게임이나 도구 검색" aria-label="게임이나 도구 검색" autocomplete="off" spellcheck="false">
+        <kbd class="search-key" aria-hidden="true">/</kbd>
+      </div>
+      <nav class="nav" id="nav" aria-label="분류"></nav>
+      <div class="side-foot">© 샤시데브</div>
+    </aside>
 
-  <section class="hero">
-    <span class="hero-badge">🎈 게임 · 도구 모음</span>
-    <h1><span class="grad">샤시데브</span></h1>
-
-    <div class="search">
-      <span class="search-icon" aria-hidden="true">🔍</span>
-      <input id="search" type="search" placeholder="게임이나 도구 검색" aria-label="게임이나 도구 검색" autocomplete="off" spellcheck="false">
-      <kbd class="search-key" aria-hidden="true">/</kbd>
-    </div>
-
-    <div class="filters" role="group" aria-label="분류">
-      <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
-      <button class="chip" type="button" data-filter="games" aria-pressed="false">🎮 게임<span class="count" data-count="games"></span></button>
-      <button class="chip" type="button" data-filter="tools" aria-pressed="false">🧰 도구<span class="count" data-count="tools"></span></button>
-    </div>
-  </section>
-
-  <section class="section" id="games">
-    <div class="section-title"><h2>🎮 게임</h2><span>기록은 이 브라우저에 저장돼요</span></div>
-    <div class="grid">
-      <a class="tile" href="games/reaction.html" data-keywords="반사신경 클릭 속도 reaction">
-        <span class="arrow">→</span>
-        <div class="tile-icon g-yellow">⚡</div>
-        <div><h3>반응속도 테스트</h3><p>초록색으로 바뀌는 순간 누르기. 내 반사신경은 몇 ms?</p></div>
-        <div class="tile-foot"><span class="tag">순발력</span><span class="best" data-best="reaction-best" data-format="ms"></span></div>
-      </a>
-      <a class="tile" href="games/memory.html" data-keywords="메모리 카드 뒤집기 memory">
-        <span class="arrow">→</span>
-        <div class="tile-icon g-pink">🃏</div>
-        <div><h3>카드 짝 맞추기</h3><p>과일 카드 8쌍을 최대한 적게 뒤집어서 모두 맞혀 보세요.</p></div>
-        <div class="tile-foot"><span class="tag">기억력</span><span class="best" data-best="memory-best" data-format="moves"></span></div>
-      </a>
-      <a class="tile" href="games/number-touch.html" data-keywords="숫자 1to25 터치 number">
-        <span class="arrow">→</span>
-        <div class="tile-icon g-blue">🔢</div>
-        <div><h3>숫자 순서 터치</h3><p>뒤섞인 1부터 25까지, 순서대로 빠르게 눌러요.</p></div>
-        <div class="tile-foot"><span class="tag">집중력</span><span class="best" data-best="touch-best" data-format="sec"></span></div>
-      </a>
-      <a class="tile" href="games/color-eye.html" data-keywords="색깔 색상 눈 color">
-        <span class="arrow">→</span>
-        <div class="tile-icon g-rose">🎨</div>
-        <div><h3>다른 색 찾기</h3><p>딱 하나만 미묘하게 다른 칸. 30초 안에 몇 단계까지?</p></div>
-        <div class="tile-foot"><span class="tag">눈썰미</span><span class="best" data-best="eye-best" data-format="level"></span></div>
-      </a>
-    </div>
-  </section>
-
-  <section class="section" id="tools">
-    <div class="section-title"><h2>🧰 도구</h2><span>필요할 때 꺼내 쓰는 것들</span></div>
-    <div class="grid">
-      <a class="tile" href="tools/picker.html" data-keywords="랜덤 추첨 제비뽑기 룰렛 메뉴 random">
-        <span class="arrow">→</span>
-        <div class="tile-icon g-orange">🎲</div>
-        <div><h3>랜덤 뽑기</h3><p>점심 메뉴, 청소 당번, 발표 순서. 고민은 운에 맡기기.</p></div>
-        <div class="tile-foot"><span class="tag">결정장애 해결</span></div>
-      </a>
-      <a class="tile" href="tools/lotto.html" data-keywords="로또 복권 lotto">
-        <span class="arrow">→</span>
-        <div class="tile-icon g-green">🍀</div>
-        <div><h3>로또 번호 생성기</h3><p>1~45 중 겹치지 않는 번호 6개. 이번 주는 혹시?</p></div>
-        <div class="tile-foot"><span class="tag">행운</span></div>
-      </a>
-      <a class="tile" href="tools/pickup.html" data-keywords="가챠 픽업 확률 gacha">
-        <span class="arrow">→</span>
-        <div class="tile-icon g-violet">🎯</div>
-        <div><h3>뽑기 확률 계산기</h3><p>확률 1%를 100번 돌리면 뜰 확률은? 필요한 횟수까지 계산.</p></div>
-        <div class="tile-foot"><span class="tag">계산기</span></div>
-      </a>
-      <a class="tile" href="tools/qrcode.html" data-keywords="qr 큐알 qrcode">
-        <span class="arrow">→</span>
-        <div class="tile-icon g-sky">🔳</div>
-        <div><h3>QR코드 생성기</h3><p>링크나 글자를 QR코드로. 색을 바꾸고 이미지로 저장해요.</p></div>
-        <div class="tile-foot"><span class="tag">변환</span></div>
-      </a>
-      <a class="tile" href="tools/encoder.html" data-keywords="url uri base64 인코딩 디코딩 encode decode">
-        <span class="arrow">→</span>
-        <div class="tile-icon g-mint">🔐</div>
-        <div><h3>인코더 / 디코더</h3><p>URL 인코딩과 Base64를 한글까지 깨지지 않게 변환해요.</p></div>
-        <div class="tile-foot"><span class="tag">개발</span></div>
-      </a>
-    </div>
-  </section>
-
-  <p class="empty-result" id="empty" hidden>찾는 게 없어요 🥲 다른 단어로 검색해 보세요.</p>
-
-  <footer class="footer">© 샤시데브</footer>
+    <main class="content">
+      <header class="content-head">
+        <h1 id="title"></h1>
+        <p id="subtitle"></p>
+      </header>
+      <div id="body"></div>
+    </main>
+  </div>
 
   <script>
-    // 분류 필터 + 검색
-    var chips = document.querySelectorAll('.chip');
-    var search = document.getElementById('search');
-    var filter = 'all';
+    var C = window.CATALOG;
+    var $ = function (id) { return document.getElementById(id); };
+    var byHref = {};
+    C.items.forEach(function (it) { byHref[it.href] = it; });
 
-    function norm(s) { return s.toLowerCase().replace(/\s+/g, ''); }
+    var favs = [];
+    var query = '';
+    var FORMATS = {
+      ms: function (v) { return v + 'ms'; },
+      moves: function (v) { return v + '번'; },
+      sec: function (v) { return v.toFixed(2) + '초'; },
+      level: function (v) { return v + '단계'; }
+    };
 
-    function apply() {
-      document.body.classList.add('filtering');
-      var q = norm(search.value);
-      var any = false;
-      document.querySelectorAll('.section').forEach(function (s) {
-        var shown = 0;
-        s.querySelectorAll('.tile').forEach(function (t) {
-          var hay = norm(t.textContent + ' ' + (t.dataset.keywords || ''));
-          t.hidden = q !== '' && hay.indexOf(q) === -1;
-          if (!t.hidden) shown++;
-        });
-        s.hidden = (filter !== 'all' && s.id !== filter) || shown === 0;
-        if (!s.hidden) any = true;
-      });
-      document.getElementById('empty').hidden = any;
+    function loadFavs() { favs = Syasi.get('favorites', []).filter(function (h) { return byHref[h]; }); }
+    function recent() { return Syasi.get('recent', []).filter(function (h) { return byHref[h]; }); }
+    function groupOf(id) { return C.groups.filter(function (g) { return g.id === id; })[0]; }
+    function catOf(g, id) { return g && g.cats.filter(function (c) { return c.id === id; })[0]; }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    function itemsOf(view) {
+      if (view === 'all') return C.items;
+      if (view === 'fav') return favs.map(function (h) { return byHref[h]; });
+      if (view === 'recent') return recent().map(function (h) { return byHref[h]; });
+      var p = view.split('/');
+      return C.items.filter(function (i) { return i.group === p[0] && (!p[1] || i.cat === p[1]); });
     }
 
-    chips.forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        filter = chip.dataset.filter;
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        apply();
+    function validView(v) {
+      if (v === 'all' || v === 'fav' || v === 'recent') return true;
+      var p = v.split('/'), g = groupOf(p[0]);
+      return !!g && (!p[1] || !!catOf(g, p[1]));
+    }
+
+    function currentView() {
+      var v = decodeURIComponent(location.hash.slice(1));
+      return validView(v) ? v : 'all';
+    }
+
+    /* ---------- 사이드바 ---------- */
+    function renderNav() {
+      var view = query ? '' : currentView();
+      var html = '';
+      function item(id, ico, name, count, cls) {
+        html += '<button type="button" class="nav-item ' + (cls || '') + '" data-view="' + id + '" aria-current="' + (id === view) + '">' +
+          '<span class="ico">' + ico + '</span>' + name + '<span class="count">' + count + '</span></button>';
+      }
+      item('all', '🗂️', '전체', C.items.length);
+      item('fav', '⭐', '즐겨찾기', favs.length);
+      item('recent', '🕘', '최근 본 것', recent().length);
+      C.groups.forEach(function (g) {
+        item(g.id, g.emoji, g.name, itemsOf(g.id).length, 'group');
+        g.cats.forEach(function (c) { item(g.id + '/' + c.id, c.emoji, c.name, itemsOf(g.id + '/' + c.id).length, 'sub'); });
       });
+      $('nav').innerHTML = html;
+      var cur = $('nav').querySelector('[aria-current="true"]');
+      if (cur && window.matchMedia('(max-width: 860px)').matches) {
+        var nav = $('nav');
+        nav.scrollLeft = cur.offsetLeft - nav.clientWidth / 2 + cur.offsetWidth / 2;
+      }
+    }
+
+    $('nav').addEventListener('click', function (e) {
+      var b = e.target.closest('.nav-item');
+      if (!b) return;
+      if (query) { $('search').value = ''; query = ''; }
+      var v = b.dataset.view;
+      if (v === currentView()) render();
+      else location.hash = v === 'all' ? '' : v;
     });
-    search.addEventListener('input', apply);
+
+    /* ---------- 목록 ---------- */
+    function itemHTML(it, i) {
+      var best = '';
+      if (it.best) {
+        var v = Syasi.get(it.best, null);
+        if (v !== null) best = '<span class="item-best">🏆 ' + FORMATS[it.fmt](v) + '</span>';
+      }
+      var fav = favs.indexOf(it.href) !== -1;
+      return '<div class="item" style="animation-delay:' + Math.min(i, 12) * 25 + 'ms">' +
+        '<a class="item-link" href="' + it.href + '">' +
+          '<span class="item-icon ' + it.color + '">' + it.emoji + '</span>' +
+          '<span class="item-text"><span class="item-name">' + it.name + '</span>' +
+          '<span class="item-desc">' + it.desc + '</span>' + best + '</span>' +
+        '</a>' +
+        '<button type="button" class="star" data-href="' + it.href + '" aria-pressed="' + fav + '" aria-label="' + it.name + ' 즐겨찾기">' + (fav ? '★' : '☆') + '</button>' +
+      '</div>';
+    }
+    function listHTML(items) {
+      return '<div class="list">' + items.map(itemHTML).join('') + '</div>';
+    }
+    function catSections(g) {
+      return g.cats.map(function (c) {
+        var items = itemsOf(g.id + '/' + c.id);
+        if (!items.length) return '';
+        return '<div class="cat-title">' + c.emoji + ' ' + c.name + '</div>' + listHTML(items);
+      }).join('');
+    }
+    function empty(icon, text) {
+      return '<div class="empty"><div class="big">' + icon + '</div>' + text + '</div>';
+    }
+    function countText(items) {
+      var g = items.filter(function (i) { return i.group === 'games'; }).length;
+      var parts = [];
+      if (g) parts.push('게임 ' + g + '개');
+      if (items.length - g) parts.push('도구 ' + (items.length - g) + '개');
+      return parts.join(' · ') || '0개';
+    }
+
+    function render() {
+      renderNav();
+      var title, sub = '', body;
+      if (query) {
+        var q = query.toLowerCase().replace(/\s+/g, '');
+        var hits = C.items.filter(function (it) {
+          var g = groupOf(it.group);
+          return (it.name + it.desc + (it.keywords || '') + g.name + catOf(g, it.cat).name)
+            .toLowerCase().replace(/\s+/g, '').indexOf(q) !== -1;
+        });
+        title = '🔍 “' + esc(query) + '”';
+        sub = hits.length ? hits.length + '개 찾았어요' : '';
+        body = hits.length ? listHTML(hits) : empty('🥲', '찾는 게 없어요. 다른 단어로 검색해 보세요.');
+      } else {
+        var view = currentView();
+        var items = itemsOf(view);
+        if (view === 'all') {
+          title = '전체'; sub = countText(items);
+          body = C.groups.map(function (g) {
+            return '<h2 class="group-title">' + g.emoji + ' ' + g.name + '</h2>' + catSections(g);
+          }).join('');
+        } else if (view === 'fav') {
+          title = '⭐ 즐겨찾기'; sub = items.length ? countText(items) : '';
+          body = items.length ? listHTML(items) : empty('⭐', '항목 오른쪽의 ☆를 누르면 여기에 모여요.');
+        } else if (view === 'recent') {
+          title = '🕘 최근 본 것'; sub = items.length ? '최근에 연 순서대로' : '';
+          body = items.length ? listHTML(items) : empty('🕘', '아직 열어 본 게 없어요.');
+        } else {
+          var p = view.split('/'), g = groupOf(p[0]), c = catOf(g, p[1]);
+          if (c) {
+            title = c.emoji + ' ' + c.name; sub = g.name + ' · ' + items.length + '개';
+            body = listHTML(items);
+          } else {
+            title = g.emoji + ' ' + g.name; sub = items.length + '개';
+            body = catSections(g);
+          }
+        }
+      }
+      $('title').innerHTML = title;
+      $('subtitle').textContent = sub;
+      $('body').innerHTML = body;
+      document.title = (query || currentView() === 'all') ? '샤시데브' : $('title').textContent + ' · 샤시데브';
+    }
+
+    /* ---------- 즐겨찾기 ---------- */
+    $('body').addEventListener('click', function (e) {
+      var star = e.target.closest('.star');
+      if (!star) return;
+      var h = star.dataset.href, i = favs.indexOf(h), on = i === -1;
+      if (on) favs.push(h); else favs.splice(i, 1);
+      Syasi.set('favorites', favs);
+      Syasi.toast(on ? '즐겨찾기에 추가했어요 ⭐' : '즐겨찾기에서 뺐어요');
+      if (!query && currentView() === 'fav') return render();
+      document.querySelectorAll('.star[data-href="' + h + '"]').forEach(function (s) {
+        s.setAttribute('aria-pressed', String(on));
+        s.textContent = on ? '★' : '☆';
+        Syasi.flash(s, 'bump');
+      });
+      renderNav();
+    });
+
+    /* ---------- 검색 ---------- */
+    var search = $('search');
+    search.addEventListener('input', function () { query = search.value.trim(); render(); });
     search.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { search.value = ''; apply(); search.blur(); }
+      if (e.key === 'Escape') { search.value = ''; query = ''; render(); search.blur(); }
       if (e.key === 'Enter') {
-        var first = document.querySelector('.section:not([hidden]) .tile:not([hidden])');
+        var first = document.querySelector('#body .item-link');
         if (first) location.href = first.href;
       }
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
     });
-    document.querySelectorAll('[data-count]').forEach(function (el) {
-      el.textContent = document.querySelectorAll('#' + el.dataset.count + ' .tile').length;
-    });
 
-    // 카드 등장 애니메이션 순서
-    document.querySelectorAll('.tile').forEach(function (t, i) { t.style.animationDelay = (i * 45) + 'ms'; });
-
-    // 최고 기록 표시
-    var formats = {
-      ms: function (v) { return v + 'ms'; },
-      moves: function (v) { return v + '번'; },
-      sec: function (v) { return v.toFixed(2) + '초'; },
-      level: function (v) { return v + '단계'; }
-    };
-    document.querySelectorAll('[data-best]').forEach(function (el) {
-      var v = Syasi.get(el.dataset.best, null);
-      if (v !== null) el.innerHTML = '최고 <b>' + formats[el.dataset.format](v) + '</b>';
-    });
+    window.addEventListener('hashchange', render);
+    // 게임을 하고 뒤로 가기로 돌아왔을 때 기록, 최근 목록을 다시 읽는다
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { loadFavs(); render(); } });
+    loadFavs();
+    render();
   </script>
 </body>
 </html>
