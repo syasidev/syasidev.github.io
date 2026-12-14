@@ -53,10 +53,9 @@
     .nav-item[aria-current="true"] { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
     .nav-item .ico { width: 20px; text-align: center; flex: none; }
     .nav-item .count { margin-left: auto; font-size: 12px; font-weight: 700; opacity: .7; font-variant-numeric: tabular-nums; }
-    .nav-item.group { color: var(--text); font-weight: 800; margin-top: 14px; }
+    .nav-item.group { color: var(--text); font-weight: 800; }
     .nav-item.group[aria-current="true"] { color: var(--accent); }
-    .nav-item.sub { padding-left: 22px; font-size: 14.5px; }
-    .nav-item.sub .ico { font-size: 14px; }
+    .nav-sep { height: 1px; background: var(--line); margin: 10px 12px; }
     .side-foot { margin-top: auto; padding: 0 8px; font-size: 12px; color: var(--muted); }
 
     /* ---------- 본문 ---------- */
@@ -65,14 +64,8 @@
     .content-head h1 { font-size: clamp(26px, 4vw, 32px); font-weight: 900; margin: 0; }
     .content-head p { margin: 4px 0 0; color: var(--muted); font-weight: 600; }
 
-    .group-title { display: flex; align-items: center; gap: 10px; font-size: 21px; margin: 34px 0 4px; }
+    .group-title { display: flex; align-items: center; gap: 10px; font-size: 21px; margin: 34px 0 10px; }
     .group-title:first-child { margin-top: 0; }
-    .cat-title {
-      display: flex; align-items: center; gap: 8px;
-      font-size: 13px; font-weight: 800; color: var(--muted); letter-spacing: .02em;
-      margin: 18px 0 8px; padding: 0 12px;
-    }
-    .cat-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
     .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 4px 12px; }
     .item { position: relative; border-radius: 16px; transition: background-color .15s, box-shadow .15s; animation: fadein .25s both; }
@@ -124,7 +117,7 @@
         scrollbar-width: none;
       }
       .nav::-webkit-scrollbar { display: none; }
-      .nav-item, .nav-item.group, .nav-item.sub {
+      .nav-item, .nav-item.group {
         width: auto; flex: none; margin: 0; padding: 7px 13px; gap: 6px;
         border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
         font-size: 14px; font-weight: 700; white-space: nowrap;
@@ -132,7 +125,7 @@
       .nav-item .ico { width: auto; }
       .nav-item .count { margin-left: 2px; }
       .nav-item[aria-current="true"], .nav-item.group[aria-current="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-      .side-foot { display: none; }
+      .side-foot, .nav-sep { display: none; }
       .content { padding: 24px 16px 56px; }
       .list { grid-template-columns: 1fr; gap: 8px; }
       .item { background: var(--surface); border: 1px solid var(--line); }
@@ -182,21 +175,18 @@
     function loadFavs() { favs = Syasi.get('favorites', []).filter(function (h) { return byHref[h]; }); }
     function recent() { return Syasi.get('recent', []).filter(function (h) { return byHref[h]; }); }
     function groupOf(id) { return C.groups.filter(function (g) { return g.id === id; })[0]; }
-    function catOf(g, id) { return g && g.cats.filter(function (c) { return c.id === id; })[0]; }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
     function itemsOf(view) {
       if (view === 'all') return C.items;
       if (view === 'fav') return favs.map(function (h) { return byHref[h]; });
       if (view === 'recent') return recent().map(function (h) { return byHref[h]; });
-      var p = view.split('/');
-      return C.items.filter(function (i) { return i.group === p[0] && (!p[1] || i.cat === p[1]); });
+      return C.items.filter(function (i) { return i.group === view; });
     }
 
     function validView(v) {
       if (v === 'all' || v === 'fav' || v === 'recent') return true;
-      var p = v.split('/'), g = groupOf(p[0]);
-      return !!g && (!p[1] || !!catOf(g, p[1]));
+      return !!groupOf(v);
     }
 
     function currentView() {
@@ -215,9 +205,9 @@
       item('all', '🗂️', '전체', C.items.length);
       item('fav', '⭐', '즐겨찾기', favs.length);
       item('recent', '🕘', '최근 본 것', recent().length);
+      html += '<div class="nav-sep"></div>';
       C.groups.forEach(function (g) {
         item(g.id, g.emoji, g.name, itemsOf(g.id).length, 'group');
-        g.cats.forEach(function (c) { item(g.id + '/' + c.id, c.emoji, c.name, itemsOf(g.id + '/' + c.id).length, 'sub'); });
       });
       $('nav').innerHTML = html;
       var cur = $('nav').querySelector('[aria-current="true"]');
@@ -256,13 +246,6 @@
     function listHTML(items) {
       return '<div class="list">' + items.map(itemHTML).join('') + '</div>';
     }
-    function catSections(g) {
-      return g.cats.map(function (c) {
-        var items = itemsOf(g.id + '/' + c.id);
-        if (!items.length) return '';
-        return '<div class="cat-title">' + c.emoji + ' ' + c.name + '</div>' + listHTML(items);
-      }).join('');
-    }
     function empty(icon, text) {
       return '<div class="empty"><div class="big">' + icon + '</div>' + text + '</div>';
     }
@@ -280,8 +263,7 @@
       if (query) {
         var q = query.toLowerCase().replace(/\s+/g, '');
         var hits = C.items.filter(function (it) {
-          var g = groupOf(it.group);
-          return (it.name + it.desc + (it.keywords || '') + g.name + catOf(g, it.cat).name)
+          return (it.name + it.desc + (it.keywords || '') + groupOf(it.group).name)
             .toLowerCase().replace(/\s+/g, '').indexOf(q) !== -1;
         });
         title = '🔍 “' + esc(query) + '”';
@@ -293,7 +275,7 @@
         if (view === 'all') {
           title = '전체'; sub = countText(items);
           body = C.groups.map(function (g) {
-            return '<h2 class="group-title">' + g.emoji + ' ' + g.name + '</h2>' + catSections(g);
+            return '<h2 class="group-title">' + g.emoji + ' ' + g.name + '</h2>' + listHTML(itemsOf(g.id));
           }).join('');
         } else if (view === 'fav') {
           title = '⭐ 즐겨찾기'; sub = items.length ? countText(items) : '';
@@ -302,14 +284,9 @@
           title = '🕘 최근 본 것'; sub = items.length ? '최근에 연 순서대로' : '';
           body = items.length ? listHTML(items) : empty('🕘', '아직 열어 본 게 없어요.');
         } else {
-          var p = view.split('/'), g = groupOf(p[0]), c = catOf(g, p[1]);
-          if (c) {
-            title = c.emoji + ' ' + c.name; sub = g.name + ' · ' + items.length + '개';
-            body = listHTML(items);
-          } else {
-            title = g.emoji + ' ' + g.name; sub = items.length + '개';
-            body = catSections(g);
-          }
+          var g = groupOf(view);
+          title = g.emoji + ' ' + g.name; sub = items.length + '개';
+          body = listHTML(items);
         }
       }
       $('title').innerHTML = title;
