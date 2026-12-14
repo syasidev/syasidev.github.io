@@ -11,8 +11,8 @@
     .result { text-align: center; }
     .result .big { font-size: clamp(44px, 12vw, 64px); font-weight: 900; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1.1; }
     .result .big small { font-size: .5em; }
-    .meter { height: 14px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 16px 0 8px; }
-    .meter div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a78bff, #6b5cff); transition: width .35s cubic-bezier(.2, .8, .3, 1); }
+    .meter { height: 8px; border-radius: 6px; background: var(--surface-3); overflow: hidden; margin: 16px 0 8px; }
+    .meter div { height: 100%; border-radius: inherit; background: var(--primary); transition: width .35s cubic-bezier(.2, .8, .3, 1); }
     .verdict { font-weight: 700; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     th, td { padding: 11px 6px; text-align: left; border-bottom: 1px solid var(--line); }
@@ -25,7 +25,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>샤시데브</a>
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span><span class="crumb-sep">/</span><span class="crumb">뽑기 확률 계산기</span></a>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
     </div>
   </header>

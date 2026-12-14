@@ -8,27 +8,26 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <script src="../assets/js/common.js"></script>
   <style>
-    .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; perspective: 900px; }
+    .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px auto 0; max-width: 460px; perspective: 900px; }
     .mcard {
       position: relative; aspect-ratio: 3 / 4; border: 0; padding: 0; background: none; cursor: pointer;
       transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2, .8, .3, 1.1);
     }
     .mcard.open, .mcard.matched { transform: rotateY(180deg); }
     .face {
-      position: absolute; inset: 0; border-radius: 16px;
+      position: absolute; inset: 0; border-radius: 6px;
       display: grid; place-items: center;
       backface-visibility: hidden; -webkit-backface-visibility: hidden;
     }
     .front {
-      background: linear-gradient(135deg, #ff8ab5, #ff5f7e);
-      color: rgba(255, 255, 255, .85); font-size: 26px; font-weight: 900;
-      box-shadow: 0 6px 14px rgba(255, 95, 126, .3);
+      background: var(--surface-2); border: 1px solid var(--line);
+      color: var(--muted); font-size: 22px; font-weight: 600;
     }
-    .front::after { content: ""; position: absolute; inset: 7px; border-radius: 11px; border: 2px dashed rgba(255, 255, 255, .45); }
+    .front:hover { background: var(--surface-3); }
     .back {
       transform: rotateY(180deg);
       background: var(--surface); border: 1px solid var(--line);
-      font-size: clamp(30px, 9vw, 46px); box-shadow: var(--shadow);
+      font-size: clamp(28px, 8vw, 40px);
     }
     .mcard.matched .back { background: color-mix(in srgb, var(--good) 14%, var(--surface)); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
     .mcard.matched { cursor: default; }
@@ -41,7 +40,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>샤시데브</a>
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span><span class="crumb-sep">/</span><span class="crumb">카드 짝 맞추기</span></a>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
     </div>
   </header>
@@ -61,7 +60,7 @@
 
     <div id="win" class="card win" style="margin-top:16px" hidden></div>
     <div class="board" id="board"></div>
-    <div class="actions"><button class="btn ghost" id="restart" type="button">🔄 새 게임</button></div>
+    <div class="actions"><button class="btn ghost" id="restart" type="button">새 게임</button></div>
   </main>
 
   <script>

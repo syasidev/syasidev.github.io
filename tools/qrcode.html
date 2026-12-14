@@ -12,9 +12,9 @@
     .preview {
       display: grid; place-items: center;
       padding: 24px; border-radius: var(--radius);
-      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+      background: var(--surface-2); border: 1px solid var(--line);
     }
-    .preview canvas { width: min(100%, 280px); height: auto; border-radius: 14px; image-rendering: pixelated; box-shadow: 0 6px 20px rgba(0, 0, 0, .1); }
+    .preview canvas { width: min(100%, 280px); height: auto; border-radius: 4px; image-rendering: pixelated; border: 1px solid var(--line); }
     .colors { display: flex; gap: 12px; }
     .color { display: flex; align-items: center; gap: 10px; flex: 1; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); }
     .color input { width: 34px; height: 34px; border: 0; padding: 0; background: none; cursor: pointer; }
@@ -24,7 +24,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>샤시데브</a>
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span><span class="crumb-sep">/</span><span class="crumb">QR코드 생성기</span></a>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
     </div>
   </header>
@@ -67,7 +67,7 @@
           </select>
         </div>
       </div>
-      <button class="btn block" id="download" type="button">⬇️ PNG로 저장</button>
+      <button class="btn block" id="download" type="button">PNG로 저장</button>
     </div>
   </main>
 

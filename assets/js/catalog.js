@@ -4,6 +4,9 @@
  *  - color: base.css의 아이콘 그라디언트 (g-yellow, g-pink, g-violet, g-mint, g-blue, g-orange, g-green, g-sky, g-rose)
  *  - keywords: 검색용 추가 단어 (영어, 다른 이름 등)
  *  - best / fmt: 게임 최고 기록 localStorage 키와 표시 형식 (ms, moves, sec, level)
+ *  - status (선택): 'wip' = 개발 중, 'beta' = 베타. 목록에 꼬리표로 보인다
+ *  - updated (선택): 최근 업데이트 날짜 문자열 (예: '2026-12-14')
+ *  - color: 목록의 색 점과 아이콘에 쓰인다
  */
 window.CATALOG = {
   groups: [

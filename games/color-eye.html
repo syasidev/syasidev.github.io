@@ -8,16 +8,16 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <script src="../assets/js/common.js"></script>
   <style>
-    .timebar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 16px; }
-    .timebar div { height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff6fa5, #7c6cff); transition: width .1s linear; }
-    .timebar.low div { background: linear-gradient(90deg, #ff6a3d, #e8475a); }
+    .timebar { height: 10px; border-radius: 6px; background: var(--surface-3); overflow: hidden; margin-top: 16px; }
+    .timebar div { height: 100%; width: 100%; border-radius: inherit; background: var(--accent); transition: width .1s linear; }
+    .timebar.low div { background: var(--bad); }
     .arena { position: relative; margin-top: 16px; aspect-ratio: 1; }
     .board {
       position: absolute; inset: 0;
       display: grid; gap: 6px; touch-action: manipulation;
     }
     .board.shake { animation: shake .3s; }
-    .sq { border: 0; border-radius: 10px; cursor: pointer; padding: 0; transition: transform .1s; }
+    .sq { border: 0; border-radius: 4px; cursor: pointer; padding: 0; transition: transform .1s; }
     .sq:active { transform: scale(.94); }
     .overlay {
       position: absolute; inset: 0; z-index: 2;
@@ -26,7 +26,7 @@
       padding: 24px;
     }
     .overlay[hidden] { display: none; }
-    .overlay .big { font-size: 56px; line-height: 1; animation: pop .4s; }
+    .overlay .big { font-size: 44px; line-height: 1; animation: pop .4s; }
     .overlay h2 { margin: 0; font-size: 26px; }
     .overlay p { margin: 0 0 8px; color: var(--muted); }
     .penalty { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 3; color: var(--bad); font-weight: 900; font-size: 22px; opacity: 0; pointer-events: none; }
@@ -37,7 +37,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>샤시데브</a>
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span><span class="crumb-sep">/</span><span class="crumb">다른 색 찾기</span></a>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
     </div>
   </header>

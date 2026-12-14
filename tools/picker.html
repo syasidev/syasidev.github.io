@@ -12,22 +12,22 @@
       min-height: 150px; border-radius: var(--radius);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
       padding: 22px; text-align: center;
-      background: linear-gradient(135deg, color-mix(in srgb, #ffb36b 18%, var(--surface)), color-mix(in srgb, #ff6a3d 14%, var(--surface)));
+      background: var(--surface-2);
       border: 1px solid var(--line);
     }
     .stage .hint { color: var(--muted); font-weight: 600; }
     .rolling { font-size: clamp(28px, 7vw, 40px); font-weight: 900; letter-spacing: -.02em; }
     .pick {
       display: inline-flex; align-items: center; gap: 8px;
-      padding: 10px 18px; border-radius: 999px;
-      background: var(--surface); box-shadow: var(--shadow);
+      padding: 6px 14px; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--line);
       font-weight: 800; font-size: 19px;
       animation: pop .4s both;
     }
     .pick .no {
       width: 26px; height: 26px; border-radius: 50%;
       display: grid; place-items: center; font-size: 13px;
-      background: linear-gradient(135deg, #ffb36b, #ff6a3d); color: #fff;
+      background: var(--accent); color: #fff;
     }
     .pick.solo { font-size: clamp(28px, 7vw, 40px); padding: 14px 28px; }
     .count-note { font-size: 13px; color: var(--muted); }
@@ -36,7 +36,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>샤시데브</a>
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span><span class="crumb-sep">/</span><span class="crumb">랜덤 뽑기</span></a>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
     </div>
   </header>
@@ -60,8 +60,8 @@
           <label for="howMany">몇 개 뽑을까요?</label>
           <input class="input" id="howMany" type="number" min="1" value="1" inputmode="numeric">
         </div>
-        <button class="btn" id="draw" type="button" style="flex:1">🎲 뽑기</button>
-        <button class="btn ghost" id="order" type="button" style="flex:1">🔀 전체 순서 정하기</button>
+        <button class="btn" id="draw" type="button" style="flex:1">뽑기</button>
+        <button class="btn ghost" id="order" type="button" style="flex:1">전체 순서 정하기</button>
       </div>
     </div>
   </main>

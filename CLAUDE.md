@@ -11,7 +11,7 @@
 
 - `index.html` — 메인 화면. 왼쪽 사이드바(검색, 전체/즐겨찾기/최근 본 것, 게임/도구. 세부 분류는 두지 않는다)와 오른쪽 목록. 모바일에서는 사이드바가 위쪽 가로 칩으로 바뀐다. 목록은 `catalog.js`를 읽어 그린다.
 - `assets/js/catalog.js` — 게임/도구 목록과 그룹(게임, 도구) 정의. **새 항목은 여기에 추가한다.**
-- `assets/css/base.css` — 공용 디자인 (색 토큰, 라이트/다크, 버튼·입력·카드·통계, 아이콘 그라디언트 `.g-*`).
+- `assets/css/base.css` — 공용 디자인. GitHub 같은 개발자 도구 느낌(무채색, 얇은 테두리, 6px 모서리, 파란 링크, 초록 기본 버튼)으로 통일한다. 그라디언트·큰 그림자·통통 튀는 애니메이션은 쓰지 않는다. `.g-*`는 목록의 색 점 색상.
 - `assets/js/common.js` — 테마 전환, 게임/도구 페이지 방문 시 '최근 본 것' 기록, `Syasi` 헬퍼 (`get`/`set` localStorage, `toast`, `copy`, `randInt`, `shuffle`, `flash`).
 - `assets/vendor/qrcode.js` — QR 라이브러리 (qrcode-generator 2.0.4, MIT).
 - `games/` — reaction(반응속도), memory(카드 짝 맞추기), number-touch(숫자 순서 터치), color-eye(다른 색 찾기).

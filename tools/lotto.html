@@ -11,17 +11,15 @@
     .sets { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
     .set {
       display: flex; align-items: center; gap: 12px;
-      padding: 14px 16px; border-radius: var(--radius);
-      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+      padding: 12px 16px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line);
     }
     .set-label { width: 22px; font-weight: 800; color: var(--muted); text-align: center; flex: none; }
     .balls { display: flex; gap: clamp(4px, 1.6vw, 10px); flex: 1; flex-wrap: wrap; }
     .ball {
-      width: clamp(36px, 10vw, 46px); height: clamp(36px, 10vw, 46px); border-radius: 50%;
+      width: clamp(34px, 9vw, 40px); height: clamp(34px, 9vw, 40px); border-radius: 50%;
       display: grid; place-items: center;
-      font-weight: 900; font-size: clamp(15px, 4vw, 18px); color: #fff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
-      box-shadow: inset -4px -6px 10px rgba(0, 0, 0, .18), inset 4px 4px 8px rgba(255, 255, 255, .35);
+      font-weight: 600; font-size: clamp(14px, 4vw, 16px); color: #fff;
       animation: pop .45s both;
     }
     .b1 { background: #f5b800; } .b2 { background: #3d9be9; } .b3 { background: #ef5a5a; }
@@ -34,7 +32,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>샤시데브</a>
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span><span class="crumb-sep">/</span><span class="crumb">로또 번호 생성기</span></a>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
     </div>
   </header>
@@ -53,8 +51,8 @@
         <button type="button" data-n="10" aria-pressed="false">10게임</button>
       </div>
       <div class="row">
-        <button class="btn" id="gen" type="button" style="flex:2">🍀 번호 뽑기</button>
-        <button class="btn ghost" id="copy" type="button" style="flex:1" disabled>📋 복사</button>
+        <button class="btn" id="gen" type="button" style="flex:2">번호 뽑기</button>
+        <button class="btn ghost" id="copy" type="button" style="flex:1" disabled>복사</button>
       </div>
     </div>
 

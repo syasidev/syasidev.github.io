@@ -10,16 +10,16 @@
   <style>
     .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; touch-action: manipulation; }
     .cell {
-      aspect-ratio: 1; border: 0; border-radius: 14px; cursor: pointer;
-      font-size: clamp(18px, 5.5vw, 28px); font-weight: 800; font-variant-numeric: tabular-nums;
-      color: #fff;
-      background: hsl(var(--h) 75% 58%);
-      box-shadow: 0 4px 0 hsl(var(--h) 60% 42%);
-      transition: transform .08s, opacity .25s, box-shadow .08s;
+      aspect-ratio: 1; border: 1px solid var(--line); border-radius: 6px; cursor: pointer;
+      font-size: clamp(18px, 5.5vw, 26px); font-weight: 600; font-variant-numeric: tabular-nums;
+      color: var(--text);
+      background: var(--surface-2);
+      transition: opacity .2s, background-color .08s;
       user-select: none;
     }
-    .cell:active { transform: translateY(3px); box-shadow: 0 1px 0 hsl(var(--h) 60% 42%); }
-    .cell.done { opacity: 0; transform: scale(.6); pointer-events: none; }
+    .cell:hover { background: var(--surface-3); }
+    .cell:active { background: var(--line); }
+    .cell.done { opacity: 0; pointer-events: none; }
     .cell.wrong { animation: shake .3s; }
     .result { text-align: center; animation: pop .4s; }
     .result h2 { margin: 4px 0; font-size: 26px; }
@@ -29,7 +29,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>샤시데브</a>
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span><span class="crumb-sep">/</span><span class="crumb">숫자 순서 터치</span></a>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
     </div>
   </header>
@@ -49,7 +49,7 @@
 
     <div id="result" class="card result" style="margin-top:16px" hidden></div>
     <div class="board" id="board"></div>
-    <div style="display:flex;justify-content:center;margin-top:18px"><button class="btn ghost" id="restart" type="button">🔄 다시 하기</button></div>
+    <div style="display:flex;justify-content:center;margin-top:18px"><button class="btn ghost" id="restart" type="button">다시 하기</button></div>
   </main>
 
   <script>

@@ -10,30 +10,29 @@
   <style>
     .pad {
       width: 100%; height: min(56vh, 380px);
-      border: 0; border-radius: 28px; cursor: pointer;
+      border: 1px solid rgba(31, 35, 40, .15); border-radius: 6px; cursor: pointer;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
       color: #fff; user-select: none; touch-action: manipulation;
-      box-shadow: var(--shadow-lg);
       transition: background .15s, transform .1s;
     }
     .pad:active { transform: scale(.99); }
-    .pad-icon { font-size: 54px; line-height: 1; }
-    .pad-big { font-size: clamp(36px, 9vw, 60px); font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .pad-icon { font-size: 40px; line-height: 1; }
+    .pad-big { font-size: clamp(34px, 8vw, 52px); font-weight: 600; font-variant-numeric: tabular-nums; }
     .pad-small { font-size: 16px; font-weight: 600; opacity: .9; }
-    .state-idle   { background: linear-gradient(135deg, #7c6cff, #b06bff); }
-    .state-wait   { background: linear-gradient(135deg, #ff6a6a, #e8475a); }
-    .state-go     { background: linear-gradient(135deg, #34d399, #10a56c); }
-    .state-result { background: linear-gradient(135deg, #5b8cff, #6b5cff); }
-    .state-early  { background: linear-gradient(135deg, #ffb347, #ff7a3d); }
+    .state-idle   { background: #0969da; }
+    .state-wait   { background: #cf222e; }
+    .state-go     { background: #1a7f37; }
+    .state-result { background: #24292f; }
+    .state-early  { background: #bc4c00; }
     .history { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 34px; }
-    .history span { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); font-weight: 700; font-variant-numeric: tabular-nums; animation: pop .3s; }
-    .history span.top { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
+    .history span { padding: 0 8px; line-height: 22px; border-radius: 2em; border: 1px solid var(--line); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; animation: pop .3s; }
+    .history span.top { border-color: var(--good); color: var(--good); }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>샤시데브</a>
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span><span class="crumb-sep">/</span><span class="crumb">반응속도 테스트</span></a>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
     </div>
   </header>
