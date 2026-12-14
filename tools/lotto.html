@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로또 번호 생성기 · 샤시데브 놀이터</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <style>
+    .sets { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .set {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .set-label { width: 22px; font-weight: 800; color: var(--muted); text-align: center; flex: none; }
+    .balls { display: flex; gap: clamp(4px, 1.6vw, 10px); flex: 1; flex-wrap: wrap; }
+    .ball {
+      width: clamp(36px, 10vw, 46px); height: clamp(36px, 10vw, 46px); border-radius: 50%;
+      display: grid; place-items: center;
+      font-weight: 900; font-size: clamp(15px, 4vw, 18px); color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+      box-shadow: inset -4px -6px 10px rgba(0, 0, 0, .18), inset 4px 4px 8px rgba(255, 255, 255, .35);
+      animation: pop .45s both;
+    }
+    .b1 { background: #f5b800; } .b2 { background: #3d9be9; } .b3 { background: #ef5a5a; }
+    .b4 { background: #8a8a99; } .b5 { background: #5fbf3a; }
+    .empty { text-align: center; color: var(--muted); padding: 36px 0; }
+    .legend { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 14px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>놀이터</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-green">🍀</div>
+      <h1>로또 번호 생성기</h1>
+      <p class="page-desc">1부터 45까지, 겹치지 않는 번호 6개를 뽑아요.</p>
+    </div>
+
+    <div class="card stack">
+      <div class="segmented" role="group" aria-label="몇 게임 뽑을지">
+        <button type="button" data-n="1" aria-pressed="true">1게임</button>
+        <button type="button" data-n="5" aria-pressed="false">5게임</button>
+        <button type="button" data-n="10" aria-pressed="false">10게임</button>
+      </div>
+      <div class="row">
+        <button class="btn" id="gen" type="button" style="flex:2">🍀 번호 뽑기</button>
+        <button class="btn ghost" id="copy" type="button" style="flex:1" disabled>📋 복사</button>
+      </div>
+    </div>
+
+    <div class="sets" id="sets"><div class="empty">버튼을 누르면 행운의 번호가 나와요</div></div>
+
+    <div class="legend">
+      <span><i class="b1"></i>1~10</span><span><i class="b2"></i>11~20</span><span><i class="b3"></i>21~30</span>
+      <span><i class="b4"></i>31~40</span><span><i class="b5"></i>41~45</span>
+    </div>
+    <p class="center muted" style="font-size:13px;margin-top:18px">재미로만 쓰세요. 당첨은 책임 못 져요 😇</p>
+  </main>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+    var count = 1, current = [];
+
+    document.querySelectorAll('.segmented button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        count = +b.dataset.n;
+        document.querySelectorAll('.segmented button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      });
+    });
+
+    function draw() {
+      var all = Array.from({ length: 45 }, function (_, i) { return i + 1; });
+      return Syasi.shuffle(all).slice(0, 6).sort(function (a, b) { return a - b; });
+    }
+
+    $('gen').addEventListener('click', function () {
+      current = Array.from({ length: count }, draw);
+      var box = $('sets');
+      box.innerHTML = '';
+      current.forEach(function (nums, si) {
+        var row = document.createElement('div');
+        row.className = 'set';
+        row.innerHTML = '<span class="set-label">' + String.fromCharCode(65 + si) + '</span><div class="balls">' +
+          nums.map(function (n, i) {
+            return '<span class="ball b' + Math.min(5, Math.ceil(n / 10)) + '" style="animation-delay:' + (si * 60 + i * 70) + 'ms">' + n + '</span>';
+          }).join('') + '</div>';
+        box.appendChild(row);
+      });
+      $('copy').disabled = false;
+    });
+
+    $('copy').addEventListener('click', function () {
+      Syasi.copy(current.map(function (nums, i) { return String.fromCharCode(65 + i) + ': ' + nums.join(', '); }).join('\n'));
+    });
+  </script>
+</body>
+</html>

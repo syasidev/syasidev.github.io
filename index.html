@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>샤시데브 놀이터</title>
+  <meta name="description" content="심심할 때 누르는 미니 게임과 은근 쓸모 있는 도구 모음">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <script src="assets/js/common.js"></script>
+  <style>
+    .hero { max-width: 1080px; margin: 0 auto; padding: 48px 20px 20px; text-align: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+    .hero h1 {
+      font-size: clamp(38px, 9vw, 68px); font-weight: 900; margin: 18px 0 12px;
+      letter-spacing: -.04em;
+    }
+    .hero h1 .grad {
+      background: linear-gradient(120deg, #7c6cff 10%, #ff6fa5 55%, #ffb36b 95%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: clamp(16px, 2.6vw, 19px); margin: 0 auto; max-width: 520px; }
+
+    .filters { display: flex; justify-content: center; gap: 8px; margin: 32px 0 8px; flex-wrap: wrap; }
+    .chip {
+      border: 1px solid var(--line); background: var(--surface); cursor: pointer;
+      padding: 9px 18px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--muted);
+      transition: all .2s;
+    }
+    .chip:hover { color: var(--text); }
+    .chip[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .chip .count { opacity: .6; margin-left: 4px; font-weight: 600; }
+
+    .section { max-width: 1080px; margin: 0 auto; padding: 20px 20px 0; }
+    .section-title { display: flex; align-items: baseline; gap: 10px; margin: 18px 4px 14px; }
+    .section-title h2 { font-size: 22px; margin: 0; }
+    .section-title span { color: var(--muted); font-size: 14px; }
+    .section[hidden] { display: none; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+    .tile {
+      position: relative; display: flex; flex-direction: column; gap: 14px;
+      padding: 22px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line);
+      text-decoration: none; box-shadow: var(--shadow);
+      transition: transform .25s cubic-bezier(.2, .8, .3, 1.2), box-shadow .25s, border-color .25s;
+      animation: rise .5s both;
+    }
+    .tile:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: color-mix(in srgb, var(--accent) 35%, var(--line)); }
+    .tile:active { transform: translateY(-2px) scale(.99); }
+    .tile-icon {
+      width: 56px; height: 56px; border-radius: 18px;
+      display: grid; place-items: center; font-size: 28px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+      transition: transform .35s cubic-bezier(.2, .8, .3, 1.4);
+    }
+    .tile:hover .tile-icon { transform: rotate(-8deg) scale(1.08); }
+    .tile h3 { margin: 0; font-size: 18px; }
+    .tile p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.5; }
+    .tile-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+    .tag { padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); font-weight: 700; }
+    .best { color: var(--muted); font-weight: 600; font-variant-numeric: tabular-nums; }
+    .best b { color: var(--text); }
+    .tile .arrow { position: absolute; top: 22px; right: 22px; color: var(--muted); opacity: 0; transform: translateX(-6px); transition: all .25s; font-size: 20px; }
+    .tile:hover .arrow { opacity: 1; transform: translateX(0); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="./"><span class="brand-mark">S</span>샤시데브</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <span class="hero-badge">🎈 미니 게임 · 도구 모음</span>
+    <h1><span class="grad">샤시데브 놀이터</span></h1>
+    <p>심심할 때 누르는 미니 게임과, 은근히 쓸모 있는 작은 도구들을 모아 뒀어요.</p>
+
+    <div class="filters" role="group" aria-label="분류">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
+      <button class="chip" type="button" data-filter="games" aria-pressed="false">🎮 게임<span class="count" data-count="games"></span></button>
+      <button class="chip" type="button" data-filter="tools" aria-pressed="false">🧰 도구<span class="count" data-count="tools"></span></button>
+    </div>
+  </section>
+
+  <section class="section" id="games">
+    <div class="section-title"><h2>🎮 미니 게임</h2><span>기록은 이 브라우저에 저장돼요</span></div>
+    <div class="grid">
+      <a class="tile" href="games/reaction.html">
+        <span class="arrow">→</span>
+        <div class="tile-icon g-yellow">⚡</div>
+        <div><h3>반응속도 테스트</h3><p>초록색으로 바뀌는 순간 누르기. 내 반사신경은 몇 ms?</p></div>
+        <div class="tile-foot"><span class="tag">순발력</span><span class="best" data-best="reaction-best" data-format="ms"></span></div>
+      </a>
+      <a class="tile" href="games/memory.html">
+        <span class="arrow">→</span>
+        <div class="tile-icon g-pink">🃏</div>
+        <div><h3>카드 짝 맞추기</h3><p>과일 카드 8쌍을 최대한 적게 뒤집어서 모두 맞혀 보세요.</p></div>
+        <div class="tile-foot"><span class="tag">기억력</span><span class="best" data-best="memory-best" data-format="moves"></span></div>
+      </a>
+      <a class="tile" href="games/number-touch.html">
+        <span class="arrow">→</span>
+        <div class="tile-icon g-blue">🔢</div>
+        <div><h3>숫자 순서 터치</h3><p>뒤섞인 1부터 25까지, 순서대로 빠르게 눌러요.</p></div>
+        <div class="tile-foot"><span class="tag">집중력</span><span class="best" data-best="touch-best" data-format="sec"></span></div>
+      </a>
+      <a class="tile" href="games/color-eye.html">
+        <span class="arrow">→</span>
+        <div class="tile-icon g-rose">🎨</div>
+        <div><h3>다른 색 찾기</h3><p>딱 하나만 미묘하게 다른 칸. 30초 안에 몇 단계까지?</p></div>
+        <div class="tile-foot"><span class="tag">눈썰미</span><span class="best" data-best="eye-best" data-format="level"></span></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" id="tools">
+    <div class="section-title"><h2>🧰 도구</h2><span>필요할 때 꺼내 쓰는 것들</span></div>
+    <div class="grid">
+      <a class="tile" href="tools/picker.html">
+        <span class="arrow">→</span>
+        <div class="tile-icon g-orange">🎲</div>
+        <div><h3>랜덤 뽑기</h3><p>점심 메뉴, 청소 당번, 발표 순서. 고민은 운에 맡기기.</p></div>
+        <div class="tile-foot"><span class="tag">결정장애 해결</span></div>
+      </a>
+      <a class="tile" href="tools/lotto.html">
+        <span class="arrow">→</span>
+        <div class="tile-icon g-green">🍀</div>
+        <div><h3>로또 번호 생성기</h3><p>1~45 중 겹치지 않는 번호 6개. 이번 주는 혹시?</p></div>
+        <div class="tile-foot"><span class="tag">행운</span></div>
+      </a>
+      <a class="tile" href="tools/pickup.html">
+        <span class="arrow">→</span>
+        <div class="tile-icon g-violet">🎯</div>
+        <div><h3>뽑기 확률 계산기</h3><p>확률 1%를 100번 돌리면 뜰 확률은? 필요한 횟수까지 계산.</p></div>
+        <div class="tile-foot"><span class="tag">계산기</span></div>
+      </a>
+      <a class="tile" href="tools/qrcode.html">
+        <span class="arrow">→</span>
+        <div class="tile-icon g-sky">🔳</div>
+        <div><h3>QR코드 생성기</h3><p>링크나 글자를 QR코드로. 색을 바꾸고 이미지로 저장해요.</p></div>
+        <div class="tile-foot"><span class="tag">변환</span></div>
+      </a>
+      <a class="tile" href="tools/encoder.html">
+        <span class="arrow">→</span>
+        <div class="tile-icon g-mint">🔐</div>
+        <div><h3>인코더 / 디코더</h3><p>URL 인코딩과 Base64를 한글까지 깨지지 않게 변환해요.</p></div>
+        <div class="tile-foot"><span class="tag">개발</span></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">© 샤시데브 · 심심해서 만든 놀이터</footer>
+
+  <script>
+    // 분류 필터
+    var chips = document.querySelectorAll('.chip');
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.dataset.filter;
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
+        document.querySelectorAll('.section').forEach(function (s) {
+          s.hidden = f !== 'all' && s.id !== f;
+        });
+      });
+    });
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      el.textContent = document.querySelectorAll('#' + el.dataset.count + ' .tile').length;
+    });
+
+    // 카드 등장 애니메이션 순서
+    document.querySelectorAll('.tile').forEach(function (t, i) { t.style.animationDelay = (i * 45) + 'ms'; });
+
+    // 최고 기록 표시
+    var formats = {
+      ms: function (v) { return v + 'ms'; },
+      moves: function (v) { return v + '번'; },
+      sec: function (v) { return v.toFixed(2) + '초'; },
+      level: function (v) { return v + '단계'; }
+    };
+    document.querySelectorAll('[data-best]').forEach(function (el) {
+      var v = Syasi.get(el.dataset.best, null);
+      if (v !== null) el.innerHTML = '최고 <b>' + formats[el.dataset.format](v) + '</b>';
+    });
+  </script>
+</body>
+</html>

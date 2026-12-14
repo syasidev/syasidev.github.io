@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>반응속도 테스트 · 샤시데브 놀이터</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <style>
+    .pad {
+      width: 100%; height: min(56vh, 380px);
+      border: 0; border-radius: 28px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      color: #fff; user-select: none; touch-action: manipulation;
+      box-shadow: var(--shadow-lg);
+      transition: background .15s, transform .1s;
+    }
+    .pad:active { transform: scale(.99); }
+    .pad-icon { font-size: 54px; line-height: 1; }
+    .pad-big { font-size: clamp(36px, 9vw, 60px); font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+    .pad-small { font-size: 16px; font-weight: 600; opacity: .9; }
+    .state-idle   { background: linear-gradient(135deg, #7c6cff, #b06bff); }
+    .state-wait   { background: linear-gradient(135deg, #ff6a6a, #e8475a); }
+    .state-go     { background: linear-gradient(135deg, #34d399, #10a56c); }
+    .state-result { background: linear-gradient(135deg, #5b8cff, #6b5cff); }
+    .state-early  { background: linear-gradient(135deg, #ffb347, #ff7a3d); }
+    .history { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; min-height: 34px; }
+    .history span { padding: 6px 12px; border-radius: 999px; background: var(--surface-2); font-weight: 700; font-variant-numeric: tabular-nums; animation: pop .3s; }
+    .history span.top { background: color-mix(in srgb, var(--good) 20%, transparent); color: var(--good); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>놀이터</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-yellow">⚡</div>
+      <h1>반응속도 테스트</h1>
+      <p class="page-desc">빨간 화면이 <b>초록색</b>으로 바뀌는 순간 최대한 빨리 누르세요.</p>
+    </div>
+
+    <button id="pad" class="pad state-idle" type="button">
+      <span class="pad-icon" id="padIcon">👆</span>
+      <span class="pad-big" id="padBig">시작하기</span>
+      <span class="pad-small" id="padSmall">화면을 누르거나 스페이스바</span>
+    </button>
+
+    <div class="stats" style="margin-top:16px">
+      <div class="stat"><div class="label">방금</div><div class="value" id="last">-</div></div>
+      <div class="stat"><div class="label">최근 5회 평균</div><div class="value" id="avg">-</div></div>
+      <div class="stat"><div class="label">최고 기록</div><div class="value" id="best">-</div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="label-text center" style="margin-bottom:10px">최근 기록</div>
+      <div class="history" id="history"><span class="muted" style="background:none">아직 기록이 없어요</span></div>
+    </div>
+  </main>
+
+  <script>
+    var pad = document.getElementById('pad');
+    var $ = function (id) { return document.getElementById(id); };
+    var state = 'idle', timer = null, t0 = 0;
+    var recent = [];
+    var best = Syasi.get('reaction-best', null);
+
+    function show(s, icon, big, small) {
+      state = s;
+      pad.className = 'pad state-' + s;
+      $('padIcon').textContent = icon;
+      $('padBig').textContent = big;
+      $('padSmall').textContent = small;
+    }
+
+    function grade(ms) {
+      if (ms < 180) return '사람 맞아요? 🤖';
+      if (ms < 220) return '번개 같아요';
+      if (ms < 270) return '아주 빨라요';
+      if (ms < 330) return '좋아요';
+      if (ms < 420) return '평범해요';
+      return '조금 졸린가요? 😴';
+    }
+
+    function render() {
+      $('best').textContent = best === null ? '-' : best + 'ms';
+      if (!recent.length) return;
+      $('last').textContent = recent[0] + 'ms';
+      $('avg').textContent = Math.round(recent.reduce(function (a, b) { return a + b; }, 0) / recent.length) + 'ms';
+      var min = Math.min.apply(null, recent);
+      $('history').innerHTML = recent.map(function (ms) {
+        return '<span' + (ms === min ? ' class="top"' : '') + '>' + ms + 'ms</span>';
+      }).join('');
+    }
+
+    function hit() {
+      if (state === 'wait') {
+        clearTimeout(timer);
+        show('early', '😵', '너무 빨라요!', '초록색이 될 때까지 기다려야 해요. 다시 누르세요');
+      } else if (state === 'go') {
+        var ms = Math.round(performance.now() - t0);
+        var isBest = best === null || ms < best;
+        if (isBest) { best = ms; Syasi.set('reaction-best', ms); }
+        recent.unshift(ms);
+        if (recent.length > 5) recent.pop();
+        show('result', isBest ? '🏆' : '⏱️', ms + 'ms', (isBest ? '최고 기록! · ' : '') + grade(ms) + ' · 다시 하려면 누르세요');
+        render();
+      } else {
+        show('wait', '✋', '기다리세요…', '초록색이 되면 누르세요');
+        timer = setTimeout(function () {
+          show('go', '👉', '지금!', '누르세요!');
+          t0 = performance.now();
+        }, 1200 + Math.random() * 2800);
+      }
+    }
+
+    pad.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      hit();
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.code === 'Space' || e.code === 'Enter') && !e.repeat) {
+        e.preventDefault();
+        hit();
+      }
+    });
+    render();
+  </script>
+</body>
+</html>

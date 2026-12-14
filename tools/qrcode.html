@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QR코드 생성기 · 샤시데브 놀이터</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/vendor/qrcode.js"></script>
+  <style>
+    .preview {
+      display: grid; place-items: center;
+      padding: 24px; border-radius: var(--radius);
+      background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    }
+    .preview canvas { width: min(100%, 280px); height: auto; border-radius: 14px; image-rendering: pixelated; box-shadow: 0 6px 20px rgba(0, 0, 0, .1); }
+    .colors { display: flex; gap: 12px; }
+    .color { display: flex; align-items: center; gap: 10px; flex: 1; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); }
+    .color input { width: 34px; height: 34px; border: 0; padding: 0; background: none; cursor: pointer; }
+    .color span { font-size: 14px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>놀이터</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-sky">🔳</div>
+      <h1>QR코드 생성기</h1>
+      <p class="page-desc">링크나 글자를 적으면 바로 QR코드가 만들어져요. 한글도 돼요.</p>
+    </div>
+
+    <div class="preview"><canvas id="canvas" width="280" height="280" aria-label="만들어진 QR코드"></canvas></div>
+    <p class="error center" id="err" hidden></p>
+
+    <div class="card stack" style="margin-top:16px">
+      <div class="field">
+        <label for="text">내용</label>
+        <textarea class="input" id="text" rows="3" placeholder="https://example.com">https://syasidev.github.io</textarea>
+      </div>
+      <div class="colors">
+        <label class="color"><input type="color" id="fg" value="#1c1a2b"><span>QR 색</span></label>
+        <label class="color"><input type="color" id="bg" value="#ffffff"><span>배경 색</span></label>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="size">저장할 크기</label>
+          <select class="input" id="size">
+            <option value="256">256 × 256</option>
+            <option value="512" selected>512 × 512</option>
+            <option value="1024">1024 × 1024</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ecl">오류 복원</label>
+          <select class="input" id="ecl">
+            <option value="L">낮음 (7%)</option>
+            <option value="M" selected>보통 (15%)</option>
+            <option value="Q">높음 (25%)</option>
+            <option value="H">최고 (30%)</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn block" id="download" type="button">⬇️ PNG로 저장</button>
+    </div>
+  </main>
+
+  <script>
+    qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+    var $ = function (id) { return document.getElementById(id); };
+    var MARGIN = 4;
+
+    function build() {
+      var text = $('text').value;
+      if (!text) return null;
+      var qr = qrcode(0, $('ecl').value);
+      qr.addData(text, 'Byte');
+      qr.make();
+      return qr;
+    }
+
+    function draw(canvas, qr, px) {
+      var n = qr.getModuleCount(), total = n + MARGIN * 2;
+      var cell = Math.max(1, Math.floor(px / total));
+      var size = cell * total;
+      canvas.width = canvas.height = size;
+      var ctx = canvas.getContext('2d');
+      ctx.fillStyle = $('bg').value;
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = $('fg').value;
+      for (var r = 0; r < n; r++) {
+        for (var c = 0; c < n; c++) {
+          if (qr.isDark(r, c)) ctx.fillRect((c + MARGIN) * cell, (r + MARGIN) * cell, cell, cell);
+        }
+      }
+    }
+
+    function render() {
+      var err = $('err');
+      try {
+        var qr = build();
+        err.hidden = true;
+        $('download').disabled = !qr;
+        var canvas = $('canvas');
+        if (!qr) {
+          canvas.width = canvas.height = 280;
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = $('bg').value; ctx.fillRect(0, 0, 280, 280);
+          return;
+        }
+        draw(canvas, qr, 560);
+      } catch (e) {
+        err.textContent = '내용이 너무 길어요. 줄이거나 오류 복원을 낮춰 보세요.';
+        err.hidden = false;
+        $('download').disabled = true;
+      }
+    }
+
+    var t;
+    ['text', 'fg', 'bg', 'ecl'].forEach(function (id) {
+      $(id).addEventListener('input', function () { clearTimeout(t); t = setTimeout(render, 80); });
+    });
+
+    $('download').addEventListener('click', function () {
+      var qr = build();
+      if (!qr) return;
+      var c = document.createElement('canvas');
+      draw(c, qr, +$('size').value);
+      var a = document.createElement('a');
+      a.download = 'qrcode.png';
+      a.href = c.toDataURL('image/png');
+      a.click();
+      Syasi.toast('저장했어요 ✨');
+    });
+
+    render();
+  </script>
+</body>
+</html>

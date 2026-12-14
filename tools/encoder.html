@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>인코더 / 디코더 · 샤시데브 놀이터</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <style>
+    textarea.input { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; }
+    .mode-desc { font-size: 13px; color: var(--muted); margin: 8px 4px 0; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr auto; gap: 10px; }
+    .out-head { display: flex; justify-content: space-between; align-items: center; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>놀이터</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-mint">🔐</div>
+      <h1>인코더 / 디코더</h1>
+      <p class="page-desc">URL 인코딩과 Base64 변환. 한글과 이모지도 깨지지 않아요.</p>
+    </div>
+
+    <div class="card stack">
+      <div>
+        <div class="segmented" role="group" aria-label="변환 방식">
+          <button type="button" data-mode="component" aria-pressed="true">URL 값</button>
+          <button type="button" data-mode="uri" aria-pressed="false">URL 전체</button>
+          <button type="button" data-mode="base64" aria-pressed="false">Base64</button>
+        </div>
+        <p class="mode-desc" id="modeDesc"></p>
+      </div>
+
+      <div class="field">
+        <label for="input">입력</label>
+        <textarea class="input" id="input" rows="5" placeholder="변환할 내용을 적어 주세요">안녕하세요 샤시데브 놀이터 🎈</textarea>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="enc" type="button">인코딩 ↓</button>
+        <button class="btn" id="dec" type="button">디코딩 ↓</button>
+        <button class="btn ghost" id="swap" type="button" title="결과를 입력으로 올리기" aria-label="결과를 입력으로 올리기">⇅</button>
+      </div>
+
+      <div class="field">
+        <div class="out-head">
+          <label for="output">결과</label>
+          <button class="btn ghost small" id="copy" type="button">📋 복사</button>
+        </div>
+        <textarea class="input" id="output" rows="5" readonly placeholder="여기에 결과가 나와요"></textarea>
+        <p class="error" id="err" hidden></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+    var DESC = {
+      component: 'encodeURIComponent: 쿼리 값처럼 URL의 일부에 넣을 글자를 바꿔요. / ? & = 같은 기호도 인코딩해요.',
+      uri: 'encodeURI: 주소 전체를 바꿀 때 써요. / ? & = 같은 주소 기호는 그대로 둬요.',
+      base64: 'UTF-8 Base64: 글자를 바이트로 바꾼 뒤 Base64로 인코딩해요.'
+    };
+    var mode = 'component';
+
+    function b64encode(s) {
+      var bytes = new TextEncoder().encode(s), bin = '';
+      for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+    function b64decode(s) {
+      var clean = s.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+      while (clean.length % 4) clean += '=';
+      var bin = atob(clean), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+    }
+
+    var fns = {
+      component: [encodeURIComponent, decodeURIComponent],
+      uri: [encodeURI, decodeURI],
+      base64: [b64encode, b64decode]
+    };
+
+    function run(which) {
+      var err = $('err');
+      try {
+        $('output').value = fns[mode][which]($('input').value);
+        err.hidden = true;
+      } catch (e) {
+        $('output').value = '';
+        err.textContent = which ? '디코딩할 수 없는 형식이에요. 입력을 확인해 주세요.' : '변환할 수 없는 글자가 있어요.';
+        err.hidden = false;
+      }
+    }
+
+    document.querySelectorAll('[data-mode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        mode = b.dataset.mode;
+        document.querySelectorAll('[data-mode]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        $('modeDesc').textContent = DESC[mode];
+        $('output').value = '';
+        $('err').hidden = true;
+      });
+    });
+    $('modeDesc').textContent = DESC[mode];
+
+    $('enc').addEventListener('click', function () { run(0); });
+    $('dec').addEventListener('click', function () { run(1); });
+    $('swap').addEventListener('click', function () {
+      if (!$('output').value) return;
+      $('input').value = $('output').value;
+      $('output').value = '';
+    });
+    $('copy').addEventListener('click', function () {
+      if ($('output').value) Syasi.copy($('output').value);
+    });
+  </script>
+</body>
+</html>

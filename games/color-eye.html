@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>다른 색 찾기 · 샤시데브 놀이터</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <style>
+    .timebar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 16px; }
+    .timebar div { height: 100%; width: 100%; border-radius: inherit; background: linear-gradient(90deg, #ff6fa5, #7c6cff); transition: width .1s linear; }
+    .timebar.low div { background: linear-gradient(90deg, #ff6a3d, #e8475a); }
+    .arena { position: relative; margin-top: 16px; aspect-ratio: 1; }
+    .board {
+      position: absolute; inset: 0;
+      display: grid; gap: 6px; touch-action: manipulation;
+    }
+    .board.shake { animation: shake .3s; }
+    .sq { border: 0; border-radius: 10px; cursor: pointer; padding: 0; transition: transform .1s; }
+    .sq:active { transform: scale(.94); }
+    .overlay {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+      border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .overlay[hidden] { display: none; }
+    .overlay .big { font-size: 56px; line-height: 1; animation: pop .4s; }
+    .overlay h2 { margin: 0; font-size: 26px; }
+    .overlay p { margin: 0 0 8px; color: var(--muted); }
+    .penalty { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 3; color: var(--bad); font-weight: 900; font-size: 22px; opacity: 0; pointer-events: none; }
+    .penalty.show { animation: float 0.8s; }
+    @keyframes float { 0% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -30px); } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>놀이터</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-rose">🎨</div>
+      <h1>다른 색 찾기</h1>
+      <p class="page-desc">색이 딱 하나 다른 칸을 누르세요. 틀리면 3초가 깎여요.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="label">단계</div><div class="value" id="level">0</div></div>
+      <div class="stat"><div class="label">남은 시간</div><div class="value" id="time">30.0</div></div>
+      <div class="stat"><div class="label">최고 기록</div><div class="value" id="best">-</div></div>
+    </div>
+    <div class="timebar" id="timebar"><div id="bar"></div></div>
+
+    <div class="arena">
+      <div class="penalty" id="penalty">-3초</div>
+      <div class="board" id="board"></div>
+      <div class="overlay" id="overlay">
+        <div class="big">👀</div>
+        <h2>눈썰미 테스트</h2>
+        <p>30초 동안 최대한 많은 단계를 깨 보세요.<br>갈수록 칸이 많아지고 색 차이는 줄어들어요.</p>
+        <button class="btn" id="start" type="button">시작하기</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var LIMIT = 30;
+    var $ = function (id) { return document.getElementById(id); };
+    var level, endAt, raf, playing = false;
+    var best = Syasi.get('eye-best', null);
+    $('best').textContent = best === null ? '-' : best;
+
+    function start() {
+      level = 0; playing = true;
+      endAt = performance.now() + LIMIT * 1000;
+      $('overlay').hidden = true;
+      $('level').textContent = '0';
+      nextRound();
+      loop();
+    }
+
+    function loop() {
+      var left = Math.max(0, (endAt - performance.now()) / 1000);
+      $('time').textContent = left.toFixed(1);
+      $('bar').style.width = (left / LIMIT * 100) + '%';
+      $('timebar').classList.toggle('low', left < 8);
+      if (left <= 0) return gameOver();
+      raf = requestAnimationFrame(loop);
+    }
+
+    function nextRound() {
+      var size = Math.min(8, 2 + Math.floor((level + 1) / 2));
+      var diff = Math.max(4, 26 - level * 1.3);
+      var h = Syasi.randInt(360), s = 55 + Syasi.randInt(30), l = 42 + Syasi.randInt(22);
+      var odd = Syasi.randInt(size * size);
+      var oddL = l + (l > 52 ? -diff : diff);
+      var board = $('board');
+      board.style.gridTemplateColumns = 'repeat(' + size + ', 1fr)';
+      board.innerHTML = '';
+      for (var i = 0; i < size * size; i++) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sq';
+        b.setAttribute('aria-label', '칸 ' + (i + 1));
+        b.style.background = 'hsl(' + h + ' ' + s + '% ' + (i === odd ? oddL : l) + '%)';
+        b.dataset.odd = i === odd ? '1' : '';
+        board.appendChild(b);
+      }
+    }
+
+    $('board').addEventListener('pointerdown', function (e) {
+      var sq = e.target.closest('.sq');
+      if (!sq || !playing) return;
+      e.preventDefault();
+      if (sq.dataset.odd) {
+        level++;
+        $('level').textContent = level;
+        nextRound();
+      } else {
+        endAt -= 3000;
+        Syasi.flash($('board'), 'shake');
+        Syasi.flash($('penalty'), 'show');
+      }
+    });
+
+    function gameOver() {
+      playing = false;
+      cancelAnimationFrame(raf);
+      var isBest = best === null || level > best;
+      if (isBest && level > 0) { best = level; Syasi.set('eye-best', level); $('best').textContent = best; }
+      var o = $('overlay');
+      o.innerHTML = '<div class="big">' + (isBest && level > 0 ? '🏆' : '⏰') + '</div>' +
+        '<h2>' + level + '단계 통과!</h2>' +
+        '<p>' + (isBest && level > 0 ? '새 최고 기록이에요!' : comment(level)) + '</p>' +
+        '<button class="btn" id="start" type="button">다시 하기</button>';
+      o.hidden = false;
+      $('start').addEventListener('click', start);
+    }
+
+    function comment(n) {
+      if (n >= 25) return '눈이 매 같아요 🦅';
+      if (n >= 18) return '대단한 눈썰미!';
+      if (n >= 12) return '꽤 잘 보시네요';
+      return '모니터 밝기를 올려 볼까요? 😉';
+    }
+
+    $('start').addEventListener('click', start);
+  </script>
+</body>
+</html>

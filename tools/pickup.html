@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>뽑기 확률 계산기 · 샤시데브 놀이터</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <style>
+    .result { text-align: center; }
+    .result .big { font-size: clamp(44px, 12vw, 64px); font-weight: 900; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .result .big small { font-size: .5em; }
+    .meter { height: 14px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin: 16px 0 8px; }
+    .meter div { height: 100%; border-radius: inherit; background: linear-gradient(90deg, #a78bff, #6b5cff); transition: width .35s cubic-bezier(.2, .8, .3, 1); }
+    .verdict { font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { padding: 11px 6px; text-align: left; border-bottom: 1px solid var(--line); }
+    th { font-size: 13px; color: var(--muted); font-weight: 700; }
+    td:last-child, th:last-child { text-align: right; }
+    tr:last-child td { border-bottom: 0; }
+    .presets { display: flex; gap: 6px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>놀이터</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-violet">🎯</div>
+      <h1>뽑기 확률 계산기</h1>
+      <p class="page-desc">한 번 뽑을 때의 확률과 뽑는 횟수로, 적어도 한 번은 나올 확률을 계산해요.</p>
+    </div>
+
+    <div class="card stack">
+      <div class="row">
+        <div class="field">
+          <label for="rate">한 번 뽑을 때 확률</label>
+          <div class="input-suffix"><input class="input" id="rate" type="number" min="0" max="100" step="any" value="1" inputmode="decimal"><span>%</span></div>
+        </div>
+        <div class="field">
+          <label for="tries">뽑는 횟수</label>
+          <div class="input-suffix"><input class="input" id="tries" type="number" min="0" step="1" value="100" inputmode="numeric"><span>번</span></div>
+        </div>
+      </div>
+      <div class="presets">
+        <span class="label-text" style="align-self:center;margin-right:4px">자주 쓰는 확률</span>
+        <button class="btn ghost small" type="button" data-rate="0.6">0.6%</button>
+        <button class="btn ghost small" type="button" data-rate="0.7">0.7%</button>
+        <button class="btn ghost small" type="button" data-rate="1">1%</button>
+        <button class="btn ghost small" type="button" data-rate="1.5">1.5%</button>
+        <button class="btn ghost small" type="button" data-rate="3">3%</button>
+      </div>
+    </div>
+
+    <div class="card result" style="margin-top:16px">
+      <div class="label-text">적어도 한 번 나올 확률</div>
+      <div class="big" id="prob">-</div>
+      <div class="meter"><div id="meter" style="width:0"></div></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <table>
+        <thead><tr><th>이 확률로 얻으려면</th><th>필요한 횟수</th></tr></thead>
+        <tbody id="table"></tbody>
+      </table>
+      <p class="muted" style="font-size:13px;margin:12px 0 0">평균적으로는 <b id="avg">-</b>번에 한 번 나와요. 천장 같은 보정 시스템은 계산에 넣지 않았어요.</p>
+    </div>
+  </main>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+    var TARGETS = [50, 63.2, 80, 90, 95, 99];
+
+    function fmtPct(x) {
+      if (x >= 99.995) return '99.99';
+      if (x > 0 && x < 0.01) return '0.01 미만';
+      return x.toFixed(2);
+    }
+
+    function calc() {
+      var p = parseFloat($('rate').value) / 100;
+      var n = Math.max(0, Math.floor(parseFloat($('tries').value) || 0));
+      var valid = p > 0 && p <= 1;
+      if (!valid) {
+        $('prob').innerHTML = '-';
+        $('meter').style.width = '0';
+        $('verdict').textContent = '확률은 0보다 크고 100 이하로 적어 주세요';
+        $('table').innerHTML = '';
+        $('avg').textContent = '-';
+        return;
+      }
+      var q = (1 - Math.pow(1 - p, n)) * 100;
+      $('prob').innerHTML = fmtPct(q) + '<small>%</small>';
+      $('meter').style.width = q + '%';
+      $('verdict').textContent =
+        q >= 95 ? '거의 확정이에요 😎' :
+        q >= 75 ? '꽤 든든해요 👍' :
+        q >= 50 ? '반반보다 조금 나아요 🤞' :
+        q >= 25 ? '운이 좀 필요해요 🍀' : '기도가 필요해요 🙏';
+      $('table').innerHTML = TARGETS.map(function (t) {
+        var need = p >= 1 ? 1 : Math.ceil(Math.log(1 - t / 100) / Math.log(1 - p));
+        return '<tr><td>' + t + '%</td><td><b>' + need.toLocaleString('ko-KR') + '</b>번</td></tr>';
+      }).join('');
+      $('avg').textContent = (Math.round(1 / p * 10) / 10).toLocaleString('ko-KR');
+    }
+
+    $('rate').addEventListener('input', calc);
+    $('tries').addEventListener('input', calc);
+    document.querySelectorAll('[data-rate]').forEach(function (b) {
+      b.addEventListener('click', function () { $('rate').value = b.dataset.rate; calc(); });
+    });
+    calc();
+  </script>
+</body>
+</html>

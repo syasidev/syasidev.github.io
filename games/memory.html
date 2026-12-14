@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>카드 짝 맞추기 · 샤시데브 놀이터</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <style>
+    .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; perspective: 900px; }
+    .mcard {
+      position: relative; aspect-ratio: 3 / 4; border: 0; padding: 0; background: none; cursor: pointer;
+      transform-style: preserve-3d; transition: transform .45s cubic-bezier(.2, .8, .3, 1.1);
+    }
+    .mcard.open, .mcard.matched { transform: rotateY(180deg); }
+    .face {
+      position: absolute; inset: 0; border-radius: 16px;
+      display: grid; place-items: center;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    }
+    .front {
+      background: linear-gradient(135deg, #ff8ab5, #ff5f7e);
+      color: rgba(255, 255, 255, .85); font-size: 26px; font-weight: 900;
+      box-shadow: 0 6px 14px rgba(255, 95, 126, .3);
+    }
+    .front::after { content: ""; position: absolute; inset: 7px; border-radius: 11px; border: 2px dashed rgba(255, 255, 255, .45); }
+    .back {
+      transform: rotateY(180deg);
+      background: var(--surface); border: 1px solid var(--line);
+      font-size: clamp(30px, 9vw, 46px); box-shadow: var(--shadow);
+    }
+    .mcard.matched .back { background: color-mix(in srgb, var(--good) 14%, var(--surface)); border-color: color-mix(in srgb, var(--good) 45%, transparent); }
+    .mcard.matched { cursor: default; }
+    .mcard.miss .back { animation: shake .35s; }
+    .win { text-align: center; animation: pop .4s; }
+    .win h2 { margin: 4px 0; font-size: 26px; }
+    .actions { display: flex; justify-content: center; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>놀이터</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-pink">🃏</div>
+      <h1>카드 짝 맞추기</h1>
+      <p class="page-desc">카드 두 장을 뒤집어서 같은 그림을 찾으세요. 적게 뒤집을수록 좋아요.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="label">뒤집은 횟수</div><div class="value" id="moves">0</div></div>
+      <div class="stat"><div class="label">시간</div><div class="value" id="time">0.0초</div></div>
+      <div class="stat"><div class="label">최고 기록</div><div class="value" id="best">-</div></div>
+    </div>
+
+    <div id="win" class="card win" style="margin-top:16px" hidden></div>
+    <div class="board" id="board"></div>
+    <div class="actions"><button class="btn ghost" id="restart" type="button">🔄 새 게임</button></div>
+  </main>
+
+  <script>
+    var POOL = ['🍓', '🍋', '🍇', '🍉', '🥝', '🍑', '🍒', '🍍', '🥥', '🍌', '🫐', '🍊', '🍎', '🥑'];
+    var board = document.getElementById('board');
+    var $ = function (id) { return document.getElementById(id); };
+    var first, lock, moves, matched, startAt, tick;
+    var best = Syasi.get('memory-best', null);
+
+    function newGame() {
+      clearInterval(tick);
+      first = null; lock = false; moves = 0; matched = 0; startAt = 0;
+      $('moves').textContent = '0';
+      $('time').textContent = '0.0초';
+      $('best').textContent = best === null ? '-' : best + '번';
+      $('win').hidden = true;
+      var picks = Syasi.shuffle(POOL).slice(0, 8);
+      var deck = Syasi.shuffle(picks.concat(picks));
+      board.innerHTML = '';
+      deck.forEach(function (emoji, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'mcard';
+        b.dataset.v = emoji;
+        b.setAttribute('aria-label', (i + 1) + '번 카드');
+        b.innerHTML = '<span class="face front">?</span><span class="face back">' + emoji + '</span>';
+        b.addEventListener('click', function () { flip(b); });
+        board.appendChild(b);
+      });
+    }
+
+    function flip(card) {
+      if (lock || card === first || card.classList.contains('matched')) return;
+      if (!startAt) {
+        startAt = performance.now();
+        tick = setInterval(function () {
+          $('time').textContent = ((performance.now() - startAt) / 1000).toFixed(1) + '초';
+        }, 100);
+      }
+      card.classList.add('open');
+      if (!first) { first = card; return; }
+
+      moves++;
+      $('moves').textContent = moves;
+      var a = first, b = card;
+      first = null;
+      if (a.dataset.v === b.dataset.v) {
+        a.classList.add('matched'); b.classList.add('matched');
+        matched += 2;
+        if (matched === 16) finish();
+      } else {
+        lock = true;
+        setTimeout(function () {
+          Syasi.flash(a, 'miss'); Syasi.flash(b, 'miss');
+        }, 300);
+        setTimeout(function () {
+          a.classList.remove('open', 'miss'); b.classList.remove('open', 'miss');
+          lock = false;
+        }, 850);
+      }
+    }
+
+    function finish() {
+      clearInterval(tick);
+      var secs = ((performance.now() - startAt) / 1000).toFixed(1);
+      $('time').textContent = secs + '초';
+      var isBest = best === null || moves < best;
+      if (isBest) { best = moves; Syasi.set('memory-best', moves); $('best').textContent = best + '번'; }
+      var w = $('win');
+      w.innerHTML = '<div style="font-size:44px">' + (isBest ? '🏆' : '🎉') + '</div>' +
+        '<h2>' + (isBest ? '최고 기록 달성!' : '다 맞혔어요!') + '</h2>' +
+        '<p class="muted" style="margin:0">' + moves + '번 뒤집고 ' + secs + '초 걸렸어요.' + (moves === 8 ? ' 한 번도 안 틀렸네요?!' : '') + '</p>';
+      w.hidden = false;
+    }
+
+    $('restart').addEventListener('click', newGame);
+    newGame();
+  </script>
+</body>
+</html>

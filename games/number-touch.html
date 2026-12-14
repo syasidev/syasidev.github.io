@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>숫자 순서 터치 · 샤시데브 놀이터</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <style>
+    .board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 16px; touch-action: manipulation; }
+    .cell {
+      aspect-ratio: 1; border: 0; border-radius: 14px; cursor: pointer;
+      font-size: clamp(18px, 5.5vw, 28px); font-weight: 800; font-variant-numeric: tabular-nums;
+      color: #fff;
+      background: hsl(var(--h) 75% 58%);
+      box-shadow: 0 4px 0 hsl(var(--h) 60% 42%);
+      transition: transform .08s, opacity .25s, box-shadow .08s;
+      user-select: none;
+    }
+    .cell:active { transform: translateY(3px); box-shadow: 0 1px 0 hsl(var(--h) 60% 42%); }
+    .cell.done { opacity: 0; transform: scale(.6); pointer-events: none; }
+    .cell.wrong { animation: shake .3s; }
+    .result { text-align: center; animation: pop .4s; }
+    .result h2 { margin: 4px 0; font-size: 26px; }
+    .next { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>놀이터</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-blue">🔢</div>
+      <h1>숫자 순서 터치</h1>
+      <p class="page-desc">1부터 25까지 순서대로 누르세요. <b>1</b>을 누르는 순간 시간이 흘러요.</p>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="label">다음 숫자</div><div class="value next" id="next">1</div></div>
+      <div class="stat"><div class="label">시간</div><div class="value" id="time">0.00초</div></div>
+      <div class="stat"><div class="label">최고 기록</div><div class="value" id="best">-</div></div>
+    </div>
+
+    <div id="result" class="card result" style="margin-top:16px" hidden></div>
+    <div class="board" id="board"></div>
+    <div style="display:flex;justify-content:center;margin-top:18px"><button class="btn ghost" id="restart" type="button">🔄 다시 하기</button></div>
+  </main>
+
+  <script>
+    var N = 25;
+    var $ = function (id) { return document.getElementById(id); };
+    var next, startAt, raf;
+    var best = Syasi.get('touch-best', null);
+
+    function fmt(s) { return s.toFixed(2) + '초'; }
+
+    function newGame() {
+      cancelAnimationFrame(raf);
+      next = 1; startAt = 0;
+      $('next').textContent = '1';
+      $('time').textContent = fmt(0);
+      $('best').textContent = best === null ? '-' : fmt(best);
+      $('result').hidden = true;
+      var nums = Syasi.shuffle(Array.from({ length: N }, function (_, i) { return i + 1; }));
+      var board = $('board');
+      board.innerHTML = '';
+      nums.forEach(function (n) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cell';
+        b.textContent = n;
+        b.style.setProperty('--h', Math.round(200 + (n / N) * 140));
+        b.addEventListener('pointerdown', function (e) { e.preventDefault(); press(b, n); });
+        b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(b, n); } });
+        board.appendChild(b);
+      });
+    }
+
+    function loop() {
+      $('time').textContent = fmt((performance.now() - startAt) / 1000);
+      raf = requestAnimationFrame(loop);
+    }
+
+    function press(btn, n) {
+      if (n !== next) { Syasi.flash(btn, 'wrong'); return; }
+      if (n === 1) { startAt = performance.now(); loop(); }
+      btn.classList.add('done');
+      next++;
+      if (next > N) return finish();
+      $('next').textContent = next;
+    }
+
+    function finish() {
+      cancelAnimationFrame(raf);
+      var secs = (performance.now() - startAt) / 1000;
+      $('time').textContent = fmt(secs);
+      $('next').textContent = '🎉';
+      var isBest = best === null || secs < best;
+      if (isBest) { best = Math.round(secs * 100) / 100; Syasi.set('touch-best', best); $('best').textContent = fmt(best); }
+      var r = $('result');
+      r.innerHTML = '<div style="font-size:44px">' + (isBest ? '🏆' : '👏') + '</div>' +
+        '<h2>' + fmt(secs) + '</h2>' +
+        '<p class="muted" style="margin:0">' + (isBest ? '최고 기록이에요!' : '최고 기록까지 ' + fmt(secs - best) + ' 남았어요.') + '</p>';
+      r.hidden = false;
+    }
+
+    $('restart').addEventListener('click', newGame);
+    newGame();
+  </script>
+</body>
+</html>

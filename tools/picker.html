@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>랜덤 뽑기 · 샤시데브 놀이터</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <style>
+    .stage {
+      min-height: 150px; border-radius: var(--radius);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px;
+      padding: 22px; text-align: center;
+      background: linear-gradient(135deg, color-mix(in srgb, #ffb36b 18%, var(--surface)), color-mix(in srgb, #ff6a3d 14%, var(--surface)));
+      border: 1px solid var(--line);
+    }
+    .stage .hint { color: var(--muted); font-weight: 600; }
+    .rolling { font-size: clamp(28px, 7vw, 40px); font-weight: 900; letter-spacing: -.02em; }
+    .pick {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--surface); box-shadow: var(--shadow);
+      font-weight: 800; font-size: 19px;
+      animation: pop .4s both;
+    }
+    .pick .no {
+      width: 26px; height: 26px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 13px;
+      background: linear-gradient(135deg, #ffb36b, #ff6a3d); color: #fff;
+    }
+    .pick.solo { font-size: clamp(28px, 7vw, 40px); padding: 14px 28px; }
+    .count-note { font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="back-arrow">←</span><span class="brand-mark">S</span>놀이터</a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-orange">🎲</div>
+      <h1>랜덤 뽑기</h1>
+      <p class="page-desc">후보를 한 줄에 하나씩 적고 뽑으세요. 고민은 운에 맡겨요.</p>
+    </div>
+
+    <div class="stage" id="stage" aria-live="polite"><span class="hint">아래에서 뽑기를 눌러 주세요 🎲</span></div>
+
+    <div class="card stack" style="margin-top:16px">
+      <div class="field">
+        <label for="items">후보 목록 <span class="count-note" id="count"></span></label>
+        <textarea class="input" id="items" rows="6" placeholder="한 줄에 하나씩 적어 주세요"></textarea>
+      </div>
+      <div class="row">
+        <div class="field" style="max-width:150px">
+          <label for="howMany">몇 개 뽑을까요?</label>
+          <input class="input" id="howMany" type="number" min="1" value="1" inputmode="numeric">
+        </div>
+        <button class="btn" id="draw" type="button" style="flex:1">🎲 뽑기</button>
+        <button class="btn ghost" id="order" type="button" style="flex:1">🔀 전체 순서 정하기</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    var $ = function (id) { return document.getElementById(id); };
+    var DEFAULT = '짜장면\n짬뽕\n김치찌개\n돈까스\n떡볶이\n마라탕';
+    var busy = false;
+
+    $('items').value = Syasi.get('picker-items', DEFAULT);
+
+    function items() {
+      return $('items').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
+    }
+    function updateCount() {
+      var n = items().length;
+      $('count').textContent = n ? '· ' + n + '개' : '';
+      $('howMany').max = Math.max(1, n);
+    }
+    $('items').addEventListener('input', function () {
+      Syasi.set('picker-items', $('items').value);
+      updateCount();
+    });
+    updateCount();
+
+    function roll(list, done) {
+      busy = true;
+      var stage = $('stage');
+      stage.innerHTML = '<span class="rolling" id="rolling"></span>';
+      var el = $('rolling'), delay = 40, elapsed = 0;
+      (function step() {
+        el.textContent = list[Syasi.randInt(list.length)];
+        elapsed += delay;
+        if (elapsed > 1100) { busy = false; return done(); }
+        delay *= 1.12;
+        setTimeout(step, delay);
+      })();
+    }
+
+    function showResult(picks, numbered) {
+      var stage = $('stage');
+      stage.innerHTML = '';
+      picks.forEach(function (text, i) {
+        var span = document.createElement('span');
+        span.className = 'pick' + (picks.length === 1 ? ' solo' : '');
+        span.style.animationDelay = (i * 70) + 'ms';
+        if (numbered) {
+          var no = document.createElement('span');
+          no.className = 'no';
+          no.textContent = i + 1;
+          span.appendChild(no);
+        }
+        span.appendChild(document.createTextNode(picks.length === 1 ? '🎉 ' + text : text));
+        stage.appendChild(span);
+      });
+    }
+
+    function run(all) {
+      if (busy) return;
+      var list = items();
+      if (list.length < 2) { Syasi.toast('후보를 2개 이상 적어 주세요'); return; }
+      var n = all ? list.length : Math.min(list.length, Math.max(1, parseInt($('howMany').value, 10) || 1));
+      var picks = Syasi.shuffle(list).slice(0, n);
+      roll(list, function () { showResult(picks, all || n > 1); });
+    }
+
+    $('draw').addEventListener('click', function () { run(false); });
+    $('order').addEventListener('click', function () { run(true); });
+  </script>
+</body>
+</html>
