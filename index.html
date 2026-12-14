@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>샤시데브 놀이터</title>
-  <meta name="description" content="심심할 때 누르는 미니 게임과 은근 쓸모 있는 도구 모음">
+  <title>샤시데브</title>
+  <meta name="description" content="샤시데브의 게임과 도구 모음">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <script src="assets/js/common.js"></script>
@@ -25,7 +25,29 @@
       background: linear-gradient(120deg, #7c6cff 10%, #ff6fa5 55%, #ffb36b 95%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-    .hero p { color: var(--muted); font-size: clamp(16px, 2.6vw, 19px); margin: 0 auto; max-width: 520px; }
+    .search {
+      position: relative; max-width: 520px; margin: 8px auto 0;
+    }
+    .search input {
+      width: 100%; padding: 16px 52px 16px 50px;
+      border-radius: 999px; border: 1px solid var(--line);
+      background: var(--surface); box-shadow: var(--shadow);
+      font-size: 17px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .search input:focus { border-color: var(--accent); box-shadow: var(--shadow), 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+    .search input::-webkit-search-cancel-button { cursor: pointer; }
+    .search-icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); font-size: 17px; opacity: .7; pointer-events: none; }
+    .search-key {
+      position: absolute; right: 18px; top: 50%; transform: translateY(-50%);
+      min-width: 24px; padding: 2px 7px; border-radius: 7px;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--muted);
+      font: 700 13px/1.4 ui-monospace, Menlo, Consolas, monospace; text-align: center; pointer-events: none;
+    }
+    .search input:focus ~ .search-key, .search input:not(:placeholder-shown) ~ .search-key { display: none; }
+    body.filtering .tile { animation-delay: 0s !important; animation-duration: .25s; }
+    .empty-result { text-align: center; color: var(--muted); padding: 48px 20px 8px; font-weight: 600; }
+    .empty-result[hidden], .tile[hidden] { display: none; }
 
     .filters { display: flex; justify-content: center; gap: 8px; margin: 32px 0 8px; flex-wrap: wrap; }
     .chip {
@@ -82,9 +104,14 @@
   </header>
 
   <section class="hero">
-    <span class="hero-badge">🎈 미니 게임 · 도구 모음</span>
-    <h1><span class="grad">샤시데브 놀이터</span></h1>
-    <p>심심할 때 누르는 미니 게임과, 은근히 쓸모 있는 작은 도구들을 모아 뒀어요.</p>
+    <span class="hero-badge">🎈 게임 · 도구 모음</span>
+    <h1><span class="grad">샤시데브</span></h1>
+
+    <div class="search">
+      <span class="search-icon" aria-hidden="true">🔍</span>
+      <input id="search" type="search" placeholder="게임이나 도구 검색" aria-label="게임이나 도구 검색" autocomplete="off" spellcheck="false">
+      <kbd class="search-key" aria-hidden="true">/</kbd>
+    </div>
 
     <div class="filters" role="group" aria-label="분류">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">전체</button>
@@ -94,27 +121,27 @@
   </section>
 
   <section class="section" id="games">
-    <div class="section-title"><h2>🎮 미니 게임</h2><span>기록은 이 브라우저에 저장돼요</span></div>
+    <div class="section-title"><h2>🎮 게임</h2><span>기록은 이 브라우저에 저장돼요</span></div>
     <div class="grid">
-      <a class="tile" href="games/reaction.html">
+      <a class="tile" href="games/reaction.html" data-keywords="반사신경 클릭 속도 reaction">
         <span class="arrow">→</span>
         <div class="tile-icon g-yellow">⚡</div>
         <div><h3>반응속도 테스트</h3><p>초록색으로 바뀌는 순간 누르기. 내 반사신경은 몇 ms?</p></div>
         <div class="tile-foot"><span class="tag">순발력</span><span class="best" data-best="reaction-best" data-format="ms"></span></div>
       </a>
-      <a class="tile" href="games/memory.html">
+      <a class="tile" href="games/memory.html" data-keywords="메모리 카드 뒤집기 memory">
         <span class="arrow">→</span>
         <div class="tile-icon g-pink">🃏</div>
         <div><h3>카드 짝 맞추기</h3><p>과일 카드 8쌍을 최대한 적게 뒤집어서 모두 맞혀 보세요.</p></div>
         <div class="tile-foot"><span class="tag">기억력</span><span class="best" data-best="memory-best" data-format="moves"></span></div>
       </a>
-      <a class="tile" href="games/number-touch.html">
+      <a class="tile" href="games/number-touch.html" data-keywords="숫자 1to25 터치 number">
         <span class="arrow">→</span>
         <div class="tile-icon g-blue">🔢</div>
         <div><h3>숫자 순서 터치</h3><p>뒤섞인 1부터 25까지, 순서대로 빠르게 눌러요.</p></div>
         <div class="tile-foot"><span class="tag">집중력</span><span class="best" data-best="touch-best" data-format="sec"></span></div>
       </a>
-      <a class="tile" href="games/color-eye.html">
+      <a class="tile" href="games/color-eye.html" data-keywords="색깔 색상 눈 color">
         <span class="arrow">→</span>
         <div class="tile-icon g-rose">🎨</div>
         <div><h3>다른 색 찾기</h3><p>딱 하나만 미묘하게 다른 칸. 30초 안에 몇 단계까지?</p></div>
@@ -126,31 +153,31 @@
   <section class="section" id="tools">
     <div class="section-title"><h2>🧰 도구</h2><span>필요할 때 꺼내 쓰는 것들</span></div>
     <div class="grid">
-      <a class="tile" href="tools/picker.html">
+      <a class="tile" href="tools/picker.html" data-keywords="랜덤 추첨 제비뽑기 룰렛 메뉴 random">
         <span class="arrow">→</span>
         <div class="tile-icon g-orange">🎲</div>
         <div><h3>랜덤 뽑기</h3><p>점심 메뉴, 청소 당번, 발표 순서. 고민은 운에 맡기기.</p></div>
         <div class="tile-foot"><span class="tag">결정장애 해결</span></div>
       </a>
-      <a class="tile" href="tools/lotto.html">
+      <a class="tile" href="tools/lotto.html" data-keywords="로또 복권 lotto">
         <span class="arrow">→</span>
         <div class="tile-icon g-green">🍀</div>
         <div><h3>로또 번호 생성기</h3><p>1~45 중 겹치지 않는 번호 6개. 이번 주는 혹시?</p></div>
         <div class="tile-foot"><span class="tag">행운</span></div>
       </a>
-      <a class="tile" href="tools/pickup.html">
+      <a class="tile" href="tools/pickup.html" data-keywords="가챠 픽업 확률 gacha">
         <span class="arrow">→</span>
         <div class="tile-icon g-violet">🎯</div>
         <div><h3>뽑기 확률 계산기</h3><p>확률 1%를 100번 돌리면 뜰 확률은? 필요한 횟수까지 계산.</p></div>
         <div class="tile-foot"><span class="tag">계산기</span></div>
       </a>
-      <a class="tile" href="tools/qrcode.html">
+      <a class="tile" href="tools/qrcode.html" data-keywords="qr 큐알 qrcode">
         <span class="arrow">→</span>
         <div class="tile-icon g-sky">🔳</div>
         <div><h3>QR코드 생성기</h3><p>링크나 글자를 QR코드로. 색을 바꾸고 이미지로 저장해요.</p></div>
         <div class="tile-foot"><span class="tag">변환</span></div>
       </a>
-      <a class="tile" href="tools/encoder.html">
+      <a class="tile" href="tools/encoder.html" data-keywords="url uri base64 인코딩 디코딩 encode decode">
         <span class="arrow">→</span>
         <div class="tile-icon g-mint">🔐</div>
         <div><h3>인코더 / 디코더</h3><p>URL 인코딩과 Base64를 한글까지 깨지지 않게 변환해요.</p></div>
@@ -159,19 +186,52 @@
     </div>
   </section>
 
-  <footer class="footer">© 샤시데브 · 심심해서 만든 놀이터</footer>
+  <p class="empty-result" id="empty" hidden>찾는 게 없어요 🥲 다른 단어로 검색해 보세요.</p>
+
+  <footer class="footer">© 샤시데브</footer>
 
   <script>
-    // 분류 필터
+    // 분류 필터 + 검색
     var chips = document.querySelectorAll('.chip');
+    var search = document.getElementById('search');
+    var filter = 'all';
+
+    function norm(s) { return s.toLowerCase().replace(/\s+/g, ''); }
+
+    function apply() {
+      document.body.classList.add('filtering');
+      var q = norm(search.value);
+      var any = false;
+      document.querySelectorAll('.section').forEach(function (s) {
+        var shown = 0;
+        s.querySelectorAll('.tile').forEach(function (t) {
+          var hay = norm(t.textContent + ' ' + (t.dataset.keywords || ''));
+          t.hidden = q !== '' && hay.indexOf(q) === -1;
+          if (!t.hidden) shown++;
+        });
+        s.hidden = (filter !== 'all' && s.id !== filter) || shown === 0;
+        if (!s.hidden) any = true;
+      });
+      document.getElementById('empty').hidden = any;
+    }
+
     chips.forEach(function (chip) {
       chip.addEventListener('click', function () {
-        var f = chip.dataset.filter;
+        filter = chip.dataset.filter;
         chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        document.querySelectorAll('.section').forEach(function (s) {
-          s.hidden = f !== 'all' && s.id !== f;
-        });
+        apply();
       });
+    });
+    search.addEventListener('input', apply);
+    search.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { search.value = ''; apply(); search.blur(); }
+      if (e.key === 'Enter') {
+        var first = document.querySelector('.section:not([hidden]) .tile:not([hidden])');
+        if (first) location.href = first.href;
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
     });
     document.querySelectorAll('[data-count]').forEach(function (el) {
       el.textContent = document.querySelectorAll('#' + el.dataset.count + ' .tile').length;

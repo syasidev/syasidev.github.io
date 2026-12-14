@@ -1,4 +1,4 @@
-/* 샤시데브 놀이터 공용 스크립트: 테마, 저장소, 토스트, 랜덤 */
+/* 샤시데브 공용 스크립트: 테마, 저장소, 토스트, 랜덤 */
 (function () {
   var THEME_KEY = 'syasidev-theme';
   var root = document.documentElement;

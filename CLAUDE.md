@@ -1,12 +1,12 @@
 # 샤시데브웹페이지
 
 이 저장소(`syasidev/syasidev.github.io`)는 **샤시데브웹페이지**라고 부른다.
-개인 GitHub Pages 사이트 "샤시데브 놀이터": 미니 게임과 작은 도구 모음.
+개인 GitHub Pages 사이트 "샤시데브": 게임과 도구 모음.
 예전 장난용 사이트는 지우고 새로 만들었다. 옛 코드는 git 커밋 `00d4dd0`에 남아 있다.
 
 ## 구조
 
-- `index.html` — 메인 화면. 게임/도구 카드 목록, 분류 필터, 게임 최고 기록 표시.
+- `index.html` — 메인 화면. 검색창, 분류 필터, 게임/도구 카드 목록, 게임 최고 기록 표시. 카드의 `data-keywords`는 검색용 추가 단어.
 - `assets/css/base.css` — 공용 디자인 (색 토큰, 라이트/다크, 버튼·입력·카드·통계, 아이콘 그라디언트 `.g-*`).
 - `assets/js/common.js` — 테마 전환, `Syasi` 헬퍼 (`get`/`set` localStorage, `toast`, `copy`, `randInt`, `shuffle`, `flash`).
 - `assets/vendor/qrcode.js` — QR 라이브러리 (qrcode-generator 2.0.4, MIT).
