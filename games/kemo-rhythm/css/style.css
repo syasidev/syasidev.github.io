@@ -1,0 +1,12 @@
+/* 케모미미 리듬 파티 */
+.diffs { display: flex; gap: 6px; width: 100%; margin-top: 4px; }
+.dbtn { flex: 1; border: 1px solid var(--line); border-top: 3px solid var(--dc); background: var(--panel); border-radius: 10px; padding: 6px 2px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.dbtn:hover { background: var(--panel-3); }
+.dbtn span { font-size: 12px; color: var(--dc); font-weight: 700; }
+.dbtn b { font-size: 14px; }
+.dbtn em { font-style: normal; font-size: 12px; color: var(--gold); font-weight: 800; }
+.rank { font-size: 76px; font-weight: 900; line-height: 1; margin: 6px 0 0; color: var(--muted); }
+.rank.rS { color: var(--gold); text-shadow: 0 0 24px rgba(255,210,122,.6); }
+.rank.rA { color: var(--pink); }
+.rank.rB { color: var(--sky); }
+.stats.four { grid-template-columns: repeat(4, 1fr); }

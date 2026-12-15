@@ -21,6 +21,10 @@ window.CATALOG = {
     // 게임
     { href: 'games/nabi-survival/', name: '케모미미 좀비 생존기', desc: '고양이 귀 소녀 나비가 좀비로 가득한 도시를 떠돌며 살아남는 탑다운 생존. 매번 새로 만들어지는 장소를 뒤져 쓸 만한 물건을 찾는다', emoji: '🐱', color: 'g-orange',
       group: 'games', keywords: '좀비 생존 서바이벌 아포칼립스 케모미미 고양이 나비 탑다운 로그라이트 루팅 파밍 zombie survival', bestKey: 'nabi_survival_best', bestField: 'd', fmt: 'days', status: 'wip', updated: '2026-12-15' },
+    { href: 'games/kemo-rhythm/', name: '케모미미 리듬 파티', desc: '내려오는 노트를 박자에 맞춰 누르는 4줄 리듬 게임. 음악은 모두 코드로 만들어 연주한다. 6곡 × 3난이도', emoji: '🎵', color: 'g-pink',
+      group: 'games', keywords: '리듬 리듬게임 음악 노트 박자 건반 케모미미 rhythm music', bestKey: 'kemo_rhythm_best', fmt: 'pts', status: 'beta', updated: '2026-12-15' },
+    { href: 'games/kemo-box/', name: '케모미미 상자 밀기', desc: '곰돌이 보리가 상자를 발바닥 자국 위로 밀어 넣는 퍼즐. 6개 장소 60판, 최소 밀기로 풀면 별 3개', emoji: '📦', color: 'g-yellow',
+      group: 'games', keywords: '상자 밀기 소코반 퍼즐 창고 두뇌 케모미미 sokoban puzzle box', bestKey: 'kemo_box_best', fmt: 'stars', status: 'beta', updated: '2026-12-15' },
     { href: 'games/kemo-shooter/', name: '케모미미 별똥별 탄막', desc: '쏟아지는 별탄 사이를 아슬아슬하게 피하며 보스를 쓰러뜨리는 세로 탄막 슈팅. 샷이 다른 주인공 셋, 5스테이지', emoji: '🌠', color: 'g-violet',
       group: 'games', keywords: '탄막 슈팅 슈팅게임 비행 슈팅 보스 피하기 케모미미 shooter shmup bullet hell', bestKey: 'kemo_shooter_best', bestField: 's', fmt: 'pts', status: 'beta', updated: '2026-12-15' },
     { href: 'games/kemo-defense/', name: '케모미미 디펜스', desc: '길목에 케모미미 수비대를 세워 몰려오는 몬스터를 막는 타워 디펜스. 5종 수비대를 강화하며 6개 맵, 15웨이브를 버틴다', emoji: '🏰', color: 'g-green',

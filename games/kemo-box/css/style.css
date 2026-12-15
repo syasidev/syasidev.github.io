@@ -1,0 +1,16 @@
+/* 케모미미 상자 밀기: 아래 막대 */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 6px 10px max(10px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 4; pointer-events: none; }
+#bar[hidden] { display: none; }
+#bar > * { pointer-events: auto; }
+#info { display: flex; gap: 14px; font-size: 14px; color: var(--muted); background: rgba(34,26,59,.85); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+#info b { color: var(--text); font-size: 15px; }
+#info small { font-size: 12px; }
+.acts { display: flex; gap: 8px; }
+.acts .btn { height: 42px; min-width: 120px; }
+#pad { display: flex; gap: 6px; align-items: center; }
+#pad[hidden] { display: none; }
+#pad button { width: 64px; height: 56px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel-2); font-size: 18px; color: var(--pink); touch-action: none; }
+#pad button:active { background: var(--panel-3); }
+#pad .ud { display: flex; flex-direction: column; gap: 4px; }
+#pad .ud button { height: 30px; }
+@media (min-width: 700px) { #bar { flex-direction: row; justify-content: center; } }

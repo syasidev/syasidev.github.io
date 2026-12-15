@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1430">
+<title>케모미미 상자 밀기 - 샤시데브</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/kemo/game.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/home-button.js"></script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<button type="button" id="pauseBtn" hidden aria-label="메뉴">메뉴</button>
+<div id="bar" hidden>
+  <div id="info"></div>
+  <div id="pad" hidden>
+    <button type="button" data-d="left" aria-label="왼쪽">◀</button>
+    <div class="ud"><button type="button" data-d="up" aria-label="위">▲</button><button type="button" data-d="down" aria-label="아래">▼</button></div>
+    <button type="button" data-d="right" aria-label="오른쪽">▶</button>
+  </div>
+  <div class="acts">
+    <button type="button" id="undoBtn" class="btn">↶ 되돌리기</button>
+    <button type="button" id="restartBtn" class="btn">↺ 처음부터</button>
+  </div>
+</div>
+<div id="screen" hidden><div class="box" id="screenBox" role="dialog" aria-modal="true"></div></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
