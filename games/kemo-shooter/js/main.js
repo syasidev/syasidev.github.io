@@ -40,7 +40,7 @@ function titleScreen() {
     <canvas id="pv"></canvas>
     <div class="series">케모미미</div>
     <h1>별똥별 <em>탄막</em></h1>
-    <p class="lead">쏟아지는 별탄 사이를 아슬아슬하게 피하며 밤하늘의 심술쟁이들을 혼내 줘요.<br>탄은 저절로 나가요. 피하는 것만 신경 쓰면 돼요!</p>
+    <p class="lead">아리가 여우 구슬로 친구들을 홀려 버렸어요! 쏟아지는 별탄을 피하며 친구들을 깨워 줘요.<br>탄은 저절로 나가요. 피하는 것만 신경 쓰면 돼요!</p>
     <div class="stats"><div><b>${app.best ? app.best.s.toLocaleString() : '-'}</b><span>최고 점수</span></div><div><b>${app.save.reach + 1}/${STAGES.length}</b><span>열린 스테이지</span></div><div><b>${HEROES.length}</b><span>주인공</span></div></div>
     <div class="btns col">
       <button class="btn primary block" data-act="ready">출발 준비</button>
@@ -110,7 +110,7 @@ function resultScreen(G, quit) {
   const reached = G.won ? '모두 클리어!' : `${G.stage + 1}스테이지 ${STAGES[G.stage].name}`;
   show(`<div class="title">
     <canvas id="pv"></canvas>
-    <h1>${G.won ? '<em>은하를 지켰어요!</em>' : quit ? '그만했어요' : '게임 오버'}</h1>
+    <h1>${G.won ? '<em>친구들을 모두 구했어요!</em>' : quit ? '그만했어요' : '게임 오버'}</h1>
     <div class="big">${G.score.toLocaleString()}<small>점</small></div>
     ${newBest ? '<p class="gain">★ 최고 기록! ★</p>' : ''}
     <div class="stats"><div><b>${G.won ? STAGES.length : G.stage + 1}</b><span>도착 스테이지</span></div><div><b>${G.graze}</b><span>스침</span></div><div><b>${G.miss}</b><span>맞음</span></div></div>
@@ -213,7 +213,7 @@ function handle(ev) {
       case 'boss': sfx.hurt(); setBanner('경고! 보스 등장', C.bad, 2.2, false, e.name); break;
       case 'phase': setBanner(e.name, C.pink, 1.6, true); break;
       case 'phaseEnd': if (e.beaten) sfx.coin(); break;
-      case 'bossdie': sfx.boom(); setTimeout(sfx.up, 300); setBanner('보스 격파!', C.gold, 2.6); break;
+      case 'bossdie': sfx.boom(); setTimeout(sfx.up, 300); setBanner(e.wake || '보스 격파!', C.gold, 2.6); break;
       case 'stageClear':
         if (e.i + 1 > app.save.reach && e.i + 1 < STAGES.length) { app.save.reach = e.i + 1; persist(); }
         break;

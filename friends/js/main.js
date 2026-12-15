@@ -37,15 +37,15 @@ export const FRIENDS = [
   { id: 'bori', name: '보리', animal: '곰', ch: PALETTES.bear, color: '#8a5a3c',
     tag: '느긋한 힘쟁이', desc: '서두르는 법이 없는 곰. 무거운 상자도 번쩍 드는 힘으로 친구들을 지켜 줘요. 낮잠이 취미.',
     likes: '꿀 바른 빵', motto: '천천히 해도 괜찮아~',
-    games: [['box', '주인공', 1], ['match', '수호대'], ['kart', '선수'], ['farm', '마을 친구'], ['def', '망치 수비대'], ['cafe', '손님']] },
+    games: [['box', '주인공', 1], ['match', '수호대'], ['kart', '선수'], ['farm', '마을 친구'], ['def', '망치 수비대'], ['cafe', '손님'], ['shooter', '홀린 보스']] },
   { id: 'toto', name: '토토', animal: '토끼', ch: PALETTES.rabbit, color: '#f4ede6',
     tag: '다정한 간호사', desc: '다친 친구를 그냥 지나치지 못하는 토끼. 쉬는 날엔 강가에 앉아 느긋하게 낚싯대를 드리워요.',
     likes: '당근 수프', motto: '아프면 바로 말해 줘!',
-    games: [['fishing', '주인공', 1], ['card', '주인공', 1], ['match', '간호사'], ['kart', '선수'], ['farm', '마을 친구'], ['def', '얼음술사'], ['rhythm', '가수'], ['cafe', '손님'], ['box', '당근 밭 주인']] },
+    games: [['fishing', '주인공', 1], ['card', '주인공', 1], ['match', '간호사'], ['kart', '선수'], ['farm', '마을 친구'], ['def', '얼음술사'], ['rhythm', '가수'], ['cafe', '손님'], ['box', '당근 밭 주인'], ['shooter', '홀린 보스']] },
   { id: 'kongi', name: '콩이', animal: '강아지', ch: PALETTES.dog, color: '#c9925a',
     tag: '뛰어노는 막내', desc: '하루 종일 뛰어다녀도 지치지 않는 강아지. 높은 곳만 보면 일단 뛰어올라 봐요.',
     likes: '공놀이', motto: '멍! 저기까지 경주야!',
-    games: [['jump', '주인공', 1], ['kart', '선수'], ['farm', '마을 친구'], ['cafe', '손님'], ['box', '창고 주인']] },
+    games: [['jump', '주인공', 1], ['kart', '선수'], ['farm', '마을 친구'], ['cafe', '손님'], ['box', '창고 주인'], ['shooter', '홀린 보스']] },
   { id: 'momo', name: '모모', animal: '햄스터', ch: PALETTES.hamster, color: '#e8b07a',
     tag: '먹보', desc: '볼 주머니에 간식을 가득 넣고 다니는 햄스터. 하늘에서 음식이 떨어지면 누구보다 빨라요.',
     likes: '해바라기씨, 그리고 전부', motto: '배고파… 아까 먹었는데도!',
@@ -53,15 +53,15 @@ export const FRIENDS = [
   { id: 'poko', name: '포코', animal: '너구리', ch: PALETTES.tanuki, color: '#9a7a5c',
     tag: '둔갑 견습생', desc: '나뭇잎 한 장으로 둔갑을 연습하는 너구리. 지금은 할머니께 물려받은 농장을 가꾸고 있어요.',
     likes: '밭에서 막 딴 옥수수', motto: '이번엔 진짜 성공이야!',
-    games: [['farm', '주인공', 1], ['match', '마법 견습생'], ['card', '수상한 상인'], ['rhythm', '가수'], ['cafe', '손님'], ['box', '다락방 주인']] },
+    games: [['farm', '주인공', 1], ['match', '마법 견습생'], ['card', '수상한 상인'], ['rhythm', '가수'], ['cafe', '손님'], ['box', '다락방 주인'], ['shooter', '홀린 보스']] },
   { id: 'nabi', name: '나비', animal: '고양이', ch: { animal: 'cat', hair: '#e8964a', hair2: '#c4733a', eye: '#5a3a2a', cloth: '#79c7b6' }, color: '#e8964a',
     tag: '홀로 걷는 생존자', desc: '좀비로 가득한 도시를 혼자 떠도는 고양이. 귀가 밝아서 보이지 않는 곳의 소리도 놓치지 않아요.',
     likes: '통조림', motto: '조용히… 귀를 기울여.',
     games: [['nabi', '주인공', 1], ['cafe', '손님']] },
   { id: 'ari', name: '아리', animal: '구미호', ch: { animal: 'gumiho', hair: '#f3f0f7', hair2: '#cfc6dc', eye: '#c23a6a', cloth: '#8a3a6a' }, color: '#c23a6a',
-    tag: '천 년 묵은 라이벌', desc: '꼬리가 아홉 개인 구미호. 프렌즈를 늘 시험하듯 앞을 가로막지만, 사실은 같이 놀고 싶은 것 같아요.',
+    tag: '천 년 묵은 라이벌', desc: '꼬리가 아홉 개인 구미호. 여우 구슬로 친구들을 홀리는 장난꾸러기. 늘 앞을 가로막지만, 사실은 같이 놀고 싶은 것 같아요.',
     likes: '여우불 구경', motto: '후훗, 아직 멀었단다.',
-    games: [['match', '최종 보스'], ['dodge', '수련 선생님']] }
+    games: [['match', '최종 보스'], ['dodge', '수련 선생님'], ['shooter', '최종 보스']] }
 ];
 
 const $ = (id) => document.getElementById(id);

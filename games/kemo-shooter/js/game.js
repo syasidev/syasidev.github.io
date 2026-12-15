@@ -267,7 +267,7 @@ function phaseDone(G, beaten) {
     G.fx.push({ k: 'boom', x: b.x, y: b.y, t: 0 });
     G.boss = null; G.phase = 'clear'; G.clearT = 3.5;
     addScore(G, 10000 * (G.stage + 1));
-    G.ev.push({ type: 'bossdie' });
+    G.ev.push({ type: 'bossdie', wake: b.def.wake });
   }
 }
 

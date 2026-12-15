@@ -222,6 +222,14 @@ export function drawChibi(ctx, ch, x, y, size, o = {}) {
       ctx.rotate(0.7 + sw); e(ctx, 0, -10, 9, 15, 0, hair); e(ctx, 0, -16, 9, 3, 0, hair2); break;
     case 'dog':
       ctx.rotate(0.6 + Math.sin(t * 9) * 0.3); e(ctx, 0, -10, 5, 12, 0, hair); break;
+    case 'gumiho': // 꼬리 아홉 개를 등 뒤에 부채꼴로
+      ctx.translate(-16, 0);
+      for (let k = 0; k < 9; k++) {
+        ctx.save(); ctx.rotate(-1.4 + k * 0.35 + Math.sin(t * 2 + k) * 0.1);
+        e(ctx, 0, -26, 8, 20, 0, hair); e(ctx, 0, -42, 5, 6, 0, '#f2c6de');
+        ctx.restore();
+      }
+      break;
     default:
       c(ctx, 0, 0, ch.animal === 'rabbit' ? 8 : 6, ch.animal === 'rabbit' ? '#fffaf4' : hair);
   }

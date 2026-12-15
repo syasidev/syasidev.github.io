@@ -35,17 +35,19 @@ export const STAGES = [
 ];
 export const STAGE_TIME = 62; // 잡몹 구간 (초), 그다음 보스
 
-// 보스 (색 묶음, 공격 3단계: 패턴 이름은 game.js의 PATTERNS)
+// 보스: 아리의 여우 구슬에 홀린 친구들(눈이 보랏빛), 마지막은 아리. 이기면 wake 문구.
+// (색 묶음, 공격 단계: 패턴 이름은 game.js의 PATTERNS)
+const charmed = (p) => ({ ...p, eye: '#c45aff' });
 export const BOSSES = [
-  { name: '심술쟁이 너구리', pal: { animal: 'tanuki', hair: '#6a5a8a', hair2: '#4a3a6a', eye: '#ffd27a', cloth: '#3a2a5a' },
+  { name: '홀린 포코', pal: charmed(PALETTES.tanuki), wake: '포코가 정신을 차렸어요!',
     phases: [{ name: '나뭇잎 흩뿌리기', pat: 'flower', hp: 220 }, { name: '도토리 조준탄', pat: 'fans', hp: 240 }, { name: '빙글빙글 회오리', pat: 'spiral', hp: 260 }] },
-  { name: '반딧불 마녀 토끼', pal: { animal: 'rabbit', hair: '#c9c3e6', hair2: '#9a90c4', eye: '#6fdc8c', cloth: '#2a5a4a' },
+  { name: '홀린 토토', pal: charmed(PALETTES.rabbit), wake: '토토가 정신을 차렸어요!',
     phases: [{ name: '반딧불 비', pat: 'rain', hp: 260 }, { name: '초록 꽃잎', pat: 'flower', hp: 280 }, { name: '숲의 숨결', pat: 'wave', hp: 300 }] },
-  { name: '구름 정원사 강아지', pal: { animal: 'dog', hair: '#e8e0f0', hair2: '#b8a8d0', eye: '#8fc4f0', cloth: '#5a7ab0' },
+  { name: '홀린 콩이', pal: charmed(PALETTES.dog), wake: '콩이가 정신을 차렸어요!',
     phases: [{ name: '솜구름 터뜨리기', pat: 'burst', hp: 300 }, { name: '되돌아오는 바람', pat: 'redir', hp: 320 }, { name: '쌍둥이 회오리', pat: 'spiral2', hp: 340 }] },
-  { name: '달그림자 백작 늑대', pal: { animal: 'wolf', hair: '#3a3450', hair2: '#24203a', eye: '#ff6b8a', cloth: '#5a1a3a' },
-    phases: [{ name: '박쥐 부채', pat: 'fans', hp: 320 }, { name: '붉은 달 장막', pat: 'wave', hp: 340 }, { name: '그림자 추격', pat: 'redir', hp: 360 }, { name: '피어나는 달', pat: 'star', hp: 380 }] },
-  { name: '은하 여왕 고양이', pal: { animal: 'cat', hair: '#2a2250', hair2: '#16123a', eye: '#ffd27a', cloth: '#7a3ab0' },
+  { name: '홀린 보리', pal: charmed(PALETTES.bear), wake: '보리가 정신을 차렸어요!',
+    phases: [{ name: '꿀단지 부채', pat: 'fans', hp: 320 }, { name: '붉은 달 장막', pat: 'wave', hp: 340 }, { name: '그림자 추격', pat: 'redir', hp: 360 }, { name: '피어나는 달', pat: 'star', hp: 380 }] },
+  { name: '구미호 아리', pal: { animal: 'gumiho', hair: '#f3f0f7', hair2: '#cfc6dc', eye: '#c23a6a', cloth: '#8a3a6a' }, wake: '아리가 장난을 멈췄어요!',
     phases: [{ name: '은하수 꽃', pat: 'flower', hp: 340 }, { name: '유성우', pat: 'rain', hp: 360 }, { name: '별의 탄생', pat: 'star', hp: 380 }, { name: '은하 소용돌이', pat: 'spiral2', hp: 400 }, { name: '마지막 별빛', pat: 'burst', hp: 440 }] }
 ];
 export const PHASE_TIME = 40; // 단계마다 제한 시간 (지나면 넘어감, 보너스 없음)
