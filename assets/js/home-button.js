@@ -1,0 +1,46 @@
+/*
+ * 폴더형 게임/도구에 "← 샤시데브" 버튼을 띄운다 (왼쪽 아래, 작고 반투명).
+ * 사용: <script src="../../assets/js/home-button.js"></script>
+ *  - data-home: 돌아갈 주소 (기본 ../../)
+ * 나가기 전에 확인이 필요하면 페이지에서 window.syasiLeaveGuard 함수를 정의한다.
+ * 함수가 문자열을 돌려주면 그 문구로 확인 창을 띄우고, 빈 값이면 바로 나간다.
+ */
+(function () {
+  var script = document.currentScript;
+  var href = (script && script.getAttribute('data-home')) || '../../';
+
+  var CSS = '.syasi-home{position:fixed;left:12px;bottom:12px;z-index:2147483000;' +
+    'display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:6px;' +
+    'background:rgba(22,27,34,.78);color:#f0f6fc;border:1px solid rgba(240,246,252,.18);' +
+    'font:500 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;' +
+    'text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);' +
+    'opacity:.72;transition:opacity .15s;-webkit-user-select:none;user-select:none}' +
+    '.syasi-home:hover,.syasi-home:focus-visible{opacity:1;text-decoration:none;color:#fff}' +
+    '.syasi-home:focus-visible{outline:2px solid #4493f8;outline-offset:2px}';
+
+  function add() {
+    var style = document.createElement('style');
+    style.textContent = CSS;
+    document.head.appendChild(style);
+
+    var a = document.createElement('a');
+    a.className = 'syasi-home';
+    a.href = href;
+    a.setAttribute('aria-label', '샤시데브 메인으로 돌아가기');
+    a.innerHTML = '<span aria-hidden="true">←</span>샤시데브';
+    // 게임의 터치/마우스 조작으로 이벤트가 새어 나가지 않게
+    ['pointerdown', 'mousedown', 'touchstart'].forEach(function (t) {
+      a.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });
+    });
+    a.addEventListener('click', function (e) {
+      if (typeof window.syasiLeaveGuard !== 'function') return;
+      var msg = '';
+      try { msg = window.syasiLeaveGuard(); } catch (err) {}
+      if (msg && !window.confirm(msg)) e.preventDefault();
+    });
+    document.body.appendChild(a);
+  }
+
+  if (document.body) add();
+  else document.addEventListener('DOMContentLoaded', add);
+})();

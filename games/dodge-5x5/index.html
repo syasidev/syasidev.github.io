@@ -6,6 +6,8 @@
 <title>5×5 회피 게임</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/home-button.js"></script>
+<script>window.syasiLeaveGuard = function () { return (typeof state === 'string' && state === 'play') ? '게임 중이에요. 지금 나가면 이번 판은 기록되지 않아요. 나갈까요?' : ''; };</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {

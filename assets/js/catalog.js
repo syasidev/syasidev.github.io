@@ -5,6 +5,8 @@
  *  - keywords: 검색용 추가 단어 (영어, 다른 이름 등)
  *  - best / fmt: 게임 최고 기록 localStorage 키와 표시 형식 (ms, moves, sec, level, pts)
  *  - bestKey (선택): 게임이 자체 키로 숫자를 저장할 때 그 localStorage 키 그대로 (best 대신)
+ *  - bestField (선택): bestKey 값이 JSON 객체일 때 기록 숫자가 든 필드 이름
+ *  - fmt에 'mmss'(초 → 분:초)도 쓸 수 있다
  *  - status (선택): 'wip' = 개발 중, 'beta' = 베타. 목록에 꼬리표로 보인다
  *  - updated (선택): 최근 업데이트 날짜 문자열 (예: '2026-12-14')
  *  - color: 목록의 색 점과 아이콘에 쓰인다
@@ -17,6 +19,8 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/starguard/', name: '별빛 수호자', desc: '몰려오는 어둠의 무리 속에서 10분 동안 살아남는 액션. 무기는 자동으로 발사되고, 레벨업마다 강화를 골라 성장한다', emoji: '🌟', color: 'g-violet',
+      group: 'games', keywords: '별빛 수호자 서바이벌 생존 로그라이트 액션 웨이브 보스 starguard', bestKey: 'starguard_best', bestField: 't', fmt: 'mmss', updated: '2026-12-15' },
     { href: 'games/dodge-5x5/', name: '5×5 회피 게임', desc: '5×5 칸 위에서 구르는 돌, 레이저, 투석기를 피해 오래 버티기. 시간이 갈수록 빨라지고 위험요소가 늘어난다', emoji: '🪨', color: 'g-sky',
       group: 'games', keywords: '회피 피하기 닷지 dodge 5x5 액션 레이저 투석기', bestKey: 'dodge5x5_best', fmt: 'pts', updated: '2026-12-15' },
     { href: 'games/kemomimi-dungeon/', name: '이세계 케모미미: 던전 탐험대', desc: '케모미미 동료를 모집하고 키워서 던전을 탐험하는 파티 RPG. 대장은 직접 싸우지 않고 전투에 난입해 지시를 내린다', emoji: '🐾', color: 'g-pink',
