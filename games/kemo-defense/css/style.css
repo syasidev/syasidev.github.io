@@ -1,0 +1,22 @@
+/* 케모미미 디펜스: 아래 막대와 수비대 정보 */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 8px 10px max(8px, env(safe-area-inset-bottom)); display: flex; gap: 8px; align-items: center; justify-content: center; background: rgba(21,16,39,.92); border-top: 1px solid var(--line); z-index: 4; }
+#bar[hidden] { display: none; }
+#towers { display: flex; gap: 6px; }
+.tw { width: 56px; height: 70px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 0; }
+.tw span { font-size: 12px; font-weight: 800; color: var(--gold); }
+.tw.on { border-color: var(--pink); background: #3a2448; box-shadow: 0 0 0 2px rgba(255,159,192,.35); }
+.tw.poor span { color: var(--bad); }
+.tw.poor canvas { opacity: .5; }
+#bar .side { display: flex; flex-direction: column; gap: 6px; }
+#waveBtn { min-width: 104px; white-space: nowrap; }
+#info { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(96px + env(safe-area-inset-bottom)); width: min(340px, calc(100% - 20px)); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; z-index: 5; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+#info[hidden] { display: none; }
+#info .ih { display: flex; align-items: center; gap: 8px; }
+#info .ih b { flex: 1; }
+#info .x { width: 28px; height: 28px; }
+#info p { margin: 4px 0 8px; font-size: 13px; }
+@media (max-width: 420px) {
+  .tw { width: 48px; height: 64px; }
+  #waveBtn { min-width: 84px; font-size: 12px; padding: 0 6px; }
+  #speedBtn { padding: 0 6px; }
+}
