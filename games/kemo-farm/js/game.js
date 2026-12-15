@@ -1,4 +1,4 @@
-// 케모미미 농장 일기: 농장 규칙 (노드에서도 돌아감)
+// 포코의 농장 일기: 농장 규칙 (노드에서도 돌아감)
 import { SEASONS, DAYS_PER_SEASON, STAMINA, COLS, MAX_ROWS, START_ROWS, ROW_PRICE, CROPS, ANIMALS, HOMES, HAY_PRICE, GOODS, MACHINES, UPGRADES, VILLAGERS, levelOf } from './data.js';
 
 export function newFarm(seed = Date.now()) {

@@ -1,4 +1,4 @@
-/* 케모미미 낚시 일기 */
+/* 토토의 낚시 일기 */
 #bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; justify-content: center; padding: 10px 10px max(12px, env(safe-area-inset-bottom)); z-index: 4; }
 #bar[hidden] { display: none; }
 #bar .btn { height: 44px; background: rgba(42,33,71,.92); }

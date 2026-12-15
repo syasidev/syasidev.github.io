@@ -1,4 +1,4 @@
-// 케모미미 냠냠 캐치: 화면, 입력, 그리기, 저장
+// 모모의 냠냠 캐치: 화면, 입력, 그리기, 저장
 import { VW, VH, GROUND, CATCH_Y, MAX_HP, FOODS, BADS, SPECIALS, SHOP, MAGNET_T, SLOW_T, weightStep, comboMul, coinsFor } from './data.js';
 import { newGame, step, catchWidth } from './game.js';
 import { drawItem, drawDanger, drawMomo, rr } from './draw.js';
@@ -89,7 +89,7 @@ function titleScreen() {
   const b = app.best;
   show(`<div class="title">
     <canvas id="pv" aria-hidden="true"></canvas>
-    <h1>케모미미 <em>냠냠</em> 캐치</h1>
+    <h1>모모의 <em>냠냠</em> 캐치</h1>
     <p class="lead">하늘에서 떨어지는 음식을 받아먹어요.<br>음식이 아닌 건 피하고, 연속으로 먹으면 콤보!</p>
     <div class="stats">
       <div><b>${(b.s || 0).toLocaleString('ko-KR')}</b><span>최고 점수</span></div>

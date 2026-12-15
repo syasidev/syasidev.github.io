@@ -1,4 +1,4 @@
-// 케모미미 농장 일기: 화면, 입력, 그리기, 저장
+// 포코의 농장 일기: 화면, 입력, 그리기, 저장
 import { SEASONS, DAYS_PER_SEASON, COLS, MAX_ROWS, ROW_PRICE, CROPS, ANIMALS, HOMES, HAY_PRICE, GOODS, MACHINES, UPGRADES, LEVELS } from './data.js';
 import * as F from './game.js';
 import { drawChibi, drawBust, PALETTES, rr } from '../../../assets/kemo/char.js';
@@ -58,7 +58,7 @@ function titleScreen() {
   const sv = load(SAVE_KEY, null);
   show(`<div class="title">
     <canvas id="pv"></canvas>
-    <div class="series">케모미미</div>
+    <div class="series">포코의</div>
     <h1>농장 <em>일기</em></h1>
     <p class="lead">너구리귀 '포코'의 작은 농장. 씨앗을 심고 물을 주고, 거둔 작물을 팔거나 잼으로 만들어요. 닭과 소를 키우고 마을 친구들의 주문도 들어줘요.</p>
     ${sv ? `<div class="stats"><div><b>Lv ${F.level(sv)}</b><span>농장</span></div><div><b>${F.yearOf(sv)}년 ${SEASONS[F.seasonOf(sv)].name}</b><span>${F.dayInSeason(sv)}일째</span></div><div><b class="gold">${sv.money.toLocaleString()}</b><span>냥</span></div></div>` : ''}

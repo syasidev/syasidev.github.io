@@ -1,4 +1,4 @@
-// 케모미미 낚시 일기: 물고기, 장소, 낚싯대, 미끼 표
+// 토토의 낚시 일기: 물고기, 장소, 낚싯대, 미끼 표
 // rar 1~5 (희귀도), str 당기는 힘 0~1, wt 무게(끌어올리기 어려움), depth [얕음~깊음 0~1], size cm, price 냥(기본 크기 기준)
 // shape: basic, round, long, flat, puffer, eel, big, boot
 export const FISH = [

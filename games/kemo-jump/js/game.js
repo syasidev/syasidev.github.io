@@ -1,4 +1,4 @@
-// 케모미미 점프 모험: 판 만들기, 물리, 적, 아이템 (노드에서도 돌아감)
+// 콩이의 점프 모험: 판 만들기, 물리, 적, 아이템 (노드에서도 돌아감)
 import { TILE, ROWS, CHUNKS, START, GOAL, levelPlan } from './data.js';
 
 export const PH = { grav: 1900, jump: 700, cut: 260, run: 215, accG: 1900, accA: 1200, fric: 2200, maxFall: 900, coyote: 0.09, buffer: 0.12, pw: 20, ph: 28 };

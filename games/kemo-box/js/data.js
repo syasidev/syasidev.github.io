@@ -1,4 +1,4 @@
-// 케모미미 상자 밀기: 월드 표 (판은 levels.js, 생성기로 만든 뒤 최소 밀기 횟수를 같이 저장)
+// 보리의 상자 밀기: 월드 표 (판은 levels.js, 생성기로 만든 뒤 최소 밀기 횟수를 같이 저장)
 import { PALETTES } from '../../../assets/kemo/char.js';
 export { LEVELS } from './levels.js';
 

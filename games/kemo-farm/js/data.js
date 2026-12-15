@@ -1,4 +1,4 @@
-// 케모미미 농장 일기: 작물, 동물, 가공, 가게, 레벨 표
+// 포코의 농장 일기: 작물, 동물, 가공, 가게, 레벨 표
 export const SEASONS = [
   { name: '봄', icon: '🌸', grass: ['#5aa05a', '#4a9050'], sky: '#8fc4f0' },
   { name: '여름', icon: '☀️', grass: ['#4a9a4a', '#3f8a44'], sky: '#6fb0f0' },

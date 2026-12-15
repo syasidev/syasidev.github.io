@@ -1,4 +1,4 @@
-// 케모미미 상자 밀기: 화면, 입력, 그리기, 저장
+// 보리의 상자 밀기: 화면, 입력, 그리기, 저장
 import { LEVELS, WORLDS, PER_WORLD, HERO } from './data.js';
 import { parse, newPlay, move, undo, pathTo, starsFor, boxesOnGoal, DIRS } from './game.js';
 import { drawChibi, drawBust, rr } from '../../../assets/kemo/char.js';
@@ -38,7 +38,7 @@ function titleScreen() {
   app.mode = 'title'; setPlayUI(false);
   show(`<div class="title">
     <canvas id="pv"></canvas>
-    <div class="series">케모미미</div>
+    <div class="series">보리의</div>
     <h1>상자 <em>밀기</em></h1>
     <p class="lead">곰돌이 보리가 친구들의 상자를 제자리(발바닥 자국)로 밀어 넣어요.<br>상자는 밀 수만 있고 당길 수 없어요. 순서를 잘 생각해요!</p>
     <div class="stats"><div><b>${totalStars()}</b><span>모은 별</span></div><div><b>${Object.keys(app.save.lv).length}/${ALL.length}</b><span>깬 판</span></div><div><b>${WORLDS.length}</b><span>장소</span></div></div>

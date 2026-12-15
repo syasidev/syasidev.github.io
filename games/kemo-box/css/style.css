@@ -1,4 +1,4 @@
-/* 케모미미 상자 밀기: 아래 막대 */
+/* 보리의 상자 밀기: 아래 막대 */
 #bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 6px 10px max(10px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 4; pointer-events: none; }
 #bar[hidden] { display: none; }
 #bar > * { pointer-events: auto; }

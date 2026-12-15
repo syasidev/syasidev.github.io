@@ -1,4 +1,4 @@
-// 케모미미 점프 모험: 화면, 입력, 그리기, 저장
+// 콩이의 점프 모험: 화면, 입력, 그리기, 저장
 import { TILE, ROWS, WORLDS, PER_WORLD } from './data.js';
 import { newGame, step, PH } from './game.js';
 import { drawChibi, rr } from '../../../assets/kemo/char.js';
@@ -84,7 +84,7 @@ function titleScreen() {
   const done = Object.keys(app.save.lv).length;
   show(`<div class="title">
     <canvas id="pv"></canvas>
-    <div class="series">케모미미</div>
+    <div class="series">콩이의</div>
     <h1>점프 <em>모험</em></h1>
     <p class="lead">강아지귀 '콩이'와 달리고 뛰어서 깃발까지! 판마다 숨은 별 3개를 모두 모아 보세요.</p>
     <div class="stats"><div><b>${done}/${TOTAL}</b><span>깬 판</span></div><div><b class="gold">${totalStars()}/${TOTAL * 3}</b><span>별</span></div><div><b>${WORLDS.length}</b><span>월드</span></div></div>
