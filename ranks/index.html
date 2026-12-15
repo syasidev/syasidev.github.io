@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1430">
+  <title>순위 · 케모미미 프렌즈</title>
+  <meta name="description" content="케모미미 프렌즈 게임마다 모두의 순위">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/catalog.js"></script>
+  <script src="../assets/js/leaderboard.js"></script>
+  <style>
+    .page.ranks { max-width: 1080px; }
+    .hero {
+      position: relative; margin: 20px 0 8px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line);
+      background: radial-gradient(120% 90% at 50% 0%, #3a2c66 0%, #221a3b 55%, #1a1430 100%);
+    }
+    [data-theme="light"] .hero { background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #efe6ff 60%, #e4d8fb 100%); }
+    .hero canvas { display: block; width: 100%; }
+    .hero-text { position: absolute; left: 0; right: 0; top: 0; padding: 18px 20px 0; text-align: center; pointer-events: none; }
+    .hero-text h1 { margin: 0; font-size: clamp(24px, 4.6vw, 38px); letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+    [data-theme="light"] .hero-text h1 { color: var(--text); text-shadow: none; }
+    .hero-text h1 b { color: var(--gold); }
+    [data-theme="light"] .hero-text h1 b { color: #c98a10; }
+    .hero-text p { margin: 4px 0 0; font-size: 14px; color: #d8cff2; }
+    [data-theme="light"] .hero-text p { color: var(--muted); }
+
+    .me-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin: 14px 0;
+      padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface);
+    }
+    .me-who { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px; }
+    .me-who small { color: var(--muted); font-size: 12.5px; }
+    .me-who b { font-size: 17px; }
+    .me-who a { font-size: 13px; font-weight: 600; }
+    .me-stats { display: flex; gap: 8px; }
+    .stat { min-width: 76px; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); text-align: center; }
+    .stat b { display: block; font-size: 18px; color: var(--gold); }
+    .stat span { font-size: 11.5px; color: var(--muted); }
+    .name-form { display: flex; gap: 6px; flex: 1 1 100%; }
+    .name-form input { flex: 1; min-width: 0; max-width: 280px; height: 38px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-size: 14px; }
+    .name-form button { height: 38px; padding: 0 16px; border-radius: 9px; border: 0; background: #e0588a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+    .chip {
+      height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+    }
+    .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+    .board { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .b-head { display: flex; align-items: center; gap: 10px; }
+    .b-emoji { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 22px; flex: none; }
+    .b-title { min-width: 0; flex: 1; }
+    .b-title a { display: block; font-weight: 700; font-size: 15.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b-title small { color: var(--muted); font-size: 12px; }
+    .rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+    .rows li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; background: var(--surface-2); font-size: 14px; }
+    .rows li.me { outline: 2px solid var(--accent); }
+    .rows .rk { width: 24px; text-align: center; font-weight: 800; color: var(--muted); flex: none; }
+    .rows li.r1 .rk, .rows li.r2 .rk, .rows li.r3 .rk { font-size: 16px; }
+    .rows .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rows .sc { font-weight: 700; flex: none; }
+    .rows li.r1 .sc { color: var(--gold); }
+    .rows .msg { background: none; color: var(--muted); font-size: 13px; justify-content: center; padding: 10px 0; text-align: center; }
+    .b-foot { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted); }
+    .b-foot b { color: var(--text); }
+    .b-more { margin-left: auto; height: 28px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .b-more:hover { border-color: var(--accent); }
+
+    .note { margin: 22px 2px 70px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    @media (max-width: 520px) {
+      .page.ranks { padding: 0 12px 64px; }
+      .grid { grid-template-columns: 1fr; }
+      .me-stats { width: 100%; }
+      .stat { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">케모미미 프렌즈</span><span class="crumb-sep">/</span><span class="crumb" id="crumb">순위</span></a>
+      <button class="lang-toggle" type="button"></button>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page ranks">
+    <section class="hero">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1 id="h1"><b>모두의</b> 순위</h1>
+        <p id="sub">게임마다 가장 잘한 친구들</p>
+      </div>
+    </section>
+
+    <div class="me-bar" id="me"></div>
+
+    <div class="filters" id="filters" role="group"></div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="note" id="note"></p>
+  </main>
+
+  <script>
+  (function () {
+    var C = window.CATALOG, EN = window.CATALOG_EN || {}, LB = window.KemoBoard, T = Syasi.t, isEn = Syasi.lang === 'en';
+    var SHORT = 5, LIMIT = 20;
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    document.title = T('순위', 'Leaderboards') + ' · ' + T('케모미미 프렌즈', 'Kemomimi Friends');
+    $('crumb').textContent = T('순위', 'Leaderboards');
+    document.querySelector('.brand-name').textContent = T('케모미미 프렌즈', 'Kemomimi Friends');
+    $('h1').innerHTML = T('<b>모두의</b> 순위', '<b>Leader</b>boards');
+    $('sub').textContent = T('게임마다 가장 잘한 친구들', 'The best players in every game');
+    $('filters').setAttribute('aria-label', T('보기', 'View'));
+    $('note').innerHTML = T(
+      '기록은 홈 화면이나 이 페이지에 올 때 이 브라우저에 남은 최고 기록으로 올라가요. 한 사람당 게임마다 기록 하나예요.<br>게임마다 상위 ' + LIMIT + '명까지 보여요. 걸린 시간처럼 작을수록 좋은 기록은 작은 순서대로 세워요.',
+      'Your best scores in this browser are sent when you open the home page or this page. One record per game per player.<br>The top ' + LIMIT + ' are shown for each game. Records like time are ranked lowest first.');
+
+    var items = C.items.filter(function (it) { return it.best || it.bestKey; }).map(function (it) {
+      var e = isEn && EN[it.href];
+      return { it: it, id: LB.id(it), name: e ? e[0] : it.name, rows: null, err: false, open: false };
+    });
+
+    /* ---------- 내 이름과 요약 ---------- */
+    var editing = false;
+    function renderMe() {
+      var name = LB.name();
+      var loaded = items.filter(function (b) { return b.rows; });
+      var ranked = loaded.filter(function (b) { return b.rows.some(function (r) { return r.me; }); });
+      var first = loaded.filter(function (b) { return b.rows[0] && b.rows[0].me; });
+      var mine = items.filter(function (b) { return LB.mine(b.it) != null; });
+      var html = '<div class="me-who">';
+      if (name) html += '<small>' + T('순위에 쓰는 이름', 'Your name on the boards') + '</small><b>' + esc(name) + '</b><a href="#" id="rename">' + T('이름 바꾸기', 'Change name') + '</a>';
+      else html += '<small>' + T('아직 이름이 없어요', 'No name yet') + '</small><b>' + T('이름을 정하면 내 기록이 순위에 올라가요', 'Pick a name to put your records on the boards') + '</b>';
+      html += '</div><div class="me-stats">' +
+        '<div class="stat"><b>' + mine.length + '</b><span>' + T('기록 있는 게임', 'games played') + '</span></div>' +
+        '<div class="stat"><b>' + (name ? ranked.length : '–') + '</b><span>' + T('순위 안', 'on a board') + '</span></div>' +
+        '<div class="stat"><b>' + (name ? first.length : '–') + '</b><span>' + T('1등', 'first place') + '</span></div></div>';
+      if (!name || editing) html += '<form class="name-form" id="nameForm"><input maxlength="12" placeholder="' + T('순위에 쓸 이름 (최대 12자)', 'Your name (up to 12 characters)') + '" value="' + esc(name) + '" aria-label="' + T('순위에 쓸 이름', 'Your name') + '"><button>' + T('정하기', 'Save') + '</button></form>';
+      $('me').innerHTML = html;
+    }
+    $('me').addEventListener('click', function (e) {
+      if (e.target.id !== 'rename') return;
+      e.preventDefault(); editing = true; renderMe();
+      var inp = document.querySelector('#nameForm input'); if (inp) { inp.focus(); inp.select(); }
+    });
+    $('me').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = e.target.querySelector('input').value;
+      if (!LB.setName(v)) { Syasi.toast(T('이름을 적어 주세요', 'Please enter a name')); return; }
+      editing = false; renderMe();
+      Syasi.toast(T('기록을 올리고 있어요…', 'Sending your records…'));
+      LB.syncAll(C.items).then(loadAll);
+    });
+
+    /* ---------- 보기 ---------- */
+    var view = 'all';
+    var VIEWS = [['all', T('모든 게임', 'All games')], ['mine', T('내가 한 게임', 'Games I played')], ['top', T('내가 순위 안인 게임', 'Where I rank')]];
+    function renderFilters() {
+      $('filters').innerHTML = VIEWS.map(function (v) {
+        return '<button class="chip" type="button" data-v="' + v[0] + '" aria-pressed="' + (v[0] === view) + '">' + v[1] + '</button>';
+      }).join('');
+    }
+    $('filters').addEventListener('click', function (e) {
+      var b = e.target.closest('.chip'); if (!b) return;
+      view = b.dataset.v; renderFilters(); renderGrid();
+    });
+    function visible(b) {
+      if (view === 'mine') return LB.mine(b.it) != null;
+      if (view === 'top') return !!(b.rows && b.rows.some(function (r) { return r.me; }));
+      return true;
+    }
+
+    /* ---------- 게임별 순위 ---------- */
+    var MEDAL = ['🥇', '🥈', '🥉'];
+    function card(b) {
+      var it = b.it, mine = LB.mine(it), html;
+      html = '<article class="board" data-id="' + b.id + '"><div class="b-head"><span class="b-emoji ' + it.color + '">' + it.emoji + '</span>' +
+        '<div class="b-title"><a href="../' + it.href + '">' + esc(b.name) + '</a><small>' +
+        (LB.LOWER[it.fmt] ? T('작을수록 좋아요', 'Lower is better') : T('클수록 좋아요', 'Higher is better')) + '</small></div></div><ol class="rows">';
+      if (b.err) html += '<li class="msg">' + T('순위를 불러오지 못했어요', 'Could not load') + '</li>';
+      else if (!b.rows) html += '<li class="msg">' + T('불러오는 중…', 'Loading…') + '</li>';
+      else if (!b.rows.length) html += '<li class="msg">' + T('아직 아무도 없어요. 첫 번째가 되어 보세요!', 'No records yet. Be the first!') + '</li>';
+      else {
+        var meAt = -1;
+        b.rows.forEach(function (r, i) { if (r.me) meAt = i; });
+        b.rows.forEach(function (r, i) {
+          if (!b.open && i >= SHORT && i !== meAt) return;
+          html += '<li class="r' + (i + 1) + (r.me ? ' me' : '') + '"><span class="rk">' + (MEDAL[i] || i + 1) + '</span><span class="nm">' + esc(r.name) +
+            (r.me ? T(' (나)', ' (you)') : '') + '</span><span class="sc">' + LB.show(it.fmt, r.score) + '</span></li>';
+        });
+      }
+      html += '</ol><div class="b-foot">' + (mine != null ? '<span>' + T('내 기록 ', 'My best ') + '<b>' + LB.show(it.fmt, mine) + '</b></span>' : '<span>' + T('아직 내 기록이 없어요', 'No record yet') + '</span>');
+      if (b.rows && b.rows.length > SHORT) html += '<button type="button" class="b-more">' + (b.open ? T('접기', 'Show less') : T(b.rows.length + '위까지 보기', 'Show top ' + b.rows.length)) + '</button>';
+      return html + '</div></article>';
+    }
+    function renderGrid() {
+      var list = items.filter(visible);
+      $('grid').innerHTML = list.length ? list.map(card).join('') :
+        '<p class="note" style="margin:8px 2px">' + (view === 'mine' ? T('아직 기록이 있는 게임이 없어요. 게임을 한 판 해 보세요!', 'No games played yet. Go play one!') :
+          LB.name() ? T('아직 상위 ' + LIMIT + '명 안에 든 게임이 없어요.', 'You are not in any top ' + LIMIT + ' yet.') : T('이름을 정해야 순위에 올라가요.', 'Pick a name first to get on the boards.')) + '</p>';
+    }
+    function update(b) {
+      var el = document.querySelector('.board[data-id="' + b.id + '"]');
+      if (el) el.outerHTML = card(b);
+    }
+    $('grid').addEventListener('click', function (e) {
+      var m = e.target.closest('.b-more'); if (!m) return;
+      var id = m.closest('.board').dataset.id;
+      var b = items.filter(function (x) { return x.id === id; })[0];
+      b.open = !b.open; update(b);
+    });
+
+    var timer = 0;
+    function loadAll() {
+      items.forEach(function (b) {
+        LB.top(b.id, b.it.fmt, LIMIT).then(function (rows) { b.rows = rows; b.err = false; }, function () { b.err = true; })
+          .then(function () {
+            if (view === 'all' || view === 'mine') update(b);
+            clearTimeout(timer); timer = setTimeout(function () { renderMe(); if (view === 'top') renderGrid(); }, 80);
+          });
+      });
+    }
+
+    renderMe(); renderFilters(); renderGrid();
+    LB.syncAll(C.items).then(loadAll, loadAll);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { renderMe(); LB.syncAll(C.items).then(loadAll, loadAll); } });
+  })();
+  </script>
+
+  <script type="module">
+    // 위쪽 그림: 시상대 위의 친구들
+    import { PALETTES, drawChibi } from '../assets/kemo/char.js';
+    const cv = document.getElementById('stage'), x = cv.getContext('2d');
+    const FR = [PALETTES.fox, PALETTES.cat, PALETTES.bear];
+    const stars = Array.from({ length: 40 }, () => [Math.random(), Math.random() * 0.7, Math.random() * 6]);
+    let W = 0, H = 0;
+    function size() {
+      const r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = W < 520 ? 230 : 260;
+      cv.style.height = H + 'px'; cv.width = W * d; cv.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+    }
+    function frame(ms) {
+      const t = ms / 1000, light = document.documentElement.dataset.theme === 'light';
+      x.clearRect(0, 0, W, H);
+      for (const [sx, sy, p] of stars) {
+        x.globalAlpha = 0.35 + 0.35 * Math.sin(t * 2 + p);
+        x.fillStyle = light ? '#b9a6ea' : '#fff'; x.fillRect(sx * W, sy * H, 2, 2);
+      }
+      x.globalAlpha = 1;
+      const cx = W / 2, base = H - 8, w = Math.min(96, W / 5);
+      const steps = [[-1, 44, '2'], [0, 68, '1'], [1, 28, '3']];
+      for (const [i, h, n] of steps) {
+        const px = cx + i * w - w / 2;
+        x.fillStyle = n === '1' ? '#ffd27a' : light ? '#d9cdf5' : '#3f3466';
+        x.fillRect(px, base - h, w, h);
+        x.fillStyle = n === '1' ? '#1a1430' : light ? '#6a5a9a' : '#b3a8d4';
+        x.font = '800 20px Pretendard, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+        x.fillText(n, px + w / 2, base - h / 2);
+      }
+      steps.forEach(([i, h], k) => {
+        const hop = k === 1 ? Math.max(0, Math.sin(t * 3)) * 8 : Math.max(0, Math.sin(t * 3 + k * 2)) * 3;
+        drawChibi(x, FR[k], cx + i * w, base - h - hop, w * 0.95, { t, arms: k === 1 || Math.sin(t * 3 + k) > 0.6 ? 'up' : 'down', happy: true });
+      });
+      requestAnimationFrame(frame);
+    }
+    size(); addEventListener('resize', size); requestAnimationFrame(frame);
+  </script>
+  <script src="../assets/js/home-button.js" data-home="../"></script>
+</body>
+</html>

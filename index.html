@@ -245,29 +245,7 @@
     function icon(name) { return '<svg class="oc" viewBox="0 0 16 16" aria-hidden="true">' + (ICONS[name] || ICONS.all) + '</svg>'; }
 
     var STATUS = { beta: T('베타', 'Beta'), wip: T('개발 중', 'In development') };
-    var FORMATS = {
-      ms: function (v) { return v + 'ms'; },
-      moves: function (v) { return T(v + '번', v + ' flips'); },
-      sec: function (v) { return v.toFixed(2) + T('초', 's'); },
-      level: function (v) { return T(v + '단계', 'Level ' + v); },
-      pts: function (v) { return T(v.toLocaleString('ko-KR') + '점', v.toLocaleString('en-US') + ' pts'); },
-      mmss: function (v) { v = Math.floor(v); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0') + T(' 생존', ' survived'); },
-      days: function (v) { return T(v + '일 생존', v + ' days survived'); },
-      stage: function (v) { return T(v + '스테이지 클리어', v + ' stages cleared'); },
-      stars: function (v) { return T('별 ' + v + '개', v + ' stars'); },
-      day: function (v) { return T(v + '일째 영업', 'Day ' + v); },
-      fish: function (v) { return T(v + '종 발견', v + ' species found'); },
-      trophy: function (v) { return T('트로피 ' + v + '개', v + ' trophies'); },
-      floor: function (v) { return T(v + '층 도달', 'Floor ' + v); },
-      farm: function (v) { return T('농장 Lv ', 'Farm Lv ') + v; },
-      pics: function (v) { return T(v + '장 완성', v + ' pictures'); },
-      maze: function (v) { return T(v + '일 완주', v + ' days cleared'); },
-      tower: function (v) { return T(v + '층', v + ' floors'); },
-      strokes: function (v) { return T(v + '타', v + ' strokes'); },
-      meter: function (v) { return v.toLocaleString() + 'm'; },
-      flower: function (v) { return T(v + '종 수집', v + ' flowers'); },
-      found: function (v) { return T(v + '판 성공', v + ' cleared'); }
-    };
+    var FORMATS = KemoBoard.FORMATS;
 
     var favs = [];
     var query = '';
@@ -275,14 +253,7 @@
     function loadFavs() { favs = Syasi.get('favorites', []).filter(function (h) { return byHref[h]; }); }
     function recent() { return Syasi.get('recent', []).filter(function (h) { return byHref[h]; }); }
     function groupOf(id) { return C.groups.filter(function (g) { return g.id === id; })[0]; }
-    function rawNumber(key, field) {
-      try {
-        var v = localStorage.getItem(key);
-        if (field) { var o = JSON.parse(v); v = o && o[field]; }
-        v = parseFloat(v);
-        return isNaN(v) || v <= 0 ? null : v;
-      } catch (e) { return null; }
-    }
+    var rawNumber = KemoBoard.raw;
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
     function itemsOf(view) {
@@ -311,7 +282,8 @@
       html += '<div class="nav-sep"></div><div class="nav-label">' + T('분류', 'Categories') + '</div>';
       C.groups.forEach(function (g) { item(g.id, g.id, g.name, itemsOf(g.id).length); });
       html += '<div class="nav-sep"></div><a class="nav-item nav-link" href="friends/">' +
-        '<img src="assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px"><span>' + T('소개', 'Friends') + '</span></a>';
+        '<img src="assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px"><span>' + T('소개', 'Friends') + '</span></a>' +
+        '<a class="nav-item nav-link" href="ranks/"><span aria-hidden="true" style="width:16px;text-align:center;font-size:13px">🏆</span><span>' + T('순위', 'Leaderboards') + '</span></a>';
       $('nav').innerHTML = html;
       var cur = $('nav').querySelector('[aria-current="true"]');
       if (cur && window.matchMedia('(max-width: 860px)').matches) {
@@ -434,13 +406,8 @@
 
     /* ---------- 모두의 리더보드 ---------- */
     var LB = window.KemoBoard;
-    function myBest(it) { return it.best ? Syasi.get(it.best, null) : rawNumber(it.bestKey, it.bestField); }
-    function syncBoards() {
-      if (!LB) return Promise.resolve(0);
-      return LB.sync(C.items.filter(function (it) { return it.best || it.bestKey; }).map(function (it) {
-        var v = myBest(it); return { game: LB.id(it), score: typeof v === 'number' && v > 0 ? v : null, fmt: it.fmt };
-      }));
-    }
+    var myBest = LB.mine;
+    function syncBoards() { return LB.syncAll(C.items); }
     var dlg = null;
     function openBoard(it) {
       if (!LB || !it) return;
@@ -452,7 +419,7 @@
         '<ul class="lb-list"><li class="lb-msg" style="background:none">' + T('불러오는 중…', 'Loading…') + '</li></ul>' +
         '<div class="lb-me">' + (mine != null ? '<span>' + T('내 최고 기록: ', 'My best: ') + '<b style="color:var(--text)">' + FORMATS[it.fmt](mine) + '</b></span>' : '<span>' + T('아직 이 게임 기록이 없어요.', 'No record in this game yet.') + '</span>') +
         (name ? '<span>' + T('순위에 쓰는 이름: ', 'Your name: ') + '<b style="color:var(--text)">' + esc(name) + '</b> <a href="#" class="lb-rename">' + T('바꾸기', 'Change') + '</a></span>' : '<span>' + T('이름을 정하면 내 기록이 순위에 올라가요. (최대 12자)', 'Pick a name to put your records on the board (up to 12 characters).') + '</span>') +
-        '<form class="lb-form"' + (name ? ' hidden' : '') + '><input maxlength="12" placeholder="' + T('순위에 쓸 이름', 'Your name') + '" value="' + esc(name) + '" aria-label="' + T('순위에 쓸 이름', 'Your name') + '"><button>' + T('정하기', 'Save') + '</button></form></div></div>';
+        '<form class="lb-form"' + (name ? ' hidden' : '') + '><input maxlength="12" placeholder="' + T('순위에 쓸 이름', 'Your name') + '" value="' + esc(name) + '" aria-label="' + T('순위에 쓸 이름', 'Your name') + '"><button>' + T('정하기', 'Save') + '</button></form><a href="ranks/" style="font-weight:600">' + T('모든 게임 순위 보기 →', 'All leaderboards →') + '</a></div></div>';
       dlg.showModal();
       var form = dlg.querySelector('.lb-form');
       var rn = dlg.querySelector('.lb-rename');
