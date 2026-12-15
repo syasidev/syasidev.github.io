@@ -1,0 +1,23 @@
+/* 케모미미 농장 일기 */
+#cv { touch-action: none; }
+#hud { position: fixed; left: 0; right: 0; top: max(46px, calc(env(safe-area-inset-top) + 40px)); display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; padding: 6px 12px; font-size: 13.5px; font-weight: 800; background: rgba(26,20,48,.82); border-bottom: 1px solid var(--line); z-index: 4; }
+#hud[hidden], #bar[hidden] { display: none; }
+#hud .gold { color: var(--gold); }
+#hud .stam, #hud .lv { position: relative; display: inline-block; min-width: 96px; height: 22px; border-radius: 11px; background: #3a2a4a; overflow: hidden; text-align: center; }
+#hud .lv { min-width: 64px; }
+#hud .stam i, #hud .lv i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(#ffe08a, #f2b33a); }
+#hud .lv i { background: linear-gradient(#ffb3d0, #e0588a); opacity: .7; }
+#hud .stam b, #hud .lv { line-height: 22px; font-size: 12px; }
+#hud .stam b { position: relative; color: #3a2408; }
+#hud .lv { color: #fff; padding: 0 8px; }
+#hud .lv i { z-index: -0; }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 6px; justify-content: center; padding: 10px 8px max(12px, env(safe-area-inset-bottom)); z-index: 4; background: linear-gradient(transparent, rgba(26,20,48,.75) 40%); }
+#bar .btn { height: 46px; padding: 0 12px; font-size: 14px; background: rgba(42,33,71,.95); white-space: nowrap; }
+#bar .btn.primary { background: var(--accent); }
+#bar .badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 11px; }
+.list canvas { flex: none; }
+.rw { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-2); margin-bottom: 8px; }
+.rw .ic { font-size: 26px; }
+.rw .grow { flex: 1; }
+.sold { opacity: .5; }
+@media (max-width: 400px) { #bar .btn { padding: 0 9px; font-size: 13px; } #hud { font-size: 12.5px; gap: 6px 8px; } }
