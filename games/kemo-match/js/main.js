@@ -216,10 +216,12 @@ function stageScreen() {
   };
 }
 
+app.startBattle = (i) => startBattle(i);
 function startBattle(i) {
   app.stage = i;
   const st = STAGES[i];
   app.B = createBattle(app.pick, st.opp, st.ai);
+  app.wasReady = false;
   app.mode = 'battle';
   app.readyT = 2.4;
   app.overT = 0;
@@ -374,6 +376,14 @@ function drawBoard(si, t) {
   }
   // 특수 블록 터짐 효과
   ctx.restore();
+  if (si === 0 && canCast(S) && !B.over) {
+    ctx.save();
+    const a = 0.55 + 0.45 * Math.sin(t * 7);
+    ctx.strokeStyle = `rgba(255,210,122,${a})`; ctx.lineWidth = 4;
+    ctx.shadowColor = '#ffd27a'; ctx.shadowBlur = 18;
+    rr(ctx, L.bx - 6, L.by - 6, L.bs + 12, L.bs + 12, 12); ctx.stroke();
+    ctx.restore();
+  }
   if (b.frozen > 0) {
     ctx.save();
     ctx.fillStyle = `rgba(150,210,255,${0.28 + 0.06 * Math.sin(t * 5)})`;
@@ -410,6 +420,13 @@ function drawHead(si, t) {
   if (S.healT > 0) { ctx.fillStyle = `rgba(120,255,160,${S.healT})`; ctx.fillRect(P.x - P.s / 2, P.y - P.s / 2, P.s, P.s); }
   if (S.hurtT > 0) { ctx.fillStyle = `rgba(255,60,60,${S.hurtT * 0.8})`; ctx.fillRect(P.x - P.s / 2, P.y - P.s / 2, P.s, P.s); }
   ctx.restore();
+  if (canCast(S) && !B.over) {
+    ctx.save();
+    ctx.strokeStyle = `rgba(255,210,122,${0.6 + 0.4 * Math.sin(t * 7)})`; ctx.lineWidth = 3;
+    ctx.shadowColor = '#ffd27a'; ctx.shadowBlur = 14;
+    rr(ctx, P.x - P.s / 2, P.y - P.s / 2, P.s, P.s, 12); ctx.stroke();
+    ctx.restore();
+  }
 
   // 이름, 체력, 게이지
   let x, y, w;
@@ -443,16 +460,34 @@ function drawHead(si, t) {
   if (si === 0) {
     const r = skillRect();
     const ready = canCast(S);
-    ctx.fillStyle = ready ? `rgba(255,170,200,${0.75 + 0.25 * Math.sin(t * 6)})` : 'rgba(255,255,255,.1)';
-    rr(ctx, r.x, r.y, r.w, r.h, r.h / 2); ctx.fill();
-    if (!ready) { ctx.fillStyle = 'rgba(255,170,200,.55)'; rr(ctx, r.x, r.y, Math.max(r.h, r.w * gk), r.h, r.h / 2); ctx.fill(); }
-    ctx.fillStyle = ready ? '#3a1028' : '#fff';
-    ctx.font = `700 12px ${FONT}`;
+    if (ready) {
+      // 준비됨: 금색으로 빛나고 살짝 커졌다 작아졌다
+      const pu = 1 + 0.06 * Math.sin(t * 7);
+      const cx = r.x + r.w / 2, cy = r.y + r.h / 2, bw = r.w * pu, bh = r.h * pu;
+      ctx.save();
+      ctx.shadowColor = '#ffd27a'; ctx.shadowBlur = 16 + 8 * Math.sin(t * 7);
+      ctx.fillStyle = '#ffd27a';
+      rr(ctx, cx - bw / 2, cy - bh / 2, bw, bh, bh / 2); ctx.fill();
+      ctx.restore();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+      rr(ctx, cx - bw / 2, cy - bh / 2, bw, bh, bh / 2); ctx.stroke();
+      ctx.fillStyle = '#3a1a08';
+      ctx.font = `800 13px ${FONT}`;
+    } else {
+      ctx.fillStyle = 'rgba(255,255,255,.1)';
+      rr(ctx, r.x, r.y, r.w, r.h, r.h / 2); ctx.fill();
+      if (gk > 0) { ctx.fillStyle = 'rgba(255,170,200,.55)'; rr(ctx, r.x, r.y, Math.max(r.h, r.w * gk), r.h, r.h / 2); ctx.fill(); }
+      ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1;
+      rr(ctx, r.x, r.y, r.w, r.h, r.h / 2); ctx.stroke();
+      ctx.fillStyle = '#fff';
+      ctx.font = `700 12px ${FONT}`;
+    }
     ctx.textAlign = 'center';
-    ctx.fillText(ready ? S.ch.skillName + '!' : '필살기 ' + Math.floor(gk * 100) + '%', r.x + r.w / 2, r.y + (r.h - 12) / 2 + 1);
+    ctx.fillText(ready ? '★ ' + S.ch.skillName + ' 쓰기' : '필살기 ' + Math.floor(gk * 100) + '%', r.x + r.w / 2, r.y + (r.h - 12) / 2 + 1);
     if (!L.mini && app.L.land) {
       ctx.fillStyle = '#b9aed6'; ctx.font = `500 11px ${FONT}`; ctx.textAlign = 'left';
-      ctx.fillText(ready ? 'Space 또는 눌러서 사용' : S.ch.skillDesc, x, r.y + 9);
+      ctx.fillStyle = ready ? '#ffd27a' : '#b9aed6';
+      ctx.fillText(ready ? '사용 가능! Space 또는 버튼' : S.ch.skillDesc, x, r.y + 9);
     }
   } else {
     const gy = hy + hbh + 6;
@@ -577,6 +612,11 @@ function frame(now) {
     if (app.readyT > 0) app.readyT -= dt;
     else {
       update(B, dt);
+      const rd = canCast(B.sides[0]);
+      if (rd && !app.wasReady && !B.over) {
+        B.texts.push({ side: 0, text: '★ 필살기 준비! ★', x: 3.5, y: 3.5, t: 0, life: 1.4, big: true, color: '#ffd27a' });
+      }
+      app.wasReady = rd;
       // 힌트: 4초 동안 아무것도 안 하면
       app.idleT += dt;
       if (app.idleT > 4 && !B.sides[0].board.busy()) {
