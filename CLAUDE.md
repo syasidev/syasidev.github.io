@@ -15,6 +15,7 @@
 - `assets/js/common.js` — 테마 전환, 게임/도구 페이지 방문 시 '최근 본 것' 기록, `Syasi` 헬퍼 (`get`/`set` localStorage, `toast`, `copy`, `randInt`, `shuffle`, `flash`).
 - `assets/vendor/qrcode.js` — QR 라이브러리 (qrcode-generator 2.0.4, MIT).
 - `games/kemomimi-dungeon/` — **이세계 케모미미: 던전 탐험대** (대형, 사용자가 만든 파티 RPG). 단일 `index.html`, 자체 디자인 유지. 세이브 키 `kemomimi_dungeon_save_v1`(localStorage) — 키를 바꾸면 사용자 진행이 사라지니 바꾸지 않는다. 사이트 연동은 `<head>`의 파비콘과 `common.js` 두 줄뿐.
+- `games/dodge-5x5/` — **5×5 회피 게임** (사용자가 만든 캔버스 액션). 자체 디자인 유지. 최고 기록 키 `dodge5x5_best`(catalog의 `bestKey`로 목록에 표시). 사이트 연동은 `<head>` 두 줄뿐.
 - `games/` — reaction(반응속도), memory(카드 짝 맞추기), number-touch(숫자 순서 터치), color-eye(다른 색 찾기).
 - `tools/` — picker(랜덤 뽑기), lotto(로또), pickup(뽑기 확률), qrcode(QR코드), encoder(URL/Base64).
 

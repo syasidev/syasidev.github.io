@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5×5 회피 게임</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script src="../../assets/js/common.js"></script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #14161c; color: #eee; font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 100vh; user-select: none; overflow: hidden;
+  }
+  #hud { display: flex; gap: 28px; margin-bottom: 10px; font-size: 18px; }
+  #hud b { color: #ffd34d; }
+  canvas { background: #1e2129; border-radius: 12px; box-shadow: 0 8px 30px #0008; max-width: 96vw; max-height: 80vh; touch-action: none; }
+  #help { margin-top: 10px; color: #889; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="hud">
+  <div>점수 <b id="score">0</b></div>
+  <div>레벨 <b id="level">1</b></div>
+  <div>최고 <b id="best">0</b></div>
+</div>
+<canvas id="c" width="600" height="600"></canvas>
+<div id="help">WASD / 방향키로 이동 · 스페이스/엔터로 시작 · 모바일은 스와이프</div>
+
+<script>
+const cv = document.getElementById('c');
+const ctx = cv.getContext('2d');
+const N = 5, CELL = 90, M = 75; // grid size, cell px, margin
+const W = cv.width;
+
+const elScore = document.getElementById('score');
+const elLevel = document.getElementById('level');
+const elBest = document.getElementById('best');
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+let best = +store.get('dodge5x5_best') || 0;
+elBest.textContent = best;
+
+// ---------- 상태 ----------
+let state = 'title'; // title | play | over
+let player, hazards, effects, t, score, spawnTimer, level, shake, queuedMove, lastLevel;
+
+function reset() {
+  player = { x: 2, y: 2, fx: 2, fy: 2, sx: 2, sy: 2, moveT: 1 };
+  hazards = []; effects = [];
+  t = 0; score = 0; spawnTimer = 1.0; level = 1; lastLevel = 1; shake = 0; queuedMove = null;
+}
+reset();
+
+const cx = gx => M + gx * CELL + CELL / 2;   // grid -> pixel center
+const cy = gy => M + gy * CELL + CELL / 2;
+const rand = (a, b) => a + Math.random() * (b - a);
+const randi = n => Math.floor(Math.random() * n);
+
+// ---------- 난이도 ----------
+function diff() {
+  // 0 → 1+ 로 계속 증가
+  return t / 60;
+}
+function spawnInterval() { return Math.max(0.28, 1.5 - t * 0.022); }
+function warnTime()     { return Math.max(0.35, 0.95 - t * 0.008); }
+
+// ---------- 입력 ----------
+const KEYS = {
+  ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1],
+  ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0],
+};
+addEventListener('keydown', e => {
+  if (KEYS[e.code]) e.preventDefault();
+  if (state !== 'play') {
+    if (e.code === 'Space' || e.code === 'Enter' || (state === 'title' && KEYS[e.code])) start();
+    return;
+  }
+  if (KEYS[e.code] && !e.repeat) tryMove(...KEYS[e.code]);
+});
+let touch0 = null;
+cv.addEventListener('touchstart', e => { touch0 = e.touches[0]; e.preventDefault(); }, { passive: false });
+cv.addEventListener('touchend', e => {
+  e.preventDefault();
+  if (state !== 'play') { start(); return; }
+  if (!touch0) return;
+  const t1 = e.changedTouches[0];
+  const dx = t1.clientX - touch0.clientX, dy = t1.clientY - touch0.clientY;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 20) return;
+  if (Math.abs(dx) > Math.abs(dy)) tryMove(Math.sign(dx), 0); else tryMove(0, Math.sign(dy));
+}, { passive: false });
+cv.addEventListener('mousedown', () => { if (state !== 'play') start(); });
+
+const MOVE_TIME = 0.075;
+function tryMove(dx, dy) {
+  if (player.moveT < 1) { queuedMove = [dx, dy]; return; }
+  const nx = player.x + dx, ny = player.y + dy;
+  if (nx < 0 || ny < 0 || nx >= N || ny >= N) return;
+  player.sx = player.fx; player.sy = player.fy;
+  player.x = nx; player.y = ny; player.moveT = 0;
+}
+
+function start() {
+  reset();
+  state = 'play';
+}
+
+// ---------- 위험요소 생성 ----------
+function spawn() {
+  const d = diff();
+  const pool = [['boulder', 3]];
+  if (t > 8) pool.push(['laser', 2 + d * 2]);
+  if (t > 16) pool.push(['catapult', 2 + d * 2]);
+  let total = pool.reduce((s, p) => s + p[1], 0), r = Math.random() * total, type;
+  for (const [k, w] of pool) { if ((r -= w) < 0) { type = k; break; } }
+  type = type || 'boulder';
+
+  if (type === 'boulder') spawnBoulder();
+  else if (type === 'laser') spawnLaser();
+  else spawnCatapult();
+
+  // 후반엔 동시에 여러 개
+  if (t > 30 && Math.random() < Math.min(0.5, (t - 30) / 120)) spawnBoulder();
+}
+
+function spawnBoulder() {
+  const dir = randi(4); // 0:→ 1:← 2:↓ 3:↑
+  const lane = Math.random() < 0.45 ? (dir < 2 ? player.y : player.x) : randi(N);
+  const speed = Math.min(7, 1.6 + t * 0.06); // 칸/초
+  let x, y, vx = 0, vy = 0;
+  if (dir === 0) { x = -1; y = lane; vx = speed; }
+  if (dir === 1) { x = N; y = lane; vx = -speed; }
+  if (dir === 2) { x = lane; y = -1; vy = speed; }
+  if (dir === 3) { x = lane; y = N; vy = -speed; }
+  hazards.push({ type: 'boulder', x, y, vx, vy, dir, lane, warn: warnTime() * 0.8, rot: 0, hit: false });
+}
+
+function spawnLaser() {
+  const horiz = Math.random() < 0.5;
+  const lane = Math.random() < 0.5 ? (horiz ? player.y : player.x) : randi(N);
+  // 같은 줄에 이미 레이저가 있으면 생략
+  if (hazards.some(h => h.type === 'laser' && h.horiz === horiz && h.lane === lane)) return;
+  const charge = Math.max(0.5, 1.2 - t * 0.008);
+  hazards.push({ type: 'laser', horiz, lane, charge, maxCharge: charge, fire: 0.3, hit: false });
+}
+
+function spawnCatapult() {
+  const count = 1 + (t > 40 ? randi(2) : 0) + (t > 75 ? randi(2) : 0);
+  const used = new Set();
+  for (let i = 0; i < count; i++) {
+    let tx, ty;
+    if (i === 0 && Math.random() < 0.6) { tx = player.x; ty = player.y; }
+    else { tx = randi(N); ty = randi(N); }
+    const key = tx + ',' + ty;
+    if (used.has(key)) continue;
+    used.add(key);
+    const flight = Math.max(0.6, 1.4 - t * 0.008) + i * 0.12;
+    // 발사 지점: 화면 바깥 랜덤 가장자리
+    const side = randi(4);
+    const ox = side === 0 ? -40 : side === 1 ? W + 40 : rand(0, W);
+    const oy = side === 2 ? -40 : side === 3 ? W + 40 : rand(0, W);
+    hazards.push({ type: 'catapult', tx, ty, ox, oy, time: 0, flight, hit: false });
+  }
+}
+
+// ---------- 업데이트 ----------
+function playerPos() {
+  const k = Math.min(1, player.moveT);
+  const e = 1 - Math.pow(1 - k, 3);
+  return { x: player.sx + (player.x - player.sx) * e, y: player.sy + (player.y - player.sy) * e };
+}
+// 판정용 칸: 이동 중이면 절반 넘었을 때 다음 칸
+function playerCell() {
+  const p = playerPos();
+  return { x: Math.round(p.x), y: Math.round(p.y) };
+}
+
+function die() {
+  state = 'over';
+  shake = 18;
+  const pp = playerPos();
+  for (let i = 0; i < 30; i++)
+    effects.push({ kind: 'spark', x: cx(pp.x), y: cy(pp.y), vx: rand(-300, 300), vy: rand(-300, 300), life: rand(0.4, 0.9), col: '#5fd3ff' });
+  const s = Math.floor(score);
+  if (s > best) { best = s; store.set('dodge5x5_best', best); elBest.textContent = best; }
+}
+
+function addScore(v, x, y) {
+  score += v;
+  if (x !== undefined) effects.push({ kind: 'text', x, y, text: '+' + v, life: 0.7 });
+}
+
+function update(dt) {
+  // 이펙트는 항상 업데이트
+  for (const e of effects) {
+    e.life -= dt;
+    if (e.kind === 'spark') { e.x += e.vx * dt; e.y += e.vy * dt; e.vx *= 0.92; e.vy *= 0.92; }
+    if (e.kind === 'text') e.y -= 40 * dt;
+  }
+  effects = effects.filter(e => e.life > 0);
+  shake = Math.max(0, shake - dt * 60);
+
+  if (state !== 'play') return;
+
+  t += dt;
+  score += dt * 10;
+  level = 1 + Math.floor(t / 12);
+  if (level !== lastLevel) {
+    lastLevel = level;
+    effects.push({ kind: 'banner', text: 'LEVEL ' + level, life: 1.2 });
+  }
+
+  // 플레이어 이동
+  if (player.moveT < 1) {
+    player.moveT += dt / MOVE_TIME;
+    if (player.moveT >= 1) {
+      player.moveT = 1;
+      player.sx = player.x; player.sy = player.y;
+      if (queuedMove) { const q = queuedMove; queuedMove = null; tryMove(...q); }
+    }
+  }
+  const pp = playerPos();
+  player.fx = pp.x; player.fy = pp.y;
+  const pc = playerCell();
+
+  // 생성
+  spawnTimer -= dt;
+  if (spawnTimer <= 0) { spawn(); spawnTimer = spawnInterval() * rand(0.75, 1.25); }
+
+  // 위험요소
+  for (const h of hazards) {
+    if (h.type === 'boulder') {
+      if (h.warn > 0) { h.warn -= dt; continue; }
+      h.x += h.vx * dt; h.y += h.vy * dt;
+      h.rot += (Math.abs(h.vx) + Math.abs(h.vy)) * dt * 2.2 * (h.vx < 0 || h.vy < 0 ? -1 : 1);
+      if (Math.hypot(h.x - pp.x, h.y - pp.y) < 0.62) return die();
+      if (h.x < -1.5 || h.x > N + 0.5 || h.y < -1.5 || h.y > N + 0.5) {
+        h.dead = true; addScore(5 * level);
+      }
+    } else if (h.type === 'laser') {
+      if (h.charge > 0) {
+        h.charge -= dt;
+        if (h.charge <= 0) shake = Math.max(shake, 5);
+        continue;
+      }
+      h.fire -= dt;
+      if ((h.horiz ? pc.y : pc.x) === h.lane) return die();
+      if (h.fire <= 0) { h.dead = true; addScore(8 * level); }
+    } else if (h.type === 'catapult') {
+      h.time += dt;
+      if (h.time >= h.flight) {
+        h.dead = true;
+        shake = Math.max(shake, 7);
+        for (let i = 0; i < 14; i++)
+          effects.push({ kind: 'spark', x: cx(h.tx), y: cy(h.ty), vx: rand(-220, 220), vy: rand(-220, 220), life: rand(0.3, 0.6), col: '#b08a5a' });
+        effects.push({ kind: 'crater', x: cx(h.tx), y: cy(h.ty), life: 0.8 });
+        if (pc.x === h.tx && pc.y === h.ty) return die();
+        addScore(6 * level, cx(h.tx), cy(h.ty));
+      }
+    }
+  }
+  hazards = hazards.filter(h => !h.dead);
+}
+
+// ---------- 그리기 ----------
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+}
+
+function drawBoard() {
+  for (let gy = 0; gy < N; gy++) for (let gx = 0; gx < N; gx++) {
+    ctx.fillStyle = (gx + gy) % 2 ? '#2b303b' : '#323845';
+    roundRect(M + gx * CELL + 3, M + gy * CELL + 3, CELL - 6, CELL - 6, 10);
+    ctx.fill();
+  }
+  ctx.strokeStyle = '#444b5a'; ctx.lineWidth = 3;
+  roundRect(M - 4, M - 4, N * CELL + 8, N * CELL + 8, 14); ctx.stroke();
+}
+
+function drawBoulder(h) {
+  if (h.warn > 0) {
+    // 가장자리 경고 화살표
+    const blink = Math.floor(h.warn * 12) % 2 === 0;
+    if (!blink) return;
+    let x, y, ang;
+    if (h.dir === 0) { x = M - 36; y = cy(h.lane); ang = 0; }
+    if (h.dir === 1) { x = M + N * CELL + 36; y = cy(h.lane); ang = Math.PI; }
+    if (h.dir === 2) { x = cx(h.lane); y = M - 36; ang = Math.PI / 2; }
+    if (h.dir === 3) { x = cx(h.lane); y = M + N * CELL + 36; ang = -Math.PI / 2; }
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+    ctx.fillStyle = '#ffb02e';
+    ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-12, -16); ctx.lineTo(-12, 16); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    return;
+  }
+  const x = cx(h.x), y = cy(h.y), r = CELL * 0.38;
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = '#0005'; ctx.beginPath(); ctx.ellipse(4, r * 0.85, r * 0.9, r * 0.25, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.rotate(h.rot);
+  const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, 2, 0, 0, r);
+  g.addColorStop(0, '#b9a58a'); g.addColorStop(1, '#6b5a45');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#4a3e30'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-r * 0.6, -r * 0.1); ctx.lineTo(r * 0.1, r * 0.2); ctx.lineTo(r * 0.5, -r * 0.4); ctx.stroke();
+  ctx.beginPath(); ctx.arc(-r * 0.2, r * 0.45, r * 0.15, 0, Math.PI * 2); ctx.stroke();
+  ctx.restore();
+}
+
+function laserRect(h) {
+  return h.horiz
+    ? [M - 30, M + h.lane * CELL, N * CELL + 60, CELL]
+    : [M + h.lane * CELL, M - 30, CELL, N * CELL + 60];
+}
+
+function drawLaser(h) {
+  const [x, y, w, hh] = laserRect(h);
+  if (h.charge > 0) {
+    const p = 1 - h.charge / h.maxCharge;
+    ctx.fillStyle = `rgba(255,40,80,${0.08 + p * 0.18})`;
+    ctx.fillRect(x + 30 * (h.horiz ? 1 : 0), y + 30 * (h.horiz ? 0 : 1), h.horiz ? w - 60 : w, h.horiz ? hh : hh - 60);
+    // 조준선
+    ctx.strokeStyle = `rgba(255,60,90,${0.4 + p * 0.6})`; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    ctx.lineDashOffset = -performance.now() / 20;
+    ctx.beginPath();
+    if (h.horiz) { ctx.moveTo(x, y + hh / 2); ctx.lineTo(x + w, y + hh / 2); }
+    else { ctx.moveTo(x + w / 2, y); ctx.lineTo(x + w / 2, y + hh); }
+    ctx.stroke(); ctx.setLineDash([]);
+    // 발사기 (양 끝)
+    drawEmitter(h, p);
+    return;
+  }
+  const a = Math.max(0, h.fire / 0.3);
+  const thick = CELL * 0.7 * (0.6 + 0.4 * a);
+  ctx.save();
+  ctx.shadowColor = '#ff2a5a'; ctx.shadowBlur = 30;
+  ctx.fillStyle = `rgba(255,40,90,${0.75 * a + 0.2})`;
+  if (h.horiz) ctx.fillRect(x, y + (hh - thick) / 2, w, thick);
+  else ctx.fillRect(x + (w - thick) / 2, y, thick, hh);
+  ctx.fillStyle = `rgba(255,255,255,${0.9 * a})`;
+  const core = thick * 0.35;
+  if (h.horiz) ctx.fillRect(x, y + (hh - core) / 2, w, core);
+  else ctx.fillRect(x + (w - core) / 2, y, core, hh);
+  ctx.restore();
+  drawEmitter(h, 1);
+}
+
+function drawEmitter(h, p) {
+  ctx.fillStyle = '#556';
+  const s = 26;
+  const pts = h.horiz
+    ? [[M - 40, cy(h.lane)], [M + N * CELL + 40, cy(h.lane)]]
+    : [[cx(h.lane), M - 40], [cx(h.lane), M + N * CELL + 40]];
+  for (const [ex, ey] of pts) {
+    roundRect(ex - s / 2, ey - s / 2, s, s, 6); ctx.fill();
+    ctx.fillStyle = `rgba(255,${80 - p * 60},${100 - p * 60},${0.5 + p * 0.5})`;
+    ctx.beginPath(); ctx.arc(ex, ey, 6 + p * 4, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#556';
+  }
+}
+
+function drawCatapult(h) {
+  const p = Math.min(1, h.time / h.flight);
+  const tx = cx(h.tx), ty = cy(h.ty);
+  // 착지 그림자 / 경고
+  ctx.fillStyle = `rgba(255,120,40,${0.15 + p * 0.35})`;
+  roundRect(M + h.tx * CELL + 6, M + h.ty * CELL + 6, CELL - 12, CELL - 12, 8); ctx.fill();
+  ctx.strokeStyle = `rgba(255,150,60,${0.5 + p * 0.5})`; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.arc(tx, ty, CELL * 0.42 * (1.3 - p * 0.5), 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = `rgba(0,0,0,${0.2 + p * 0.4})`;
+  ctx.beginPath(); ctx.ellipse(tx, ty + 8, CELL * 0.3 * p + 4, CELL * 0.12 * p + 2, 0, 0, Math.PI * 2); ctx.fill();
+  // 날아오는 돌 (포물선)
+  const x = h.ox + (tx - h.ox) * p;
+  const y = h.oy + (ty - h.oy) * p - Math.sin(p * Math.PI) * 220;
+  const r = 14 + Math.sin(p * Math.PI) * 14;
+  const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r);
+  g.addColorStop(0, '#c9b08a'); g.addColorStop(1, '#5e4a33');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+}
+
+function drawPlayer() {
+  const p = playerPos();
+  const x = cx(p.x), y = cy(p.y);
+  const stretch = player.moveT < 1 ? 1.15 : 1;
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = '#0006'; ctx.beginPath(); ctx.ellipse(0, 26, 22, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowColor = '#5fd3ff'; ctx.shadowBlur = 20;
+  const g = ctx.createRadialGradient(-6, -8, 2, 0, 0, 26);
+  g.addColorStop(0, '#bff0ff'); g.addColorStop(1, '#1e9ed6');
+  ctx.fillStyle = g;
+  ctx.beginPath(); ctx.ellipse(0, 0, 24 * stretch, 24 / stretch, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = '#123';
+  ctx.beginPath(); ctx.arc(-8, -4, 3.5, 0, Math.PI * 2); ctx.arc(8, -4, 3.5, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+function drawEffects() {
+  for (const e of effects) {
+    if (e.kind === 'spark') {
+      ctx.globalAlpha = Math.min(1, e.life * 2);
+      ctx.fillStyle = e.col; ctx.beginPath(); ctx.arc(e.x, e.y, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (e.kind === 'crater') {
+      ctx.globalAlpha = e.life / 0.8;
+      ctx.strokeStyle = '#ffae5a'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.arc(e.x, e.y, CELL * 0.5 * (1.4 - e.life / 0.8 * 0.6), 0, Math.PI * 2); ctx.stroke();
+    } else if (e.kind === 'text') {
+      ctx.globalAlpha = Math.min(1, e.life * 2);
+      ctx.fillStyle = '#ffd34d'; ctx.font = 'bold 20px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(e.text, e.x, e.y);
+    } else if (e.kind === 'banner') {
+      ctx.globalAlpha = Math.min(1, e.life * 2);
+      ctx.fillStyle = '#ffd34d'; ctx.font = 'bold 54px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(e.text, W / 2, W / 2 - 120 + (1.2 - e.life) * -20);
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+
+function overlay(title, lines) {
+  ctx.fillStyle = '#000b'; ctx.fillRect(0, 0, W, W);
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 46px sans-serif';
+  ctx.fillText(title, W / 2, W / 2 - 60);
+  ctx.font = '20px sans-serif'; ctx.fillStyle = '#ccd';
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, W / 2 + i * 32));
+}
+
+function draw() {
+  ctx.save();
+  ctx.clearRect(0, 0, W, W);
+  if (shake > 0) ctx.translate(rand(-shake, shake) * 0.5, rand(-shake, shake) * 0.5);
+  drawBoard();
+  for (const h of hazards) if (h.type === 'laser') drawLaser(h);
+  drawPlayer();
+  for (const h of hazards) if (h.type === 'boulder') drawBoulder(h);
+  for (const h of hazards) if (h.type === 'catapult') drawCatapult(h);
+  drawEffects();
+  ctx.restore();
+
+  if (state === 'title') overlay('5×5 DODGE', ['구르는 돌 · 레이저 · 투석기를 피하세요!', 'WASD / 방향키로 이동', '', '아무 방향키나 스페이스로 시작']);
+  if (state === 'over') overlay('GAME OVER', [`점수: ${Math.floor(score)}   레벨: ${level}`, `최고 기록: ${best}`, '', '스페이스 / 클릭으로 다시 시작']);
+
+  elScore.textContent = Math.floor(score);
+  elLevel.textContent = level;
+}
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

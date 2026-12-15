@@ -197,7 +197,8 @@
       ms: function (v) { return v + 'ms'; },
       moves: function (v) { return v + '번'; },
       sec: function (v) { return v.toFixed(2) + '초'; },
-      level: function (v) { return v + '단계'; }
+      level: function (v) { return v + '단계'; },
+      pts: function (v) { return v.toLocaleString('ko-KR') + '점'; }
     };
 
     var favs = [];
@@ -206,6 +207,9 @@
     function loadFavs() { favs = Syasi.get('favorites', []).filter(function (h) { return byHref[h]; }); }
     function recent() { return Syasi.get('recent', []).filter(function (h) { return byHref[h]; }); }
     function groupOf(id) { return C.groups.filter(function (g) { return g.id === id; })[0]; }
+    function rawNumber(key) {
+      try { var v = parseFloat(localStorage.getItem(key)); return isNaN(v) || v <= 0 ? null : v; } catch (e) { return null; }
+    }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
     function itemsOf(view) {
@@ -253,8 +257,8 @@
     function rowHTML(it) {
       var g = groupOf(it.group);
       var meta = '<span><i class="dot ' + it.color + '"></i>' + g.name + '</span>';
-      if (it.best) {
-        var v = Syasi.get(it.best, null);
+      if (it.best || it.bestKey) {
+        var v = it.best ? Syasi.get(it.best, null) : rawNumber(it.bestKey);
         if (v !== null) meta += '<span>최고 기록 ' + FORMATS[it.fmt](v) + '</span>';
       }
       if (it.updated) meta += '<span>업데이트 ' + it.updated + '</span>';
