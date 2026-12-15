@@ -37,7 +37,7 @@ export const CHARS = {
            skill: 'shield', skillName: '곰 방패', skillDesc: '보호막 +90' },
   toto:  { name: '토토', animal: 'rabbit', title: '당근밭 간호사', type: 'heal', spec: 3, color: 2, hp: 520, gauge: 55,
            hair: '#f4ede6', hair2: '#d9cbbd', eye: '#c2455a', cloth: '#6cc58a',
-           skill: 'heal', skillName: '당근 수프', skillDesc: '체력 +90' },
+           skill: 'heal', skillName: '당근 수프', skillDesc: '체력 +70' },
   koko:  { name: '코코', animal: 'fox', title: '장난꾸러기 여우', type: 'jam', spec: 4, color: 0, hp: 500, gauge: 45,
            hair: '#ef7b3a', hair2: '#c95a22', eye: '#5a2a14', cloth: '#f0d27a',
            skill: 'junk', skillName: '여우 장난', skillDesc: '상대 보드에 방해 블록 8개' },
@@ -47,9 +47,9 @@ export const CHARS = {
   dami:  { name: '다미', animal: 'tanuki', title: '둔갑 마법 견습생', type: 'jam', spec: 5, color: 3, hp: 510, gauge: 50,
            hair: '#8a6a4f', hair2: '#5e4532', eye: '#2e2218', cloth: '#7a9a5a',
            skill: 'freeze', skillName: '나뭇잎 둔갑', skillDesc: '상대 보드를 2.5초 동안 얼림' },
-  ari:   { name: '아리', animal: 'gumiho', title: '천 년 묵은 구미호', type: 'jam', spec: 4, color: 4, hp: 900, gauge: 50, boss: true,
+  ari:   { name: '아리', animal: 'gumiho', title: '천 년 묵은 구미호', type: 'jam', spec: 4, color: 4, hp: 760, gauge: 55, boss: true,
            hair: '#f3f0f7', hair2: '#cfc6dc', eye: '#c23a6a', cloth: '#8a3a6a',
-           skill: 'foxfire', skillName: '여우불', skillDesc: '피해 60 + 방해 블록 5개' }
+           skill: 'foxfire', skillName: '여우불', skillDesc: '피해 50 + 방해 블록 4개' }
 };
 
 export const ROSTER = ['miya', 'bori', 'toto', 'koko', 'ruga', 'dami', 'ari'];

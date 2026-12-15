@@ -3,7 +3,7 @@ import { Board } from './board.js';
 import { CHARS, SUDDEN_AT } from './data.js';
 
 const SHIELD_MAX = 160;
-export const DMG = 0.3; // 블록 피해 전체 배율 (판 길이 조절)
+export const DMG = 0.45; // 블록 피해 전체 배율 (판 길이 조절)
 
 function makeSide(id, cpu, hpMul = 1) {
   const ch = CHARS[id];
@@ -19,14 +19,14 @@ function makeSide(id, cpu, hpMul = 1) {
 export function createBattle(playerId, oppId, aiLevel) {
   const B = {
     t: 0, over: false, winner: null,
-    sides: [makeSide(playerId, false), makeSide(oppId, true, 0.85 + aiLevel * 0.035)],
+    sides: [makeSide(playerId, false, 1.3), makeSide(oppId, true, 0.55 + aiLevel * 0.05)],
     shots: [], fx: [], texts: [], shake: 0,
     suddenShown: false, aiLevel
   };
   const cpu = B.sides[1];
   cpu.ai = {
-    think: Math.max(0.6, 1.6 - (aiLevel - 1) * 0.1), // 한 수 두는 간격 (초)
-    smart: Math.min(0.88, 0.25 + aiLevel * 0.06),        // 좋은 수를 고를 확률
+    think: Math.max(0.8, 2.1 - (aiLevel - 1) * 0.16), // 한 수 두는 간격 (초)
+    smart: Math.min(0.85, 0.12 + aiLevel * 0.075),        // 좋은 수를 고를 확률
     skillDelay: Math.max(0.3, 2.4 - aiLevel * 0.22),
     t: 1.5, skillT: 0
   };
@@ -59,7 +59,7 @@ function onClear(B, si, ev) {
   let junk = 0;
   if (ch.type === 'atk') dmg *= 1.25;
   else if (ch.type === 'def') { me.shield = Math.min(SHIELD_MAX, me.shield + dmg * 0.45); dmg *= 0.85; }
-  else if (ch.type === 'heal') { heal(B, me, dmg * 0.3); dmg *= 0.9; }
+  else if (ch.type === 'heal') { heal(B, me, dmg * 0.2); dmg *= 0.9; }
   else if (ch.type === 'jam') {
     dmg *= 0.85;
     me.junkAcc += ev.size >= 4 ? 1.5 : 0.4;
@@ -125,7 +125,7 @@ export function cast(B, si) {
       me.shield = Math.min(SHIELD_MAX, me.shield + 90);
       break;
     case 'heal':
-      heal(B, me, 90);
+      heal(B, me, 70);
       break;
     case 'junk':
       shoot(B, si, 0, 8, me.ch.color, 4, 4);
@@ -138,7 +138,7 @@ export function cast(B, si) {
       B.texts.push({ side: 1 - si, portrait: true, text: '꽁꽁!', t: 0, life: 1.2, color: '#9fd8ff' });
       break;
     case 'foxfire':
-      shoot(B, si, Math.round(60 * sm), 5, me.ch.color, 4, 4);
+      shoot(B, si, Math.round(50 * sm), 4, me.ch.color, 4, 4);
       break;
   }
   return true;
