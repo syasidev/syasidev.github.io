@@ -19,13 +19,13 @@ function makeSide(id, cpu, hpMul = 1, pow = 1) {
 export function createBattle(playerId, oppId, aiLevel) {
   const B = {
     t: 0, over: false, winner: null,
-    sides: [makeSide(playerId, false, 1.3), makeSide(oppId, true, 0.55 + aiLevel * 0.05, 0.5 + aiLevel * 0.055)],
+    sides: [makeSide(playerId, false, 1.3), makeSide(oppId, true, 0.55 + aiLevel * 0.05, 0.5 + aiLevel * 0.05)],
     shots: [], fx: [], texts: [], shake: 0,
     suddenShown: false, aiLevel
   };
   const cpu = B.sides[1];
   cpu.ai = {
-    think: Math.max(0.8, 2.1 - (aiLevel - 1) * 0.16), // 한 수 두는 간격 (초)
+    think: Math.max(0.9, 2.1 - (aiLevel - 1) * 0.13), // 한 수 두는 간격 (초)
     smart: Math.min(0.85, 0.12 + aiLevel * 0.075),        // 좋은 수를 고를 확률
     skillDelay: Math.max(0.3, 2.4 - aiLevel * 0.22),
     t: 1.5, skillT: 0
@@ -48,13 +48,13 @@ function onClear(B, si, ev) {
   // 특화
   if (ch.spec === 3 && ev.maxLen === 3) mul *= 1.5;
   if (ch.spec === 4 && (ev.maxLen === 4 || ev.fired.some((f) => f.kind === 'line'))) mul *= 1.7;
-  if (ch.spec === 5 && (ev.maxLen >= 5 || ev.size >= 5)) mul *= 2;
+  if (ch.spec === 5 && (ev.maxLen >= 5 || ev.size >= 5)) mul *= 1.8;
   // 자기 색
   if (ev.color === ch.color) mul *= 1.25;
   mul *= suddenMul(B) * me.pow; // pow: 컴퓨터 힘 (앞 스테이지일수록 약함)
   let dmg = base * mul * DMG;
   // 게이지
-  me.gauge = Math.min(me.gaugeMax, me.gauge + (ev.size + ev.extra * 0.5) * (ev.color === ch.color ? 1.5 : 1));
+  me.gauge = Math.min(me.gaugeMax, me.gauge + (ev.size + ev.extra * 0.5) * (ev.color === ch.color ? 1.5 : 1) * me.pow);
   // 타입
   let junk = 0;
   if (ch.type === 'atk') dmg *= 1.25;
@@ -131,7 +131,7 @@ export function cast(B, si) {
       shoot(B, si, 0, 8, me.ch.color, 4, 4);
       break;
     case 'howl':
-      shoot(B, si, Math.round(95 * sm), 0, me.ch.color, 4, 4);
+      shoot(B, si, Math.round(80 * sm), 0, me.ch.color, 4, 4);
       break;
     case 'freeze':
       other.board.frozen = 2.5;

@@ -41,13 +41,13 @@ export const CHARS = {
   koko:  { name: '코코', animal: 'fox', title: '장난꾸러기 여우', type: 'jam', spec: 4, color: 0, hp: 500, gauge: 45,
            hair: '#ef7b3a', hair2: '#c95a22', eye: '#5a2a14', cloth: '#f0d27a',
            skill: 'junk', skillName: '여우 장난', skillDesc: '상대 보드에 방해 블록 8개' },
-  ruga:  { name: '루가', animal: 'wolf', title: '달밤의 늑대 검사', type: 'atk', spec: 5, color: 4, hp: 500, gauge: 55,
+  ruga:  { name: '루가', animal: 'wolf', title: '달밤의 늑대 검사', type: 'atk', spec: 5, color: 4, hp: 500, gauge: 60,
            hair: '#8d96a8', hair2: '#646d80', eye: '#d9a23a', cloth: '#5a4a8a',
-           skill: 'howl', skillName: '달빛 울음', skillDesc: '한 방에 95 피해' },
+           skill: 'howl', skillName: '달빛 울음', skillDesc: '한 방에 80 피해' },
   dami:  { name: '다미', animal: 'tanuki', title: '둔갑 마법 견습생', type: 'jam', spec: 5, color: 3, hp: 510, gauge: 50,
            hair: '#8a6a4f', hair2: '#5e4532', eye: '#2e2218', cloth: '#7a9a5a',
            skill: 'freeze', skillName: '나뭇잎 둔갑', skillDesc: '상대 보드를 2.5초 동안 얼림' },
-  ari:   { name: '아리', animal: 'gumiho', title: '천 년 묵은 구미호', type: 'jam', spec: 4, color: 4, hp: 760, gauge: 55, boss: true,
+  ari:   { name: '아리', animal: 'gumiho', title: '천 년 묵은 구미호', type: 'jam', spec: 4, color: 4, hp: 660, gauge: 55, boss: true,
            hair: '#f3f0f7', hair2: '#cfc6dc', eye: '#c23a6a', cloth: '#8a3a6a',
            skill: 'foxfire', skillName: '여우불', skillDesc: '피해 50 + 방해 블록 4개' }
 };
