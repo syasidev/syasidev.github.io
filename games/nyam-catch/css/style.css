@@ -12,7 +12,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 kbd { font: 600 11px/1 ui-monospace, Menlo, monospace; padding: 2px 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--panel-2); }
 
 /* 위쪽 양끝: 케모미미 프렌즈 버튼(왼쪽), 일시정지(오른쪽) */
-.syasi-home { bottom: auto !important; top: max(8px, env(safe-area-inset-top)); }
 #pauseBtn { position: fixed; top: max(8px, env(safe-area-inset-top)); right: 10px; width: 40px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: rgba(34,26,59,.9); color: var(--text); font-size: 13px; z-index: 5; }
 
 #screen { position: fixed; inset: 0; background: rgba(10,6,20,.5); display: grid; place-items: center; padding: max(54px, calc(env(safe-area-inset-top) + 46px)) 14px 14px; z-index: 10; }

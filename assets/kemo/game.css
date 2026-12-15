@@ -12,7 +12,6 @@ body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color
 button { font: inherit; color: inherit; cursor: pointer; }
 kbd { font: 600 11px/1 ui-monospace, Menlo, monospace; padding: 2px 5px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; background: var(--panel-2); }
 
-.syasi-home { bottom: auto !important; top: max(8px, env(safe-area-inset-top)); }
 #pauseBtn { position: fixed; top: max(8px, env(safe-area-inset-top)); right: 10px; min-width: 40px; height: 32px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--line); background: rgba(34,26,59,.9); color: var(--text); font-size: 13px; z-index: 5; }
 #pauseBtn[hidden] { display: none; }
 

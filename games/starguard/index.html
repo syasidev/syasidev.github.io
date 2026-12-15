@@ -767,18 +767,20 @@ function drawHUD(){
   ctx.fillStyle = '#66ddff'; ctx.fillRect(0, 0, W * (p.xp / p.next), 8);
   // 체력 바
   const BW = Math.max(90, Math.min(220, W / 2 - 70));
-  ctx.fillStyle = '#0009'; ctx.fillRect(16, 20, BW, 18);
+  const TY = 36; // 왼쪽 위 '← 케모미미 프렌즈' 버튼 아래로
+  ctx.fillStyle = '#0009'; ctx.fillRect(16, 20 + TY, BW, 18);
   ctx.fillStyle = p.hp / p.maxHp < 0.3 ? '#ff4466' : '#ff6688';
-  ctx.fillRect(16, 20, BW * (p.hp / p.maxHp), 18);
-  ctx.strokeStyle = '#fff4'; ctx.strokeRect(16, 20, BW, 18);
+  ctx.fillRect(16, 20 + TY, BW * (p.hp / p.maxHp), 18);
+  ctx.strokeStyle = '#fff4'; ctx.strokeRect(16, 20 + TY, BW, 18);
   ctx.fillStyle = '#fff'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(`${Math.ceil(p.hp)} / ${p.maxHp}`, 16 + BW / 2, 29);
+  ctx.fillText(`${Math.ceil(p.hp)} / ${p.maxHp}`, 16 + BW / 2, 29 + TY);
   // 시간
   ctx.font = 'bold 26px sans-serif';
   ctx.fillStyle = G.t > WIN_TIME - 30 ? '#fc7' : '#e8ecff';
-  ctx.fillText(fmt(G.t), W / 2, 32);
+  const CY = W < 560 ? TY : 0; // 좁은 화면에서는 시간도 버튼 아래로
+  ctx.fillText(fmt(G.t), W / 2, 32 + CY);
   ctx.font = '12px sans-serif'; ctx.fillStyle = '#8892bb';
-  ctx.fillText('목표 10:00', W / 2, 54);
+  ctx.fillText('목표 10:00', W / 2, 54 + CY);
   // 레벨/처치
   ctx.textAlign = 'right'; ctx.font = 'bold 16px sans-serif'; ctx.fillStyle = '#e8ecff';
   ctx.fillText(`Lv ${p.lvl}`, W - 16, 26);
@@ -790,12 +792,12 @@ function drawHUD(){
   for (const u of UPG) {
     const l = G.up[u.id]; if (!l) continue;
     ctx.fillStyle = u.weapon ? '#ffe08a' : '#9fd0ff';
-    ctx.fillText(u.icon, x, 56);
-    ctx.font = '10px sans-serif'; ctx.fillStyle = '#aab3d8'; ctx.fillText(l, x + 15, 62);
+    ctx.fillText(u.icon, x, 56 + TY);
+    ctx.font = '10px sans-serif'; ctx.fillStyle = '#aab3d8'; ctx.fillText(l, x + 15, 62 + TY);
     ctx.font = '15px sans-serif';
     x += 30;
   }
-  if (muted) { ctx.fillStyle = '#8892bb'; ctx.font = '12px sans-serif'; ctx.fillText('🔇 음소거', 16, 82); }
+  if (muted) { ctx.fillStyle = '#8892bb'; ctx.font = '12px sans-serif'; ctx.fillText('🔇 음소거', 16, 82 + TY); }
   // 배너
   if (G.banner) {
     ctx.globalAlpha = Math.min(1, G.banner.life);

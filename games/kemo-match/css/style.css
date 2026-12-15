@@ -14,7 +14,6 @@ kbd { font: 500 11px/1 ui-monospace, Menlo, monospace; padding: 2px 5px; border:
 #pauseBtn { position: fixed; top: max(8px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); width: 38px; height: 30px; border-radius: 8px; border: 1px solid var(--line); background: rgba(39,31,64,.85); font-size: 13px; z-index: 5; }
 @media (max-aspect-ratio: 105/100) {
   #pauseBtn { left: auto; transform: none; right: 10px; }
-  .syasi-home { bottom: auto !important; top: max(8px, env(safe-area-inset-top)); }
 }
 
 #screen { position: fixed; inset: 0; background: rgba(16,10,30,.6); display: grid; place-items: center; padding: 14px; z-index: 10; }
