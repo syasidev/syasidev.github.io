@@ -1,0 +1,6 @@
+/* 케모미미 별똥별 탄막: 터치 버튼 */
+#touchBar { position: fixed; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 12px; pointer-events: none; z-index: 4; }
+#touchBar[hidden] { display: none; }
+#touchBar button { pointer-events: auto; width: 96px; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: rgba(42,33,71,.88); font-weight: 800; font-size: 15px; touch-action: none; }
+#touchBar #bombBtn { color: var(--gold); }
+#touchBar #focusBtn.on { background: var(--pink); color: var(--bg); border-color: var(--pink); }
