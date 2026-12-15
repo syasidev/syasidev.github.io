@@ -82,3 +82,37 @@ window.CATALOG = {
       group: 'tools', keywords: 'url uri base64 인코딩 디코딩 encode decode' }
   ]
 };
+
+// 영어 이름과 설명 (홈 화면을 영어로 볼 때). 새 항목을 넣으면 여기에도 한 줄
+window.CATALOG_EN = {
+  groups: { games: 'Games', tools: 'Tools' },
+  "games/kemo-dosirak/": ["Momo's Lunchbox", "Rice balls, rolled omelette, octopus sausages… Rotate and fit food pieces to fill the lunchbox with no gaps. 40 boxes, faster means more stars."],
+  "games/kemo-dunggap/": ["Poko's Shape-Shift Puzzle", "A leaf on the head and poof! Poko the tanuki turns into a rock, a bird or a fish to reach the flag. Cracked floors, underwater tunnels, buttons and doors across 12 levels."],
+  "games/kemo-train/": ["Kongi's Railway", "Rotate track pieces to link the tunnel to the station. When the line connects, Kongi drives the train to pick up a friend. 30 levels."],
+  "games/kemo-nemo/": ["Koko's Picture Logic", "Fill in cells from the row and column clues to reveal a hidden picture. Nonograms from 5×5 to 15×15, 24 pictures."],
+  "games/nabi-survival/": ["Nabi's Zombie Survival", "Top-down survival as Nabi the cat girl, wandering a zombie-filled city. Search freshly generated places for anything useful."],
+  "games/kemo-farm/": ["Poko's Farm Diary", "Plant, water and harvest in a relaxed farming sim. 13 seasonal crops, chickens, cows and sheep, jam and cheese workshops, and orders from village friends."],
+  "games/kemo-card/": ["Kemomimi Card Adventure", "A deck-building roguelike: fight with cards and climb 24 floors over 3 acts. 3 heroes, 50 cards, 19 charms and 3 bosses."],
+  "games/kemo-kart/": ["Kemomimi Kart Grand Prix", "Top-down kart racing with 6 kemomimi racers. Come back with drift boosts and items, and win trophies across 2 cups and 6 tracks."],
+  "games/kemo-jump/": ["Kongi's Jump Adventure", "A side-scrolling platformer: run and jump to the flag. 15 levels in 3 worlds, 3 hidden stars per level. Stomp slimes, avoid hedgehogs."],
+  "games/kemo-fishing/": ["Toto's Fishing Diary", "Hold to cast, strike when the float dips, reel in without snapping the line. Fill a 28-fish guide at 4 fishing spots."],
+  "games/kemo-cafe/": ["Miyu's Meow Cafe", "Read each order and serve coffee and treats on a tray. Spend your earnings on machines and decor, and beat the daily goal."],
+  "games/kemo-rhythm/": ["Kemomimi Rhythm Party", "A 4-lane rhythm game: hit falling notes on the beat. All music is composed and played by code. 6 songs × 3 difficulties."],
+  "games/kemo-box/": ["Bori's Box Pushing", "Bori the bear pushes boxes onto paw prints. 60 puzzles in 6 places; solve with the fewest pushes for 3 stars."],
+  "games/kemo-shooter/": ["Kemomimi Shooting Star", "A vertical bullet-hell shooter: weave through star bullets and defeat the bosses. 3 heroes with different shots, 5 stages."],
+  "games/kemo-defense/": ["Kemomimi Defense", "Tower defense with kemomimi guards. Place archers, hammers, ice and fire mages and snipers to stop the monsters."],
+  "games/nyam-catch/": ["Momo's Yum Catch", "Catch falling food and dodge things that aren't food. Chain catches for combos, get chubby, and dress Momo up with coins."],
+  "games/kemo-match/": ["Kemomimi Match Battle", "Real-time match-3 versus puzzle. Clear blocks to attack, charge your special move and beat 10 rivals."],
+  "games/starguard/": ["Ru's Starlight Guardian", "Survive 10 minutes as Ru the wolf against waves of nightmares, picking up star gems to grow stronger."],
+  "games/dodge-5x5/": ["Koko's 5×5 Dodge", "Koko's foxfire training with teacher Ari: dodge fox orbs, foxfire beams and falling fireballs on a 5×5 grid."],
+  "games/kemomimi-dungeon/": ["Kemomimi Dungeon Party", "A party RPG: gather kemomimi companions and dive into the dungeon."],
+  "games/reaction.html": ["Reaction Test", "Tap the moment it turns green. How fast are you?"],
+  "games/number-touch.html": ["Number Touch", "Tap 1 to 25 in order as fast as you can."],
+  "games/memory.html": ["Memory Match", "Match 8 pairs of fruit cards in as few flips as you can."],
+  "games/color-eye.html": ["Odd Color Out", "Find the one tile with a slightly different color."],
+  "tools/picker.html": ["Random Picker", "Pick a random winner or order from a list."],
+  "tools/lotto.html": ["Lotto Numbers", "Generate random lottery numbers."],
+  "tools/pickup.html": ["Gacha Odds Calculator", "Work out the chance of getting what you want within N pulls."],
+  "tools/qrcode.html": ["QR Code Maker", "Turn a link or text into a QR code."],
+  "tools/encoder.html": ["Encoder / Decoder", "Encode and decode URL and Base64 text."]
+};

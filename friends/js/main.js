@@ -68,6 +68,36 @@ export const FRIENDS = [
     games: [['match', '최종 보스'], ['dodge', '수련 선생님'], ['shooter', '최종 보스']] }
 ];
 
+// ───────── 영어 (홈에서 EN을 고르면) ─────────
+const EN = {
+  miyu: { name: 'Miyu', animal: 'cat', tag: 'Brave leader', desc: 'A cheerful cat who always tries things first. She runs a cafe by day and races karts or goes adventuring on her days off.', likes: 'Fresh-baked cookies', motto: "Let's just try it, meow!" },
+  koko: { name: 'Koko', animal: 'fox', tag: 'Little trickster', desc: 'A clever fox who loves pranks. She hates losing, so in races and duels she schemes right up to the edge of cheating.', likes: 'Inari sushi', motto: 'Busted? Then on to the next prank!' },
+  ru: { name: 'Ru', animal: 'wolf', tag: 'Moonlit swordsman', desc: 'A quiet wolf who looks gruff but is always first to run to a friend in need. Full of energy under a full moon.', likes: 'Moonlit walks', motto: "…It's fine. I'll go." },
+  bori: { name: 'Bori', animal: 'bear', tag: 'Easygoing strongbear', desc: 'A bear who never hurries. Strong enough to lift heavy boxes, she protects her friends. Her hobby is napping.', likes: 'Bread with honey', motto: "It's okay to take it slow~" },
+  toto: { name: 'Toto', animal: 'rabbit', tag: 'Kind nurse', desc: "A rabbit who can't walk past a hurt friend. On days off she sits by the river with her fishing rod.", likes: 'Carrot soup', motto: 'Tell me right away if it hurts!' },
+  kongi: { name: 'Kongi', animal: 'dog', tag: 'Bouncy little one', desc: 'A puppy who runs around all day without getting tired. If he sees somewhere high, he jumps for it.', likes: 'Playing ball', motto: 'Woof! Race you over there!' },
+  momo: { name: 'Momo', animal: 'hamster', tag: 'Big eater', desc: 'A hamster who stuffs her cheeks with snacks. When food falls from the sky, nobody is faster.', likes: 'Sunflower seeds, and everything else', motto: "I'm hungry… even though I just ate!" },
+  poko: { name: 'Poko', animal: 'tanuki', tag: 'Shape-shifter in training', desc: "A tanuki practicing transformations with a single leaf. For now he looks after the farm his grandma left him.", likes: 'Corn fresh from the field', motto: 'This time it really worked!' },
+  nabi: { name: 'Nabi', animal: 'cat', tag: 'Lone survivor', desc: "A cat wandering alone through a zombie-filled city. Her sharp ears catch sounds from places she can't see.", likes: 'Canned food', motto: 'Quiet… listen closely.' },
+  ari: { name: 'Ari', animal: 'gumiho', tag: 'Thousand-year rival', desc: "A nine-tailed fox who charms friends with her fox orb. She's always in the way, but she seems to just want to play.", likes: 'Watching foxfire', motto: 'Hehe, you still have a long way to go.' }
+};
+const ROLE_EN = { '가수': 'singer', '간호사': 'nurse', '검사': 'swordsman', '과자점 주인': 'sweet shop owner', '궁수': 'archer', '권투선수': 'boxer', '다락방 주인': 'attic owner', '당근 밭 주인': 'carrot farmer', '도서관 사서': 'librarian', '마법 견습생': 'apprentice mage', '마을 친구': 'villager', '망치 수비대': 'hammer guard', '방해꾼': 'troublemaker', '별빛 수호자': 'guardian', '불꽃술사': 'fire mage', '선수': 'racer', '손님': 'customer', '수련 선생님': 'teacher', '수상한 상인': 'shady merchant', '수호대': 'guardian', '승객': 'passenger', '얼음술사': 'ice mage', '우체국장': 'postmaster', '저격수': 'sniper', '주인공': 'hero', '창고 주인': 'warehouse owner', '최종 보스': 'final boss', '카페 사장': 'cafe owner', '홀린 보스': 'charmed boss' };
+const G_EN = { shooter: 'Shooting Star', card: 'Card Adventure', cafe: 'Meow Cafe', match: 'Match Battle', kart: 'Kart Grand Prix', farm: 'Farm Diary', box: 'Box Pushing', fishing: 'Fishing Diary', jump: 'Jump Adventure', nyam: 'Yum Catch', nabi: 'Zombie Survival', star: 'Starlight Guardian', dodge: '5×5 Dodge', def: 'Defense', rhythm: 'Rhythm Party', nemo: 'Picture Logic', train: 'Railway', dunggap: 'Shape-Shift Puzzle', dosirak: 'Lunchbox' };
+const T = (ko, en) => (window.Syasi ? Syasi.t(ko, en) : ko);
+if (window.Syasi && Syasi.lang === 'en') {
+  for (const f of FRIENDS) { Object.assign(f, EN[f.id]); f.games = f.games.map(([k, r, m]) => [k, ROLE_EN[r] || r, m]); }
+  for (const k in G_EN) if (G[k]) G[k][1] = G_EN[k];
+  document.title = 'Friends · Kemomimi Friends';
+  const q = (sel) => document.querySelector(sel);
+  q('.brand-name').textContent = 'Kemomimi Friends'; q('.crumb').textContent = 'Friends';
+  q('.hero-text h1').innerHTML = 'Meet the <b>friends</b>';
+  q('.hero-text p').textContent = 'The 10 friends who pop up all over Kemomimi Friends games';
+  q('.intro').textContent = "They all live in the Kemomimi universe. Their jobs change from game to game, but they're the same friends: cafe owner Miyu also races karts, and fishing-loving Toto sets off on card adventures. Tap a picture to say hi.";
+  const chips = document.querySelectorAll('#filters .chip');
+  ['All', 'Has own game', 'Appears often'].forEach((t, i) => { if (chips[i]) chips[i].textContent = t; });
+  q('.note').innerHTML = "★ marks a game where that friend is the hero.<br>Party members in 'Kemomimi Dungeon Party' get random names, so even if a name matches, it's a different character.";
+}
+
 const $ = (id) => document.getElementById(id);
 const DPR = Math.min(2, window.devicePixelRatio || 1);
 const hop = {}; // id → 누른 시각
@@ -77,11 +107,11 @@ function cardHtml(f) {
   const games = f.games.map(([k, role, main]) =>
     `<a class="gl${main ? ' main' : ''}" href="../games/${G[k][0]}/">${G[k][1]} <em>${role}</em></a>`).join('');
   return `<article class="friend" style="--c:${f.color}" data-id="${f.id}">
-    <div class="pic" title="${f.name}에게 인사하기"><canvas width="${112 * DPR}" height="${112 * DPR}"></canvas></div>
+    <div class="pic" title="${T(f.name + '에게 인사하기', 'Say hi to ' + f.name)}"><canvas width="${112 * DPR}" height="${112 * DPR}"></canvas></div>
     <h2>${f.name} <small>${f.animal}</small></h2>
     <div class="tag">${f.tag}</div>
     <p class="desc">${f.desc}</p>
-    <div class="facts"><span>좋아하는 것 <b>${f.likes}</b></span><span>말버릇 <b>“${f.motto}”</b></span></div>
+    <div class="facts"><span>${T('좋아하는 것', 'Likes')} <b>${f.likes}</b></span><span>${T('말버릇', 'Catchphrase')} <b>“${f.motto}”</b></span></div>
     <div class="games">${games}</div>
   </article>`;
 }

@@ -26,8 +26,9 @@
     var a = document.createElement('a');
     a.className = 'syasi-home';
     a.href = href;
-    a.setAttribute('aria-label', '케모미미 프렌즈 메인으로 돌아가기');
-    a.innerHTML = '<span aria-hidden="true">←</span><img src="' + href + 'assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px">케모미미 프렌즈';
+    var en = window.Syasi && Syasi.lang === 'en';
+    a.setAttribute('aria-label', en ? 'Back to Kemomimi Friends' : '케모미미 프렌즈 메인으로 돌아가기');
+    a.innerHTML = '<span aria-hidden="true">←</span><img src="' + href + 'assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px">' + (en ? 'Kemomimi Friends' : '케모미미 프렌즈');
     // 게임의 터치/마우스 조작으로 이벤트가 새어 나가지 않게
     ['pointerdown', 'mousedown', 'touchstart'].forEach(function (t) {
       a.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });

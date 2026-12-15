@@ -199,6 +199,7 @@
         <input id="search" type="search" placeholder="게임이나 도구 검색" aria-label="게임이나 도구 검색" autocomplete="off" spellcheck="false">
         <kbd class="search-key" aria-hidden="true">/</kbd>
       </div>
+      <button class="lang-toggle" type="button"></button>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
     </div>
   </header>
@@ -219,8 +220,17 @@
   </div>
 
   <script>
-    var C = window.CATALOG;
     var $ = function (id) { return document.getElementById(id); };
+    var C = window.CATALOG, EN = window.CATALOG_EN || {}, T = Syasi.t, isEn = Syasi.lang === 'en';
+    // 영어로 볼 때 목록 이름과 설명을 바꿔 둔다 (검색은 두 언어 모두로)
+    C.items.forEach(function (it) { it.koName = it.name; it.koDesc = it.desc; if (isEn && EN[it.href]) { it.name = EN[it.href][0]; it.desc = EN[it.href][1]; } });
+    if (isEn && EN.groups) C.groups.forEach(function (g) { g.name = EN.groups[g.id] || g.name; });
+    if (isEn) {
+      $('search').placeholder = 'Search games and tools'; $('search').setAttribute('aria-label', 'Search games and tools');
+      document.querySelector('.side-foot').textContent = '© Kemomimi Friends';
+      document.querySelector('.brand-name').textContent = 'Kemomimi Friends';
+      document.querySelector('.theme-toggle').setAttribute('aria-label', 'Light/dark theme');
+    }
     var byHref = {};
     C.items.forEach(function (it) { byHref[it.href] = it; });
 
@@ -234,29 +244,29 @@
     };
     function icon(name) { return '<svg class="oc" viewBox="0 0 16 16" aria-hidden="true">' + (ICONS[name] || ICONS.all) + '</svg>'; }
 
-    var STATUS = { beta: '베타', wip: '개발 중' };
+    var STATUS = { beta: T('베타', 'Beta'), wip: T('개발 중', 'In development') };
     var FORMATS = {
       ms: function (v) { return v + 'ms'; },
-      moves: function (v) { return v + '번'; },
-      sec: function (v) { return v.toFixed(2) + '초'; },
-      level: function (v) { return v + '단계'; },
-      pts: function (v) { return v.toLocaleString('ko-KR') + '점'; },
-      mmss: function (v) { v = Math.floor(v); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0') + ' 생존'; },
-      days: function (v) { return v + '일 생존'; },
-      stage: function (v) { return v + '스테이지 클리어'; },
-      stars: function (v) { return '별 ' + v + '개'; },
-      day: function (v) { return v + '일째 영업'; },
-      fish: function (v) { return v + '종 발견'; },
-      trophy: function (v) { return '트로피 ' + v + '개'; },
-      floor: function (v) { return v + '층 도달'; },
-      farm: function (v) { return '농장 Lv ' + v; },
-      pics: function (v) { return v + '장 완성'; },
-      maze: function (v) { return v + '일 완주'; },
-      tower: function (v) { return v + '층'; },
-      strokes: function (v) { return v + '타'; },
-      meter: function (v) { return v.toLocaleString('ko-KR') + 'm'; },
-      flower: function (v) { return v + '종 수집'; },
-      found: function (v) { return v + '판 성공'; }
+      moves: function (v) { return T(v + '번', v + ' flips'); },
+      sec: function (v) { return v.toFixed(2) + T('초', 's'); },
+      level: function (v) { return T(v + '단계', 'Level ' + v); },
+      pts: function (v) { return T(v.toLocaleString('ko-KR') + '점', v.toLocaleString('en-US') + ' pts'); },
+      mmss: function (v) { v = Math.floor(v); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0') + T(' 생존', ' survived'); },
+      days: function (v) { return T(v + '일 생존', v + ' days survived'); },
+      stage: function (v) { return T(v + '스테이지 클리어', v + ' stages cleared'); },
+      stars: function (v) { return T('별 ' + v + '개', v + ' stars'); },
+      day: function (v) { return T(v + '일째 영업', 'Day ' + v); },
+      fish: function (v) { return T(v + '종 발견', v + ' species found'); },
+      trophy: function (v) { return T('트로피 ' + v + '개', v + ' trophies'); },
+      floor: function (v) { return T(v + '층 도달', 'Floor ' + v); },
+      farm: function (v) { return T('농장 Lv ', 'Farm Lv ') + v; },
+      pics: function (v) { return T(v + '장 완성', v + ' pictures'); },
+      maze: function (v) { return T(v + '일 완주', v + ' days cleared'); },
+      tower: function (v) { return T(v + '층', v + ' floors'); },
+      strokes: function (v) { return T(v + '타', v + ' strokes'); },
+      meter: function (v) { return v.toLocaleString() + 'm'; },
+      flower: function (v) { return T(v + '종 수집', v + ' flowers'); },
+      found: function (v) { return T(v + '판 성공', v + ' cleared'); }
     };
 
     var favs = [];
@@ -295,13 +305,13 @@
         html += '<button type="button" class="nav-item" data-view="' + id + '" aria-current="' + (id === view) + '">' +
           icon(ic) + '<span>' + name + '</span><span class="counter">' + count + '</span></button>';
       }
-      item('all', 'all', '전체', C.items.length);
-      item('fav', 'star', '즐겨찾기', favs.length);
-      item('recent', 'recent', '최근 본 것', recent().length);
-      html += '<div class="nav-sep"></div><div class="nav-label">분류</div>';
+      item('all', 'all', T('전체', 'All'), C.items.length);
+      item('fav', 'star', T('즐겨찾기', 'Favorites'), favs.length);
+      item('recent', 'recent', T('최근 본 것', 'Recent'), recent().length);
+      html += '<div class="nav-sep"></div><div class="nav-label">' + T('분류', 'Categories') + '</div>';
       C.groups.forEach(function (g) { item(g.id, g.id, g.name, itemsOf(g.id).length); });
       html += '<div class="nav-sep"></div><a class="nav-item nav-link" href="friends/">' +
-        '<img src="assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px"><span>소개</span></a>';
+        '<img src="assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px"><span>' + T('소개', 'Friends') + '</span></a>';
       $('nav').innerHTML = html;
       var cur = $('nav').querySelector('[aria-current="true"]');
       if (cur && window.matchMedia('(max-width: 860px)').matches) {
@@ -324,16 +334,16 @@
       var meta = '<span><i class="dot ' + it.color + '"></i>' + g.name + '</span>';
       if (it.best || it.bestKey) {
         var v = it.best ? Syasi.get(it.best, null) : rawNumber(it.bestKey, it.bestField);
-        if (v !== null) meta += '<span>최고 기록 ' + FORMATS[it.fmt](v) + '</span>';
+        if (v !== null) meta += '<span>' + T('최고 기록 ', 'Best ') + FORMATS[it.fmt](v) + '</span>';
       }
-      if (it.updated) meta += '<span>업데이트 ' + it.updated + '</span>';
+      if (it.updated) meta += '<span>' + T('업데이트 ', 'Updated ') + it.updated + '</span>';
       var status = it.status && STATUS[it.status] ? ' <span class="label ' + it.status + '">' + STATUS[it.status] + '</span>' : '';
       var fav = favs.indexOf(it.href) !== -1;
       return '<li class="ri">' +
         '<div class="ri-top">' +
           '<div class="ri-icon" aria-hidden="true">' + it.emoji + '</div>' +
-          '<div class="ri-btns">' + ((it.best || it.bestKey) ? '<button type="button" class="star lb-btn" data-lb="' + it.href + '" aria-label="' + it.name + ' 순위 보기" title="모두의 순위">🏆</button>' : '') +
-          '<button type="button" class="star" data-href="' + it.href + '" aria-pressed="' + fav + '" aria-label="' + it.name + ' 즐겨찾기" title="' + (fav ? '즐겨찾기 해제' : '즐겨찾기') + '">' + icon(fav ? 'starFill' : 'star') + '</button></div>' +
+          '<div class="ri-btns">' + ((it.best || it.bestKey) ? '<button type="button" class="star lb-btn" data-lb="' + it.href + '" aria-label="' + it.name + ' ' + T('순위 보기', 'leaderboard') + '" title="' + T('모두의 순위', 'Leaderboard') + '">🏆</button>' : '') +
+          '<button type="button" class="star" data-href="' + it.href + '" aria-pressed="' + fav + '" aria-label="' + it.name + ' ' + T('즐겨찾기', 'favorite') + '" title="' + (fav ? T('즐겨찾기 해제', 'Remove favorite') : T('즐겨찾기', 'Add to favorites')) + '">' + icon(fav ? 'starFill' : 'star') + '</button></div>' +
         '</div>' +
         '<div class="ri-title"><a class="ri-name" href="' + it.href + '">' + it.name + '</a>' + status + '</div>' +
         '<p class="ri-desc">' + it.desc + '</p>' +
@@ -353,40 +363,40 @@
       if (query) {
         var q = query.toLowerCase().replace(/\s+/g, '');
         var hits = C.items.filter(function (it) {
-          return (it.name + it.desc + (it.keywords || '') + groupOf(it.group).name)
+          return (it.name + it.desc + it.koName + it.koDesc + ((EN[it.href] || []).join('')) + (it.keywords || '') + groupOf(it.group).name)
             .toLowerCase().replace(/\s+/g, '').indexOf(q) !== -1;
         });
-        title = '검색 결과';
-        sub = '“' + query + '” · ' + hits.length + '개';
-        body = hits.length ? box('', hits) : blank('찾는 항목이 없어요', '다른 단어로 검색해 보세요.');
+        title = T('검색 결과', 'Search results');
+        sub = '“' + query + '” · ' + hits.length + T('개', '');
+        body = hits.length ? box('', hits) : blank(T('찾는 항목이 없어요', 'Nothing found'), T('다른 단어로 검색해 보세요.', 'Try another word.'));
       } else {
         var view = currentView();
         var items = itemsOf(view);
         if (view === 'all') {
-          title = '전체'; sub = items.length + '개';
+          title = T('전체', 'All'); sub = items.length + T('개', ' items');
           body = '<a class="friends-banner" href="friends/"><img src="assets/favicon.svg" alt="" width="36" height="36">' +
-            '<span class="fb-text"><b>소개</b><span>게임마다 나오는 친구 10명을 만나 보세요</span></span><span class="fb-go" aria-hidden="true">→</span></a>' +
+            '<span class="fb-text"><b>' + T('소개', 'Meet the friends') + '</b><span>' + T('게임마다 나오는 친구 10명을 만나 보세요', 'Say hi to the 10 friends who star in the games') + '</span></span><span class="fb-go" aria-hidden="true">→</span></a>' +
             C.groups.map(function (g) {
             var list = itemsOf(g.id);
             if (!list.length) return '';
             return box('<div class="box-head">' + icon(g.id) + '<h2>' + g.name + '</h2><span class="counter">' + list.length + '</span>' +
-              '<a class="more" href="#' + g.id + '">모두 보기</a></div>', list);
+              '<a class="more" href="#' + g.id + '">' + T('모두 보기', 'See all') + '</a></div>', list);
           }).join('');
         } else if (view === 'fav') {
-          title = '즐겨찾기'; sub = items.length ? items.length + '개' : '';
-          body = items.length ? box('', items) : blank('즐겨찾기가 비어 있어요', '항목 오른쪽의 즐겨찾기 버튼을 누르면 여기에 모여요.');
+          title = T('즐겨찾기', 'Favorites'); sub = items.length ? items.length + T('개', ' items') : '';
+          body = items.length ? box('', items) : blank(T('즐겨찾기가 비어 있어요', 'No favorites yet'), T('항목 오른쪽의 즐겨찾기 버튼을 누르면 여기에 모여요.', 'Tap the star on any item to keep it here.'));
         } else if (view === 'recent') {
-          title = '최근 본 것'; sub = items.length ? '최근에 연 순서' : '';
-          body = items.length ? box('', items) : blank('아직 열어 본 게 없어요', '게임이나 도구를 열면 여기에 기록돼요.');
+          title = T('최근 본 것', 'Recent'); sub = items.length ? T('최근에 연 순서', 'Most recent first') : '';
+          body = items.length ? box('', items) : blank(T('아직 열어 본 게 없어요', 'Nothing opened yet'), T('게임이나 도구를 열면 여기에 기록돼요.', 'Games and tools you open show up here.'));
         } else {
-          title = groupOf(view).name; sub = items.length + '개';
+          title = groupOf(view).name; sub = items.length + T('개', ' items');
           body = box('', items);
         }
       }
       $('title').textContent = title;
       $('subtitle').textContent = sub;
       $('body').innerHTML = body;
-      document.title = (query || currentView() === 'all') ? '케모미미 프렌즈' : title + ' · 케모미미 프렌즈';
+      var site = T('케모미미 프렌즈', 'Kemomimi Friends'); document.title = (query || currentView() === 'all') ? site : title + ' · ' + site;
     }
 
     /* ---------- 즐겨찾기 ---------- */
@@ -398,12 +408,12 @@
       var h = star.dataset.href, i = favs.indexOf(h), on = i === -1;
       if (on) favs.push(h); else favs.splice(i, 1);
       Syasi.set('favorites', favs);
-      Syasi.toast(on ? '즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요');
+      Syasi.toast(on ? T('즐겨찾기에 추가했어요', 'Added to favorites') : T('즐겨찾기에서 뺐어요', 'Removed from favorites'));
       if (!query && currentView() === 'fav') return render();
       document.querySelectorAll('.star[data-href="' + h + '"]').forEach(function (s) {
         s.setAttribute('aria-pressed', String(on));
         s.innerHTML = icon(on ? 'starFill' : 'star');
-        s.title = on ? '즐겨찾기 해제' : '즐겨찾기';
+        s.title = on ? T('즐겨찾기 해제', 'Remove favorite') : T('즐겨찾기', 'Add to favorites');
       });
       renderNav();
     });
@@ -438,29 +448,29 @@
         dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.lb-x')) dlg.close(); }); }
       var mine = myBest(it), name = LB.name();
       dlg.innerHTML = '<div class="lb-in"><div class="lb-head"><span style="font-size:24px">' + it.emoji + '</span><h2>' + esc(it.name) +
-        '<small>모두의 순위 · ' + (LB.LOWER[it.fmt] ? '작을수록 좋아요' : '클수록 좋아요') + '</small></h2><button type="button" class="lb-x" aria-label="닫기">✕</button></div>' +
-        '<ul class="lb-list"><li class="lb-msg" style="background:none">불러오는 중…</li></ul>' +
-        '<div class="lb-me">' + (mine != null ? '<span>내 최고 기록: <b style="color:var(--text)">' + FORMATS[it.fmt](mine) + '</b></span>' : '<span>아직 이 게임 기록이 없어요.</span>') +
-        (name ? '<span>순위에 쓰는 이름: <b style="color:var(--text)">' + esc(name) + '</b> <a href="#" class="lb-rename">바꾸기</a></span>' : '<span>이름을 정하면 내 기록이 순위에 올라가요. (최대 12자)</span>') +
-        '<form class="lb-form"' + (name ? ' hidden' : '') + '><input maxlength="12" placeholder="순위에 쓸 이름" value="' + esc(name) + '" aria-label="순위에 쓸 이름"><button>정하기</button></form></div></div>';
+        '<small>' + T('모두의 순위 · ', 'Leaderboard · ') + (LB.LOWER[it.fmt] ? T('작을수록 좋아요', 'lower is better') : T('클수록 좋아요', 'higher is better')) + '</small></h2><button type="button" class="lb-x" aria-label="' + T('닫기', 'Close') + '">✕</button></div>' +
+        '<ul class="lb-list"><li class="lb-msg" style="background:none">' + T('불러오는 중…', 'Loading…') + '</li></ul>' +
+        '<div class="lb-me">' + (mine != null ? '<span>' + T('내 최고 기록: ', 'My best: ') + '<b style="color:var(--text)">' + FORMATS[it.fmt](mine) + '</b></span>' : '<span>' + T('아직 이 게임 기록이 없어요.', 'No record in this game yet.') + '</span>') +
+        (name ? '<span>' + T('순위에 쓰는 이름: ', 'Your name: ') + '<b style="color:var(--text)">' + esc(name) + '</b> <a href="#" class="lb-rename">' + T('바꾸기', 'Change') + '</a></span>' : '<span>' + T('이름을 정하면 내 기록이 순위에 올라가요. (최대 12자)', 'Pick a name to put your records on the board (up to 12 characters).') + '</span>') +
+        '<form class="lb-form"' + (name ? ' hidden' : '') + '><input maxlength="12" placeholder="' + T('순위에 쓸 이름', 'Your name') + '" value="' + esc(name) + '" aria-label="' + T('순위에 쓸 이름', 'Your name') + '"><button>' + T('정하기', 'Save') + '</button></form></div></div>';
       dlg.showModal();
       var form = dlg.querySelector('.lb-form');
       var rn = dlg.querySelector('.lb-rename');
       if (rn) rn.onclick = function (e) { e.preventDefault(); form.hidden = false; form.querySelector('input').focus(); };
       form.onsubmit = function (e) {
         e.preventDefault();
-        if (!LB.setName(form.querySelector('input').value)) { Syasi.toast('이름을 적어 주세요'); return; }
-        Syasi.toast('기록을 올리는 중…');
+        if (!LB.setName(form.querySelector('input').value)) { Syasi.toast(T('이름을 적어 주세요', 'Please enter a name')); return; }
+        Syasi.toast(T('기록을 올리는 중…', 'Uploading records…'));
         syncBoards().then(function () { if (dlg.open) openBoard(it); });
       };
       var game = LB.id(it);
       LB.top(game, it.fmt, 20).then(function (rows) {
         var ul = dlg.querySelector('.lb-list'); if (!ul) return;
         ul.innerHTML = rows.length ? rows.map(function (r, i) {
-          return '<li' + (r.me ? ' class="me"' : '') + '><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (r.me ? ' (나)' : '') + '</span><span class="sc">' + FORMATS[it.fmt](r.score) + '</span></li>';
-        }).join('') : '<li class="lb-msg" style="background:none">아직 아무도 기록을 올리지 않았어요. 첫 번째가 되어 보세요!</li>';
+          return '<li' + (r.me ? ' class="me"' : '') + '><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (r.me ? T(' (나)', ' (you)') : '') + '</span><span class="sc">' + FORMATS[it.fmt](r.score) + '</span></li>';
+        }).join('') : '<li class="lb-msg" style="background:none">' + T('아직 아무도 기록을 올리지 않았어요. 첫 번째가 되어 보세요!', 'No records yet. Be the first!') + '</li>';
       }).catch(function () {
-        var ul = dlg.querySelector('.lb-list'); if (ul) ul.innerHTML = '<li class="lb-msg" style="background:none">순위를 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.</li>';
+        var ul = dlg.querySelector('.lb-list'); if (ul) ul.innerHTML = '<li class="lb-msg" style="background:none">' + T('순위를 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.', 'Could not load the leaderboard. Please try again later.') + '</li>';
       });
     }
 

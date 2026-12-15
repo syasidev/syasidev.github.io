@@ -17,8 +17,23 @@
     });
   }
 
+  // 언어: 고른 적이 없으면 브라우저 언어를 따른다 (한국어가 아니면 영어). 지금은 홈·소개·홈 버튼만 영어가 있다
+  var LANG_KEY = 'syasidev:lang', lang = null;
+  try { lang = JSON.parse(localStorage.getItem(LANG_KEY)); } catch (e) {}
+  if (lang !== 'ko' && lang !== 'en') lang = /^ko\b/i.test(navigator.language || 'ko') ? 'ko' : 'en';
+  root.lang = lang;
+
   document.addEventListener('DOMContentLoaded', function () {
     paintToggles();
+    document.querySelectorAll('.lang-toggle').forEach(function (b) {
+      b.textContent = lang === 'ko' ? 'EN' : '한';
+      b.setAttribute('aria-label', lang === 'ko' ? 'Switch to English' : '한국어로 보기');
+      b.title = b.getAttribute('aria-label');
+      b.addEventListener('click', function () {
+        try { localStorage.setItem(LANG_KEY, JSON.stringify(lang === 'ko' ? 'en' : 'ko')); } catch (e) {}
+        location.reload();
+      });
+    });
     document.querySelectorAll('.theme-toggle').forEach(function (b) {
       b.addEventListener('click', function () {
         root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -43,6 +58,9 @@
   var toastEl, toastTimer;
 
   window.Syasi = {
+    lang: lang,
+    /* 지금 언어에 맞는 문구: Syasi.t('한국어', 'English') */
+    t: function (ko, en) { return lang === 'en' && en != null ? en : ko; },
     get: function (key, fallback) {
       try {
         var v = localStorage.getItem('syasidev:' + key);
