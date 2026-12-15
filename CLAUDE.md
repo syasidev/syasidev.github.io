@@ -15,6 +15,7 @@
 - `assets/favicon.svg` — 케모미미 얼굴 로고. 모든 페이지 파비콘, 상단 로고, 홈 버튼에 쓴다. 모든 페이지에 `<meta name="theme-color" content="#1a1430">`.
 - `assets/js/common.js` — 테마 전환, 게임/도구 페이지 방문 시 '최근 본 것' 기록, `Syasi` 헬퍼 (`get`/`set` localStorage, `toast`, `copy`, `randInt`, `shuffle`, `flash`).
 - `assets/js/home-button.js` — 폴더형 게임/도구에 넣는 "← 케모미미 프렌즈" 버튼(왼쪽 아래, 게임이 CSS로 위치를 옮길 수 있음). 나가기 전 확인이 필요하면 페이지에 `window.syasiLeaveGuard`(문구를 돌려주는 함수)를 정의한다. **폴더형 프로젝트를 추가할 때는 항상 이 버튼을 넣는다.**
+- `assets/js/leaderboard.js` — **모두의 리더보드** (2026-12-15 사용자 요청). Firebase 프로젝트 `kemomimi-25016`(사용자 계정)의 익명 로그인 + Firestore(서울)를 라이브러리 없이 REST로 쓴다. 저장 위치 `boards/{게임 폴더 이름}/scores/{uid}` = `{name(1~12자), score, at(서버 시각)}`, 한 사람당 게임마다 기록 하나. 보안 규칙은 Firebase 콘솔에 있다 (자기 칸만 쓰기, 정해진 칸만, 지우기 금지). 기록은 **홈 화면에 올 때** 각 게임이 남긴 최고 기록(catalog의 `best`/`bestKey`)을 읽어 좋아진 것만 올린다 — 게임 코드는 건드리지 않는다. 홈 목록의 🏆 버튼이 순위 창. `fmt`가 ms·sec·moves면 작을수록 좋은 기록(`KemoBoard.LOWER`). 이름은 `syasidev:lb-name`. 시험용 칸 `zz-test`.
 - `assets/vendor/qrcode.js` — QR 라이브러리 (qrcode-generator 2.0.4, MIT).
 - 게임 이름: 여러 케모미미가 나오는 게임은 **"케모미미 ○○"**, 주인공이 한 명인 게임은 **"주인공의 ○○"**(예: 포코의 농장 일기) (2026-12-15 사용자 결정). 제목 화면 위의 작은 글씨(`.series`)도 "케모미미" 또는 "포코의"처럼 맞춘다. 미니게임 4개와 도구 이름은 그대로. 폴더 이름과 저장 키는 바꾸지 않는다.
 - `games/kemomimi-dungeon/` — **케모미미 던전 탐험대** (대형, 사용자가 만든 파티 RPG). 단일 `index.html`. 원래 밝은 크림 디자인이라 `<style>` 끝에 밤하늘 덮어쓰기 블록을 붙여 통일했다. 세이브 키 `kemomimi_dungeon_save_v1`(localStorage) — 키를 바꾸면 사용자 진행이 사라지니 바꾸지 않는다. 사이트 연동은 `<head>`의 파비콘, `common.js`, `home-button.js`, 나가기 확인(`syasiLeaveGuard`)뿐.
@@ -47,7 +48,7 @@
 - 프로젝트마다 폴더 하나: `games/<이름>/` 또는 `tools/<이름>/` 안에 `index.html`, `js/`, `css/`, `assets/`.
 - 코드는 빌드 없이 네이티브 ES 모듈(`<script type="module">`)로 나눈다. 빌드가 꼭 필요해지면 그 프로젝트만 GitHub Actions 빌드를 붙이는 방향으로 사용자와 상의한다.
 - 공용 테마·헬퍼(`base.css`, `common.js`)는 써도 되고, 프로젝트 고유 디자인이 필요하면 프로젝트 폴더 안에서 따로 만든다.
-- 저장은 브라우저 안(localStorage, 큰 데이터는 IndexedDB). 서버가 필요한 기능(멀티플레이, 계정, 전체 랭킹)은 외부 서비스가 필요하므로 사용자와 먼저 상의한다.
+- 저장은 브라우저 안(localStorage, 큰 데이터는 IndexedDB). 전체 랭킹은 Firebase(`leaderboard.js`)로 한다. 그 밖에 서버가 필요한 기능(멀티플레이, 계정)은 사용자와 먼저 상의한다.
 - GitHub Pages 한도: 사이트 1GB, 파일당 100MB.
 - `catalog.js`에 등록한다 (`href`는 `games/<이름>/`).
 

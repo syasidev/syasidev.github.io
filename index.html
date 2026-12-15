@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <script src="assets/js/common.js"></script>
   <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/leaderboard.js"></script>
   <style>
     svg.oc { width: 16px; height: 16px; fill: currentColor; flex: none; vertical-align: text-bottom; }
 
@@ -134,6 +135,29 @@
     .star:hover { background: var(--surface-3); }
     .star .oc { color: var(--muted); }
     .star[aria-pressed="true"] .oc { color: var(--gold); }
+    .ri-btns { display: flex; gap: 6px; }
+    .lb-btn { font-size: 14px; padding: 0 7px; }
+
+    /* 리더보드 창 */
+    .lb-dlg { width: min(420px, calc(100vw - 24px)); max-height: min(640px, calc(100vh - 40px)); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .lb-dlg::backdrop { background: rgba(10, 6, 24, .6); }
+    .lb-in { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .lb-head { display: flex; align-items: center; gap: 10px; }
+    .lb-head h2 { margin: 0; font-size: 17px; flex: 1; }
+    .lb-head small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+    .lb-x { width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 15px; }
+    .lb-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; max-height: 340px; overflow-y: auto; }
+    .lb-list li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2); font-size: 14px; }
+    .lb-list li.me { outline: 2px solid var(--accent-2, #ff9fc0); }
+    .lb-list .rk { width: 26px; text-align: center; font-weight: 800; color: var(--muted); }
+    .lb-list li:nth-child(-n+3) .rk { color: var(--gold); }
+    .lb-list .nm { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lb-list .sc { font-weight: 700; }
+    .lb-msg { color: var(--muted); font-size: 13px; text-align: center; padding: 14px 0; margin: 0; }
+    .lb-me { font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .lb-form { display: flex; gap: 6px; }
+    .lb-form input { flex: 1; min-width: 0; height: 36px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-size: 14px; }
+    .lb-form button { height: 36px; padding: 0 14px; border-radius: 9px; border: 0; background: #e0588a; color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
 
     .blank { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 40px 16px; text-align: center; color: var(--muted); }
     .blank h3 { margin: 0 0 4px; font-size: 16px; color: var(--text); }
@@ -308,7 +332,8 @@
       return '<li class="ri">' +
         '<div class="ri-top">' +
           '<div class="ri-icon" aria-hidden="true">' + it.emoji + '</div>' +
-          '<button type="button" class="star" data-href="' + it.href + '" aria-pressed="' + fav + '" aria-label="' + it.name + ' 즐겨찾기" title="' + (fav ? '즐겨찾기 해제' : '즐겨찾기') + '">' + icon(fav ? 'starFill' : 'star') + '</button>' +
+          '<div class="ri-btns">' + ((it.best || it.bestKey) ? '<button type="button" class="star lb-btn" data-lb="' + it.href + '" aria-label="' + it.name + ' 순위 보기" title="모두의 순위">🏆</button>' : '') +
+          '<button type="button" class="star" data-href="' + it.href + '" aria-pressed="' + fav + '" aria-label="' + it.name + ' 즐겨찾기" title="' + (fav ? '즐겨찾기 해제' : '즐겨찾기') + '">' + icon(fav ? 'starFill' : 'star') + '</button></div>' +
         '</div>' +
         '<div class="ri-title"><a class="ri-name" href="' + it.href + '">' + it.name + '</a>' + status + '</div>' +
         '<p class="ri-desc">' + it.desc + '</p>' +
@@ -366,6 +391,8 @@
 
     /* ---------- 즐겨찾기 ---------- */
     $('body').addEventListener('click', function (e) {
+      var lb = e.target.closest('.lb-btn');
+      if (lb) return openBoard(byHref[lb.dataset.lb]);
       var star = e.target.closest('.star');
       if (!star) return;
       var h = star.dataset.href, i = favs.indexOf(h), on = i === -1;
@@ -395,11 +422,54 @@
       if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
     });
 
+    /* ---------- 모두의 리더보드 ---------- */
+    var LB = window.KemoBoard;
+    function myBest(it) { return it.best ? Syasi.get(it.best, null) : rawNumber(it.bestKey, it.bestField); }
+    function syncBoards() {
+      if (!LB) return Promise.resolve(0);
+      return LB.sync(C.items.filter(function (it) { return it.best || it.bestKey; }).map(function (it) {
+        var v = myBest(it); return { game: LB.id(it), score: typeof v === 'number' && v > 0 ? v : null, fmt: it.fmt };
+      }));
+    }
+    var dlg = null;
+    function openBoard(it) {
+      if (!LB || !it) return;
+      if (!dlg) { dlg = document.createElement('dialog'); dlg.className = 'lb-dlg'; document.body.appendChild(dlg);
+        dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('.lb-x')) dlg.close(); }); }
+      var mine = myBest(it), name = LB.name();
+      dlg.innerHTML = '<div class="lb-in"><div class="lb-head"><span style="font-size:24px">' + it.emoji + '</span><h2>' + esc(it.name) +
+        '<small>모두의 순위 · ' + (LB.LOWER[it.fmt] ? '작을수록 좋아요' : '클수록 좋아요') + '</small></h2><button type="button" class="lb-x" aria-label="닫기">✕</button></div>' +
+        '<ul class="lb-list"><li class="lb-msg" style="background:none">불러오는 중…</li></ul>' +
+        '<div class="lb-me">' + (mine != null ? '<span>내 최고 기록: <b style="color:var(--text)">' + FORMATS[it.fmt](mine) + '</b></span>' : '<span>아직 이 게임 기록이 없어요.</span>') +
+        (name ? '<span>순위에 쓰는 이름: <b style="color:var(--text)">' + esc(name) + '</b> <a href="#" class="lb-rename">바꾸기</a></span>' : '<span>이름을 정하면 내 기록이 순위에 올라가요. (최대 12자)</span>') +
+        '<form class="lb-form"' + (name ? ' hidden' : '') + '><input maxlength="12" placeholder="순위에 쓸 이름" value="' + esc(name) + '" aria-label="순위에 쓸 이름"><button>정하기</button></form></div></div>';
+      dlg.showModal();
+      var form = dlg.querySelector('.lb-form');
+      var rn = dlg.querySelector('.lb-rename');
+      if (rn) rn.onclick = function (e) { e.preventDefault(); form.hidden = false; form.querySelector('input').focus(); };
+      form.onsubmit = function (e) {
+        e.preventDefault();
+        if (!LB.setName(form.querySelector('input').value)) { Syasi.toast('이름을 적어 주세요'); return; }
+        Syasi.toast('기록을 올리는 중…');
+        syncBoards().then(function () { if (dlg.open) openBoard(it); });
+      };
+      var game = LB.id(it);
+      LB.top(game, it.fmt, 20).then(function (rows) {
+        var ul = dlg.querySelector('.lb-list'); if (!ul) return;
+        ul.innerHTML = rows.length ? rows.map(function (r, i) {
+          return '<li' + (r.me ? ' class="me"' : '') + '><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(r.name) + (r.me ? ' (나)' : '') + '</span><span class="sc">' + FORMATS[it.fmt](r.score) + '</span></li>';
+        }).join('') : '<li class="lb-msg" style="background:none">아직 아무도 기록을 올리지 않았어요. 첫 번째가 되어 보세요!</li>';
+      }).catch(function () {
+        var ul = dlg.querySelector('.lb-list'); if (ul) ul.innerHTML = '<li class="lb-msg" style="background:none">순위를 불러오지 못했어요. 잠시 뒤에 다시 열어 주세요.</li>';
+      });
+    }
+
     window.addEventListener('hashchange', render);
     // 게임을 하고 뒤로 가기로 돌아왔을 때 기록, 최근 목록을 다시 읽는다
-    window.addEventListener('pageshow', function (e) { if (e.persisted) { loadFavs(); render(); } });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { loadFavs(); render(); syncBoards(); } });
     loadFavs();
     render();
+    syncBoards();
   </script>
 </body>
 </html>
