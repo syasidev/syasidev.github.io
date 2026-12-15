@@ -63,12 +63,15 @@ const rand = (a, b) => a + Math.random() * (b - a);
 const randi = n => Math.floor(Math.random() * n);
 
 // ---------- 난이도 ----------
+// 난이도 시계: 실제 시간보다 천천히 흐른다 (값을 키우면 어려워짐)
+const D_RATE = 0.55;
+function td() { return t * D_RATE; }
 function diff() {
   // 0 → 1+ 로 계속 증가
-  return t / 60;
+  return td() / 60;
 }
-function spawnInterval() { return Math.max(0.28, 1.5 - t * 0.022); }
-function warnTime()     { return Math.max(0.35, 0.95 - t * 0.008); }
+function spawnInterval() { return Math.max(0.4, 1.5 - td() * 0.022); }
+function warnTime()     { return Math.max(0.45, 0.95 - td() * 0.008); }
 
 // ---------- 입력 ----------
 const KEYS = {
@@ -125,13 +128,13 @@ function spawn() {
   else spawnCatapult();
 
   // 후반엔 동시에 여러 개
-  if (t > 30 && Math.random() < Math.min(0.5, (t - 30) / 120)) spawnBoulder();
+  if (td() > 30 && Math.random() < Math.min(0.4, (td() - 30) / 150)) spawnBoulder();
 }
 
 function spawnBoulder() {
   const dir = randi(4); // 0:→ 1:← 2:↓ 3:↑
-  const lane = Math.random() < 0.45 ? (dir < 2 ? player.y : player.x) : randi(N);
-  const speed = Math.min(7, 1.6 + t * 0.06); // 칸/초
+  const lane = Math.random() < 0.35 ? (dir < 2 ? player.y : player.x) : randi(N);
+  const speed = Math.min(6, 1.6 + td() * 0.06); // 칸/초
   let x, y, vx = 0, vy = 0;
   if (dir === 0) { x = -1; y = lane; vx = speed; }
   if (dir === 1) { x = N; y = lane; vx = -speed; }
@@ -145,12 +148,12 @@ function spawnLaser() {
   const lane = Math.random() < 0.5 ? (horiz ? player.y : player.x) : randi(N);
   // 같은 줄에 이미 레이저가 있으면 생략
   if (hazards.some(h => h.type === 'laser' && h.horiz === horiz && h.lane === lane)) return;
-  const charge = Math.max(0.5, 1.2 - t * 0.008);
+  const charge = Math.max(0.65, 1.2 - td() * 0.008);
   hazards.push({ type: 'laser', horiz, lane, charge, maxCharge: charge, fire: 0.3, hit: false });
 }
 
 function spawnCatapult() {
-  const count = 1 + (t > 40 ? randi(2) : 0) + (t > 75 ? randi(2) : 0);
+  const count = 1 + (td() > 40 ? randi(2) : 0) + (td() > 75 ? randi(2) : 0);
   const used = new Set();
   for (let i = 0; i < count; i++) {
     let tx, ty;
@@ -159,7 +162,7 @@ function spawnCatapult() {
     const key = tx + ',' + ty;
     if (used.has(key)) continue;
     used.add(key);
-    const flight = Math.max(0.6, 1.4 - t * 0.008) + i * 0.12;
+    const flight = Math.max(0.8, 1.4 - td() * 0.008) + i * 0.12;
     // 발사 지점: 화면 바깥 랜덤 가장자리
     const side = randi(4);
     const ox = side === 0 ? -40 : side === 1 ? W + 40 : rand(0, W);

@@ -18,7 +18,7 @@
 - `games/kemomimi-dungeon/` — **이세계 케모미미: 던전 탐험대** (대형, 사용자가 만든 파티 RPG). 단일 `index.html`, 자체 디자인 유지. 세이브 키 `kemomimi_dungeon_save_v1`(localStorage) — 키를 바꾸면 사용자 진행이 사라지니 바꾸지 않는다. 사이트 연동은 `<head>`의 파비콘, `common.js`, `home-button.js`, 나가기 확인(`syasiLeaveGuard`)뿐.
 - `games/nabi-survival/` — **나비의 좀비 생존기** (대형, 사용자가 구상한 탑다운 좀비 생존, 개발 중). 네이티브 ES 모듈(`js/`): `data.js`(아이템·장소·상자·제작법 표, 새 아이템은 여기 한 줄), `mapgen.js`(시드 기반 장소 생성), `game.js`(이동·시야·좀비·전투), `render.js`(코드로 그린 그림), `ui.js`(창·HUD), `inv.js`(가방·장비), `save.js`, `input.js`, `main.js`. 세이브 키 `nabi_survival_save_v1`, 최고 기록 `nabi_survival_best`(JSON `{d,k,e}`, catalog `fmt:'days'`). 정해진 규칙: 낮밤 없음, 장소를 옮길 때 하루가 지나고 그때만 자동 저장, 죽으면 마지막 도착 시점부터, 동료 없음, 체력·배고픔·감염, 제작 최소, 일반 좀비만, 키보드+마우스와 터치.
 - `games/starguard/` — **별빛 수호자** (사용자가 만든 10분 생존 액션). 자체 디자인 유지. 최고 기록 키 `starguard_best`(JSON `{t,k}`, catalog의 `bestKey`+`bestField`).
-- `games/dodge-5x5/` — **5×5 회피 게임** (사용자가 만든 캔버스 액션). 자체 디자인 유지. 최고 기록 키 `dodge5x5_best`(catalog의 `bestKey`로 목록에 표시). 사이트 연동은 `<head>`의 몇 줄뿐 (위와 같음).
+- `games/dodge-5x5/` — **5×5 회피 게임** (사용자가 만든 캔버스 액션). 자체 디자인 유지. 최고 기록 키 `dodge5x5_best`(catalog의 `bestKey`로 목록에 표시). 난이도는 `D_RATE`(난이도 시계 속도, 지금 0.55)로 조절한다 (2026-12-15 사용자 요청으로 완화). 사이트 연동은 `<head>`의 몇 줄뿐 (위와 같음).
 - `games/` — reaction(반응속도), memory(카드 짝 맞추기), number-touch(숫자 순서 터치), color-eye(다른 색 찾기).
 - `tools/` — picker(랜덤 뽑기), lotto(로또), pickup(뽑기 확률), qrcode(QR코드), encoder(URL/Base64).
 
