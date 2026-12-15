@@ -6,6 +6,7 @@
  *  - best / fmt: 게임 최고 기록 localStorage 키와 표시 형식 (ms, moves, sec, level, pts)
  *  - bestKey (선택): 게임이 자체 키로 숫자를 저장할 때 그 localStorage 키 그대로 (best 대신)
  *  - bestField (선택): bestKey 값이 JSON 객체일 때 기록 숫자가 든 필드 이름
+ *  - fmt 목록은 index.html의 FORMATS (pics, maze, tower, strokes, meter, flower, found 등)
  *  - fmt에 'mmss'(초 → 분:초), 'days'(N일 생존), 'stage'(N스테이지 클리어)도 쓸 수 있다
  *  - status (선택): 'wip' = 개발 중. 목록에 꼬리표로 보인다 (베타 꼬리표는 쓰지 않는다, 2026-12-15 사용자 결정)
  *  - updated (선택): 최근 업데이트 날짜 문자열 (예: '2026-12-14')
@@ -19,6 +20,12 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/kemo-dunggap/', name: '포코의 둔갑 퍼즐', desc: '나뭇잎을 머리에 얹고 펑! 너구리 포코가 돌·새·물고기로 둔갑하며 깃발까지 가는 퍼즐. 금 간 바닥, 물속 굴, 단추와 문이 있는 12판', emoji: '🦝', color: 'g-green',
+      group: 'games', keywords: '둔갑 변신 퍼즐 너구리 포코 두뇌 케모미미 puzzle transform', bestKey: 'kemo_dunggap_best', fmt: 'stars', updated: '2026-12-15' },
+    { href: 'games/kemo-train/', name: '콩이의 기찻길', desc: '선로 조각을 돌려 터널부터 역까지 길을 잇는 퍼즐. 길이 이어지면 콩이가 기차를 몰고 친구를 태우러 간다. 30판', emoji: '🚂', color: 'g-orange',
+      group: 'games', keywords: '기차 선로 철도 회전 퍼즐 파이프 길잇기 강아지 콩이 케모미미 train puzzle', bestKey: 'kemo_train_best', fmt: 'stars', updated: '2026-12-15' },
+    { href: 'games/kemo-nemo/', name: '코코의 네모 그림', desc: '가로세로 숫자 힌트를 보고 칸을 칠해 숨은 그림을 찾는 네모네모 로직. 5×5부터 15×15까지 그림 24장', emoji: '🖼️', color: 'g-pink',
+      group: 'games', keywords: '네모네모 로직 노노그램 피크로스 그림 퍼즐 여우 코코 케모미미 nonogram picross', bestKey: 'kemo_nemo_best', fmt: 'pics', updated: '2026-12-15' },
     { href: 'games/nabi-survival/', name: '나비의 좀비 생존기', desc: '고양이 귀 소녀 나비가 좀비로 가득한 도시를 떠돌며 살아남는 탑다운 생존. 매번 새로 만들어지는 장소를 뒤져 쓸 만한 물건을 찾는다', emoji: '🐱', color: 'g-orange',
       group: 'games', keywords: '좀비 생존 서바이벌 아포칼립스 케모미미 고양이 나비 탑다운 로그라이트 루팅 파밍 zombie survival', bestKey: 'nabi_survival_best', bestField: 'd', fmt: 'days', status: 'wip', updated: '2026-12-15' },
     { href: 'games/kemo-farm/', name: '포코의 농장 일기', desc: '씨앗을 심고 물을 주고 거두는 느긋한 농장 경영. 사계절 작물 13종, 닭·소·양, 잼과 치즈 공방, 마을 친구들의 주문으로 농장을 키운다', emoji: '🌾', color: 'g-green',

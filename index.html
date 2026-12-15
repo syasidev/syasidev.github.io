@@ -225,7 +225,14 @@
       fish: function (v) { return v + '종 발견'; },
       trophy: function (v) { return '트로피 ' + v + '개'; },
       floor: function (v) { return v + '층 도달'; },
-      farm: function (v) { return '농장 Lv ' + v; }
+      farm: function (v) { return '농장 Lv ' + v; },
+      pics: function (v) { return v + '장 완성'; },
+      maze: function (v) { return v + '일 완주'; },
+      tower: function (v) { return v + '층'; },
+      strokes: function (v) { return v + '타'; },
+      meter: function (v) { return v.toLocaleString('ko-KR') + 'm'; },
+      flower: function (v) { return v + '종 수집'; },
+      found: function (v) { return v + '판 성공'; }
     };
 
     var favs = [];

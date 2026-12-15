@@ -1,0 +1,12 @@
+/* 콩이의 기찻길: 아래 막대 */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 6px 10px max(10px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 4; pointer-events: none; }
+#bar[hidden] { display: none; }
+#bar > * { pointer-events: auto; }
+#info { display: flex; gap: 14px; font-size: 14px; color: var(--muted); background: rgba(34,26,59,.85); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+#info b { color: var(--text); }
+.acts { display: flex; gap: 6px; }
+.acts .btn { height: 44px; min-width: 96px; }
+@media (min-width: 700px) { #bar { flex-direction: row; justify-content: center; } }
+.lv { height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-weight: 800; }
+.lv small { font-size: 11px; color: var(--gold); font-weight: 600; }
+.grid.lvs { grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); }

@@ -1,0 +1,13 @@
+/* 코코의 네모 그림: 아래 막대 */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 6px 10px max(10px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 4; pointer-events: none; }
+#bar[hidden] { display: none; }
+#bar > * { pointer-events: auto; }
+#info { display: flex; gap: 14px; font-size: 14px; color: var(--muted); background: rgba(34,26,59,.85); border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+#info b { color: var(--text); }
+.acts { display: flex; gap: 6px; }
+.acts .btn { height: 44px; min-width: 96px; }
+.btn.mode[aria-pressed="true"] { background: var(--pink); color: var(--bg); border-color: var(--pink); }
+.pic { display: grid; place-items: center; height: 74px; }
+.tile .nm { font-weight: 700; font-size: 14px; margin-top: 4px; }
+.tile .st { font-size: 12px; color: var(--gold); }
+@media (min-width: 700px) { #bar { flex-direction: row; justify-content: center; } }
