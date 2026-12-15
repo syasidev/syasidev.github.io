@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>나비의 좀비 생존기 - 샤시데브</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/home-button.js"></script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud" hidden>
+  <div class="hud-top">
+    <div class="bars">
+      <div class="bar hp" id="bHp"><span>체력</span><div class="track"><i></i></div><b></b></div>
+      <div class="bar hunger" id="bHunger"><span>배고픔</span><div class="track"><i></i></div><b></b></div>
+      <div class="bar inf" id="bInf"><span>감염</span><div class="track"><i></i></div><b></b></div>
+    </div>
+    <div class="hud-right">
+      <div class="where"><b id="hDay"></b><span id="hPlace"></span></div>
+      <div class="hud-btns">
+        <button type="button" id="hBag">가방<kbd>Tab</kbd></button>
+        <button type="button" id="hMenu">메뉴<kbd>Esc</kbd></button>
+      </div>
+    </div>
+  </div>
+  <div id="hPrompt" class="prompt" hidden></div>
+  <div id="hWeapon" class="weapon"></div>
+</div>
+
+<div id="touchUI" hidden>
+  <div id="joyBase" hidden><div id="joyKnob"></div></div>
+  <button type="button" id="tRun" class="tbtn small">달리기</button>
+  <button type="button" id="tUse" class="tbtn small" hidden>뒤지기</button>
+  <button type="button" id="tAtk" class="tbtn big">공격</button>
+</div>
+
+<div id="panel" hidden><div class="box" id="panelBox" role="dialog" aria-modal="true"></div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

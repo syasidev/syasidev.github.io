@@ -6,7 +6,7 @@
  *  - best / fmt: 게임 최고 기록 localStorage 키와 표시 형식 (ms, moves, sec, level, pts)
  *  - bestKey (선택): 게임이 자체 키로 숫자를 저장할 때 그 localStorage 키 그대로 (best 대신)
  *  - bestField (선택): bestKey 값이 JSON 객체일 때 기록 숫자가 든 필드 이름
- *  - fmt에 'mmss'(초 → 분:초)도 쓸 수 있다
+ *  - fmt에 'mmss'(초 → 분:초), 'days'(N일 생존)도 쓸 수 있다
  *  - status (선택): 'wip' = 개발 중, 'beta' = 베타. 목록에 꼬리표로 보인다
  *  - updated (선택): 최근 업데이트 날짜 문자열 (예: '2026-12-14')
  *  - color: 목록의 색 점과 아이콘에 쓰인다
@@ -19,6 +19,8 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/nabi-survival/', name: '나비의 좀비 생존기', desc: '고양이 귀 소녀 나비가 좀비로 가득한 도시를 떠돌며 살아남는 탑다운 생존. 매번 새로 만들어지는 장소를 뒤져 쓸 만한 물건을 찾는다', emoji: '🐱', color: 'g-orange',
+      group: 'games', keywords: '좀비 생존 서바이벌 아포칼립스 케모미미 고양이 나비 탑다운 로그라이트 루팅 파밍 zombie survival', bestKey: 'nabi_survival_best', bestField: 'd', fmt: 'days', status: 'wip', updated: '2026-12-15' },
     { href: 'games/starguard/', name: '별빛 수호자', desc: '몰려오는 어둠의 무리 속에서 10분 동안 살아남는 액션. 무기는 자동으로 발사되고, 레벨업마다 강화를 골라 성장한다', emoji: '🌟', color: 'g-violet',
       group: 'games', keywords: '별빛 수호자 서바이벌 생존 로그라이트 액션 웨이브 보스 starguard', bestKey: 'starguard_best', bestField: 't', fmt: 'mmss', updated: '2026-12-15' },
     { href: 'games/dodge-5x5/', name: '5×5 회피 게임', desc: '5×5 칸 위에서 구르는 돌, 레이저, 투석기를 피해 오래 버티기. 시간이 갈수록 빨라지고 위험요소가 늘어난다', emoji: '🪨', color: 'g-sky',
