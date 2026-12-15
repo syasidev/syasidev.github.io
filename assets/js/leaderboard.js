@@ -3,11 +3,10 @@
  * 저장 위치: boards/{게임 폴더 이름}/scores/{사용자 uid} = { name, score, at }
  * 보안 규칙은 Firebase 콘솔에 있다 (자기 칸만, 이름 1~12자, 점수 숫자, at=서버 시각).
  * 기록은 홈 화면에 올 때 올린다: 게임들이 이미 localStorage에 최고 기록을 남기므로 게임 코드는 손대지 않는다.
- * 브라우저 저장: syasidev:lb-name(닉네임), syasidev:lb-auth(로그인 토큰), syasidev:lb-sent(올린 기록)
+ * 브라우저 저장: syasidev:lb-name(닉네임), syasidev:lb-auth(로그인 토큰, auth.js), syasidev:lb-sent(올린 기록)
  */
 (function () {
-  var KEY = 'AIzaSyAqpbrwH-NpzEg8G6kjjzxxvRAwFFWefeg', PROJECT = 'kemomimi-25016';
-  var DB = 'https://firestore.googleapis.com/v1/projects/' + PROJECT + '/databases/(default)/documents';
+  var A = window.KemoAuth, PROJECT = A.PROJECT, DB = A.DB;
   var LOWER = { ms: 1, sec: 1, moves: 1 }; // 작을수록 좋은 기록 형식
 
   function T(ko, en) { return window.Syasi && Syasi.t ? Syasi.t(ko, en) : ko; }
@@ -57,23 +56,7 @@
     return json(url, { method: 'POST', headers: h, body: JSON.stringify(body) });
   }
 
-  // 익명 로그인 (토큰은 1시간마다 새로 받음)
-  var pending = null;
-  function token() {
-    var a = get('lb-auth', null);
-    if (a && a.exp > Date.now() + 60000) return Promise.resolve(a);
-    if (pending) return pending;
-    pending = (a && a.refresh
-      ? fetch('https://securetoken.googleapis.com/v1/token?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(a.refresh) })
-          .then(function (r) { return r.json(); })
-          .then(function (d) { if (!d.id_token) throw new Error('refresh'); return { uid: d.user_id, token: d.id_token, refresh: d.refresh_token, exp: Date.now() + d.expires_in * 1000 }; })
-      : Promise.reject(new Error('none'))
-    ).catch(function () {
-      return post('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=' + KEY, { returnSecureToken: true })
-        .then(function (d) { return { uid: d.localId, token: d.idToken, refresh: d.refreshToken, exp: Date.now() + d.expiresIn * 1000 }; });
-    }).then(function (a) { set('lb-auth', a); pending = null; return a; }, function (e) { pending = null; throw e; });
-    return pending;
-  }
+  function token() { return A.token(); }
 
   var board = {
     LOWER: LOWER,
@@ -113,8 +96,31 @@
       if (!board.name()) return Promise.resolve(0);
       var sent = get('lb-sent', {}), n = 0;
       var todo = list.filter(function (x) { return x.score != null && x.score !== sent[x.game] && board.better(x.fmt, x.score, sent[x.game]); });
-      return todo.reduce(function (p, x) { return p.then(function () { return board.submit(x.game, x.score).then(function () { n++; }); }); }, Promise.resolve())
+      return todo.reduce(function (p, x) { return p.then(function () {
+        // 구글 계정은 다른 기기에서 더 좋은 기록을 올렸을 수 있으니 먼저 확인
+        var check = A.isGoogle() && !(x.game in sent) ? board.mineOnline(x.game).then(function (v) {
+          if (v != null && !board.better(x.fmt, x.score, v)) { sent[x.game] = v; set('lb-sent', sent); return false; }
+          return true;
+        }) : Promise.resolve(true);
+        return check.then(function (go) { if (go) return board.submit(x.game, x.score).then(function () { n++; }); });
+      }); }, Promise.resolve())
         .then(function () { return n; }, function () { return n; });
+    },
+    // 서버에 있는 내 기록 (없으면 null)
+    mineOnline: function (game) {
+      return token().then(function (a) {
+        return fetch(DB + '/boards/' + game + '/scores/' + a.uid, { headers: { Authorization: 'Bearer ' + a.token } });
+      }).then(function (r) {
+        if (r.status === 404) return null;
+        return r.json().then(function (d) { var s = d.fields && d.fields.score; return s ? Number(s.integerValue != null ? s.integerValue : s.doubleValue) : null; });
+      });
+    },
+    // 익명 계정에서 구글 계정으로 옮길 때: 익명 계정이 올린 기록 지우기
+    removeAll: function (a) {
+      var sent = get('lb-sent', {});
+      return Promise.all(Object.keys(sent).map(function (g) {
+        return fetch(DB + '/boards/' + g + '/scores/' + a.uid, { method: 'DELETE', headers: { Authorization: 'Bearer ' + a.token } }).catch(function () {});
+      }));
     },
     // 순위 읽기
     top: function (game, fmt, limit) {

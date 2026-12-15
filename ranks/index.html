@@ -10,7 +10,9 @@
   <link rel="stylesheet" href="../assets/css/base.css">
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/catalog.js"></script>
+  <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/leaderboard.js"></script>
+  <script src="../assets/js/account.js"></script>
   <style>
     .page.ranks { max-width: 1080px; }
     .hero {
@@ -37,6 +39,8 @@
     .me-who b { font-size: 17px; }
     .me-who a { font-size: 13px; font-weight: 600; }
     .me-stats { display: flex; gap: 8px; }
+    .me-cloud { flex: 1 1 100%; font-size: 13px; color: var(--muted); }
+    .me-cloud a { font-weight: 700; }
     .stat { min-width: 76px; padding: 6px 10px; border-radius: 10px; background: var(--surface-2); text-align: center; }
     .stat b { display: block; font-size: 18px; color: var(--gold); }
     .stat span { font-size: 11.5px; color: var(--muted); }
@@ -88,6 +92,7 @@
       <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">케모미미 프렌즈</span><span class="crumb-sep">/</span><span class="crumb" id="crumb">순위</span></a>
       <button class="lang-toggle" type="button"></button>
       <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+      <button class="account-btn" type="button"></button>
     </div>
   </header>
 
@@ -146,10 +151,12 @@
         '<div class="stat"><b>' + mine.length + '</b><span>' + T('기록 있는 게임', 'games played') + '</span></div>' +
         '<div class="stat"><b>' + (name ? ranked.length : '–') + '</b><span>' + T('순위 안', 'on a board') + '</span></div>' +
         '<div class="stat"><b>' + (name ? first.length : '–') + '</b><span>' + T('1등', 'first place') + '</span></div></div>';
+      if (!window.KemoAuth || !KemoAuth.isGoogle()) html += '<div class="me-cloud">☁️ ' + T('구글로 로그인하면 휴대폰과 컴퓨터에서 같은 기록과 게임 저장을 이어서 써요.', 'Log in with Google to keep the same records and saves on every device.') + ' <a href="#" id="login">' + T('로그인', 'Log in') + '</a></div>';
       if (!name || editing) html += '<form class="name-form" id="nameForm"><input maxlength="12" placeholder="' + T('순위에 쓸 이름 (최대 12자)', 'Your name (up to 12 characters)') + '" value="' + esc(name) + '" aria-label="' + T('순위에 쓸 이름', 'Your name') + '"><button>' + T('정하기', 'Save') + '</button></form>';
       $('me').innerHTML = html;
     }
     $('me').addEventListener('click', function (e) {
+      if (e.target.id === 'login') { e.preventDefault(); if (window.KemoAccount) KemoAccount.open(); return; }
       if (e.target.id !== 'rename') return;
       e.preventDefault(); editing = true; renderMe();
       var inp = document.querySelector('#nameForm input'); if (inp) { inp.focus(); inp.select(); }

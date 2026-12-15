@@ -3,6 +3,41 @@
   var THEME_KEY = 'syasidev-theme';
   var root = document.documentElement;
 
+  // 클라우드 저장 (구글 로그인했을 때만, cloud.js). 게임이 저장을 읽기 전에 지금 저장 상태를 적어 두고
+  // localStorage에 쓸 때마다 표시해 둔다. 실제 주고받기는 cloud.js가 한다
+  var BASE = ((document.currentScript && document.currentScript.src) || '').replace(/js\/common\.js(\?.*)?$/, '');
+  function cloudHash(s) {
+    if (s == null) return '-';
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0, c; i < s.length; i++) { c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(36) + (h1 >>> 0).toString(36) + '.' + s.length;
+  }
+  function bootCloud() {
+    if (window.__kemoCloud) return;
+    var st = { hash: cloudHash, start: {}, dirty: {}, base: BASE };
+    window.__kemoCloud = st;
+    try {
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); st.start[k] = cloudHash(localStorage.getItem(k)); }
+      var P = Storage.prototype, set = P.setItem, rem = P.removeItem;
+      var mark = function (store, k) {
+        if (store !== window.localStorage) return;
+        if (!st.dirty[k]) st.dirty[k] = Date.now();
+        if (window.KemoCloud) window.KemoCloud.touch(k);
+      };
+      // block: 클라우드에서 받은 저장으로 새로고침하기 직전, 게임이 옛 저장을 다시 쓰지 못하게 막는다
+      P.setItem = function (k, v) { if (st.block && this === window.localStorage) return; set.call(this, k, v); mark(this, String(k)); };
+      P.removeItem = function (k) { if (st.block && this === window.localStorage) return; rem.call(this, k); mark(this, String(k)); };
+    } catch (e) {}
+    ['js/auth.js', 'js/cloud.js'].forEach(function (f) {
+      var s = document.createElement('script'); s.src = BASE + f; s.async = false;
+      document.head.appendChild(s);
+    });
+  }
+  window.__kemoBootCloud = bootCloud;
+  try { if ((JSON.parse(localStorage.getItem('syasidev:lb-auth')) || {}).google) bootCloud(); } catch (e) {}
+
   var saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch (e) {}
   // 기본은 밤하늘(dark). 밝은 화면은 버튼으로 고른다
