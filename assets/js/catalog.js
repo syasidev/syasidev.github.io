@@ -21,6 +21,8 @@ window.CATALOG = {
     // 게임
     { href: 'games/nabi-survival/', name: '케모미미 좀비 생존기', desc: '고양이 귀 소녀 나비가 좀비로 가득한 도시를 떠돌며 살아남는 탑다운 생존. 매번 새로 만들어지는 장소를 뒤져 쓸 만한 물건을 찾는다', emoji: '🐱', color: 'g-orange',
       group: 'games', keywords: '좀비 생존 서바이벌 아포칼립스 케모미미 고양이 나비 탑다운 로그라이트 루팅 파밍 zombie survival', bestKey: 'nabi_survival_best', bestField: 'd', fmt: 'days', status: 'wip', updated: '2026-12-15' },
+    { href: 'games/kemo-card/', name: '케모미미 카드 모험', desc: '카드로 싸우며 지도를 따라 3막 24층을 오르는 덱 빌딩 로그라이크. 주인공 3명, 카드 50장, 부적 19개, 보스 3마리', emoji: '🃏', color: 'g-violet',
+      group: 'games', keywords: '카드 덱빌딩 로그라이크 전략 턴제 RPG 모험 케모미미 card roguelike deckbuilder', bestKey: 'kemo_card_best', bestField: 'f', fmt: 'floor', status: 'beta', updated: '2026-12-15' },
     { href: 'games/kemo-kart/', name: '케모미미 카트 그랑프리', desc: '케모미미 6명이 겨루는 위에서 보는 카트 경주. 드리프트 부스트와 아이템으로 역전하고, 컵 2개 6트랙에서 트로피를 모은다', emoji: '🏎️', color: 'g-orange',
       group: 'games', keywords: '카트 레이싱 경주 자동차 드리프트 아이템 그랑프리 케모미미 kart racing', bestKey: 'kemo_kart_best', fmt: 'trophy', status: 'beta', updated: '2026-12-15' },
     { href: 'games/kemo-jump/', name: '케모미미 점프 모험', desc: '달리고 뛰어서 깃발까지 가는 횡스크롤 플랫포머. 3개 월드 15판, 판마다 숨은 별 3개를 모으고 슬라임은 밟고 고슴도치는 피한다', emoji: '🐶', color: 'g-green',
