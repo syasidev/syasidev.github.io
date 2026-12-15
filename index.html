@@ -200,7 +200,8 @@
       level: function (v) { return v + '단계'; },
       pts: function (v) { return v.toLocaleString('ko-KR') + '점'; },
       mmss: function (v) { v = Math.floor(v); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0') + ' 생존'; },
-      days: function (v) { return v + '일 생존'; }
+      days: function (v) { return v + '일 생존'; },
+      stage: function (v) { return v + '스테이지 클리어'; }
     };
 
     var favs = [];
