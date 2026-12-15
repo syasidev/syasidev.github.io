@@ -5,12 +5,12 @@ import { CHARS, SUDDEN_AT } from './data.js';
 const SHIELD_MAX = 160;
 export const DMG = 0.45; // 블록 피해 전체 배율 (판 길이 조절)
 
-function makeSide(id, cpu, hpMul = 1) {
+function makeSide(id, cpu, hpMul = 1, pow = 1) {
   const ch = CHARS[id];
   const hp = Math.round(ch.hp * hpMul);
   return {
     id, ch, cpu, board: new Board(),
-    hp, maxhp: hp, shield: 0, gauge: 0, gaugeMax: ch.gauge,
+    hp, maxhp: hp, pow, shield: 0, gauge: 0, gaugeMax: ch.gauge,
     hurtT: 0, healT: 0, castT: 0, junkAcc: 0,
     ai: null, dealt: 0, best: 0, maxChain: 0
   };
@@ -19,7 +19,7 @@ function makeSide(id, cpu, hpMul = 1) {
 export function createBattle(playerId, oppId, aiLevel) {
   const B = {
     t: 0, over: false, winner: null,
-    sides: [makeSide(playerId, false, 1.3), makeSide(oppId, true, 0.55 + aiLevel * 0.05)],
+    sides: [makeSide(playerId, false, 1.3), makeSide(oppId, true, 0.55 + aiLevel * 0.05, 0.5 + aiLevel * 0.055)],
     shots: [], fx: [], texts: [], shake: 0,
     suddenShown: false, aiLevel
   };
@@ -51,19 +51,19 @@ function onClear(B, si, ev) {
   if (ch.spec === 5 && (ev.maxLen >= 5 || ev.size >= 5)) mul *= 2;
   // 자기 색
   if (ev.color === ch.color) mul *= 1.25;
-  mul *= suddenMul(B);
+  mul *= suddenMul(B) * me.pow; // pow: 컴퓨터 힘 (앞 스테이지일수록 약함)
   let dmg = base * mul * DMG;
   // 게이지
   me.gauge = Math.min(me.gaugeMax, me.gauge + (ev.size + ev.extra * 0.5) * (ev.color === ch.color ? 1.5 : 1));
   // 타입
   let junk = 0;
   if (ch.type === 'atk') dmg *= 1.25;
-  else if (ch.type === 'def') { me.shield = Math.min(SHIELD_MAX, me.shield + dmg * 0.45); dmg *= 0.85; }
+  else if (ch.type === 'def') { me.shield = Math.min(SHIELD_MAX, me.shield + dmg * 0.35); dmg *= 0.85; }
   else if (ch.type === 'heal') { heal(B, me, dmg * 0.2); dmg *= 0.9; }
   else if (ch.type === 'jam') {
     dmg *= 0.85;
-    me.junkAcc += ev.size >= 4 ? 1.5 : 0.4;
-    me.junkAcc += (ev.chain - 1) * 0.5;
+    me.junkAcc += (ev.size >= 4 ? 1.5 : 0.4) * me.pow;
+    me.junkAcc += (ev.chain - 1) * 0.5 * me.pow;
     junk = Math.floor(me.junkAcc);
     me.junkAcc -= junk;
   }
@@ -115,17 +115,17 @@ export function cast(B, si) {
   if (!canCast(me) || B.over) return false;
   me.gauge = 0;
   me.castT = 1.2;
-  const sm = suddenMul(B);
+  const sm = suddenMul(B) * me.pow;
   B.texts.push({ side: si, portrait: true, text: me.ch.skillName + '!', t: 0, life: 1.3, color: '#ffd27a', big: true });
   switch (me.ch.skill) {
     case 'punch':
       for (let k = 0; k < 5; k++) shoot(B, si, Math.round(14 * sm), 0, me.ch.color, 4, 4, k * 0.15);
       break;
     case 'shield':
-      me.shield = Math.min(SHIELD_MAX, me.shield + 90);
+      me.shield = Math.min(SHIELD_MAX, me.shield + Math.round(90 * me.pow));
       break;
     case 'heal':
-      heal(B, me, 70);
+      heal(B, me, Math.round(70 * me.pow));
       break;
     case 'junk':
       shoot(B, si, 0, 8, me.ch.color, 4, 4);

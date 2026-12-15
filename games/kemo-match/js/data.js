@@ -32,7 +32,7 @@ export const CHARS = {
   miya:  { name: '미야', animal: 'cat', title: '치즈냥이 권투선수', type: 'atk', spec: 3, color: 1, hp: 480, gauge: 45,
            hair: '#f2b25c', hair2: '#d98e36', eye: '#6b3d1f', cloth: '#e85a5a',
            skill: 'punch', skillName: '냥냥 펀치', skillDesc: '빠른 주먹 5연타 (1타 14)' },
-  bori:  { name: '보리', animal: 'bear', title: '느긋한 곰 수호대', type: 'def', spec: 4, color: 3, hp: 620, gauge: 50,
+  bori:  { name: '보리', animal: 'bear', title: '느긋한 곰 수호대', type: 'def', spec: 4, color: 3, hp: 580, gauge: 50,
            hair: '#8a5a3c', hair2: '#6b4129', eye: '#3a2316', cloth: '#4f8fd6',
            skill: 'shield', skillName: '곰 방패', skillDesc: '보호막 +90' },
   toto:  { name: '토토', animal: 'rabbit', title: '당근밭 간호사', type: 'heal', spec: 3, color: 2, hp: 520, gauge: 55,
