@@ -67,36 +67,32 @@
     .content-head h1 { font-size: 20px; margin: 0; }
     .content-head p { margin: 0; color: var(--muted); }
 
-    .box { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
-    .box + .box { margin-top: 24px; }
-    .box-head {
-      display: flex; align-items: center; gap: 8px;
-      padding: 12px 16px; background: var(--surface-2);
-      border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0;
-    }
-    .box-head h2 { font-size: 14px; margin: 0; }
+    .box + .box { margin-top: 28px; }
+    .box-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .box-head h2 { font-size: 16px; margin: 0; }
     .box-head .counter { margin-left: 0; }
     .box-head .more { margin-left: auto; font-size: 12px; }
 
-    .rows { list-style: none; margin: 0; padding: 0; }
+    .rows {
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+    }
     .ri {
       position: relative;
-      display: flex; gap: 16px; align-items: flex-start;
-      padding: 16px;
-      border-top: 1px solid var(--line-soft);
+      display: flex; flex-direction: column;
+      padding: 16px; min-width: 0;
+      border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
     }
-    .rows .ri:first-child { border-top: 0; }
     .ri:hover { background: var(--surface-2); }
-    .rows .ri:last-child { border-radius: 0 0 6px 6px; }
+    .ri-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .ri-icon {
-      width: 40px; height: 40px; flex: none;
-      display: grid; place-items: center; font-size: 20px;
+      width: 44px; height: 44px; flex: none;
+      display: grid; place-items: center; font-size: 22px;
       border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2);
     }
     .ri:hover .ri-icon { background: var(--surface); }
-    .ri-main { min-width: 0; flex: 1; }
-    .ri-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .ri-name { font-size: 16px; font-weight: 600; }
+    .ri-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .ri-name { font-size: 15px; font-weight: 600; }
     .ri-name::after { content: ""; position: absolute; inset: 0; }
     .label {
       display: inline-block; padding: 0 7px; border: 1px solid var(--line); border-radius: 2em;
@@ -104,15 +100,18 @@
     }
     .label.beta { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
     .label.wip { color: var(--warn); border-color: color-mix(in srgb, var(--warn) 45%, transparent); }
-    .ri-desc { margin: 4px 0 0; color: var(--muted); }
-    .ri-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
+    .ri-desc {
+      margin: 6px 0 0; color: var(--muted); font-size: 13px;
+      display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .ri-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 12px; font-size: 12px; color: var(--muted); }
     .ri-meta span { display: inline-flex; align-items: center; gap: 4px; }
     .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot, var(--muted)); border: 1px solid rgba(31, 35, 40, .1); }
 
     .star {
       position: relative; z-index: 1; flex: none;
       display: inline-flex; align-items: center; gap: 6px;
-      height: 28px; padding: 0 10px; border-radius: 6px;
+      height: 28px; padding: 0 7px; border-radius: 6px;
       border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
       font-size: 12px; font-weight: 500; cursor: pointer;
     }
@@ -120,7 +119,7 @@
     .star .oc { color: var(--muted); }
     .star[aria-pressed="true"] .oc { color: #e3b341; }
 
-    .blank { padding: 40px 16px; text-align: center; color: var(--muted); }
+    .blank { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 40px 16px; text-align: center; color: var(--muted); }
     .blank h3 { margin: 0 0 4px; font-size: 16px; color: var(--text); }
     .blank p { margin: 0; }
 
@@ -142,9 +141,12 @@
       .nav-item[aria-current="true"]::before { left: 8px; right: 8px; top: auto; bottom: 0; width: auto; height: 2px; border-radius: 0; background: #fd8c73; }
       .nav-item .counter { margin-left: 2px; }
       .main { padding: 16px; }
-      .ri { padding: 12px; gap: 12px; }
-      .star .txt { display: none; }
-      .star { padding: 0 7px; }
+      .rows { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+      .ri { padding: 12px; }
+      .ri-top { margin-bottom: 8px; }
+      .ri-icon { width: 38px; height: 38px; font-size: 19px; }
+      .ri-desc { -webkit-line-clamp: 2; font-size: 12px; }
+      .ri-meta { flex-direction: column; gap: 2px; padding-top: 8px; }
     }
   </style>
 </head>
@@ -273,14 +275,13 @@
       var status = it.status && STATUS[it.status] ? ' <span class="label ' + it.status + '">' + STATUS[it.status] + '</span>' : '';
       var fav = favs.indexOf(it.href) !== -1;
       return '<li class="ri">' +
-        '<div class="ri-icon" aria-hidden="true">' + it.emoji + '</div>' +
-        '<div class="ri-main">' +
-          '<div class="ri-title"><a class="ri-name" href="' + it.href + '">' + it.name + '</a>' + status + '</div>' +
-          '<p class="ri-desc">' + it.desc + '</p>' +
-          '<div class="ri-meta">' + meta + '</div>' +
+        '<div class="ri-top">' +
+          '<div class="ri-icon" aria-hidden="true">' + it.emoji + '</div>' +
+          '<button type="button" class="star" data-href="' + it.href + '" aria-pressed="' + fav + '" aria-label="' + it.name + ' 즐겨찾기" title="' + (fav ? '즐겨찾기 해제' : '즐겨찾기') + '">' + icon(fav ? 'starFill' : 'star') + '</button>' +
         '</div>' +
-        '<button type="button" class="star" data-href="' + it.href + '" aria-pressed="' + fav + '" aria-label="' + it.name + ' 즐겨찾기">' +
-          icon(fav ? 'starFill' : 'star') + '<span class="txt">' + (fav ? '즐겨찾기됨' : '즐겨찾기') + '</span></button>' +
+        '<div class="ri-title"><a class="ri-name" href="' + it.href + '">' + it.name + '</a>' + status + '</div>' +
+        '<p class="ri-desc">' + it.desc + '</p>' +
+        '<div class="ri-meta">' + meta + '</div>' +
       '</li>';
     }
     function box(head, items) {
@@ -341,7 +342,8 @@
       if (!query && currentView() === 'fav') return render();
       document.querySelectorAll('.star[data-href="' + h + '"]').forEach(function (s) {
         s.setAttribute('aria-pressed', String(on));
-        s.innerHTML = icon(on ? 'starFill' : 'star') + '<span class="txt">' + (on ? '즐겨찾기됨' : '즐겨찾기') + '</span>';
+        s.innerHTML = icon(on ? 'starFill' : 'star');
+        s.title = on ? '즐겨찾기 해제' : '즐겨찾기';
       });
       renderNav();
     });
