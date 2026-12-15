@@ -116,21 +116,22 @@ export const PLACES = {
 };
 
 /*
- * 상자(뒤질 수 있는 가구). loot: 분류 가중치, n: [최소, 최대] 아이템 수
+ * 상자(뒤질 수 있는 가구). loot: 분류 가중치
+ * fill: 뭔가 들어 있을 확률, n: 들어 있을 때 [최소, 최대] 아이템 수 (최대는 드물게)
  * tall: 키가 커서 시야를 가린다
  */
 export const CONTAINERS = {
-  fridge:    { name: '냉장고', loot: { food: 10, med: 0.3 }, n: [0, 3], tall: true },
-  shelf:     { name: '진열대', loot: { food: 7, mat: 1, throw: 1.2, med: 0.8, gear: 0.3 }, n: [0, 2], tall: true },
-  cabinet:   { name: '수납장', loot: { mat: 4, med: 1.5, food: 1, throw: 1, melee: 0.8, gear: 0.5 }, n: [0, 3] },
-  wardrobe:  { name: '옷장', loot: { gear: 5, mat: 2.5, food: 0.3 }, n: [0, 2], tall: true },
-  desk:      { name: '책상', loot: { mat: 2, food: 1.2, med: 1, gear: 0.6, throw: 0.8, ammo: 0.2 }, n: [0, 2] },
-  locker:    { name: '사물함', loot: { gear: 3, food: 2, melee: 1.5, mat: 1, med: 0.5 }, n: [0, 2], tall: true },
-  medcab:    { name: '약장', loot: { med: 10, gear: 0.2 }, n: [0, 3], tall: true },
-  toolbox:   { name: '공구함', loot: { melee: 4, mat: 5, gear: 0.8 }, n: [1, 3] },
-  gunlocker: { name: '무기 보관함', loot: { gun: 3, ammo: 7, gear: 2, melee: 1 }, n: [1, 3], tall: true },
-  car:       { name: '버려진 차', loot: { mat: 3, melee: 1, food: 1.2, ammo: 0.5, throw: 1, gear: 0.5 }, n: [0, 2] },
-  trash:     { name: '쓰레기통', loot: { mat: 3, food: 1, throw: 2.5 }, n: [0, 2] },
-  counter:   { name: '계산대', loot: { food: 2, gear: 0.8, mat: 1, ammo: 0.3, throw: 0.5 }, n: [0, 2] },
-  pile:      { name: '내려놓은 물건', loot: {}, n: [0, 0], ground: true }
+  fridge:    { name: '냉장고', loot: { food: 10, med: 0.3 }, fill: 0.45, n: [1, 2], tall: true },
+  shelf:     { name: '진열대', loot: { food: 7, mat: 1, throw: 1.2, med: 0.8, gear: 0.3 }, fill: 0.3, n: [1, 2], tall: true },
+  cabinet:   { name: '수납장', loot: { mat: 4, med: 1.5, food: 1, throw: 1, melee: 0.8, gear: 0.5 }, fill: 0.4, n: [1, 2] },
+  wardrobe:  { name: '옷장', loot: { gear: 5, mat: 2.5, food: 0.3 }, fill: 0.4, n: [1, 2], tall: true },
+  desk:      { name: '책상', loot: { mat: 2, food: 1.2, med: 1, gear: 0.6, throw: 0.8, ammo: 0.2 }, fill: 0.35, n: [1, 2] },
+  locker:    { name: '사물함', loot: { gear: 3, food: 2, melee: 1.5, mat: 1, med: 0.5 }, fill: 0.35, n: [1, 2], tall: true },
+  medcab:    { name: '약장', loot: { med: 10, gear: 0.2 }, fill: 0.5, n: [1, 2], tall: true },
+  toolbox:   { name: '공구함', loot: { melee: 4, mat: 5, gear: 0.8 }, fill: 0.6, n: [1, 2] },
+  gunlocker: { name: '무기 보관함', loot: { gun: 3, ammo: 7, gear: 2, melee: 1 }, fill: 0.85, n: [1, 2], tall: true },
+  car:       { name: '버려진 차', loot: { mat: 3, melee: 1, food: 1.2, ammo: 0.5, throw: 1, gear: 0.5 }, fill: 0.35, n: [1, 2] },
+  trash:     { name: '쓰레기통', loot: { mat: 3, food: 1, throw: 2.5 }, fill: 0.3, n: [1, 2] },
+  counter:   { name: '계산대', loot: { food: 2, gear: 0.8, mat: 1, ammo: 0.3, throw: 0.5 }, fill: 0.4, n: [1, 2] },
+  pile:      { name: '내려놓은 물건', loot: {}, fill: 0, n: [0, 0], ground: true }
 };

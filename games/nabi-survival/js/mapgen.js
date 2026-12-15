@@ -30,11 +30,11 @@ function rarityWeights(opts) {
 function stackCount(R, d) {
   if (!d.stack) return 1;
   switch (d.cat) {
-    case 'ammo': return d.stack > 30 ? R.int(5, 14) : R.int(2, 6);
-    case 'mat': return R.int(1, 3);
-    case 'food': return R.chance(0.25) ? 2 : 1;
-    case 'med': return d.r === 0 && R.chance(0.3) ? 2 : 1;
-    case 'throw': return R.chance(0.3) ? 2 : 1;
+    case 'ammo': return d.stack > 30 ? R.int(3, 8) : R.int(1, 4);
+    case 'mat': return R.chance(0.3) ? 2 : 1;
+    case 'food': return R.chance(0.1) ? 2 : 1;
+    case 'med': return 1;
+    case 'throw': return R.chance(0.15) ? 2 : 1;
     default: return 1;
   }
 }
@@ -43,8 +43,9 @@ export function rollLoot(R, kind, placeType, opts) {
   const C = CONTAINERS[kind];
   const P = PLACES[placeType];
   const out = [];
-  let n = R.int(C.n[0], C.n[1]);
-  if (n === 0 && R.chance(0.35)) n = 1;
+  // 대부분 비어 있고, 들어 있어도 보통 1개 (가끔 2개)
+  let n = 0;
+  if (R.chance(C.fill)) { n = C.n[0]; while (n < C.n[1] && R.chance(0.22)) n++; }
   const rw = rarityWeights(opts);
   for (let i = 0; i < n; i++) {
     const cw = {};
