@@ -4,10 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1a1430">
-<title>케모미미 5×5 회피 - 케모미미 프렌즈</title>
+<title>코코의 5×5 회피 - 케모미미 프렌즈</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/home-button.js"></script>
+<script type="module">
+  // 케모미미 프렌즈 공용 캐릭터 그림을 이 게임(일반 스크립트)에서도 쓰도록 꺼내 둔다
+  import { drawChibi, PALETTES } from '../../assets/kemo/char.js';
+  window.KEMO = { drawChibi, PALETTES };
+</script>
 <script>window.syasiLeaveGuard = function () { return (typeof state === 'string' && state === 'play') ? '게임 중이에요. 지금 나가면 이번 판은 기록되지 않아요. 나갈까요?' : ''; };</script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,7 +34,7 @@
   <div>최고 <b id="best">0</b></div>
 </div>
 <canvas id="c" width="600" height="600"></canvas>
-<div id="help">WASD / 방향키로 이동 · 스페이스/엔터로 시작 · 모바일은 스와이프</div>
+<div id="help">아리 선생님의 여우불 수련! WASD / 방향키로 이동 · 모바일은 스와이프</div>
 
 <script>
 const cv = document.getElementById('c');
@@ -52,7 +57,7 @@ let state = 'title'; // title | play | over
 let player, hazards, effects, t, score, spawnTimer, level, shake, queuedMove, lastLevel;
 
 function reset() {
-  player = { x: 2, y: 2, fx: 2, fy: 2, sx: 2, sy: 2, moveT: 1 };
+  player = { x: 2, y: 2, fx: 2, fy: 2, sx: 2, sy: 2, moveT: 1, dir: 1 };
   hazards = []; effects = [];
   t = 0; score = 0; spawnTimer = 1.0; level = 1; lastLevel = 1; shake = 0; queuedMove = null;
 }
@@ -102,6 +107,7 @@ cv.addEventListener('mousedown', () => { if (state !== 'play') start(); });
 
 const MOVE_TIME = 0.075;
 function tryMove(dx, dy) {
+  if (dx) player.dir = dx;
   if (player.moveT < 1) { queuedMove = [dx, dy]; return; }
   const nx = player.x + dx, ny = player.y + dy;
   if (nx < 0 || ny < 0 || nx >= N || ny >= N) return;
@@ -297,7 +303,7 @@ function drawBoulder(h) {
     if (h.dir === 2) { x = cx(h.lane); y = M - 36; ang = Math.PI / 2; }
     if (h.dir === 3) { x = cx(h.lane); y = M + N * CELL + 36; ang = -Math.PI / 2; }
     ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
-    ctx.fillStyle = '#ffb02e';
+    ctx.fillStyle = '#ff9fc0';
     ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(-12, -16); ctx.lineTo(-12, 16); ctx.closePath(); ctx.fill();
     ctx.restore();
     return;
@@ -306,12 +312,16 @@ function drawBoulder(h) {
   ctx.save(); ctx.translate(x, y);
   ctx.fillStyle = '#0005'; ctx.beginPath(); ctx.ellipse(4, r * 0.85, r * 0.9, r * 0.25, 0, 0, Math.PI * 2); ctx.fill();
   ctx.rotate(h.rot);
+  // 여우 구슬 (아리의 구슬)
+  ctx.shadowColor = '#d77bff'; ctx.shadowBlur = 18;
   const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, 2, 0, 0, r);
-  g.addColorStop(0, '#b9a58a'); g.addColorStop(1, '#6b5a45');
+  g.addColorStop(0, '#fbe6ff'); g.addColorStop(0.45, '#c98af0'); g.addColorStop(1, '#6a3aa8');
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = '#4a3e30'; ctx.lineWidth = 3;
-  ctx.beginPath(); ctx.moveTo(-r * 0.6, -r * 0.1); ctx.lineTo(r * 0.1, r * 0.2); ctx.lineTo(r * 0.5, -r * 0.4); ctx.stroke();
-  ctx.beginPath(); ctx.arc(-r * 0.2, r * 0.45, r * 0.15, 0, Math.PI * 2); ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.55, 0.3, 2.2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(0, 0, r * 0.55, 3.4, 5.3); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.ellipse(-r * 0.35, -r * 0.4, r * 0.16, r * 0.1, -0.6, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
 
@@ -325,10 +335,10 @@ function drawLaser(h) {
   const [x, y, w, hh] = laserRect(h);
   if (h.charge > 0) {
     const p = 1 - h.charge / h.maxCharge;
-    ctx.fillStyle = `rgba(255,40,80,${0.08 + p * 0.18})`;
+    ctx.fillStyle = `rgba(200,90,255,${0.08 + p * 0.18})`;
     ctx.fillRect(x + 30 * (h.horiz ? 1 : 0), y + 30 * (h.horiz ? 0 : 1), h.horiz ? w - 60 : w, h.horiz ? hh : hh - 60);
     // 조준선
-    ctx.strokeStyle = `rgba(255,60,90,${0.4 + p * 0.6})`; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
+    ctx.strokeStyle = `rgba(220,130,255,${0.4 + p * 0.6})`; ctx.lineWidth = 2; ctx.setLineDash([8, 8]);
     ctx.lineDashOffset = -performance.now() / 20;
     ctx.beginPath();
     if (h.horiz) { ctx.moveTo(x, y + hh / 2); ctx.lineTo(x + w, y + hh / 2); }
@@ -341,8 +351,8 @@ function drawLaser(h) {
   const a = Math.max(0, h.fire / 0.3);
   const thick = CELL * 0.7 * (0.6 + 0.4 * a);
   ctx.save();
-  ctx.shadowColor = '#ff2a5a'; ctx.shadowBlur = 30;
-  ctx.fillStyle = `rgba(255,40,90,${0.75 * a + 0.2})`;
+  ctx.shadowColor = '#c45aff'; ctx.shadowBlur = 30;
+  ctx.fillStyle = `rgba(190,90,255,${0.75 * a + 0.2})`;
   if (h.horiz) ctx.fillRect(x, y + (hh - thick) / 2, w, thick);
   else ctx.fillRect(x + (w - thick) / 2, y, thick, hh);
   ctx.fillStyle = `rgba(255,255,255,${0.9 * a})`;
@@ -353,27 +363,36 @@ function drawLaser(h) {
   drawEmitter(h, 1);
 }
 
+// 줄 양끝의 여우불 (차오를수록 커진다)
+function foxfire(x, y, size, glow) {
+  const tt = performance.now() / 1000;
+  ctx.save(); ctx.translate(x, y);
+  ctx.shadowColor = '#c45aff'; ctx.shadowBlur = 14 * glow;
+  for (const [k, col] of [[1, '#8a4aff'], [0.62, '#e2a8ff'], [0.3, '#ffffff']]) {
+    const s = size * k, w = Math.sin(tt * 9 + k * 3) * s * 0.12;
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.moveTo(w, -s * 1.5);
+    ctx.quadraticCurveTo(s * 0.9, -s * 0.2, s * 0.7, s * 0.35);
+    ctx.arc(0, s * 0.35, s * 0.7, 0, Math.PI);
+    ctx.quadraticCurveTo(-s * 0.9, -s * 0.2, w, -s * 1.5); ctx.fill();
+  }
+  ctx.restore();
+}
+
 function drawEmitter(h, p) {
-  ctx.fillStyle = '#556';
-  const s = 26;
   const pts = h.horiz
     ? [[M - 40, cy(h.lane)], [M + N * CELL + 40, cy(h.lane)]]
     : [[cx(h.lane), M - 40], [cx(h.lane), M + N * CELL + 40]];
-  for (const [ex, ey] of pts) {
-    roundRect(ex - s / 2, ey - s / 2, s, s, 6); ctx.fill();
-    ctx.fillStyle = `rgba(255,${80 - p * 60},${100 - p * 60},${0.5 + p * 0.5})`;
-    ctx.beginPath(); ctx.arc(ex, ey, 6 + p * 4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#556';
-  }
+  for (const [ex, ey] of pts) foxfire(ex, ey, 9 + p * 7, p);
 }
 
 function drawCatapult(h) {
   const p = Math.min(1, h.time / h.flight);
   const tx = cx(h.tx), ty = cy(h.ty);
   // 착지 그림자 / 경고
-  ctx.fillStyle = `rgba(255,120,40,${0.15 + p * 0.35})`;
+  ctx.fillStyle = `rgba(255,110,170,${0.15 + p * 0.35})`;
   roundRect(M + h.tx * CELL + 6, M + h.ty * CELL + 6, CELL - 12, CELL - 12, 8); ctx.fill();
-  ctx.strokeStyle = `rgba(255,150,60,${0.5 + p * 0.5})`; ctx.lineWidth = 3;
+  ctx.strokeStyle = `rgba(255,150,200,${0.5 + p * 0.5})`; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.arc(tx, ty, CELL * 0.42 * (1.3 - p * 0.5), 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = `rgba(0,0,0,${0.2 + p * 0.4})`;
   ctx.beginPath(); ctx.ellipse(tx, ty + 8, CELL * 0.3 * p + 4, CELL * 0.12 * p + 2, 0, 0, Math.PI * 2); ctx.fill();
@@ -381,26 +400,36 @@ function drawCatapult(h) {
   const x = h.ox + (tx - h.ox) * p;
   const y = h.oy + (ty - h.oy) * p - Math.sin(p * Math.PI) * 220;
   const r = 14 + Math.sin(p * Math.PI) * 14;
-  const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r);
-  g.addColorStop(0, '#c9b08a'); g.addColorStop(1, '#5e4a33');
-  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  foxfire(x, y, r * 0.75, 1);
 }
 
 function drawPlayer() {
   const p = playerPos();
   const x = cx(p.x), y = cy(p.y);
-  const stretch = player.moveT < 1 ? 1.15 : 1;
-  ctx.save(); ctx.translate(x, y);
-  ctx.fillStyle = '#0006'; ctx.beginPath(); ctx.ellipse(0, 26, 22, 7, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.shadowColor = '#5fd3ff'; ctx.shadowBlur = 20;
-  const g = ctx.createRadialGradient(-6, -8, 2, 0, 0, 26);
-  g.addColorStop(0, '#bff0ff'); g.addColorStop(1, '#1e9ed6');
-  ctx.fillStyle = g;
-  ctx.beginPath(); ctx.ellipse(0, 0, 24 * stretch, 24 / stretch, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.shadowBlur = 0;
-  ctx.fillStyle = '#123';
-  ctx.beginPath(); ctx.arc(-8, -4, 3.5, 0, Math.PI * 2); ctx.arc(8, -4, 3.5, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
+  if (!window.KEMO) {
+    ctx.fillStyle = '#f08a4b'; ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI * 2); ctx.fill();
+    return;
+  }
+  const hop = player.moveT < 1 ? Math.sin(player.moveT * Math.PI) * 10 : 0;
+  window.KEMO.drawChibi(ctx, window.KEMO.PALETTES.fox, x, y + 34 - hop, 82, {
+    t: t, walk: player.moveT < 1, flip: player.dir < 0, lose: state === 'over', happy: state !== 'over',
+    arms: player.moveT < 1 ? 'up' : 'down'
+  });
+}
+
+// 수련 선생님 아리 (꼬리 아홉 개)
+const ARI = { animal: 'fox', hair: '#f3f0f7', hair2: '#cfc6dc', eye: '#c23a6a', cloth: '#8a3a6a' };
+function drawAri(x, y, size) {
+  if (!window.KEMO) return;
+  const s = size / 140, tt = performance.now() / 1000;
+  for (let k = 0; k < 9; k++) {
+    const a = -1.4 + k * (2.8 / 8) + Math.sin(tt * 2 + k) * 0.1;
+    ctx.save(); ctx.translate(x, y - 34 * s); ctx.rotate(a);
+    ctx.fillStyle = ARI.hair; ctx.beginPath(); ctx.ellipse(0, -26 * s, 8 * s, 20 * s, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#f2c6de'; ctx.beginPath(); ctx.ellipse(0, -42 * s, 5 * s, 6 * s, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+  window.KEMO.drawChibi(ctx, ARI, x, y, size, { t: tt, arms: 'up', happy: true, flip: true });
 }
 
 function drawEffects() {
@@ -410,7 +439,7 @@ function drawEffects() {
       ctx.fillStyle = e.col; ctx.beginPath(); ctx.arc(e.x, e.y, 4, 0, Math.PI * 2); ctx.fill();
     } else if (e.kind === 'crater') {
       ctx.globalAlpha = e.life / 0.8;
-      ctx.strokeStyle = '#ffae5a'; ctx.lineWidth = 4;
+      ctx.strokeStyle = '#e2a8ff'; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.arc(e.x, e.y, CELL * 0.5 * (1.4 - e.life / 0.8 * 0.6), 0, Math.PI * 2); ctx.stroke();
     } else if (e.kind === 'text') {
       ctx.globalAlpha = Math.min(1, e.life * 2);
@@ -429,9 +458,9 @@ function overlay(title, lines) {
   ctx.fillStyle = 'rgba(18,12,34,.78)'; ctx.fillRect(0, 0, W, W);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#fff'; ctx.font = 'bold 46px sans-serif';
-  ctx.fillText(title, W / 2, W / 2 - 60);
+  ctx.fillText(title, W / 2, W / 2 - 40);
   ctx.font = '20px sans-serif'; ctx.fillStyle = '#ccd';
-  lines.forEach((l, i) => ctx.fillText(l, W / 2, W / 2 + i * 32));
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, W / 2 + 10 + i * 32));
 }
 
 function draw() {
@@ -446,8 +475,14 @@ function draw() {
   drawEffects();
   ctx.restore();
 
-  if (state === 'title') overlay('케모미미 5×5 회피', ['구르는 돌 · 레이저 · 투석기를 피하세요!', 'WASD / 방향키로 이동', '', '아무 방향키나 스페이스로 시작']);
-  if (state === 'over') overlay('게임 오버', [`점수: ${Math.floor(score)}   레벨: ${level}`, `최고 기록: ${best}`, '', '스페이스 / 클릭으로 다시 시작']);
+  if (state === 'title') {
+    overlay('코코의 5×5 회피', ['아리 선생님의 여우불 수련 시간!', '여우 구슬 · 여우불 줄기 · 불덩이를 피하세요', 'WASD / 방향키로 이동 · 모바일은 스와이프', '아무 방향키나 스페이스로 시작']);
+    if (window.KEMO) { window.KEMO.drawChibi(ctx, window.KEMO.PALETTES.fox, W / 2 - 70, W / 2 - 95, 96, { t: performance.now() / 1000, happy: true, arms: 'up' }); drawAri(W / 2 + 70, W / 2 - 95, 96); }
+  }
+  if (state === 'over') {
+    overlay('수련 끝!', [`점수: ${Math.floor(score)}   레벨: ${level}`, `최고 기록: ${best}`, '', '스페이스 / 클릭으로 다시 시작']);
+    if (window.KEMO) drawAri(W / 2, W / 2 - 100, 90);
+  }
 
   elScore.textContent = Math.floor(score);
   elLevel.textContent = level;

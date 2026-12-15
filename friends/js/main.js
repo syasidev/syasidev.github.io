@@ -13,7 +13,9 @@ const G = {
   fishing: ['kemo-fishing', '낚시 일기'],
   jump: ['kemo-jump', '점프 모험'],
   nyam: ['nyam-catch', '냠냠 캐치'],
-  nabi: ['nabi-survival', '좀비 생존기']
+  nabi: ['nabi-survival', '좀비 생존기'],
+  star: ['starguard', '별빛 수호자'],
+  dodge: ['dodge-5x5', '5×5 회피']
 };
 
 // games: [게임, 역할, 주인공?]
@@ -21,17 +23,15 @@ export const FRIENDS = [
   { id: 'miyu', name: '미유', animal: '고양이', ch: PALETTES.cat, color: '#f2c46b',
     tag: '씩씩한 리더', desc: '뭐든 먼저 해 보고 보는 밝은 고양이. 낮에는 카페를 꾸리고, 쉬는 날엔 카트를 몰거나 모험을 떠나요.',
     likes: '갓 구운 쿠키', motto: '일단 해 보자냥!',
-    games: [['shooter', '주인공', 1], ['card', '주인공', 1], ['cafe', '카페 사장', 1], ['match', '권투선수'], ['kart', '선수'], ['farm', '마을 친구']],
-    old: '미야(매치 배틀), 모카(카페 냥냥)' },
+    games: [['shooter', '주인공', 1], ['card', '주인공', 1], ['cafe', '카페 사장', 1], ['match', '권투선수'], ['kart', '선수'], ['farm', '마을 친구']] },
   { id: 'koko', name: '코코', animal: '여우', ch: PALETTES.fox, color: '#f08a4b',
     tag: '장난꾸러기', desc: '꾀가 많고 장난을 좋아하는 여우. 지는 건 싫어해서 경주든 대결이든 반칙 직전까지 머리를 굴려요.',
     likes: '유부초밥', motto: '들켰다? 그럼 다음 장난!',
-    games: [['shooter', '주인공', 1], ['match', '방해꾼'], ['kart', '선수'], ['farm', '마을 친구']] },
+    games: [['dodge', '주인공', 1], ['shooter', '주인공', 1], ['match', '방해꾼'], ['kart', '선수'], ['farm', '마을 친구']] },
   { id: 'ru', name: '루', animal: '늑대', ch: PALETTES.wolf, color: '#8d96a8',
     tag: '달밤의 검사', desc: '말수가 적고 무뚝뚝해 보이지만 친구 일이라면 제일 먼저 달려오는 늑대. 보름달이 뜨면 힘이 넘쳐요.',
     likes: '달 보며 산책', motto: '…괜찮아. 내가 갈게.',
-    games: [['shooter', '주인공', 1], ['card', '주인공', 1], ['match', '검사'], ['kart', '선수'], ['farm', '마을 친구']],
-    old: '루가(매치 배틀)' },
+    games: [['star', '주인공', 1], ['shooter', '주인공', 1], ['card', '주인공', 1], ['match', '검사'], ['kart', '선수'], ['farm', '마을 친구']] },
   { id: 'bori', name: '보리', animal: '곰', ch: PALETTES.bear, color: '#8a5a3c',
     tag: '느긋한 힘쟁이', desc: '서두르는 법이 없는 곰. 무거운 상자도 번쩍 드는 힘으로 친구들을 지켜 줘요. 낮잠이 취미.',
     likes: '꿀 바른 빵', motto: '천천히 해도 괜찮아~',
@@ -39,8 +39,7 @@ export const FRIENDS = [
   { id: 'toto', name: '토토', animal: '토끼', ch: PALETTES.rabbit, color: '#f4ede6',
     tag: '다정한 간호사', desc: '다친 친구를 그냥 지나치지 못하는 토끼. 쉬는 날엔 강가에 앉아 느긋하게 낚싯대를 드리워요.',
     likes: '당근 수프', motto: '아프면 바로 말해 줘!',
-    games: [['fishing', '주인공', 1], ['card', '주인공', 1], ['match', '간호사'], ['kart', '선수'], ['farm', '마을 친구']],
-    old: '루루(낚시 일기)' },
+    games: [['fishing', '주인공', 1], ['card', '주인공', 1], ['match', '간호사'], ['kart', '선수'], ['farm', '마을 친구']] },
   { id: 'kongi', name: '콩이', animal: '강아지', ch: PALETTES.dog, color: '#c9925a',
     tag: '뛰어노는 막내', desc: '하루 종일 뛰어다녀도 지치지 않는 강아지. 높은 곳만 보면 일단 뛰어올라 봐요.',
     likes: '공놀이', motto: '멍! 저기까지 경주야!',
@@ -52,8 +51,7 @@ export const FRIENDS = [
   { id: 'poko', name: '포코', animal: '너구리', ch: PALETTES.tanuki, color: '#9a7a5c',
     tag: '둔갑 견습생', desc: '나뭇잎 한 장으로 둔갑을 연습하는 너구리. 지금은 할머니께 물려받은 농장을 가꾸고 있어요.',
     likes: '밭에서 막 딴 옥수수', motto: '이번엔 진짜 성공이야!',
-    games: [['farm', '주인공', 1], ['match', '마법 견습생']],
-    old: '다미(매치 배틀)' },
+    games: [['farm', '주인공', 1], ['match', '마법 견습생']] },
   { id: 'nabi', name: '나비', animal: '고양이', ch: { animal: 'cat', hair: '#e8964a', hair2: '#c4733a', eye: '#5a3a2a', cloth: '#79c7b6' }, color: '#e8964a',
     tag: '홀로 걷는 생존자', desc: '좀비로 가득한 도시를 혼자 떠도는 고양이. 귀가 밝아서 보이지 않는 곳의 소리도 놓치지 않아요.',
     likes: '통조림', motto: '조용히… 귀를 기울여.',
@@ -61,7 +59,7 @@ export const FRIENDS = [
   { id: 'ari', name: '아리', animal: '구미호', ch: { animal: 'gumiho', hair: '#f3f0f7', hair2: '#cfc6dc', eye: '#c23a6a', cloth: '#8a3a6a' }, color: '#c23a6a',
     tag: '천 년 묵은 라이벌', desc: '꼬리가 아홉 개인 구미호. 프렌즈를 늘 시험하듯 앞을 가로막지만, 사실은 같이 놀고 싶은 것 같아요.',
     likes: '여우불 구경', motto: '후훗, 아직 멀었단다.',
-    games: [['match', '최종 보스']] }
+    games: [['match', '최종 보스'], ['dodge', '수련 선생님']] }
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -79,7 +77,6 @@ function cardHtml(f) {
     <p class="desc">${f.desc}</p>
     <div class="facts"><span>좋아하는 것 <b>${f.likes}</b></span><span>말버릇 <b>“${f.motto}”</b></span></div>
     <div class="games">${games}</div>
-    ${f.old ? `<div class="old">예전 이름: ${f.old} → 이제 모두 ${f.name}</div>` : ''}
   </article>`;
 }
 $('grid').innerHTML = FRIENDS.map(cardHtml).join('');
