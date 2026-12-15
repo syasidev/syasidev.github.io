@@ -7,7 +7,7 @@
  *  - bestKey (선택): 게임이 자체 키로 숫자를 저장할 때 그 localStorage 키 그대로 (best 대신)
  *  - bestField (선택): bestKey 값이 JSON 객체일 때 기록 숫자가 든 필드 이름
  *  - fmt에 'mmss'(초 → 분:초), 'days'(N일 생존), 'stage'(N스테이지 클리어)도 쓸 수 있다
- *  - status (선택): 'wip' = 개발 중, 'beta' = 베타. 목록에 꼬리표로 보인다
+ *  - status (선택): 'wip' = 개발 중. 목록에 꼬리표로 보인다 (베타 꼬리표는 쓰지 않는다, 2026-12-15 사용자 결정)
  *  - updated (선택): 최근 업데이트 날짜 문자열 (예: '2026-12-14')
  *  - color: 목록의 색 점과 아이콘에 쓰인다
  */
@@ -22,29 +22,29 @@ window.CATALOG = {
     { href: 'games/nabi-survival/', name: '나비의 좀비 생존기', desc: '고양이 귀 소녀 나비가 좀비로 가득한 도시를 떠돌며 살아남는 탑다운 생존. 매번 새로 만들어지는 장소를 뒤져 쓸 만한 물건을 찾는다', emoji: '🐱', color: 'g-orange',
       group: 'games', keywords: '좀비 생존 서바이벌 아포칼립스 케모미미 고양이 나비 탑다운 로그라이트 루팅 파밍 zombie survival', bestKey: 'nabi_survival_best', bestField: 'd', fmt: 'days', status: 'wip', updated: '2026-12-15' },
     { href: 'games/kemo-farm/', name: '포코의 농장 일기', desc: '씨앗을 심고 물을 주고 거두는 느긋한 농장 경영. 사계절 작물 13종, 닭·소·양, 잼과 치즈 공방, 마을 친구들의 주문으로 농장을 키운다', emoji: '🌾', color: 'g-green',
-      group: 'games', keywords: '농장 경영 농사 시뮬레이션 힐링 동물 작물 계절 케모미미 farm 포코', bestKey: 'kemo_farm_best', fmt: 'farm', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '농장 경영 농사 시뮬레이션 힐링 동물 작물 계절 케모미미 farm 포코', bestKey: 'kemo_farm_best', fmt: 'farm', updated: '2026-12-15' },
     { href: 'games/kemo-card/', name: '케모미미 카드 모험', desc: '카드로 싸우며 지도를 따라 3막 24층을 오르는 덱 빌딩 로그라이크. 주인공 3명, 카드 50장, 부적 19개, 보스 3마리', emoji: '🃏', color: 'g-violet',
-      group: 'games', keywords: '카드 덱빌딩 로그라이크 전략 턴제 RPG 모험 케모미미 card roguelike deckbuilder', bestKey: 'kemo_card_best', bestField: 'f', fmt: 'floor', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '카드 덱빌딩 로그라이크 전략 턴제 RPG 모험 케모미미 card roguelike deckbuilder', bestKey: 'kemo_card_best', bestField: 'f', fmt: 'floor', updated: '2026-12-15' },
     { href: 'games/kemo-kart/', name: '케모미미 카트 그랑프리', desc: '케모미미 6명이 겨루는 위에서 보는 카트 경주. 드리프트 부스트와 아이템으로 역전하고, 컵 2개 6트랙에서 트로피를 모은다', emoji: '🏎️', color: 'g-orange',
-      group: 'games', keywords: '카트 레이싱 경주 자동차 드리프트 아이템 그랑프리 케모미미 kart racing', bestKey: 'kemo_kart_best', fmt: 'trophy', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '카트 레이싱 경주 자동차 드리프트 아이템 그랑프리 케모미미 kart racing', bestKey: 'kemo_kart_best', fmt: 'trophy', updated: '2026-12-15' },
     { href: 'games/kemo-jump/', name: '콩이의 점프 모험', desc: '달리고 뛰어서 깃발까지 가는 횡스크롤 플랫포머. 3개 월드 15판, 판마다 숨은 별 3개를 모으고 슬라임은 밟고 고슴도치는 피한다', emoji: '🐶', color: 'g-green',
-      group: 'games', keywords: '점프 플랫포머 횡스크롤 액션 별 모험 케모미미 platformer jump 콩이', bestKey: 'kemo_jump_best', fmt: 'stars', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '점프 플랫포머 횡스크롤 액션 별 모험 케모미미 platformer jump 콩이', bestKey: 'kemo_jump_best', fmt: 'stars', updated: '2026-12-15' },
     { href: 'games/kemo-fishing/', name: '토토의 낚시 일기', desc: '꾹 눌러 던지고, 찌가 들어가면 낚아채고, 줄이 끊어지지 않게 감아 올리는 낚시. 4곳의 낚시터에서 물고기 28종 도감을 채운다', emoji: '🎣', color: 'g-sky',
-      group: 'games', keywords: '낚시 물고기 도감 수집 힐링 케모미미 fishing 토토', bestKey: 'kemo_fishing_best', fmt: 'fish', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '낚시 물고기 도감 수집 힐링 케모미미 fishing 토토', bestKey: 'kemo_fishing_best', fmt: 'fish', updated: '2026-12-15' },
     { href: 'games/kemo-cafe/', name: '미유의 카페 냥냥', desc: '손님 주문을 보고 커피와 과자를 쟁반에 담아 내주는 카페 경영. 번 돈으로 기계를 늘리고 가게를 꾸며 매일 목표를 넘긴다', emoji: '☕', color: 'g-orange',
-      group: 'games', keywords: '카페 타이쿤 경영 요리 주문 커피 손님 케모미미 cafe tycoon 미유', bestKey: 'kemo_cafe_best', fmt: 'day', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '카페 타이쿤 경영 요리 주문 커피 손님 케모미미 cafe tycoon 미유', bestKey: 'kemo_cafe_best', fmt: 'day', updated: '2026-12-15' },
     { href: 'games/kemo-rhythm/', name: '케모미미 리듬 파티', desc: '내려오는 노트를 박자에 맞춰 누르는 4줄 리듬 게임. 음악은 모두 코드로 만들어 연주한다. 6곡 × 3난이도', emoji: '🎵', color: 'g-pink',
-      group: 'games', keywords: '리듬 리듬게임 음악 노트 박자 건반 케모미미 rhythm music', bestKey: 'kemo_rhythm_best', fmt: 'pts', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '리듬 리듬게임 음악 노트 박자 건반 케모미미 rhythm music', bestKey: 'kemo_rhythm_best', fmt: 'pts', updated: '2026-12-15' },
     { href: 'games/kemo-box/', name: '보리의 상자 밀기', desc: '곰돌이 보리가 상자를 발바닥 자국 위로 밀어 넣는 퍼즐. 6개 장소 60판, 최소 밀기로 풀면 별 3개', emoji: '📦', color: 'g-yellow',
-      group: 'games', keywords: '상자 밀기 소코반 퍼즐 창고 두뇌 케모미미 sokoban puzzle box 보리', bestKey: 'kemo_box_best', fmt: 'stars', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '상자 밀기 소코반 퍼즐 창고 두뇌 케모미미 sokoban puzzle box 보리', bestKey: 'kemo_box_best', fmt: 'stars', updated: '2026-12-15' },
     { href: 'games/kemo-shooter/', name: '케모미미 별똥별 탄막', desc: '쏟아지는 별탄 사이를 아슬아슬하게 피하며 보스를 쓰러뜨리는 세로 탄막 슈팅. 샷이 다른 주인공 셋, 5스테이지', emoji: '🌠', color: 'g-violet',
-      group: 'games', keywords: '탄막 슈팅 슈팅게임 비행 슈팅 보스 피하기 케모미미 shooter shmup bullet hell', bestKey: 'kemo_shooter_best', bestField: 's', fmt: 'pts', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '탄막 슈팅 슈팅게임 비행 슈팅 보스 피하기 케모미미 shooter shmup bullet hell', bestKey: 'kemo_shooter_best', bestField: 's', fmt: 'pts', updated: '2026-12-15' },
     { href: 'games/kemo-defense/', name: '케모미미 디펜스', desc: '길목에 케모미미 수비대를 세워 몰려오는 몬스터를 막는 타워 디펜스. 5종 수비대를 강화하며 6개 맵, 15웨이브를 버틴다', emoji: '🏰', color: 'g-green',
-      group: 'games', keywords: '타워디펜스 디펜스 수비 전략 웨이브 케모미미 tower defense td', bestKey: 'kemo_defense_best', fmt: 'stars', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '타워디펜스 디펜스 수비 전략 웨이브 케모미미 tower defense td', bestKey: 'kemo_defense_best', fmt: 'stars', updated: '2026-12-15' },
     { href: 'games/nyam-catch/', name: '모모의 냠냠 캐치', desc: '하늘에서 떨어지는 음식을 받아먹고 음식이 아닌 건 피하는 끝없는 캐치 게임. 연속으로 먹으면 콤보, 코인으로 모모를 꾸민다', emoji: '🍙', color: 'g-orange',
-      group: 'games', keywords: '캐치 받아먹기 음식 떨어지는 피하기 콤보 케모미미 햄스터 모모 꾸미기 catch food', bestKey: 'nyam_catch_best', bestField: 's', fmt: 'pts', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '캐치 받아먹기 음식 떨어지는 피하기 콤보 케모미미 햄스터 모모 꾸미기 catch food', bestKey: 'nyam_catch_best', bestField: 's', fmt: 'pts', updated: '2026-12-15' },
     { href: 'games/kemo-match/', name: '케모미미 매치 배틀', desc: '같은 블록 3개를 이어 터뜨려 상대를 공격하는 실시간 대전 퍼즐. 특기와 타입이 다른 케모미미를 골라 10스테이지를 깬다', emoji: '🧩', color: 'g-pink',
-      group: 'games', keywords: '매치3 3매치 퍼즐 대전 케모미미 블록 연쇄 match3 puzzle battle 애니팡 뿌요뿌요', bestKey: 'kemo_match_best', fmt: 'stage', status: 'beta', updated: '2026-12-15' },
+      group: 'games', keywords: '매치3 3매치 퍼즐 대전 케모미미 블록 연쇄 match3 puzzle battle 애니팡 뿌요뿌요', bestKey: 'kemo_match_best', fmt: 'stage', updated: '2026-12-15' },
     { href: 'games/starguard/', name: '케모미미 별빛 수호자', desc: '몰려오는 어둠의 무리 속에서 10분 동안 살아남는 액션. 무기는 자동으로 발사되고, 레벨업마다 강화를 골라 성장한다', emoji: '🌟', color: 'g-violet',
       group: 'games', keywords: '별빛 수호자 서바이벌 생존 로그라이트 액션 웨이브 보스 starguard', bestKey: 'starguard_best', bestField: 't', fmt: 'mmss', updated: '2026-12-15' },
     { href: 'games/dodge-5x5/', name: '케모미미 5×5 회피', desc: '5×5 칸 위에서 구르는 돌, 레이저, 투석기를 피해 오래 버티기. 시간이 갈수록 빨라지고 위험요소가 늘어난다', emoji: '🪨', color: 'g-sky',
