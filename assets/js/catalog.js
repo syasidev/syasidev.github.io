@@ -21,6 +21,8 @@ window.CATALOG = {
     // 게임
     { href: 'games/nabi-survival/', name: '나비의 좀비 생존기', desc: '고양이 귀 소녀 나비가 좀비로 가득한 도시를 떠돌며 살아남는 탑다운 생존. 매번 새로 만들어지는 장소를 뒤져 쓸 만한 물건을 찾는다', emoji: '🐱', color: 'g-orange',
       group: 'games', keywords: '좀비 생존 서바이벌 아포칼립스 케모미미 고양이 나비 탑다운 로그라이트 루팅 파밍 zombie survival', bestKey: 'nabi_survival_best', bestField: 'd', fmt: 'days', status: 'wip', updated: '2026-12-15' },
+    { href: 'games/nyam-catch/', name: '모모의 냠냠 캐치', desc: '하늘에서 떨어지는 음식을 받아먹고 음식이 아닌 건 피하는 끝없는 캐치 게임. 연속으로 먹으면 콤보, 코인으로 모모를 꾸민다', emoji: '🍙', color: 'g-orange',
+      group: 'games', keywords: '캐치 받아먹기 음식 떨어지는 피하기 콤보 케모미미 햄스터 모모 꾸미기 catch food', bestKey: 'nyam_catch_best', bestField: 's', fmt: 'pts', status: 'beta', updated: '2026-12-15' },
     { href: 'games/kemo-match/', name: '케모미미 매치 배틀', desc: '같은 블록 3개를 이어 터뜨려 상대를 공격하는 실시간 대전 퍼즐. 특기와 타입이 다른 케모미미를 골라 10스테이지를 깬다', emoji: '🧩', color: 'g-pink',
       group: 'games', keywords: '매치3 3매치 퍼즐 대전 케모미미 블록 연쇄 match3 puzzle battle 애니팡 뿌요뿌요', bestKey: 'kemo_match_best', fmt: 'stage', status: 'beta', updated: '2026-12-15' },
     { href: 'games/starguard/', name: '별빛 수호자', desc: '몰려오는 어둠의 무리 속에서 10분 동안 살아남는 액션. 무기는 자동으로 발사되고, 레벨업마다 강화를 골라 성장한다', emoji: '🌟', color: 'g-violet',
