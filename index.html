@@ -47,6 +47,8 @@
       background: transparent; cursor: pointer; text-align: left; color: var(--text);
     }
     .nav-item:hover { background: var(--surface-3); }
+    a.nav-item, a.nav-item:hover { text-decoration: none; color: var(--text); }
+    .nav-link span { color: var(--accent); font-weight: 600; }
     .nav-item .oc { color: var(--muted); }
     .nav-item[aria-current="true"] { background: var(--surface-3); font-weight: 600; }
     .nav-item[aria-current="true"]::before {
@@ -65,6 +67,17 @@
 
     /* ---------- 본문 ---------- */
     .content-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+    .friends-banner {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding: 12px 16px;
+      border: 1px solid var(--line); border-radius: 14px; color: var(--text); text-decoration: none;
+      background: linear-gradient(100deg, color-mix(in srgb, var(--accent) 16%, var(--surface)), var(--surface) 70%);
+    }
+    .friends-banner:hover { text-decoration: none; border-color: var(--accent); }
+    .friends-banner img { border-radius: 10px; flex: none; }
+    .fb-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .fb-text b { font-size: 15px; }
+    .fb-text span { font-size: 13px; color: var(--muted); }
+    .fb-go { margin-left: auto; color: var(--accent); font-weight: 700; }
     .content-head h1 { font-size: 20px; margin: 0; }
     .content-head p { margin: 0; color: var(--muted); }
 
@@ -256,6 +269,8 @@
       item('recent', 'recent', '최근 본 것', recent().length);
       html += '<div class="nav-sep"></div><div class="nav-label">분류</div>';
       C.groups.forEach(function (g) { item(g.id, g.id, g.name, itemsOf(g.id).length); });
+      html += '<div class="nav-sep"></div><a class="nav-item nav-link" href="friends/">' +
+        '<img src="assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px"><span>케모미미 프렌즈</span></a>';
       $('nav').innerHTML = html;
       var cur = $('nav').querySelector('[aria-current="true"]');
       if (cur && window.matchMedia('(max-width: 860px)').matches) {
@@ -265,7 +280,7 @@
 
     $('nav').addEventListener('click', function (e) {
       var b = e.target.closest('.nav-item');
-      if (!b) return;
+      if (!b || !b.dataset.view) return;
       if (query) { $('search').value = ''; query = ''; }
       var v = b.dataset.view;
       if (v === currentView()) render();
@@ -317,7 +332,9 @@
         var items = itemsOf(view);
         if (view === 'all') {
           title = '전체'; sub = items.length + '개';
-          body = C.groups.map(function (g) {
+          body = '<a class="friends-banner" href="friends/"><img src="assets/favicon.svg" alt="" width="36" height="36">' +
+            '<span class="fb-text"><b>케모미미 프렌즈</b><span>게임마다 나오는 친구 10명을 만나 보세요</span></span><span class="fb-go" aria-hidden="true">→</span></a>' +
+            C.groups.map(function (g) {
             var list = itemsOf(g.id);
             if (!list.length) return '';
             return box('<div class="box-head">' + icon(g.id) + '<h2>' + g.name + '</h2><span class="counter">' + list.length + '</span>' +

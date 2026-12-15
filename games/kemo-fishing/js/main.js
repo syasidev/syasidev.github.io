@@ -1,13 +1,13 @@
 // 케모미미 낚시 일기: 화면, 입력, 그리기, 저장
 import { FISH, SPOTS, RODS, BAITS, RAR_NAME, RAR_COL } from './data.js';
 import { newSession, step, pressDown, pressUp, reset } from './game.js';
-import { drawChibi, rr } from '../../../assets/kemo/char.js';
+import { drawChibi, rr, PALETTES } from '../../../assets/kemo/char.js';
 import { show, hide, bind, canvas, paint, load, save, loop, label, C } from '../../../assets/kemo/ui.js';
 import { sfx, beep, noise } from '../../../assets/kemo/sound.js';
 
 const SAVE_KEY = 'kemo_fishing_save_v1', BEST_KEY = 'kemo_fishing_best';
 const $ = (id) => document.getElementById(id);
-const HERO = { animal: 'rabbit', hair: '#f4ede6', hair2: '#d9cbbd', eye: '#4a7ac0', cloth: '#f2c94c' };
+const HERO = PALETTES.rabbit; // 토토 (케모미미 프렌즈)
 const app = { mode: 'title', G: null, splash: [], save: Object.assign({ coins: 0, rod: 0, bait: 0, spot: 0, rods: [0], baits: [0], spots: [0], dex: {}, total: 0 }, load(SAVE_KEY, {})) };
 window.__fs = app;
 
@@ -73,7 +73,7 @@ function titleScreen() {
     <canvas id="pv"></canvas>
     <div class="series">케모미미</div>
     <h1>낚시 <em>일기</em></h1>
-    <p class="lead">토끼귀 소녀 '루루'와 느긋하게 낚시해요. 꾹 눌러 던지고, 찌가 쑥 들어가면 낚아채고, 줄이 끊어지지 않게 감아 올려요.</p>
+    <p class="lead">토끼귀 소녀 '토토'와 느긋하게 낚시해요. 꾹 눌러 던지고, 찌가 쑥 들어가면 낚아채고, 줄이 끊어지지 않게 감아 올려요.</p>
     <div class="stats"><div><b>${Object.keys(sv.dex).length}/${FISH.length}</b><span>도감</span></div><div><b>${sv.total}</b><span>잡은 수</span></div><div><b>${sv.coins}</b><span>가진 냥</span></div></div>
     <div class="btns col"><button class="btn primary block" data-act="go">낚시하러 가기</button><button class="btn block" data-act="help">하는 방법</button></div>
   </div>`, 'narrow');

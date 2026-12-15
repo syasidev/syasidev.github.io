@@ -44,7 +44,7 @@ function titleScreen() {
     <canvas id="pv"></canvas>
     <div class="series">케모미미</div>
     <h1>카페 <em>냥냥</em></h1>
-    <p class="lead">고양이 사장 '모카'의 작은 카페. 손님 주문을 보고 음료와 과자를 쟁반에 담아 내주세요.<br>번 돈으로 기계를 늘리고 카페를 꾸며요.</p>
+    <p class="lead">고양이 사장 '미유'의 작은 카페. 손님 주문을 보고 음료와 과자를 쟁반에 담아 내주세요.<br>번 돈으로 기계를 늘리고 카페를 꾸며요.</p>
     <div class="stats"><div><b>${sv.day}일째</b><span>영업</span></div><div><b>${sv.coins}</b><span>모은 냥</span></div><div><b>${Object.keys(sv.up).length}/${UPGRADES.length}</b><span>업그레이드</span></div></div>
     <div class="btns col">
       <button class="btn primary block" data-act="go">${sv.day > 1 ? sv.day + '일째 영업 시작' : '첫 영업 시작'}</button>

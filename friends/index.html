@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1430">
+  <title>케모미미 프렌즈 · 샤시데브</title>
+  <meta name="description" content="샤시데브 게임에 나오는 케모미미 친구들 소개">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <script src="../assets/js/common.js"></script>
+  <style>
+    .page.friends { max-width: 1080px; }
+    .hero {
+      position: relative; margin: 20px 0 8px; border-radius: 14px; overflow: hidden;
+      border: 1px solid var(--line);
+      background: radial-gradient(120% 90% at 50% 0%, #3a2c66 0%, #221a3b 55%, #1a1430 100%);
+    }
+    [data-theme="light"] .hero { background: radial-gradient(120% 90% at 50% 0%, #ffffff 0%, #efe6ff 60%, #e4d8fb 100%); }
+    .hero canvas { display: block; width: 100%; }
+    .hero-text { position: absolute; left: 0; right: 0; top: 0; padding: 18px 20px 0; text-align: center; pointer-events: none; }
+    .hero-text h1 { margin: 0; font-size: clamp(24px, 4.6vw, 38px); letter-spacing: -.02em; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+    [data-theme="light"] .hero-text h1 { color: var(--text); text-shadow: none; }
+    .hero-text h1 b { color: var(--accent); }
+    .hero-text p { margin: 4px 0 0; font-size: 14px; color: #d8cff2; }
+    [data-theme="light"] .hero-text p { color: var(--muted); }
+
+    .intro { color: var(--muted); font-size: 14px; margin: 14px 2px 18px; line-height: 1.7; }
+
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+    .chip {
+      height: 32px; padding: 0 12px; border-radius: 999px; cursor: pointer;
+      border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+    }
+    .chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+    .friend {
+      display: grid; grid-template-columns: 112px 1fr; gap: 4px 14px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+      position: relative; overflow: hidden;
+    }
+    .friend::before {
+      content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--c);
+    }
+    .friend .pic {
+      grid-row: span 3; width: 112px; height: 112px; border-radius: 12px;
+      background: radial-gradient(circle at 50% 60%, color-mix(in srgb, var(--c) 38%, transparent), transparent 70%), var(--surface-2);
+      cursor: pointer;
+    }
+    .friend .pic canvas { width: 112px; height: 112px; display: block; }
+    .friend h2 { margin: 2px 0 0; font-size: 20px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .friend h2 small { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .friend .tag { font-size: 13px; font-weight: 700; color: var(--accent); }
+    .friend .desc { margin: 2px 0 0; font-size: 13.5px; color: var(--text); line-height: 1.6; }
+    .friend .facts { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+    .friend .facts b { color: var(--text); font-weight: 600; }
+    .friend .games { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .gl {
+      display: inline-flex; align-items: center; gap: 4px; height: 28px; padding: 0 10px; border-radius: 8px;
+      border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font-size: 12.5px; font-weight: 600;
+      text-decoration: none;
+    }
+    .gl:hover { border-color: var(--accent); text-decoration: none; }
+    .gl.main { border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+    .gl.main::before { content: "★"; color: var(--gold); font-size: 11px; }
+    .gl em { font-style: normal; color: var(--muted); font-weight: 500; }
+    .old { grid-column: 1 / -1; font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    .note { margin: 22px 2px 70px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    @media (max-width: 520px) {
+      .page.friends { padding: 0 12px 64px; }
+      .grid { grid-template-columns: 1fr; }
+      .friend { grid-template-columns: 92px 1fr; }
+      .friend .pic, .friend .pic canvas { width: 92px; height: 92px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span><span class="crumb-sep">/</span><span class="crumb">케모미미 프렌즈</span></a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page friends">
+    <section class="hero">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1>케모미미 <b>프렌즈</b></h1>
+        <p>샤시데브 게임 곳곳에 나오는 친구들</p>
+      </div>
+    </section>
+
+    <p class="intro">케모미미 유니버스에 사는 친구들이에요. 게임마다 하는 일은 달라도 같은 친구랍니다.
+      카페 사장 미유가 카트 경주에도 나오고, 낚시 좋아하는 토토가 카드 모험도 떠나요. 그림을 누르면 인사해요.</p>
+
+    <div class="filters" id="filters" role="group" aria-label="보기">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">모두</button>
+      <button class="chip" type="button" data-f="main">주인공 게임이 있는 친구</button>
+      <button class="chip" type="button" data-f="many">자주 나오는 친구</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <p class="note">★ 표시는 그 친구가 주인공인 게임이에요.<br>
+      '케모미미 던전 탐험대'의 동료 이름은 무작위라서 여기 친구들과 이름이 같아도 다른 아이예요.</p>
+  </main>
+
+  <script src="../assets/js/home-button.js" data-home="../"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

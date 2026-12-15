@@ -40,7 +40,7 @@ export const UPGRADES = [
 ];
 
 export const GUESTS = [PALETTES.cat, PALETTES.fox, PALETTES.wolf, PALETTES.bear, PALETTES.tanuki, PALETTES.rabbit, PALETTES.hamster, PALETTES.dog];
-export const OWNER = { animal: 'cat', hair: '#f5d0e0', hair2: '#e0a8c0', eye: '#7a5ad0', cloth: '#5a4a8a' };
+export const OWNER = PALETTES.cat; // 사장 미유 (케모미미 프렌즈)
 
 export const DAY_LEN = 100;               // 영업 시간 (초)
 export function target(day) { return 20 + day * 18; } // 하루 목표 (냥)
