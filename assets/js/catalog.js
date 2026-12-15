@@ -16,6 +16,8 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/kemomimi-dungeon/', name: '이세계 케모미미: 던전 탐험대', desc: '케모미미 동료를 모집하고 키워서 던전을 탐험하는 파티 RPG. 대장은 직접 싸우지 않고 전투에 난입해 지시를 내린다', emoji: '🐾', color: 'g-pink',
+      group: 'games', keywords: '케모미미 던전 rpg 파티 육성 동료 모집 탐험 kemomimi dungeon', updated: '2026-12-15' },
     { href: 'games/reaction.html', name: '반응속도 테스트', desc: '초록색으로 바뀌는 순간 누르기', emoji: '⚡', color: 'g-yellow',
       group: 'games', keywords: '반사신경 클릭 속도 reaction', best: 'reaction-best', fmt: 'ms' },
     { href: 'games/number-touch.html', name: '숫자 순서 터치', desc: '1부터 25까지 순서대로 빠르게', emoji: '🔢', color: 'g-blue',

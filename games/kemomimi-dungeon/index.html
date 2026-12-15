@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이세계 케모미미 : 던전 탐험대 동료 모집중!</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<script src="../../assets/js/common.js"></script>
+<style>
+:root{--bg:#fdf6ee;--panel:#fffaf5;--ink:#4a3b35;--muted:#9a8579;--accent:#ff7fa3;--accent2:#7cb8e0;--gold:#d99a00;--line:#ecd9c6;--good:#4caf6a;--bad:#e05d5d;--shadow:0 3px 10px rgba(120,80,60,.12)}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;background:linear-gradient(160deg,#fdf0e2,#f6e2f0 60%,#e6ecfb);color:var(--ink);min-height:100vh;font-size:15px}
+#app{max-width:1120px;margin:0 auto;padding:10px 14px 40px}
+button{font:inherit;color:inherit;background:#fff;border:2px solid var(--line);border-radius:12px;padding:7px 13px;cursor:pointer;transition:.12s;box-shadow:0 2px 0 var(--line)}
+button:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:linear-gradient(#ff9bb8,#ff7fa3);color:#fff;border-color:#f0668f;box-shadow:0 2px 0 #d9567c;font-weight:700}
+button.big{font-size:17px;padding:10px 20px}
+button.danger{border-color:#f3b5b5;color:#c94848}
+button.small{padding:3px 9px;font-size:13px;border-radius:9px}
+h1,h2,h3{margin:.3em 0}
+.muted{color:var(--muted);font-size:13px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+#topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 4px 12px}
+.tb-title{font-weight:800;font-size:19px}
+.tb-title small{font-weight:600;color:var(--accent);font-size:13px;margin-left:4px}
+.tb-info{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tb-info .chip{background:#fff;border:2px solid var(--line);border-radius:20px;padding:4px 12px;font-weight:700}
+.portrait{display:block;border-radius:14px;background:#fff}
+/* title */
+.title-screen{text-align:center;padding:40px 10px}
+.title-screen h1{font-size:40px;color:#e2577f;text-shadow:0 3px 0 #fff,0 5px 0 #f3c3d2;line-height:1.25}
+.title-screen h1 small{display:block;font-size:22px;color:#6c8fc9;text-shadow:0 2px 0 #fff}
+.title-girls{display:flex;justify-content:center;gap:14px;margin:26px 0}
+.title-girls .portrait{border:3px solid #fff;box-shadow:var(--shadow);animation:bob 2.6s ease-in-out infinite}
+.title-girls div:nth-child(2) .portrait{animation-delay:.4s}.title-girls div:nth-child(3) .portrait{animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+/* town */
+.town-hero{background:linear-gradient(120deg,#fff4e0,#ffe6ef);border-radius:18px;padding:16px 18px;border:2px solid var(--line);margin-bottom:12px}
+.buildings{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+.bld{background:#fff;border:2px solid var(--line);border-radius:18px;padding:16px;text-align:left;box-shadow:var(--shadow);cursor:pointer}
+.bld .ic{font-size:34px}.bld b{display:block;font-size:17px;margin:4px 0}.bld span{color:var(--muted);font-size:13px}
+.bld:hover{border-color:var(--accent);transform:translateY(-2px)}
+.strip{display:flex;gap:10px;flex-wrap:wrap}
+.mini{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 10px 6px 6px;min-width:190px}
+.mini .nm{font-weight:700}
+.bar{position:relative;height:14px;background:#f1e4d8;border-radius:8px;overflow:hidden;min-width:90px}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;transition:width .3s}
+.bar span{position:relative;font-size:10.5px;font-weight:700;display:block;text-align:center;line-height:14px;color:#4a3b35}
+.xpbar i{background:#b59cf0}
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ccard{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.ccard.inparty{border-color:#ffb3c8;background:#fff8fb}
+.ccard .top{display:flex;gap:10px;align-items:center}
+.ccard .nm{font-size:17px;font-weight:800}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:#f4ece4;margin:1px 2px 1px 0}
+.tag.per{background:#ffe3ec;color:#c6456c}.tag.cls{background:#e3f0fb;color:#3b6e9e}.tag.sp{background:#fdf1d6;color:#9a6b12}
+.quote{background:#fff6ea;border-left:4px solid #ffc98a;padding:6px 10px;border-radius:8px;font-size:13.5px;margin:4px 0}
+.stats{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;font-size:13px;align-items:center}
+.stats .sb{height:7px;background:#f1e4d8;border-radius:5px;overflow:hidden}.stats .sb i{display:block;height:100%;background:linear-gradient(90deg,#ffb3c8,#ff7fa3);border-radius:5px}
+.btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.heart{color:#ff6f96;font-weight:700}
+/* char detail */
+.detail{display:grid;grid-template-columns:220px 1fr;gap:16px}
+@media(max-width:720px){.detail{grid-template-columns:1fr}}
+.eqslot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#fffaf4;border:2px dashed var(--line);border-radius:12px;margin:6px 0}
+.sttxt{color:#5a8f4e;font-size:12.5px}
+.diff .up{color:var(--good)}.diff .dn{color:var(--bad)}.diff{font-size:12px}
+/* shop */
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button.on{background:#ffe3ec;border-color:var(--accent)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px dashed var(--line)}
+.row:last-child{border-bottom:none}
+.row>button,.row .flex>button{white-space:nowrap;flex-shrink:0}
+.price{font-weight:800;color:var(--gold);white-space:nowrap}
+/* gate */
+.gate{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.gate .gic{font-size:40px}
+.risk{font-weight:700}.risk.ok{color:var(--good)}.risk.mid{color:#d98a00}.risk.hi{color:var(--bad)}
+/* dungeon */
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.floors{display:flex;gap:5px;margin:8px 0 12px;flex-wrap:wrap}
+.fl{width:30px;height:30px;border-radius:50%;background:#efe3d8;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#a8968a}
+.fl.done{background:#cde8d3;color:#3d8a50}.fl.cur{background:var(--accent);color:#fff;box-shadow:0 0 0 3px #ffd0de}
+.dlog,.blog{background:#fffdf9;border:2px solid var(--line);border-radius:14px;padding:10px 12px;height:300px;overflow-y:auto;font-size:14.5px;line-height:1.6;margin:10px 0}
+.dlog .l,.blog .l{padding:1px 0}
+.l.floor{color:#7a5fc4;font-weight:800;margin-top:6px}.l.say{color:#b24d74}.l.say .nm,.l .nm{font-weight:800}
+.l.good,.l.heal{color:#3d8a50}.l.bad,.l.hurt{color:#c64545}.l.info{color:#6a7c94}.l.boss{color:#a3305a;font-weight:800}
+.l.dmg{color:#4a3b35}.l.kill{color:#c47a00;font-weight:700}.l.down{color:#c64545;font-weight:800}.l.cmd{color:#2c6db0;font-weight:800;background:#eaf4ff;border-radius:6px;padding:2px 6px;margin:2px 0}
+.l.skill{color:#8a4fd1;font-weight:700}.l.eskill{color:#c2410c;font-weight:700}.l.miss{color:#8f9aa8}.l.round{color:#b8a497;font-size:12px;text-align:center;margin-top:4px}.l.protect{color:#2f7f8a;font-weight:700}.l.gold{color:var(--gold);font-weight:700}.l.eheal{color:#9a5b2d}
+.l.sub{padding-left:14px}
+.l em{color:#e4572e;font-style:normal;font-weight:800}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+/* battle */
+.battle .bhead{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px;flex-wrap:wrap;gap:8px}
+.battle.boss .bhead{color:#a3305a}
+.cp b{color:#2c6db0;letter-spacing:2px}
+.field{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:10px}
+@media(max-width:720px){.field{grid-template-columns:1fr}.vs{display:none}}
+.side{display:flex;flex-direction:column;gap:7px}
+.vs{font-weight:900;color:#e2577f;font-size:22px}
+.ucard{display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 10px 6px 6px;transition:.2s}
+.ucard.acting{border-color:#ffb020;box-shadow:0 0 0 3px #ffe7b0;transform:scale(1.02)}
+.ucard.down{filter:grayscale(1);opacity:.5}
+.ucard .ui{flex:1;min-width:0}.ucard .un{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ucard .st{font-size:13px;min-height:16px}
+.eicon{font-size:34px;width:46px;text-align:center}
+.ucard.e.boss{border-color:#e7a2b8;background:#fff5f8}
+.bctrl{display:flex;gap:8px;flex-wrap:wrap}
+.intrude{background:linear-gradient(#ffd36b,#ffb020)!important;border-color:#e09a10!important;box-shadow:0 2px 0 #c78400!important;font-weight:900;color:#5a3a00!important}
+.cmdpanel{background:#f2f8ff;border:2px solid #a9cdf0;border-radius:16px;padding:12px}
+.cmdpanel .ct{font-weight:800;color:#2c6db0;margin-bottom:8px}
+.cmdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:7px}
+.cmdgrid button{text-align:left}
+.cmdgrid button small{display:block;color:var(--muted);font-size:12px}
+.result{text-align:center;background:#fff8e6;border:2px solid #ffd98a;border-radius:16px;padding:14px}
+.result.lose{background:#fbeeee;border-color:#f0b4b4}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(70,45,40,.42);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+#modal.hidden{display:none}
+#modal .box{background:var(--panel);border-radius:20px;border:3px solid #fff;box-shadow:0 10px 40px rgba(0,0,0,.25);padding:18px 20px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto}
+#modal .box .btnrow{margin-top:12px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#4a3b35;color:#fff;padding:9px 18px;border-radius:20px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+#toast.on{opacity:.93}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.space{justify-content:space-between}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar"></header>
+  <main id="main"></main>
+</div>
+<div id="modal" class="hidden"><div class="box" id="modalbox"></div></div>
+<div id="toast"></div>
+<input type="file" id="savefile" accept=".json,application/json" style="display:none" onchange="importSave(this)">
+<script>
+'use strict';
+// ================= 유틸 =================
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const rf=(a,b)=>Math.random()*(b-a)+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const chance=p=>Math.random()<p;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function J(w,pair){const [a,b]=pair.split('/');const ch=w.charCodeAt(w.length-1);if(ch<0xAC00||ch>0xD7A3)return w+b;return w+((ch-0xAC00)%28?a:b);}
+function shade(hex,amt){const n=parseInt(hex.slice(1),16);const r=clamp((n>>16)+amt,0,255),g=clamp(((n>>8)&255)+amt,0,255),b=clamp((n&255)+amt,0,255);return '#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1);}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),1800);}
+function showModal(html){$('#modalbox').innerHTML=html;$('#modal').classList.remove('hidden');}
+function closeModal(){$('#modal').classList.add('hidden');}
+
+// ================= 데이터 =================
+const SAVE_KEY='kemomimi_dungeon_save_v1';
+const MAX_ROSTER=10, MAX_PARTY=4;
+const STATS=['hp','atk','def','mag','spd','luk'];
+const STAT_NAME={hp:'체력',atk:'공격',def:'방어',mag:'마력',spd:'민첩',luk:'행운'};
+const SLOTS=['weapon','armor','acc'];
+const SLOT_NAME={weapon:'무기',armor:'방어구',acc:'장신구'};
+
+const NAMES=['미미','코코','루나','하루','유키','나나','리리','소라','모모','치요','아리','레아','시로','쿠로','네네','하나','린','마루','츠키','베리','라라','포포','미오','노아','엘리','테토','피코','키키','모카','쿄코','아즈키','쇼콜라','민트','레몬','토파','앵두','보리','다래','솔','이슬','가을','나비','별이','구름','콩이','라임','우유','마카롱','시나','에코','루루','파이','츄츄','메이','사쿠','호두','밀크','라벤','젤리','코하쿠'];
+
+const SPECIES=[
+ {id:'cat',name:'고양이',ear:'cat',bonus:{spd:2,luk:1}},
+ {id:'fox',name:'여우',ear:'fox',bonus:{mag:2,luk:1}},
+ {id:'wolf',name:'늑대',ear:'wolf',bonus:{atk:2,spd:1}},
+ {id:'rabbit',name:'토끼',ear:'rabbit',bonus:{spd:2,luk:2}},
+ {id:'dog',name:'강아지',ear:'dog',bonus:{hp:6,def:1}},
+ {id:'bear',name:'곰',ear:'bear',bonus:{hp:10,atk:1}},
+ {id:'tanuki',name:'너구리',ear:'tanuki',bonus:{luk:3,def:1}},
+ {id:'sheep',name:'양',ear:'sheep',bonus:{def:2,mag:1}},
+ {id:'tiger',name:'호랑이',ear:'tiger',bonus:{atk:2,hp:4}},
+ {id:'squirrel',name:'다람쥐',ear:'squirrel',bonus:{spd:2,luk:1}},
+];
+const SPECIES_MAP=Object.fromEntries(SPECIES.map(s=>[s.id,s]));
+const HAIR=['#f6d79a','#ecebf3','#3b2c2c','#8b5a2b','#f7a9c4','#a7cff5','#c8443a','#ee8a35','#b9a2e0','#86cfa8','#f2c14e','#5c6f9e'];
+const EYES=['#3f7fd0','#3aa06a','#c0392b','#8e44ad','#d98a00','#2c9fa3','#e05e8a','#7a5230'];
+const SKIN=['#ffeadb','#fde2cc','#f8d6bb','#f0c9a5'];
+
+const CLASSES={
+ warrior:{name:'전사',icon:'⚔️',color:'#ffd6a5',wkind:'sword',base:{hp:46,atk:12,def:7,mag:2,spd:8,luk:5},grow:{hp:8,atk:3,def:2,mag:.3,spd:1,luk:.7},skill:'강타',desc:'최전선의 검. 일정 턴마다 [강타]로 강력한 일격을 날린다.'},
+ knight:{name:'수호기사',icon:'🛡️',color:'#cfe1ff',wkind:'shield',base:{hp:56,atk:9,def:11,mag:2,spd:6,luk:4},grow:{hp:10,atk:2,def:3,mag:.3,spd:.7,luk:.5},skill:'수호의 맹세',desc:'적의 시선을 끌고, 위험한 동료를 [수호의 맹세]로 감싼다. 감싸기 피해 감소가 크다.'},
+ mage:{name:'마법사',icon:'🔮',color:'#e3d0ff',wkind:'staff',base:{hp:32,atk:4,def:4,mag:14,spd:8,luk:5},grow:{hp:5,atk:.5,def:1,mag:3.5,spd:1,luk:.7},skill:'파이어볼',desc:'마법 공격. 일정 턴마다 [파이어볼]로 적 전체를 불태운다.'},
+ archer:{name:'궁수',icon:'🏹',color:'#cdeac0',wkind:'bow',base:{hp:36,atk:11,def:5,mag:3,spd:12,luk:7},grow:{hp:6,atk:2.6,def:1.2,mag:.4,spd:1.6,luk:1},skill:'저격',desc:'빠른 사수. [저격]은 빗나가지 않고 치명타가 잘 터진다.'},
+ healer:{name:'치유사',icon:'✨',color:'#fff3b0',wkind:'wand',base:{hp:36,atk:5,def:5,mag:12,spd:8,luk:6},grow:{hp:6,atk:.8,def:1.3,mag:3,spd:1,luk:.8},skill:'치유의 빛',desc:'다친 동료를 치료한다. [소생의 빛]으로 쓰러진 동료를 일으키기도.'},
+ thief:{name:'도적',icon:'🗡️',color:'#dcdcec',wkind:'dagger',base:{hp:38,atk:10,def:5,mag:3,spd:14,luk:10},grow:{hp:6,atk:2.4,def:1.1,mag:.4,spd:2,luk:1.5},skill:'연속 베기',desc:'[연속 베기]로 2연타 + 골드 슬쩍. 함정 발견과 도주에 능하다.'},
+ bard:{name:'음유시인',icon:'🎵',color:'#ffc8dd',wkind:'lute',base:{hp:38,atk:7,def:5,mag:10,spd:10,luk:8},grow:{hp:6,atk:1.4,def:1.2,mag:2.4,spd:1.3,luk:1.2},skill:'용기의 노래',desc:'[용기의 노래]로 파티 전체의 공격력을 끌어올린다.'},
+};
+
+const PERS={
+ hot:{name:'열혈',obey:.7,atkMul:1.12,defMul:.9,skillCd:2,desc:'앞뒤 안 가리고 돌격! 공격↑ 방어↓, 필살기를 자주 쓴다. 가장 튼튼해 보이는 적부터 노린다. 동료가 쓰러지면 분노한다.',
+  lines:{join:['좋아! 던전이든 드래곤이든 전부 박살 내주겠어!','대장! 나랑 같이 제일 깊은 곳까지 가보자!'],atk:['하아앗!','간다아아!','불타오른다아!','덤벼!'],skill:['전력 전개! 이게 내 필살기다!','온 힘을 다해서─!'],hurt:['이 정도로는 안 쓰러져!','아프잖아, 이 녀석!'],low:['아직… 아직 끝나지 않았어!','하하… 오히려 불타오르는데?'],down:['크윽… 미안, 대장… 조금만 쉴게…'],win:['이겼다! 다음 상대 나와라!','후우~ 몸 좀 풀렸네!'],obey:['맡겨줘, 대장!','오케이, 전력으로 간다!'],disobey:['지금 그럴 때가 아냐! 돌격이다!','미안, 몸이 먼저 움직였어!'],protect:['내 뒤로 와! 절대 안 다치게 해줄게!'],camp:['쉬는 것도 좋지만… 빨리 싸우고 싶다!','대장, 다음 층엔 더 센 녀석 있겠지?'],go:['당연히 전진이지! 아직 몸도 안 풀렸어!'],back:['에엑, 벌써 돌아가? …뭐, 대장이 그렇다면.']}},
+ careful:{name:'신중',obey:.85,defMul:1.06,evade:.03,trap:.3,desc:'위험하면 방어 태세를 취하고, 가장 공격력이 높은 적을 먼저 처리한다. 함정과 미믹을 잘 눈치챈다.',
+  lines:{join:['신중하게 판단해서 지원했어요. 잘 부탁드립니다, 대장님.','무모한 건 싫어요. 하지만… 이 탐험대라면 괜찮을 것 같아요.'],atk:['노린다…','지금이에요.','틈이 보였어요.'],skill:['계산대로예요. 지금입니다!'],hurt:['큭… 방심했어요.','다음엔 안 맞아요.'],low:['위험해요… 일단 몸을 지켜야…'],down:['죄송해요… 판단을… 그르쳤…'],win:['피해는 최소한으로. 좋은 전투였어요.'],obey:['알겠습니다. 대장님 판단을 믿을게요.','네, 지시대로.'],disobey:['지금 그건 위험해요. 제 판단으로 움직일게요.'],protect:['제가 막을게요. 뒤로 물러나세요.'],camp:['지도를 정리해뒀어요. 함정 위치도 표시해뒀고요.','물자 점검 중이에요. 포션은 충분한가요?'],go:['아직 여유가 있어요. 조금 더 가봐도 될 것 같아요.'],back:['대장님, 이쯤에서 돌아가는 게 현명할 것 같아요.']}},
+ cool:{name:'냉정',obey:.78,crit:.1,desc:'감정 없이 효율적으로. 체력이 가장 낮은 적을 마무리하며, 치명타율이 높다.',
+  lines:{join:['…임무라면 받겠어. 보수는 확실히 줘.','감정은 필요 없어. 결과만 보여주면 되잖아?'],atk:['…끝이야.','약점은 거기.','비효율적이네.'],skill:['급소. 확인.'],hurt:['…흥.','계산 밖이네.'],low:['…상황이 안 좋아. 하지만 물러설 정도는 아니야.'],down:['…여기까지, 인가…'],win:['정리 완료. 다음.'],obey:['합리적인 판단이야. 따르지.','…알았어.'],disobey:['비효율적이야. 거절할게.'],protect:['…이번만이야.'],camp:['…쉬는 시간은 짧게. 체온이 떨어지면 곤란하니까.','…대장, 그 포션 하나 줘. 아니, 그냥 확인한 거야.'],go:['전력은 충분해. 전진.'],back:['손실이 커. 철수를 권고할게.']}},
+ kind:{name:'상냥',obey:.88,desc:'동료를 먼저 생각한다. 치유사라면 조금만 다쳐도 바로 치료해준다. 지시를 잘 따른다.',
+  lines:{join:['다친 사람이 있으면 그냥 못 지나치는 성격이라… 잘 부탁해요!','모두가 무사히 돌아오는 게 제일 중요하죠? 저도 힘낼게요!'],atk:['미안해요…!','에잇!','조금만 참아줘요!'],skill:['모두를 지킬 거예요!'],hurt:['괜찮아요, 저는 괜찮아요…!'],low:['저보다… 다른 애들을 먼저…'],down:['모두… 무사해야… 해요…'],win:['다들 다친 데는 없어요? 다행이다…'],obey:['네! 대장님!','알겠어요, 힘낼게요!'],disobey:['그, 그치만 저 애가 다쳤는걸요…!'],protect:['제 뒤에 있어요! 괜찮아요!'],camp:['다들 따뜻한 수프 드세요~ 제가 만들었어요!','대장님도 너무 무리하지 마세요?'],go:['모두 괜찮다면… 조금 더 가봐요!'],back:['다친 애들이 걱정돼요… 돌아가는 게 어떨까요?']}},
+ timid:{name:'겁쟁이',obey:.9,atkMul:.93,evade:.1,desc:'회피율이 높지만, 체력이 떨어지면 겁에 질려 웅크리곤 한다. 대장의 말은 잘 듣는다.',
+  lines:{join:['저, 저 같은 게 괜찮을까요…? 열심히 할게요…!','무, 무서운 건 싫지만… 돈이 필요해서…'],atk:['에, 에잇!','저리 가요오!','히익… 맞았다?'],skill:['무서워도… 할 수 있어!'],hurt:['히이익! 아파요오!','으앙…!'],low:['무서워… 대장님, 살려주세요…'],down:['후에엥… 더는 무리예요…'],win:['사, 살았다… 이긴 거죠?'],obey:['네, 넷! 해볼게요!','대장님이 그렇다면…!'],disobey:['무, 무리예요오! 무서워요!'],protect:['무, 무섭지만… 지킬게요!'],camp:['방금… 뭔가 소리 나지 않았어요…?','대장님 옆에 있으면 조금 덜 무서워요…'],go:['대, 대장님이 간다면… 따라갈게요…'],back:['도, 돌아가요! 제발요!']}},
+ free:{name:'자유분방',obey:.5,crit:.04,desc:'기분파. 가끔 엉뚱한 행동을 하거나, 운 좋게 엄청난 일격을 날린다. 지시는 반쯤 흘려듣는다.',
+  lines:{join:['던전? 재밌겠다~! 나 넣어줘, 넣어줘!','규칙? 그게 뭐야? 맛있는 거야?'],atk:['얍얍!','에헤헤, 간다~','이건 어때?'],skill:['오늘의 기분은 이거닷!'],hurt:['아야야~ 뭐야 이거~'],low:['어라? 좀 위험한가? 아하하…'],down:['우으… 졸려… 여기서 잘래…'],win:['이겼다~! 상으로 간식 줘!'],obey:['오케~! 재밌겠다!','그래 그래~'],disobey:['에~ 싫어~ 저쪽이 더 재밌어 보여!'],protect:['지켜주는 거 히어로 같아! 좋아!'],camp:['저기 반짝이는 버섯 먹어봐도 돼?','대장~ 심심해~ 놀아줘~'],go:['더 깊이 가보자! 뭐가 있을지 궁금해!'],back:['돌아가면 시장 구경 가도 돼?']}},
+ glutton:{name:'먹보',obey:.72,hpMul:1.08,desc:'체력이 높다. 배고프면(체력이 줄면) 몰래 숨겨둔 간식을 꺼내 먹고 회복한다.',
+  lines:{join:['밥 세 끼 보장해주면 어디든 갈게요! 간식도요!','던전 몬스터 중에 맛있는 애도 있대요… 우물우물.'],atk:['배고파서 힘이 넘쳐!','먹이 발견!','냠냠 펀치!'],skill:['든든하게 먹었으니까 전력이다!'],hurt:['아앗! 간식 주머니는 안 돼!'],low:['배… 배고파서 힘이…'],down:['마지막으로… 고기… 먹고 싶었…'],win:['전투 끝! 밥이다, 밥!'],obey:['끝나면 맛있는 거 사줘요!','네에~ 우물우물.'],disobey:['잠깐만요, 이것만 다 먹고요!'],protect:['같이 밥 먹을 친구는 지켜야죠!'],camp:['도시락 싸왔어요! 대장도 한 입 먹을래요?','이 냄새는… 근처에 꿀이 있어요!'],go:['더 가면 보물… 아니, 맛있는 게 있을지도!'],back:['돌아가서 여관 스튜 먹고 싶어요~']}},
+ tsun:{name:'츤데레',obey:.6,atkMul:1.05,desc:'지시를 거절하는 척하지만, 결국 따라주는 일이 많다. 공격력이 살짝 높다.',
+  lines:{join:['따, 딱히 당신 탐험대가 좋아서 지원한 거 아니거든!','흥. 실력은 확실하니까, 고마운 줄 알아.'],atk:['흥!','저리 가!','방해야!'],skill:['잘 봐둬! …따, 딱히 보여주려는 건 아니야!'],hurt:['아, 아프지 않거든!'],low:['걱정하지 마… 아니, 걱정해도 되고…'],down:['바보… 이런 모습… 보지 마…'],win:['당연한 결과야. …칭찬은 해줘도 돼.'],obey:['흥, 이번만 들어주는 거야!','딱히 당신 말이라서 듣는 건 아니야!'],disobey:['싫어! 내 방식대로 할 거야!'],protect:['따, 딱히 걱정돼서 그러는 거 아니야! 뒤에 있어!'],camp:['…이거, 남아서 주는 거야. 먹든가.','대장, 아까는… 그, 고마웠어. 아무것도 아니야!'],go:['겁먹은 거 아니지? 전진이야.'],back:['…다들 지쳤잖아. 돌아가자. 내가 지친 거 아니고!']}},
+ lazy:{name:'느긋',obey:.75,spdMul:.85,desc:'행동은 느리지만, 전투 중 매 라운드 느긋하게 숨을 골라 체력을 회복한다.',
+  lines:{join:['후아암… 탐험대…? 낮잠 시간만 주면 괜찮아요오…','느긋하게 하면 되죠~? 서두르면 다쳐요~'],atk:['으음~ 에잇.','느릿~하게 간다~','하암… 받아라~'],skill:['조금… 진심 내볼까아~'],hurt:['으에… 아파라~'],low:['좀… 누워있으면 안 될까요오…'],down:['쿨… 쿠울…'],win:['끝났어요? 그럼 낮잠…'],obey:['네에~ 할게요오~','으응, 알았어요~'],disobey:['으음… 귀찮아요오…'],protect:['내 뒤… 따뜻하고 좋아요~'],camp:['여기 이끼 푹신푹신해요~ 잠깐만 잘게요…','서두르지 말아요~ 던전은 도망 안 가요~'],go:['느긋하게~ 조금만 더 가요~'],back:['돌아가서 이불 속에 들어가고 싶어요오…']}},
+};
+const TSUN_SPECIAL=['…흥, 딱히 시켜서 하는 거 아니야!','시, 싫다고 했지만… 이번만이야!','바보 대장! …알았어, 할게!'];
+
+const EQUIP_KINDS={
+ sword:{slot:'weapon',cls:'warrior',icon:'⚔️',price:40,st:{atk:4.2},names:['낡은 검','강철 검','기사의 장검','미스릴 블레이드','용살검']},
+ shield:{slot:'weapon',cls:'knight',icon:'🛡️',price:40,st:{atk:2,def:2.6,hp:4},names:['나무 방패','철 방패','수호자의 방패','미스릴 대방패','성벽의 이지스']},
+ staff:{slot:'weapon',cls:'mage',icon:'🪄',price:40,st:{mag:4.4},names:['견습 지팡이','떡갈나무 지팡이','마도사의 지팡이','별빛 지팡이','현자의 지팡이']},
+ bow:{slot:'weapon',cls:'archer',icon:'🏹',price:40,st:{atk:3.6,spd:1},names:['사냥용 활','합성궁','엘프의 장궁','바람의 활','천공의 활']},
+ wand:{slot:'weapon',cls:'healer',icon:'🔱',price:40,st:{mag:3.6,hp:4},names:['작은 성구','은빛 로드','축복의 홀','성녀의 지팡이','여신의 홀']},
+ dagger:{slot:'weapon',cls:'thief',icon:'🗡️',price:40,st:{atk:3.2,spd:1.4,luk:1},names:['녹슨 단검','강철 단검','그림자 단검','쌍월의 단검','밤의 송곳니']},
+ lute:{slot:'weapon',cls:'bard',icon:'🪕',price:40,st:{mag:2.8,atk:1.6,luk:1},names:['낡은 피리','작은 류트','은방울 하프','요정의 류트','세이렌의 하프']},
+ robe:{slot:'armor',icon:'👘',price:35,st:{def:1.6,mag:2},names:['천 로브','견습 마도복','별무늬 로브','달빛 로브','대현자의 로브']},
+ leather:{slot:'armor',icon:'🦺',price:35,st:{def:2.6,spd:1},names:['가죽 조끼','사냥꾼의 가죽갑옷','그림자 경갑','바람 경갑','용가죽 갑옷']},
+ plate:{slot:'armor',icon:'🥋',price:45,st:{def:4,hp:6,spd:-.6},names:['녹슨 사슬갑옷','강철 갑옷','기사단 판금갑옷','미스릴 갑옷','용린 갑옷']},
+ maid:{slot:'armor',icon:'🎀',price:40,st:{def:2,luk:2,hp:3},names:['앞치마','메이드복','고급 메이드복','전투 메이드복','전설의 메이드복']},
+ ring:{slot:'acc',icon:'💍',price:30,st:{hp:9},names:['구리 반지','은 반지','생명의 반지','거인의 반지','불사조 반지']},
+ bracelet:{slot:'acc',icon:'📿',price:30,st:{atk:2.4},names:['가죽 팔찌','힘의 팔찌','투사의 팔찌','광전사의 팔찌','영웅의 팔찌']},
+ necklace:{slot:'acc',icon:'📿',price:30,st:{mag:2.4},names:['유리 목걸이','마력 목걸이','월장석 목걸이','정령의 목걸이','마왕의 눈물']},
+ plume:{slot:'acc',icon:'🪶',price:30,st:{spd:2.2},names:['참새 깃털','바람의 깃털','매의 깃털','질풍의 깃털','천마의 깃털']},
+ bell:{slot:'acc',icon:'🔔',price:30,st:{luk:3,spd:.6},names:['작은 방울','고양이 방울','행운의 방울','복고양이 방울','황금 방울']},
+ charm:{slot:'acc',icon:'🧿',price:30,st:{def:2,hp:4},names:['나무 부적','수호 부적','결계 부적','성스러운 부적','여신의 가호']},
+};
+const BONUS_PREFIX=['','빛나는','전설의'];
+
+const ITEMS={
+ potion:{n:'회복 포션',i:'🧪',price:30,desc:'아군 1명 HP 회복 (40 + 최대HP 20%)',target:'ally'},
+ hipotion:{n:'고급 포션',i:'💖',price:90,desc:'아군 1명 HP 대량 회복 (최대HP 60% + 50)',target:'ally'},
+ snack:{n:'꼬리 쿠키',i:'🍪',price:15,desc:'아군 1명 HP 20 회복, 신뢰도 +2',target:'ally'},
+ feather:{n:'부활의 깃털',i:'🪶',price:150,desc:'[전투 중] 쓰러진 아군을 HP 50%로 부활',target:'down',battle:true},
+ bomb:{n:'화염 폭탄',i:'💣',price:60,desc:'[전투 중] 적 전체에 고정 피해',target:'none',battle:true},
+ elixir:{n:'용기의 엘릭서',i:'🍯',price:70,desc:'[전투 중] 아군 전체 공격력 3라운드 상승',target:'none',battle:true},
+ smoke:{n:'연막탄',i:'💨',price:80,desc:'[전투 중] 100% 도주 성공 (던전 탈출, 전리품 유지)',target:'none',battle:true},
+};
+
+const THEMES=[
+ {id:'forest',name:'속삭이는 숲',icon:'🌲',adj:['안개 낀','이끼 덮인','잠든','깊은'],desc:'축축한 이끼 냄새와 함께, 거대한 나무뿌리가 얽힌 지하 숲이 펼쳐졌다.',
+  enemies:[{n:'슬라임',i:'🟢',hp:18,atk:7,def:2,spd:5},{n:'독버섯',i:'🍄',hp:16,atk:6,def:2,spd:4,sk:{t:'poison',n:'독 포자'}},{n:'거대 벌',i:'🐝',hp:14,atk:8,def:1,spd:12},{n:'맨드레이크',i:'🌱',hp:20,atk:7,def:3,spd:6,sk:{t:'aoe',n:'귀청 찢는 비명',m:1}}],
+  boss:{n:'고목 트렌트',i:'🌳',hp:95,atk:11,def:6,spd:4,sk:{t:'aoe',n:'뿌리 휘감기'}}},
+ {id:'cave',name:'수정 동굴',icon:'💎',adj:['반짝이는','메아리치는','어두운','차가운'],desc:'벽면 가득 박힌 수정이 희미하게 빛나며 길을 비춘다.',
+  enemies:[{n:'동굴 박쥐',i:'🦇',hp:14,atk:7,def:1,spd:13,sk:{t:'drain',n:'흡혈'}},{n:'고블린',i:'👺',hp:20,atk:8,def:3,spd:8},{n:'동굴 거미',i:'🕷️',hp:18,atk:7,def:2,spd:10,sk:{t:'poison',n:'독침'}},{n:'수정 골렘',i:'🗿',hp:30,atk:8,def:7,spd:3,sk:{t:'heavy',n:'수정 주먹'}}],
+  boss:{n:'동굴 트롤',i:'👹',hp:115,atk:12,def:6,spd:5,sk:{t:'heavy',n:'몽둥이 내려치기'}}},
+ {id:'ruins',name:'고대 유적',icon:'🏛️',adj:['잊혀진','저주받은','무너진','봉인된'],desc:'금이 간 석상과 알 수 없는 문자가 새겨진 회랑. 공기가 서늘하다.',
+  enemies:[{n:'해골 병사',i:'💀',hp:22,atk:9,def:4,spd:6},{n:'망령',i:'👻',hp:18,atk:7,def:2,spd:9,sk:{t:'drain',n:'생명 흡수',m:1}},{n:'가고일',i:'🦅',hp:26,atk:8,def:6,spd:7,sk:{t:'heavy',n:'급강하'}},{n:'저주 인형',i:'🪆',hp:16,atk:7,def:2,spd:10,sk:{t:'poison',n:'저주'}}],
+  boss:{n:'유적의 리치',i:'☠️',hp:100,atk:11,def:5,spd:8,sk:{t:'aoe',n:'암흑 폭풍',m:1}}},
+ {id:'volcano',name:'화염 화산',icon:'🌋',adj:['끓어오르는','불타는','붉은','숨막히는'],desc:'발밑으로 용암이 흐르고, 뜨거운 열기가 귀 끝을 그을린다.',
+  enemies:[{n:'화염 정령',i:'🔥',hp:18,atk:9,def:2,spd:10,sk:{t:'aoe',n:'불꽃 튀기기',m:1}},{n:'용암 슬라임',i:'🟠',hp:24,atk:8,def:4,spd:4},{n:'샐러맨더',i:'🦎',hp:22,atk:10,def:4,spd:9,sk:{t:'heavy',n:'화염 브레스'}},{n:'임프',i:'😈',hp:16,atk:8,def:2,spd:12,sk:{t:'poison',n:'화상 저주'}}],
+  boss:{n:'어린 레드 드래곤',i:'🐉',hp:125,atk:13,def:7,spd:8,sk:{t:'aoe',n:'화염 브레스'}}},
+ {id:'snow',name:'얼음 설원',icon:'❄️',adj:['얼어붙은','눈보라 치는','고요한','하얀'],desc:'동굴 안인데도 눈이 내린다. 꼬리털이 바짝 곤두선다.',
+  enemies:[{n:'눈사람 골렘',i:'⛄',hp:26,atk:8,def:5,spd:4,sk:{t:'heavy',n:'눈덩이 투척'}},{n:'얼음 정령',i:'🧊',hp:18,atk:8,def:2,spd:10,sk:{t:'aoe',n:'눈보라',m:1}},{n:'서리 늑대',i:'🐺',hp:20,atk:10,def:3,spd:12},{n:'펭귄 기사',i:'🐧',hp:22,atk:8,def:5,spd:7}],
+  boss:{n:'프로스트 자이언트',i:'🏔️',hp:135,atk:13,def:8,spd:4,sk:{t:'aoe',n:'빙하 붕괴'}}},
+ {id:'swamp',name:'안개 늪지',icon:'🐸',adj:['질척한','썩은','안개 자욱한','끈적한'],desc:'발이 푹푹 빠지는 늪. 어디선가 개굴개굴 울음소리가 들린다.',
+  enemies:[{n:'늪지 두꺼비',i:'🐸',hp:22,atk:7,def:3,spd:6,sk:{t:'poison',n:'독액'}},{n:'리자드맨',i:'🐊',hp:24,atk:9,def:4,spd:8},{n:'거대 모기',i:'🦟',hp:12,atk:7,def:1,spd:14,sk:{t:'drain',n:'흡혈'}},{n:'늪 슬라임',i:'🟤',hp:24,atk:6,def:3,spd:4,sk:{t:'heal',n:'분열 재생'}}],
+  boss:{n:'늪의 히드라',i:'🐍',hp:120,atk:12,def:6,spd:6,sk:{t:'aoe',n:'세 머리 물기'}}},
+];
+const THEME_MAP=Object.fromEntries(THEMES.map(t=>[t.id,t]));
+const MIMIC={n:'미믹',i:'📦',hp:34,atk:11,def:5,spd:8,sk:{t:'heavy',n:'덥석 물기'}};
+const TRAPS=['가시 함정','떨어지는 바위','독침 장치','미끄러운 구덩이','폭발 룬'];
+const TOWN_FLAVOR=['광장 분수 옆에서 고양이 귀 아이들이 술래잡기를 하고 있다.','빵집에서 갓 구운 크로와상 냄새가 풍긴다. 꼬리들이 일제히 흔들린다.','길드 게시판 앞이 오늘따라 시끌벅적하다.','따뜻한 햇살. 지붕 위에서 누군가 낮잠을 자고 있다.','시장에서 "던전산 신선한 버섯 팝니다~"라는 외침이 들린다.'];
+
+// ================= 상태 =================
+let S=null;   // 세이브 데이터
+let D=null;   // 던전 탐험 중 상태
+let B=null;   // 전투 상태
+let screen='title', selChar=null, shopTab='buy';
+
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(S));}catch(e){}}
+function load(){try{const t=localStorage.getItem(SAVE_KEY);if(!t)return false;S=JSON.parse(t);return true;}catch(e){return false;}}
+
+// ================= 캐릭터 =================
+function uniqueName(){const used=new Set([...(S?S.roster:[]),...(S&&S.applicants?S.applicants:[])].map(c=>c.name));const pool=NAMES.filter(n=>!used.has(n));return pool.length?pick(pool):pick(NAMES)+rnd(2,9);}
+function makeChar(cls){
+ cls=cls||pick(Object.keys(CLASSES));
+ const sp=pick(SPECIES),per=pick(Object.keys(PERS)),C=CLASSES[cls];
+ const base={};STATS.forEach(k=>{base[k]=Math.max(1,C.base[k]*rf(.85,1.18)+(sp.bonus[k]||0));});
+ if(PERS[per].hpMul)base.hp*=PERS[per].hpMul;
+ const c={id:S?S.nextId++:Math.random(),name:uniqueName(),species:sp.id,cls,per,lv:1,xp:0,base,hp:0,trust:rnd(15,35),
+  equip:{weapon:null,armor:null,acc:null},runs:0,kills:0,look:{hair:pick(HAIR),eye:pick(EYES),skin:pick(SKIN),style:rnd(0,3),acc:rnd(0,3)}};
+ c.hp=maxHp(c);return c;
+}
+function cStat(c,k){let v=c.base[k];SLOTS.forEach(s=>{const e=c.equip[s];if(e&&e.st[k])v+=e.st[k];});return Math.max(k==='hp'?1:0,Math.round(v));}
+const maxHp=c=>cStat(c,'hp');
+const needXp=lv=>20*lv+14*lv*lv;
+function gainXp(c,x,logf){c.xp+=x;let ups=0;while(c.xp>=needXp(c.lv)){c.xp-=needXp(c.lv);c.lv++;ups++;const g=CLASSES[c.cls].grow;STATS.forEach(k=>c.base[k]+=g[k]*rf(.7,1.35));c.hp=maxHp(c);logf&&logf(`🎉 ${c.name} 레벨 업! <b>Lv.${c.lv}</b> (HP 전부 회복)`);}return ups;}
+const findChar=id=>S.roster.find(c=>c.id===id);
+const getParty=()=>S.party.map(findChar).filter(Boolean);
+const canEquip=(c,e)=>e.slot!=='weapon'||CLASSES[c.cls].wkind===e.kind;
+const charLine=(c,k)=>pick(PERS[c.per].lines[k]||['…']);
+
+// ================= 장비 =================
+function makeEquip(kind,tier,bonus=0){
+ const K=EQUIP_KINDS[kind];const st={};
+ for(const k in K.st){let v=Math.round(K.st[k]*tier*(1+bonus*.25)*rf(.9,1.12));if(v===0)v=K.st[k]>0?1:-1;st[k]=v;}
+ return {id:'e'+(S.nextId++),kind,slot:K.slot,tier,bonus,name:(bonus?BONUS_PREFIX[bonus]+' ':'')+K.names[tier-1],st,price:Math.round(K.price*Math.pow(tier,1.7)*(1+bonus*.35))};
+}
+function randomEquip(tier,bonus=0){
+ const r=Math.random();let kind;
+ const kinds=Object.keys(EQUIP_KINDS);
+ if(r<.5){const ws=S.roster.length&&chance(.75)?[...new Set(S.roster.map(c=>CLASSES[c.cls].wkind))]:kinds.filter(k=>EQUIP_KINDS[k].slot==='weapon');kind=pick(ws);}
+ else if(r<.75)kind=pick(kinds.filter(k=>EQUIP_KINDS[k].slot==='armor'));
+ else kind=pick(kinds.filter(k=>EQUIP_KINDS[k].slot==='acc'));
+ return makeEquip(kind,tier,bonus);
+}
+const statText=st=>Object.entries(st).map(([k,v])=>`${STAT_NAME[k]}${v>0?'+':''}${v}`).join(' ');
+function equipLabel(e){const K=EQUIP_KINDS[e.kind];return `${K.icon} <b>${e.name}</b> <span class="sttxt">${statText(e.st)}</span>${e.slot==='weapon'?` <span class="tag cls">${CLASSES[K.cls].name} 전용</span>`:''}`;}
+function diffText(cur,e){const ks=new Set([...Object.keys(e.st),...(cur?Object.keys(cur.st):[])]);return [...ks].map(k=>{const d=(e.st[k]||0)-(cur?cur.st[k]||0:0);if(!d)return '';return `<span class="${d>0?'up':'dn'}">${STAT_NAME[k]} ${d>0?'▲'+d:'▼'+(-d)}</span>`;}).filter(Boolean).join(' ')||'<span class="muted">변화 없음</span>';}
+const shopTier=()=>clamp(1+Math.ceil(S.maxClear/2),1,5);
+function restockShop(){const mt=shopTier();S.shop=[];for(let i=0;i<8;i++)S.shop.push(randomEquip(rnd(Math.max(1,mt-1),mt)));S.shop.sort((a,b)=>SLOTS.indexOf(a.slot)-SLOTS.indexOf(b.slot));}
+function genGates(){const mc=S.maxClear;const lvs=[Math.max(1,mc),mc+1,mc+2];const ths=shuffle(THEMES.slice());S.gates=lvs.map((lv,i)=>{const th=ths[i];return {theme:th.id,name:pick(th.adj)+' '+th.name,lv,floors:clamp(3+Math.floor(lv/2)+rnd(0,1),3,8)};});}
+function newDay(){S.day++;S.talked=[];S.roster.forEach(c=>{c.hp=Math.min(maxHp(c),c.hp+Math.round(maxHp(c)*.3));});genGates();restockShop();}
+
+// ================= 초상화 (SVG) =================
+function portrait(c,size=64){
+ const L=c.look,h=L.hair,dk=shade(h,-40),sk=L.skin,ey=L.eye,inner='#f7b9c9',cc=CLASSES[c.cls].color;
+ const M=s=>s+`<g transform="translate(100 0) scale(-1 1)">${s}</g>`;
+ const st=`stroke="${dk}" stroke-width="1.4" stroke-linejoin="round"`;
+ let ears='',earsF='';
+ switch(SPECIES_MAP[c.species].ear){
+  case 'cat':ears=M(`<path d="M23 42 L26 10 L47 27Z" fill="${h}" ${st}/><path d="M28 34 L29.5 18 L40 28Z" fill="${inner}"/>`);break;
+  case 'tiger':ears=M(`<path d="M23 42 L27 13 L47 27Z" fill="${h}" ${st}/><path d="M28 34 L30 20 L40 28Z" fill="#fff4e0"/><path d="M26 23 L32 25 M25 29 L30 30" stroke="#3a2a2a" stroke-width="2"/>`);break;
+  case 'fox':ears=M(`<path d="M19 46 L21 3 L49 26Z" fill="${h}" ${st}/><path d="M25 37 L24.5 13 L40 27Z" fill="#fff6ea"/><path d="M21 3 L22.4 12 L26.5 9Z" fill="${dk}"/>`);break;
+  case 'wolf':ears=M(`<path d="M22 42 L29 5 L46 26Z" fill="${h}" ${st}/><path d="M28 33 L31 14 L40 27Z" fill="${inner}" opacity=".75"/>`);break;
+  case 'rabbit':ears=M(`<g transform="rotate(-14 38 30)"><ellipse cx="38" cy="17" rx="7.5" ry="16.5" fill="${h}" ${st}/><ellipse cx="38" cy="18" rx="3.6" ry="12" fill="${inner}"/></g>`);break;
+  case 'squirrel':ears=M(`<path d="M26 36 L30 11 L43 28Z" fill="${h}" ${st}/><path d="M30 11 L27 3 M30 11 L32.5 3" stroke="${h}" stroke-width="2.5" stroke-linecap="round"/>`);break;
+  case 'bear':ears=M(`<circle cx="27" cy="29" r="10" fill="${h}" ${st}/><circle cx="27" cy="29" r="5" fill="${inner}"/>`);break;
+  case 'tanuki':ears=M(`<circle cx="28" cy="29" r="9" fill="${h}" ${st}/><circle cx="28" cy="29" r="4.5" fill="#4a3b35"/>`);break;
+  case 'dog':earsF=M(`<ellipse cx="25" cy="45" rx="8" ry="15" transform="rotate(22 25 45)" fill="${dk}" stroke="${shade(h,-70)}" stroke-width="1.2"/>`);break;
+  case 'sheep':earsF=M(`<circle cx="24" cy="45" r="8.5" fill="none" stroke="#efe2c4" stroke-width="5"/><circle cx="24" cy="45" r="3" fill="#dccb9f"/>`);break;
+ }
+ const hb=[
+  `<path d="M21 60 Q18 26 50 23 Q82 26 79 60 L82 100 L62 100 Q64 84 58 80 L42 80 Q36 84 38 100 L18 100Z" fill="${h}"/>`,
+  `<path d="M23 68 Q18 26 50 23 Q82 26 77 68 Q70 74 64 68 L36 68 Q30 74 23 68Z" fill="${h}"/>`,
+  `<path d="M23 64 Q18 26 50 23 Q82 26 77 64Z" fill="${h}"/><ellipse cx="13" cy="64" rx="8" ry="22" fill="${h}" ${st}/><ellipse cx="87" cy="64" rx="8" ry="22" fill="${h}" ${st}/><circle cx="18" cy="44" r="3.4" fill="#ff7aa2"/><circle cx="82" cy="44" r="3.4" fill="#ff7aa2"/>`,
+  `<path d="M23 64 Q18 26 50 23 Q82 26 77 64Z" fill="${h}"/><path d="M72 32 Q98 40 88 84 Q84 62 72 50Z" fill="${h}" ${st}/>`,
+ ][L.style||0];
+ const eye=x=>{switch(c.per){
+  case 'lazy':return `<path d="M${x-4.5} 61 Q${x} 64.5 ${x+4.5} 61" stroke="#4a3b35" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+  case 'cool':return `<ellipse cx="${x}" cy="62" rx="4.2" ry="4.2" fill="${ey}"/><ellipse cx="${x}" cy="62.6" rx="2" ry="2.6" fill="#22181a" opacity=".65"/><circle cx="${x-1.4}" cy="60.6" r="1.2" fill="#fff"/><path d="M${x-5} 58 L${x+5} 58.6" stroke="#4a3b35" stroke-width="1.8" stroke-linecap="round"/>`;
+  default:return `<ellipse cx="${x}" cy="61" rx="4.4" ry="5.8" fill="${ey}"/><ellipse cx="${x}" cy="62" rx="2.3" ry="3.4" fill="#22181a" opacity=".6"/><circle cx="${x-1.5}" cy="58.8" r="1.6" fill="#fff"/><circle cx="${x+1.6}" cy="63.6" r=".8" fill="#fff"/><path d="M${x-5} 55.4 Q${x} 53.8 ${x+5} 55.4" stroke="#4a3b35" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;}};
+ const mouth={hot:`<path d="M45.5 71.5 L54.5 71.5 Q50 78.5 45.5 71.5Z" fill="#c4505c"/>`,tsun:`<path d="M46 73.5 Q48 71.5 50 73.5 Q52 75.5 54 73.5" stroke="#8a4a4a" stroke-width="1.4" fill="none"/>`,glutton:`<ellipse cx="50" cy="73" rx="2.6" ry="2.2" fill="#c4505c"/>`,cool:`<path d="M47 73 L53 73" stroke="#8a4a4a" stroke-width="1.4" stroke-linecap="round"/>`,timid:`<path d="M46 73.5 Q48 72 50 73.5 Q52 75 54 73.5" stroke="#8a4a4a" stroke-width="1.3" fill="none"/>`,lazy:`<path d="M47 72.5 Q50 74.5 53 72.5" stroke="#8a4a4a" stroke-width="1.3" fill="none"/>`}[c.per]||`<path d="M45.5 71.5 Q50 76 54.5 71.5" stroke="#8a4a4a" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+ const extra={timid:`<path d="M75 50 Q78 55 75 57.5 Q72 55 75 50Z" fill="#9fd3ff"/>`,tsun:`<path d="M31 67 l3 -2 M34 68 l3 -2 M63 67 l3 -2 M66 68 l3 -2" stroke="#ff6f8a" stroke-width="1.1"/>`,hot:`<path d="M70 40 l3 -5 l2 4 l3 -3" stroke="#ff7a2e" stroke-width="1.6" fill="none"/>`}[c.per]||'';
+ const acc=['',`<g transform="translate(69 31)"><path d="M0 0 L-7 -5 L-7 5Z M0 0 L7 -5 L7 5Z" fill="#ff7aa2"/><circle r="2.2" fill="#ff4f86"/></g>`,`<g transform="translate(31 33)">${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*3.4).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*3.4).toFixed(1)}" r="2.6" fill="#fff"/>`).join('')}<circle r="2" fill="#ffd54a"/></g>`,`<path d="M66 33 l2 4 4 .5 -3 3 .8 4 -3.8 -2 -3.8 2 .8 -4 -3 -3 4 -.5Z" fill="#ffd54a" stroke="#e0a800" stroke-width=".6"/>`][L.acc||0];
+ return `<svg class="portrait" viewBox="0 0 100 100" width="${size}" height="${size}"><rect width="100" height="100" fill="${cc}"/>${hb}${ears}
+<path d="M22 100 Q25 82 50 82 Q75 82 78 100Z" fill="${shade(cc,-45)}"/><path d="M43 81 L50 89 L57 81Z" fill="#fff"/><rect x="45" y="75" width="10" height="8" fill="${shade(sk,-12)}"/>
+<ellipse cx="50" cy="58" rx="24" ry="24.5" fill="${sk}"/><ellipse cx="36" cy="68" rx="4.2" ry="2.2" fill="#ff8fa3" opacity="${c.per==='tsun'?.8:.45}"/><ellipse cx="64" cy="68" rx="4.2" ry="2.2" fill="#ff8fa3" opacity="${c.per==='tsun'?.8:.45}"/>
+${eye(41)}${eye(59)}${mouth}
+<path d="M25 56 Q23 29 50 28 Q77 29 75 56 Q71 44 65 47 Q61 37 53 45 Q47 36 41 46 Q34 39 29 49 Q27 52 25 56Z" fill="${h}"/>${M(`<path d="M25 50 Q21 66 26 78 Q29 66 30.5 53Z" fill="${h}"/>`)}
+${earsF}${acc}${extra}</svg>`;
+}
+
+// ================= 공용 UI 조각 =================
+function hpBar(cur,max){const p=clamp(cur/max*100,0,100);const col=p>55?'#6cc480':p>25?'#f2b630':'#ec6a6a';return `<div class="bar"><i style="width:${p}%;background:${col}"></i><span>${Math.max(0,Math.round(cur))}/${Math.round(max)}</span></div>`;}
+function tags(c){return `<span class="tag sp">${SPECIES_MAP[c.species].name} 수인</span><span class="tag cls">${CLASSES[c.cls].icon} ${CLASSES[c.cls].name}</span><span class="tag per">${PERS[c.per].name}</span>`;}
+function statBlock(c,withEquip=true){const sc={hp:180,atk:70,def:70,mag:70,spd:60,luk:60};return `<div class="stats">${STATS.map(k=>{const v=withEquip?cStat(c,k):Math.round(c.base[k]);return `<span>${STAT_NAME[k]}</span><div class="sb"><i style="width:${clamp(v/sc[k]*100,3,100)}%"></i></div><b>${v}</b>`;}).join('')}</div>`;}
+function miniCard(c){return `<div class="mini">${portrait(c,44)}<div style="flex:1"><div class="nm">${c.name} <small>${CLASSES[c.cls].icon} Lv.${c.lv}</small></div>${hpBar(c.hp,maxHp(c))}</div></div>`;}
+
+// ================= 화면 라우팅 =================
+function go(s){screen=s;render();window.scrollTo(0,0);}
+function render(){
+ renderTop();
+ const v={title:vTitle,town:vTown,guild:vGuild,char:vChar,recruit:vRecruit,shop:vShop,inn:vInn,gate:vGate,dungeon:vDungeon,battle:vBattle}[screen];
+ $('#main').innerHTML=v();
+ ['#dlog','#blog'].forEach(s=>{const el=$(s);if(el)el.scrollTop=el.scrollHeight;});
+}
+function renderTop(){
+ const t=$('#topbar');if(screen==='title'||!S){t.innerHTML='';return;}
+ const inTown=!['dungeon','battle'].includes(screen);
+ t.innerHTML=`<div class="tb-title">🐾 이세계 케모미미<small>던전 탐험대 동료 모집중!</small></div>
+ <div class="tb-info"><span class="chip">💰 ${S.gold}G</span><span class="chip">📅 ${S.day}일차</span><span class="chip">🏆 클리어 ${S.clears}</span>
+ ${inTown&&screen!=='town'?`<button onclick="go('town')">🏠 마을로</button>`:''}${inTown?`<button onclick="showSaveMenu()">💾 저장</button>`:''}<button onclick="showHelp()">❓ 도움말</button></div>`;
+}
+
+// ================= 타이틀 =================
+let titleGirls=null;
+function vTitle(){
+ if(!titleGirls)titleGirls=[makeChar('warrior'),makeChar('mage'),makeChar('archer')];
+ const has=!!localStorage.getItem(SAVE_KEY);
+ return `<div class="title-screen"><h1>이세계 케모미미<small>던전 탐험대 동료 모집중!</small></h1>
+ <div class="title-girls">${titleGirls.map(c=>`<div>${portrait(c,120)}</div>`).join('')}</div>
+ <div class="flex" style="justify-content:center"><button class="primary big" onclick="newGame()">✨ 새로 시작하기</button>${has?`<button class="big" onclick="continueGame()">📖 이어하기</button>`:''}<button class="big" onclick="pickSaveFile()">📂 저장 파일 불러오기</button></div>
+ <p class="muted" style="margin-top:20px">케모미미 소녀들과 함께하는 텍스트 던전 탐험. 대장은 싸우지 않는다 — <b>난입</b>으로 전황을 바꿀 뿐!</p></div>`;
+}
+function newGame(){
+ if(localStorage.getItem(SAVE_KEY)&&!confirm('기존 저장 데이터가 사라집니다. 새로 시작할까요?'))return;
+ S={gold:400,day:1,nextId:1,roster:[],party:[],inv:[],items:{potion:3,snack:2,smoke:1},gates:[],shop:[],applicants:null,maxClear:0,clears:0,speed:1,talked:[]};
+ const c1=makeChar('warrior');S.roster.push(c1);const c2=makeChar(pick(['mage','healer','archer']));S.roster.push(c2);
+ S.party=[c1.id,c2.id];
+ [c1,c2].forEach(c=>{c.equip.weapon=makeEquip(CLASSES[c.cls].wkind,1);c.hp=maxHp(c);});
+ genGates();restockShop();save();go('town');
+ showModal(`<h2>📜 프롤로그</h2><p>눈을 떠보니 낯선 하늘. 당신은 어쩌다 이세계의 변경 마을 <b>'포근꼬리'</b>에서 <b>던전 탐험대의 대장</b>이 되어 있었다.</p>
+ <p>다행히(?) 당신을 대장이라 부르며 따르는 케모미미 소녀가 두 명 있다.</p>
+ <div class="flex">${miniCard(c1)}${miniCard(c2)}</div>
+ <div class="quote"><b>${c1.name}</b>: "${charLine(c1,'join')}"</div><div class="quote"><b>${c2.name}</b>: "${charLine(c2,'join')}"</div>
+ <p>대장은 직접 싸우지 않는다. 대신 전투 중 <b>⚡난입</b>으로 지시를 내려 전투의 흐름을 바꿀 수 있다.<br>모집 게시판에서 동료를 늘리고, 던전 게이트로 향하자!</p>
+ <div class="btnrow"><button class="primary" onclick="closeModal()">탐험대 출발!</button></div>`);
+}
+function continueGame(){if(load()){S.talked=S.talked||[];go('town');}else toast('저장 데이터를 불러오지 못했습니다.');}
+
+// ================= 마을 =================
+function bld(id,ic,name,desc){return `<div class="bld" onclick="go('${id}')"><div class="ic">${ic}</div><b>${name}</b><span>${desc}</span></div>`;}
+function vTown(){
+ const party=getParty();
+ return `<div class="town-hero"><h2>🏘️ 변경 마을 '포근꼬리'</h2><p style="margin:4px 0">${TOWN_FLAVOR[S.day%TOWN_FLAVOR.length]}</p></div>
+ <div class="buildings">
+ ${bld('guild','🏰','탐험대 본부',`동료 ${S.roster.length}/${MAX_ROSTER} · 파티 편성 · 장비`)}
+ ${bld('recruit','📜','모집 게시판',S.applicants?'지원자가 기다리고 있다!':'새 동료 모집 공고를 낸다')}
+ ${bld('shop','🛒','방울 상회','장비 · 소모품 매매')}
+ ${bld('inn','🍺','여관 「졸린 꼬리」','푹 쉬고 하루를 보낸다')}
+ ${bld('gate','🌀','던전 게이트',`오늘 열린 던전 ${S.gates.length}곳`)}
+ </div>
+ <div class="panel"><div class="flex space"><h3>🐾 현재 파티 (${party.length}/${MAX_PARTY})</h3><button class="small" onclick="go('guild')">편성하기</button></div>
+ <div class="strip">${party.length?party.map(miniCard).join(''):'<span class="muted">파티가 비어 있다. 본부에서 편성하자.</span>'}</div></div>`;
+}
+
+// ================= 본부 =================
+function vGuild(){
+ const sorted=[...S.roster].sort((a,b)=>(S.party.includes(b.id)-S.party.includes(a.id)));
+ return `<div class="panel"><div class="flex space"><h2>🏰 탐험대 본부</h2><div class="flex"><span class="muted">동료 ${S.roster.length}/${MAX_ROSTER} · 파티 ${S.party.length}/${MAX_PARTY}</span><button onclick="openItemModal(getParty())">🎒 아이템 사용</button></div></div>
+ <p class="muted">카드의 [파티 넣기/빼기]로 던전에 데려갈 동료(최대 4명)를 정한다. 쉬고 있는 동료는 하루가 지날 때마다 체력이 회복된다.</p></div>
+ <div class="cards">${sorted.map(c=>{const inP=S.party.includes(c.id);return `<div class="ccard ${inP?'inparty':''}">
+  <div class="top">${portrait(c,72)}<div><div class="nm">${c.name} <small>Lv.${c.lv}</small></div><div>${tags(c)}</div><div class="heart">♥ 신뢰 ${c.trust}</div></div></div>
+  ${hpBar(c.hp,maxHp(c))}
+  <div class="btnrow"><button class="small" onclick="openChar(${c.id})">📋 상세 · 장비</button><button class="small ${inP?'':'primary'}" onclick="toggleParty(${c.id})">${inP?'파티에서 빼기':'파티 넣기'}</button></div></div>`;}).join('')}</div>`;
+}
+function toggleParty(id){const i=S.party.indexOf(id);if(i>=0)S.party.splice(i,1);else{if(S.party.length>=MAX_PARTY)return toast('파티는 최대 4명까지!');S.party.push(id);}save();render();}
+function openChar(id){selChar=id;go('char');}
+function vChar(){
+ const c=findChar(selChar);if(!c){screen='guild';return vGuild();}
+ const P=PERS[c.per],C=CLASSES[c.cls],talked=(S.talked||[]).includes(c.id);
+ return `<div class="panel"><button class="small" onclick="go('guild')">← 본부로</button></div>
+ <div class="panel detail"><div style="text-align:center">${portrait(c,200)}<div class="nm" style="font-size:22px;font-weight:800;margin-top:8px">${c.name}</div><div>${tags(c)}</div>
+  <div class="heart" style="margin:6px 0">♥ 신뢰도 ${c.trust}/100</div><div class="muted">탐험 ${c.runs}회 · 처치 ${c.kills}마리</div>
+  <div class="btnrow" style="justify-content:center;margin-top:10px"><button class="small" onclick="talkTo(${c.id})" ${talked?'disabled':''}>💬 대화하기${talked?' (오늘 완료)':''}</button><button class="small" onclick="renameChar(${c.id})">✏️ 이름</button><button class="small danger" onclick="askRelease(${c.id})">👋 작별</button></div></div>
+ <div><div class="flex space"><h3>Lv.${c.lv}</h3><span class="muted">다음 레벨까지 ${needXp(c.lv)-c.xp} XP</span></div>
+  <div class="bar xpbar"><i style="width:${c.xp/needXp(c.lv)*100}%"></i><span>XP ${c.xp}/${needXp(c.lv)}</span></div>
+  <div style="margin:8px 0">${hpBar(c.hp,maxHp(c))}</div>
+  ${statBlock(c)}
+  <h3 style="margin-top:12px">🧰 장비</h3>
+  ${SLOTS.map(s=>`<div class="eqslot"><div><span class="muted">${SLOT_NAME[s]}</span><br>${c.equip[s]?equipLabel(c.equip[s]):'<span class="muted">(비어 있음)</span>'}</div><button class="small" onclick="openEquip('${s}')">변경</button></div>`).join('')}
+  <h3 style="margin-top:12px">💭 성격: ${P.name}</h3><p style="margin:2px 0">${P.desc}</p><p class="muted">지시를 따를 확률은 성격과 신뢰도에 따라 달라진다.</p>
+  <h3>${C.icon} 직업: ${C.name}</h3><p style="margin:2px 0">${C.desc}</p></div></div>`;
+}
+function talkTo(id){const c=findChar(id);S.talked=S.talked||[];if(S.talked.includes(id))return;S.talked.push(id);c.trust=Math.min(100,c.trust+2);save();render();
+ showModal(`<div class="flex">${portrait(c,90)}<div style="flex:1"><b>${c.name}</b><div class="quote">"${charLine(c,pick(['camp','camp','join','win']))}"</div></div></div><p class="heart">♥ 신뢰도 +2 (${c.trust})</p><div class="btnrow"><button onclick="closeModal()">닫기</button></div>`);}
+function renameChar(id){const c=findChar(id);const n=prompt('새 이름 (최대 8자)',c.name);if(n&&n.trim()){c.name=n.trim().slice(0,8);save();render();}}
+function askRelease(id){const c=findChar(id);if(S.roster.length<=1)return toast('마지막 동료와는 작별할 수 없어요!');
+ showModal(`<h3>👋 ${c.name}${J(c.name,'과/와').slice(c.name.length)} 작별할까요?</h3><p>장착한 장비는 창고로 돌아갑니다. 되돌릴 수 없어요.</p><div class="quote">"${c.trust>50?'…그동안 즐거웠어요, 대장. 언젠가 또 만나요.':'그래요? …알겠어요. 건강하세요.'}"</div><div class="btnrow"><button onclick="closeModal()">취소</button><button class="danger" onclick="release(${id})">작별한다</button></div>`);}
+function release(id){const c=findChar(id);SLOTS.forEach(s=>{if(c.equip[s])S.inv.push(c.equip[s]);});S.roster=S.roster.filter(x=>x.id!==id);S.party=S.party.filter(x=>x!==id);save();closeModal();go('guild');}
+function openEquip(slot){
+ const c=findChar(selChar);const list=S.inv.filter(e=>e.slot===slot&&canEquip(c,e));const cur=c.equip[slot];
+ showModal(`<h3>${SLOT_NAME[slot]} 변경 — ${c.name}</h3><div class="muted">현재: ${cur?equipLabel(cur):'없음'}</div>
+ <div>${list.length?list.map(e=>`<div class="row"><div>${equipLabel(e)}<div class="diff">${diffText(cur,e)}</div></div><button class="small primary" onclick="doEquip('${e.id}')">장착</button></div>`).join(''):`<p class="muted">장착 가능한 ${SLOT_NAME[slot]}가 없습니다. ${slot==='weapon'?`(${CLASSES[c.cls].name}${J(CLASSES[c.cls].name,'은/는').slice(CLASSES[c.cls].name.length)} ${EQUIP_KINDS[CLASSES[c.cls].wkind].names[0]} 계열만 장착 가능)`:''}</p>`}</div>
+ <div class="btnrow">${cur?`<button onclick="doUnequip('${slot}')">장비 해제</button>`:''}<button onclick="closeModal()">닫기</button></div>`);
+}
+function doEquip(id){const c=findChar(selChar);const i=S.inv.findIndex(e=>e.id===id);if(i<0)return;const e=S.inv.splice(i,1)[0];const old=c.equip[e.slot];if(old)S.inv.push(old);c.equip[e.slot]=e;c.hp=Math.min(c.hp,maxHp(c));save();closeModal();render();}
+function doUnequip(slot){const c=findChar(selChar);if(c.equip[slot]){S.inv.push(c.equip[slot]);c.equip[slot]=null;c.hp=Math.min(c.hp,maxHp(c));}save();closeModal();render();}
+
+// ================= 아이템 (전투 밖) =================
+function openItemModal(chars){
+ const keys=Object.keys(ITEMS).filter(k=>!ITEMS[k].battle);
+ showModal(`<h3>🎒 아이템 사용</h3>${keys.map(k=>{const it=ITEMS[k],n=S.items[k]||0;return `<div class="row"><div>${it.i} <b>${it.n}</b> ×${n}<div class="muted">${it.desc}</div></div><div class="flex">${chars.map(c=>`<button class="small" ${n?'':'disabled'} onclick="useItemOut('${k}',${c.id})">${c.name} (${c.hp}/${maxHp(c)})</button>`).join('')}</div></div>`;}).join('')}
+ <p class="muted">전투용 아이템(부활의 깃털·폭탄·엘릭서·연막탄)은 전투 중 ⚡난입으로 사용한다.</p><div class="btnrow"><button onclick="closeModal();render()">닫기</button></div>`);
+ openItemModal.last=chars;
+}
+function useItemOut(k,id){
+ const c=findChar(id);if(!(S.items[k]>0))return;const mh=maxHp(c);if(c.hp>=mh)return toast(`${c.name}의 체력은 가득 차 있어요.`);
+ S.items[k]--;const before=c.hp;
+ if(k==='potion')c.hp=Math.min(mh,c.hp+40+Math.round(mh*.2));
+ if(k==='hipotion')c.hp=Math.min(mh,c.hp+50+Math.round(mh*.6));
+ if(k==='snack'){c.hp=Math.min(mh,c.hp+20);c.trust=Math.min(100,c.trust+2);}
+ toast(`${c.name} HP +${c.hp-before}`);
+ if(D)dlog(`🎒 ${J(c.name,'에게')} ${ITEMS[k].n} 사용 (HP +${c.hp-before})`,'heal');
+ save();openItemModal(openItemModal.last||(D?D.party:getParty()));
+}
+
+// ================= 모집 =================
+function vRecruit(){
+ const full=S.roster.length>=MAX_ROSTER;
+ if(S.applicants&&S.applicants.length){
+  return `<div class="panel"><h2>📜 모집 게시판 — 지원자 도착!</h2><p class="muted">공고를 보고 찾아온 케모미미 소녀들. 한 명을 탐험대에 맞이할 수 있다. (동료 ${S.roster.length}/${MAX_ROSTER})</p></div>
+  <div class="cards">${S.applicants.map((c,i)=>`<div class="ccard"><div class="top">${portrait(c,84)}<div><div class="nm">${c.name}</div><div>${tags(c)}</div></div></div>
+   <div class="quote">"${charLine(c,'join')}"</div>${statBlock(c)}<div class="muted">💭 ${PERS[c.per].desc}</div>
+   <div class="btnrow"><button class="primary" onclick="hire(${i})" ${full?'disabled':''}>🤝 영입하기</button></div></div>`).join('')}</div>
+  <div class="panel" style="margin-top:12px"><button onclick="dismissApplicants()">모두 정중히 돌려보낸다</button> ${full?'<span class="muted">동료가 가득 찼다. 본부에서 작별하고 오자.</span>':''}</div>`;
+ }
+ return `<div class="panel"><h2>📜 모집 게시판</h2><p>공고를 붙이면 지원자 3명이 찾아온다. 그 중 한 명을 영입할 수 있다. 종족·성격·능력치는 모두 제각각!</p>
+  <p class="muted">동료 ${S.roster.length}/${MAX_ROSTER}${full?' — 가득 찼다!':''}</p>
+  <div class="flex"><button class="primary big" onclick="postRecruit()" ${full||S.gold<100?'disabled':''}>📢 자유 모집 공고 (100G)</button></div>
+  <h3 style="margin-top:16px">🎯 직업 지정 모집 (160G)</h3><div class="flex">${Object.entries(CLASSES).map(([k,C])=>`<button onclick="postRecruit('${k}')" ${full||S.gold<160?'disabled':''}>${C.icon} ${C.name}</button>`).join('')}</div>
+  <div class="cards" style="margin-top:14px">${Object.values(CLASSES).map(C=>`<div class="ccard"><b>${C.icon} ${C.name}</b><span class="muted">${C.desc}</span></div>`).join('')}</div></div>`;
+}
+function postRecruit(cls){const cost=cls?160:100;if(S.gold<cost)return toast('골드가 부족해요!');S.gold-=cost;S.applicants=[];for(let i=0;i<3;i++)S.applicants.push(makeChar(cls));save();render();toast('지원자가 찾아왔다!');}
+function hire(i){if(S.roster.length>=MAX_ROSTER)return toast('동료가 가득 찼어요!');const c=S.applicants[i];S.roster.push(c);if(S.party.length<MAX_PARTY)S.party.push(c.id);S.applicants=null;save();go('guild');
+ showModal(`<h2>🎉 새로운 동료!</h2><div class="flex">${portrait(c,100)}<div style="flex:1"><b style="font-size:19px">${c.name}</b><div>${tags(c)}</div><div class="quote">"${pick(['잘 부탁해요, 대장!','오늘부터 탐험대의 일원이야!','열심히 할게요!'])} ${charLine(c,'obey')}"</div></div></div>${S.party.includes(c.id)?'<p class="muted">파티에 자동으로 편성되었다.</p>':''}<div class="btnrow"><button class="primary" onclick="closeModal()">환영해!</button></div>`);}
+function dismissApplicants(){S.applicants=null;save();render();}
+
+// ================= 상점 =================
+function vShop(){
+ const tab=t=>`<button class="${shopTab===t?'on':''}" onclick="shopTab='${t}';render()">${t==='buy'?'🛍️ 구매':'💱 판매'}</button>`;
+ let body='';
+ if(shopTab==='buy'){
+  body=`<h3>🧪 소모품</h3>${Object.entries(ITEMS).map(([k,it])=>`<div class="row"><div>${it.i} <b>${it.n}</b> <span class="muted">(보유 ${S.items[k]||0})</span><div class="muted">${it.desc}</div></div><div class="flex"><span class="price">${it.price}G</span><button class="small" onclick="buyItem('${k}')" ${S.gold<it.price?'disabled':''}>구매</button></div></div>`).join('')}
+  <h3 style="margin-top:14px">⚔️ 오늘의 장비 <span class="muted">(매일 바뀜 · 던전을 클리어할수록 좋은 물건이 들어온다)</span></h3>
+  ${S.shop.length?S.shop.map((e,i)=>`<div class="row"><div>${equipLabel(e)}<div class="muted">${SLOT_NAME[e.slot]}${e.slot==='weapon'?' · 사용 가능: '+(S.roster.filter(c=>canEquip(c,e)).map(c=>c.name).join(', ')||'없음'):''}</div></div><div class="flex"><span class="price">${e.price}G</span><button class="small" onclick="buyEquip(${i})" ${S.gold<e.price?'disabled':''}>구매</button></div></div>`).join(''):'<p class="muted">오늘 장비는 다 팔렸다!</p>'}`;
+ }else{
+  body=`<h3>📦 창고의 장비 (${S.inv.length})</h3><p class="muted">장착 중인 장비는 표시되지 않는다. 판매가는 정가의 절반.</p>
+  ${S.inv.length?S.inv.map(e=>`<div class="row"><div>${equipLabel(e)}</div><div class="flex"><span class="price">${Math.floor(e.price/2)}G</span><button class="small" onclick="sellEquip('${e.id}')">판매</button></div></div>`).join(''):'<p class="muted">팔 물건이 없다.</p>'}`;
+ }
+ return `<div class="panel"><h2>🛒 방울 상회</h2><p class="quote"><b>점주 (판다 수인)</b>: "어서 오세요~ 탐험대 대장님! 오늘도 좋은 물건 있어요."</p><div class="tabs">${tab('buy')}${tab('sell')}</div>${body}</div>`;
+}
+function buyItem(k){const it=ITEMS[k];if(S.gold<it.price)return;S.gold-=it.price;S.items[k]=(S.items[k]||0)+1;save();render();toast(`${it.n} 구매!`);}
+function buyEquip(i){const e=S.shop[i];if(!e||S.gold<e.price)return;S.gold-=e.price;S.inv.push(e);S.shop.splice(i,1);save();render();toast(`${e.name} 구매! 본부에서 장착하자.`);}
+function sellEquip(id){const i=S.inv.findIndex(e=>e.id===id);if(i<0)return;const e=S.inv.splice(i,1)[0];S.gold+=Math.floor(e.price/2);save();render();toast(`${e.name} 판매.`);}
+
+// ================= 여관 =================
+const innCost=()=>10+S.roster.reduce((a,c)=>a+c.lv,0)*3;
+function vInn(){
+ return `<div class="panel"><h2>🍺 여관 「졸린 꼬리」</h2><p class="quote"><b>여관 주인 (양 수인)</b>: "푹신푹신한 침대 있어요~ 하룻밤 묵고 가세요."</p>
+ <p>하룻밤 쉬면 <b>동료 전원의 체력이 완전히 회복</b>되고, 다음 날이 된다. (던전 게이트·상점 물건 갱신)</p>
+ <button class="primary big" onclick="rest()" ${S.gold<innCost()?'disabled':''}>🛏️ 하룻밤 묵는다 (${innCost()}G)</button></div>
+ <div class="panel"><h3>동료들 상태</h3><div class="strip">${S.roster.map(miniCard).join('')}</div></div>`;
+}
+function rest(){const cost=innCost();if(S.gold<cost)return;S.gold-=cost;newDay();S.roster.forEach(c=>c.hp=maxHp(c));save();render();
+ const two=shuffle(S.roster.slice()).slice(0,2);
+ showModal(`<h2>🌙 여관에서의 밤</h2><p>따뜻한 저녁 식사와 함께 수다꽃이 피었다.</p>${two.map(c=>`<div class="flex" style="margin:6px 0">${portrait(c,54)}<div class="quote" style="flex:1"><b>${c.name}</b>: "${charLine(c,'camp')}"</div></div>`).join('')}<p class="muted">☀️ ${S.day}일차 아침. 모두 기운을 되찾았다!</p><div class="btnrow"><button class="primary" onclick="closeModal()">좋은 아침!</button></div>`);}
+
+// ================= 던전 게이트 =================
+const recLv=lv=>lv+1;
+function vGate(){
+ const party=getParty();const al=avg(party.map(c=>c.lv));
+ return `<div class="panel"><h2>🌀 던전 게이트</h2><p>오늘 열린 게이트는 ${S.gates.length}곳. 게이트는 하루가 지나면 사라지고 새로 열린다.</p>
+ <p class="muted">대장은 각 층을 지날 때마다 <b>전진</b>할지 <b>귀환</b>할지 정할 수 있다. 전멸하면 가방 속 전리품(골드·장비)을 모두 잃는다.</p></div>
+ <div class="cards">${S.gates.map((g,i)=>{const th=THEME_MAP[g.theme];const r=recLv(g.lv);const risk=al>=r?['ok','여유']:al>=r-1?['mid','적정']:['hi','위험'];return `<div class="gate">
+  <div class="gic">${th.icon}</div><h3>${g.name}</h3><div>위험도 <b>Lv.${g.lv}</b> · 깊이 <b>${g.floors}층</b></div>
+  <div class="muted">최심부의 주인: ${th.boss.i} ${th.boss.n}</div><div>권장 파티 Lv.${r}+ → <span class="risk ${risk[0]}">${risk[1]}</span></div>
+  <p class="muted">${th.desc}</p><button class="primary" onclick="enterGate(${i})" ${party.length?'':'disabled'}>🚪 진입한다</button></div>`;}).join('')}</div>
+ <div class="panel" style="margin-top:12px"><div class="flex space"><h3>출발 파티</h3><button class="small" onclick="go('guild')">편성 변경</button></div><div class="strip">${party.map(miniCard).join('')||'<span class="muted">파티가 비어 있다!</span>'}</div>
+ <div class="flex" style="margin-top:8px"><span class="muted">소지품: ${Object.entries(S.items).filter(([k,n])=>n>0).map(([k,n])=>ITEMS[k].i+n).join(' ')||'없음'}</span><button class="small" onclick="openItemModal(getParty())">🎒 출발 전 아이템 사용</button></div></div>`;
+}
+function enterGate(i){
+ const party=getParty();if(!party.length)return toast('파티를 편성해주세요!');
+ const g=S.gates[i];S.gates.splice(i,1);save();
+ D={dg:g,floor:0,party,bag:{gold:0,equips:[]},log:[],choices:[]};
+ const th=THEME_MAP[g.theme];
+ dlog(`🌀 게이트를 통과했다. <b>${g.name}</b> (위험도 Lv.${g.lv}, ${g.floors}층)`,'floor');
+ dlog(th.desc,'info');
+ const c=pick(party);dlog(`<span class="nm">${c.name}</span>: "${charLine(c,'go')}"`,'say');
+ screen='dungeon';
+ setChoices([{t:'▶ 1층으로 내려간다',fn:nextFloor,cls:'primary'}]);
+}
+
+// ================= 던전 진행 =================
+function dlog(t,cls){if(!D)return;D.log.push({t,cls});if(D.log.length>120)D.log.shift();}
+function setChoices(arr){D.choices=arr;render();}
+function choose(i){const c=D.choices[i];if(!c)return;if(!c.keep)D.choices=[];c.fn();}
+const aliveChars=()=>D.party.filter(c=>c.hp>0);
+const dTheme=()=>THEME_MAP[D.dg.theme];
+function vDungeon(){
+ const dg=D.dg,th=dTheme();
+ const prog=Array.from({length:dg.floors},(_,i)=>`<span class="fl ${i+1<D.floor?'done':i+1===D.floor?'cur':''}">${i+1===dg.floors?'👑':i+1}</span>`).join('');
+ return `<div class="panel"><div class="dhead"><div><h2>${th.icon} ${dg.name}</h2><div class="muted">위험도 Lv.${dg.lv} · 지하 ${D.floor}/${dg.floors}층</div></div>
+ <div class="chip" style="background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 12px">🎒 가방: 💰 <b>${D.bag.gold}G</b> · 장비 <b>${D.bag.equips.length}</b>개<br><span class="muted">소지품 ${Object.entries(S.items).filter(([k,n])=>n>0).map(([k,n])=>ITEMS[k].i+n).join(' ')||'없음'}</span></div></div>
+ <div class="floors">${prog}</div><div class="strip">${D.party.map(miniCard).join('')}</div>
+ <div class="dlog" id="dlog">${D.log.map(l=>`<div class="l ${l.cls||''}">${l.t}</div>`).join('')}</div>
+ <div class="choices">${D.choices.map((c,i)=>`<button class="${c.cls||''} big" onclick="choose(${i})">${c.t}</button>`).join('')}</div></div>`;
+}
+function nextFloor(){
+ D.floor++;dlog(`— 지하 ${D.floor}층 —`,'floor');
+ if(D.floor===D.dg.floors)return bossFloor();
+ const r=Math.random();
+ if(r<.55)evBattle();else if(r<.69)evTreasure();else if(r<.79)evTrap();else if(r<.87)evSpring();else if(r<.95)evCamp();else evShiny();
+}
+function advice(){
+ const al=aliveChars();if(!al.length)return;
+ const ratio=avg(D.party.map(c=>c.hp/maxHp(c)));const c=pick(al);
+ let k;
+ if(c.per==='hot')k='go';else if(c.per==='timid')k=ratio<.8?'back':'go';else if(c.per==='careful')k=ratio<.55?'back':'go';else k=ratio<.45?'back':'go';
+ dlog(`<span class="nm">${c.name}</span>: "${charLine(c,k)}"`,'say');
+}
+function afterEvent(){
+ if(D.floor>=D.dg.floors)return clearDungeon();
+ const next=D.floor+1,isBoss=next===D.dg.floors;
+ advice();
+ setChoices([
+  {t:isBoss?'👑 최심부(보스)로 전진':`▶ 더 깊이 전진 (${next}층)`,fn:nextFloor,cls:'primary'},
+  {t:'🎒 아이템 사용',fn:()=>openItemModal(D.party),keep:true},
+  {t:'🏠 탐험을 마치고 귀환',fn:()=>returnTown('retreat')},
+ ]);
+}
+function mkEnemy(t,lv,boss=false){
+ const mh=(1+.55*(lv-1))*(boss?1.25:1.1),ma=(1+.55*(lv-1))*1.3,md=1+.45*(lv-1);const hp=Math.round(t.hp*mh);
+ return {side:'e',name:t.n,icon:t.i,hp,maxHp:hp,atk:t.atk*ma,def:t.def*md,mag:t.atk*ma,spd:t.spd*(1+.07*(lv-1)),luk:4+lv,sk:t.sk||null,boss,
+  xp:boss?40*lv:6*lv+rnd(0,2),gold:Math.round(rnd(4,8)*lv*(boss?10:1)),st:{}};
+}
+function nameEnemies(es){const cnt={};es.forEach(e=>cnt[e.name]=(cnt[e.name]||0)+1);const idx={};es.forEach(e=>{if(cnt[e.name]>1){idx[e.name]=(idx[e.name]||0)+1;e.name+=' '+'ABCD'[idx[e.name]-1];}});return es;}
+function evBattle(){
+ const th=dTheme(),lv=D.dg.lv;const n=rnd(Math.min(2,D.party.length),Math.min(5,1+D.party.length+(lv>3?1:0)));
+ const es=nameEnemies(Array.from({length:n},()=>mkEnemy(pick(th.enemies),lv)));
+ dlog(`${pick(['앞쪽에서 기척이 느껴진다…','어둠 속에서 눈이 번뜩인다!','길을 막아선 무리가 있다!','으르렁거리는 소리가 들린다…'])} <b>${es.map(e=>e.icon+e.name).join(', ')}</b>!`,'bad');
+ const thief=aliveChars().some(c=>c.cls==='thief');
+ const p=clamp(.2+avg(aliveChars().map(c=>cStat(c,'spd')))/100+(thief?.2:0),.1,.75);
+ setChoices([
+  {t:'⚔️ 전투 개시!',fn:()=>startBattle(es,{onWin:afterEvent}),cls:'primary'},
+  {t:`🤫 몰래 지나간다 (성공률 ${Math.round(p*100)}%)`,fn:()=>{
+   if(chance(p)){dlog('발소리를 죽이고… 무사히 지나갔다!','good');afterEvent();}
+   else{const f=aliveChars().find(c=>c.per==='free'||c.per==='glutton');dlog(f?`${J(f.name,'이/가')} ${f.per==='free'?'재채기를 해버렸다':'배에서 꼬르륵 소리를 냈다'}! 들켰다! 적이 먼저 덮쳐온다!`:'들켰다! 적이 먼저 덮쳐온다!','bad');startBattle(es,{onWin:afterEvent,ambush:true});}
+  }},
+ ]);
+}
+function evTreasure(){
+ const mimic=chance(.22);dlog('🎁 낡은 보물상자를 발견했다!','info');
+ const al=aliveChars();const careful=al.find(c=>c.per==='careful'),thief=al.find(c=>c.cls==='thief'),free=al.find(c=>c.per==='free'||c.per==='glutton');
+ if(mimic&&careful&&chance(.75))dlog(`<span class="nm">${careful.name}</span>: "잠깐만요… 저 상자, 숨을 쉬고 있어요."`,'say');
+ else if(mimic&&thief&&chance(.55))dlog(`<span class="nm">${thief.name}</span>: "음… 자물쇠 구멍이 없는 상자라니, 수상한데?"`,'say');
+ else if(free)dlog(`<span class="nm">${free.name}</span>: "열어보자, 열어보자~!"`,'say');
+ setChoices([{t:'🔓 열어본다',fn:()=>openChest(mimic),cls:'primary'},{t:'🚶 무시하고 지나간다',fn:()=>{dlog('상자를 두고 지나갔다.','info');afterEvent();}}]);
+}
+function openChest(mimic){
+ if(mimic){dlog('상자가 입을 쩍 벌렸다! <b>미믹</b>이다!','bad');
+  setChoices([{t:'⚔️ 맞서 싸운다!',fn:()=>startBattle([mkEnemy(MIMIC,D.dg.lv+1)],{onWin:()=>{dlog(`미믹의 뱃속에서 보물이 쏟아졌다! ${rollLoot(D.dg.lv,true)}, ${rollLoot(D.dg.lv,true)}`,'good');afterEvent();}}),cls:'primary'}]);return;}
+ const thief=aliveChars().find(c=>c.cls==='thief');
+ let t=rollLoot(D.dg.lv,!!thief);if(thief){t+=', '+rollLoot(D.dg.lv);dlog(`${J(thief.name,'이/가')} 능숙하게 숨겨진 바닥까지 뒤졌다!`,'info');}
+ dlog(`상자 안에는… ${t}!`,'good');afterEvent();
+}
+function rollLoot(lv,rich=false){
+ const r=Math.random();
+ if(r<(rich?.3:.45)){const g=rnd(15,30)*lv;D.bag.gold+=g;return `💰 ${g}G`;}
+ if(r<(rich?.62:.8)){const k=pick(['potion','potion','snack','hipotion','bomb','smoke','elixir','feather']);S.items[k]=(S.items[k]||0)+1;return `${ITEMS[k].i} ${ITEMS[k].n}`;}
+ const tier=clamp(Math.ceil(lv/2)+(chance(.25)?1:0),1,5);const b=chance(rich?.3:.12)?(chance(.15)?2:1):0;const e=randomEquip(tier,b);D.bag.equips.push(e);return `${EQUIP_KINDS[e.kind].icon} <b>${e.name}</b>`;
+}
+function evTrap(){
+ const trap=pick(TRAPS),al=aliveChars();
+ let best=null,bp=0;al.forEach(c=>{const p=.12+cStat(c,'luk')/200+cStat(c,'spd')/250+(PERS[c.per].trap||0)+(c.cls==='thief'?.25:0);if(p>bp){bp=p;best=c;}});
+ if(best&&chance(bp)){dlog(`⚠️ ${J(best.name,'이/가')} <b>${trap}</b>${J(trap,'을/를').slice(trap.length)} 발견했다!`,'good');dlog(`<span class="nm">${best.name}</span>: "${best.per==='careful'?'잠깐! 바닥이 이상해요. 돌아가죠.':best.cls==='thief'?'훗, 이런 건 내 전문이지. 해제 완료~':'어? 여기 뭔가 있어! 조심해!'}"`,'say');}
+ else{dlog(`💥 <b>${trap}</b>${J(trap,'이/가').slice(trap.length)} 작동했다!`,'bad');al.forEach(c=>{const d=Math.max(1,Math.round(maxHp(c)*rf(.08,.15)+D.dg.lv*2));c.hp=Math.max(1,c.hp-d);dlog(`└ ${c.name} -${d}`,'hurt sub');});const t=al.find(c=>c.per==='timid');if(t)dlog(`<span class="nm">${t.name}</span>: "히이익! 그러니까 던전은 싫다고 했잖아요오!"`,'say');}
+ afterEvent();
+}
+function evSpring(){dlog('⛲ 맑은 샘을 발견했다. 차가운 물로 목을 축이고 상처를 씻었다.','good');D.party.forEach(c=>{c.hp=Math.min(maxHp(c),c.hp+Math.round(maxHp(c)*.3));});dlog('파티 전원 HP 30% 회복!','heal');const g=aliveChars().find(c=>c.per==='glutton'||c.per==='lazy');if(g)dlog(`<span class="nm">${g.name}</span>: "${g.per==='glutton'?'물맛 최고! 여기서 도시락 먹어요!':'여기서… 잠깐 자고 가면 안 돼요오…?'}"`,'say');afterEvent();}
+function evCamp(){
+ dlog('🔥 안전해 보이는 공터. 잠시 모닥불을 피우고 쉬어간다.','info');
+ shuffle(aliveChars().slice()).slice(0,2).forEach(c=>dlog(`<span class="nm">${c.name}</span>: "${charLine(c,'camp')}"`,'say'));
+ D.party.forEach(c=>{c.hp=Math.min(maxHp(c),c.hp+Math.round(maxHp(c)*.12));c.trust=Math.min(100,c.trust+1);});
+ dlog('HP 12% 회복 · 모두의 신뢰도 +1','heal');afterEvent();
+}
+function evShiny(){dlog(`✨ 바닥에 무언가 반짝인다… ${rollLoot(D.dg.lv)}을(를) 주웠다!`,'good');afterEvent();}
+function bossFloor(){
+ const th=dTheme(),lv=D.dg.lv;const boss=mkEnemy(th.boss,lv,true);boss.boss=true;
+ const es=[boss];if(lv>=2&&D.party.length>=3)es.push(mkEnemy(pick(th.enemies),lv));if(lv>=4&&D.party.length>=4)es.push(mkEnemy(pick(th.enemies),lv));
+ nameEnemies(es);
+ dlog(`👑 공기가 무거워진다… 최심부의 주인, <b>${th.boss.i} ${th.boss.n}</b>${J(th.boss.n,'이/가').slice(th.boss.n.length)} 모습을 드러냈다!`,'boss');
+ const c=pick(aliveChars());dlog(`<span class="nm">${c.name}</span>: "${c.per==='timid'?'저, 저렇게 큰 건 반칙이에요오!':c.per==='hot'?'드디어 보스다! 기다렸다고!':c.per==='cool'?'…저게 목표물. 처리하지.':'대장, 지시를 부탁해요!'}"`,'say');
+ setChoices([{t:'👑 보스와 결전!',fn:()=>startBattle(es,{boss:true,onWin:clearDungeon}),cls:'primary'},{t:'🎒 아이템 사용',fn:()=>openItemModal(D.party),keep:true},{t:'🏠 지금이라도 귀환한다',fn:()=>returnTown('retreat')}]);
+}
+function clearDungeon(){
+ const lv=D.dg.lv;const g=60*lv;D.bag.gold+=g;
+ const e=randomEquip(clamp(Math.ceil(lv/2)+1,1,5),chance(.4)?1:0);D.bag.equips.push(e);
+ dlog(`🏆 던전 정복! 보상: 💰${g}G, ${EQUIP_KINDS[e.kind].icon} ${e.name}`,'good');
+ returnTown('clear');
+}
+function returnTown(kind){
+ const bag=D.bag,dg=D.dg;let title,body;
+ if(kind==='wipe'){title='💀 전멸…';body=`파티가 쓰러졌다. 지나가던 구조대가 모두를 마을까지 데려다주었다.<br>가방 속 전리품(💰${bag.gold}G, 장비 ${bag.equips.length}개)을 잃어버렸다…`;D.party.forEach(c=>c.hp=Math.max(1,Math.round(maxHp(c)*.2)));}
+ else{S.gold+=bag.gold;S.inv.push(...bag.equips);title={clear:'🏆 던전 클리어!',retreat:'🏠 무사 귀환',flee:'🏃 긴급 탈출 성공'}[kind];
+  body=`획득: 💰 <b>${bag.gold}G</b>${bag.equips.length?'<br>장비: '+bag.equips.map(e=>`${EQUIP_KINDS[e.kind].icon} ${e.name}`).join(', ')+' <span class="muted">(창고로 보관됨)</span>':''}`;}
+ if(kind==='clear'){S.clears++;S.maxClear=Math.max(S.maxClear,dg.lv);}
+ D.party.forEach(c=>{c.runs++;c.trust=Math.min(100,c.trust+(kind==='clear'?4:kind==='wipe'?0:1));});
+ const sp=pick(D.party);const line=charLine(sp,kind==='clear'?'win':kind==='wipe'?'down':'back');
+ D=null;B=null;newDay();save();screen='town';render();
+ showModal(`<h2>${title}</h2><p>${body}</p><div class="flex">${portrait(sp,60)}<div class="quote" style="flex:1"><b>${sp.name}</b>: "${kind==='wipe'?'으으… 다음엔… 꼭…':line}"</div></div>
+ ${kind==='clear'?'<p class="heart">♥ 참가한 동료들의 신뢰도 +4</p>':''}<p class="muted">하룻밤이 지났다. (${S.day}일차) 던전 게이트와 상점 물건이 바뀌었다.<br>탐험에서 돌아온 동료는 여관에서 푹 쉬게 해주자.</p>
+ <div class="btnrow"><button class="primary" onclick="closeModal()">확인</button></div>`);
+}
+
+// ================= 전투 =================
+const aliveP=()=>B.party.filter(u=>u.hp>0);
+const aliveE=()=>B.enemies.filter(u=>u.hp>0);
+function blog(t,cls){B.log.push({t,cls});if(B.log.length>150)B.log.shift();}
+function say(u,key,p=1){if(!u||u.side!=='p'||!chance(p))return;const L=PERS[u.ref.per].lines[key];if(!L)return;blog(`<span class="nm">${u.name}</span>: "${pick(L)}"`,'say');}
+function mkPartyUnit(c){const P=PERS[c.per];return {side:'p',ref:c,name:c.name,hp:c.hp,maxHp:maxHp(c),atk:cStat(c,'atk')*(P.atkMul||1),def:cStat(c,'def')*(P.defMul||1),mag:cStat(c,'mag'),spd:cStat(c,'spd')*(P.spdMul||1),luk:cStat(c,'luk'),cd:rnd(1,2),st:{},focus:null};}
+function startBattle(enemies,opts){
+ B={party:D.party.map(mkPartyUnit),enemies,opts,round:0,queue:[],log:[],cp:2,cpMax:3,speed:S.speed||1,paused:false,over:false,brace:0,cmd:null,result:null,actor:null,timer:null};
+ blog(`${opts.boss?'👑 보스전':'⚔️ 전투'} 개시! — ${enemies.map(e=>e.icon+' '+e.name).join(', ')}`,'floor');
+ if(opts.ambush)blog('기습당했다! 적이 먼저 움직인다!','bad');
+ say(pick(aliveP()),'atk');
+ screen='battle';startRound();render();schedule(700);
+}
+function startRound(){
+ B.round++;const all=[...B.party,...B.enemies].filter(u=>u.hp>0);
+ all.forEach(u=>u.init=u.spd*rf(.75,1.25)*(B.opts.ambush&&B.round===1&&u.side==='e'?3:1));
+ B.queue=all.sort((a,b)=>b.init-a.init);all.filter(u=>u.boss).forEach(u=>B.queue.splice(Math.floor(B.queue.length/2)+1,0,u));blog(`— ${B.round} 라운드 —`,'round');
+}
+function endRound(){
+ [...B.party,...B.enemies].forEach(u=>{
+  if(u.hp<=0)return;
+  if(u.st.poison>0){const d=Math.max(1,Math.round(u.maxHp*.06));u.hp=Math.max(0,u.hp-d);u.st.poison--;blog(`☠️ ${u.name} 독 피해 ${d}`,u.side==='p'?'hurt':'dmg');if(u.hp<=0)onDown(u,null);}
+  if(u.side==='p'&&u.ref.per==='lazy'&&u.hp>0&&u.hp<u.maxHp){const h=healUnit(u,Math.round(u.maxHp*.05));if(h)blog(`💤 ${u.name}${J(u.name,'은/는').slice(u.name.length)} 느긋하게 숨을 고른다 (HP +${h})`,'heal');}
+  if(u.st.atkUp>0)u.st.atkUp--;
+  if(u.st.prot){u.st.prot.r--;if(u.st.prot.r<=0)delete u.st.prot;}
+  if(u.focus){u.focus.r--;if(u.focus.r<=0)u.focus=null;}
+ });
+ if(B.brace>0)B.brace--;
+ B.cp=Math.min(B.cpMax,B.cp+1);
+}
+function schedule(ms){clearTimeout(B.timer);B.timer=setTimeout(step,(ms||950)/B.speed);}
+function step(){
+ if(!B||B.over||B.paused||screen!=='battle')return;
+ if(checkEnd())return;
+ if(!B.queue.length){endRound();if(checkEnd())return;startRound();render();return schedule(500);}
+ const u=B.queue.shift();if(u.hp<=0)return step();
+ if(u.side==='p')partyAct(u);else enemyAct(u);
+ if(checkEnd())return;
+ render();schedule();
+}
+function healUnit(u,amt){const b=u.hp;u.hp=Math.min(u.maxHp,u.hp+Math.max(0,amt));return u.hp-b;}
+function hit(att,tgt,o={}){
+ if(tgt.side==='p'&&!o.aoe&&tgt.st.prot&&tgt.st.prot.by.hp>0&&tgt.st.prot.by!==tgt){const by=tgt.st.prot.by;blog(`🛡️ ${J(by.name,'이/가')} ${J(tgt.name,'을/를')} 감쌌다!`,'protect');say(by,'protect',.3);tgt=by;o.guarded=true;}
+ const head=o.sub?`└ `:`${att.side==='e'?att.icon+' ':''}${att.name}의 ${o.verb||'공격'}! `;
+ let ev=.04+(tgt.spd-att.spd)/120;if(tgt.side==='p')ev+=PERS[tgt.ref.per].evade||0;ev=clamp(ev,.02,.35);
+ if(!o.sure&&chance(ev)){blog(`${head}${J(tgt.name,'이/가')} 재빠르게 피했다!`,'miss');return 0;}
+ let d;if(o.magic){const m=att.mag*1.15;d=m*m/(m+tgt.def*.45);}else{const a=att.atk;d=a*a/(a+tgt.def*.9);}
+ d*=(o.mul||1)*rf(.88,1.12);if(att.st.atkUp>0)d*=1.25;
+ const cr=.04+att.luk/180+(o.critBonus||0)+(att.side==='p'?(PERS[att.ref.per].crit||0):0);const crit=chance(cr);if(crit)d*=1.6;
+ if(tgt.side==='p'){if(tgt.st.defend)d*=.5;if(B.brace>0)d*=.55;if(o.guarded)d*=tgt.ref.cls==='knight'?.5:.7;}
+ d=Math.max(1,Math.round(d));tgt.hp=Math.max(0,tgt.hp-d);
+ blog(`${head}${tgt.name}에게 <b>${d}</b> 피해${crit?' <em>치명타!</em>':''}`,(tgt.side==='p'?'hurt':'dmg')+(o.sub?' sub':''));
+ if(tgt.hp<=0)onDown(tgt,att);else if(tgt.side==='p'){if(tgt.hp<tgt.maxHp*.3)say(tgt,'low',.35);else say(tgt,'hurt',.12);}
+ return d;
+}
+function onDown(u,att){
+ if(u.side==='e'){blog(`💥 ${J(u.name,'을/를')} 쓰러뜨렸다!`,'kill');if(att&&att.side==='p')att.ref.kills++;return;}
+ u.st={};blog(`💔 ${J(u.name,'이/가')} 쓰러졌다!`,'down');say(u,'down');
+ aliveP().forEach(x=>{if(x.ref.per==='hot'){x.st.atkUp=2;blog(`🔥 <span class="nm">${x.name}</span>: "${u.name}…! 용서 못 해!" (분노: 공격력 상승)`,'say');}else if(x.ref.per==='timid'&&chance(.5))blog(`💦 <span class="nm">${x.name}</span>: "히익… ${u.name}…!"`,'say');else if(x.ref.per==='kind'&&chance(.5))blog(`<span class="nm">${x.name}</span>: "${u.name}! 조금만 버텨요!"`,'say');});
+}
+function pickTarget(u){
+ const es=aliveE();if(!es.length)return null;
+ if(u.focus&&u.focus.t.hp>0)return u.focus.t;
+ switch(u.ref.per){case 'hot':return es.reduce((a,b)=>b.hp>a.hp?b:a);case 'cool':return es.reduce((a,b)=>b.hp<a.hp?b:a);case 'careful':return es.reduce((a,b)=>b.atk>a.atk?b:a);default:return pick(es);}
+}
+function partyAct(u){
+ B.actor=u;const c=u.ref,per=c.per,cls=c.cls,sCd=PERS[per].skillCd||3;
+ u.st.defend=false;if(u.cd>0)u.cd--;const ready=u.cd===0;
+ const focused=!!(u.focus&&u.focus.t.hp>0);const ratio=u.hp/u.maxHp;
+ if(per==='free'&&!focused&&chance(.12)){const r=rnd(0,2);
+  if(r===0)blog(`🦋 ${J(u.name,'은/는')} 나비를 쫓아가 버렸다…! (아무것도 안 함)`,'info');
+  else if(r===1){blog(`🍀 ${u.name}의 기분이 최고조!`,'skill');hit(u,pick(aliveE()),{mul:2.2,sure:true,verb:'[기분파 일격]'});}
+  else{blog(`🎶 ${J(u.name,'이/가')} 콧노래를 부르며 빙글빙글 돈다. 왠지 다들 기운이 났다!`,'heal');aliveP().forEach(x=>healUnit(x,Math.round(x.maxHp*.07)));}
+  return;}
+ if(per==='glutton'&&ratio<.6&&chance(.25)){const h=healUnit(u,Math.round(u.maxHp*.2));blog(`🍙 ${J(u.name,'은/는')} 몰래 숨겨둔 주먹밥을 먹었다! (HP +${h})`,'heal');return;}
+ if(per==='timid'&&ratio<.4&&!focused&&chance(.35)){u.st.defend=true;blog(`💦 ${J(u.name,'은/는')} 겁에 질려 몸을 웅크렸다… (방어)`,'info');say(u,'low',.7);return;}
+ if(per==='careful'&&ratio<.3&&!focused&&chance(.5)){u.st.defend=true;blog(`🛡️ ${J(u.name,'은/는')} 신중하게 방어 태세를 갖췄다.`,'info');return;}
+ if(cls==='healer'){
+  const downs=B.party.filter(x=>x.hp<=0);
+  if(ready&&downs.length){const t=pick(downs);t.hp=Math.round(t.maxHp*.35);u.cd=sCd+1;blog(`✨ ${u.name}의 [소생의 빛]! ${J(t.name,'이/가')} 다시 일어섰다!`,'skill');return;}
+  const thr=per==='kind'?.75:.55;const hurt=aliveP().filter(x=>x.hp<x.maxHp*thr).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp);
+  if(ready&&hurt.length>=2){blog(`✨ ${u.name}의 [치유의 빛]! 따스한 빛이 파티를 감싼다.`,'skill');aliveP().forEach(x=>{const h=healUnit(x,Math.round(u.mag*.9+6));blog(`└ ${x.name} HP +${h}`,'heal sub');});u.cd=sCd;return;}
+  if(hurt.length&&!focused){const t=hurt[0];const h=healUnit(t,Math.round(u.mag*1.4+8));blog(`💚 ${J(u.name,'이/가')} ${J(t.name,'을/를')} 치료했다. (HP +${h})`,'heal');return;}
+ }
+ if(cls==='knight'&&ready&&!focused){const weak=aliveP().filter(x=>x!==u&&x.hp<x.maxHp*.55&&!(x.st.prot&&x.st.prot.by.hp>0)).sort((a,b)=>a.hp/a.maxHp-b.hp/b.maxHp);
+  if(weak.length){const t=weak[0];t.st.prot={by:u,r:2};u.cd=sCd;blog(`🛡️ ${u.name}의 [수호의 맹세]! ${J(t.name,'을/를')} 등 뒤로 감싼다.`,'skill');say(u,'protect',.6);return;}}
+ if(cls==='bard'&&ready){aliveP().forEach(x=>x.st.atkUp=Math.max(x.st.atkUp||0,2));u.cd=sCd;blog(`🎵 ${u.name}의 [용기의 노래]! 파티의 공격력이 올랐다!`,'skill');say(u,'skill',.5);return;}
+ const t=pickTarget(u);if(!t)return;
+ const magic=['mage','healer','bard'].includes(cls);
+ if(ready&&['warrior','mage','archer','thief'].includes(cls)){
+  u.cd=sCd;say(u,'skill',.5);
+  if(cls==='warrior')hit(u,t,{mul:1.8,verb:'[강타]'});
+  else if(cls==='archer')hit(u,t,{mul:1.5,critBonus:.35,verb:'[저격]',sure:true});
+  else if(cls==='mage'){blog(`🔥 ${u.name}의 [파이어볼]!`,'skill');aliveE().forEach(e=>hit(u,e,{mul:.8,magic:true,sub:true,aoe:true}));}
+  else{hit(u,t,{mul:.85,verb:'[연속 베기]'});const t2=t.hp>0?t:pick(aliveE());if(t2)hit(u,t2,{mul:.85,verb:'[연속 베기·2타]'});
+   if(chance(.35+u.luk/200)){const g=rnd(4,10)*D.dg.lv;D.bag.gold+=g;blog(`💰 ${J(u.name,'이/가')} 슬쩍 ${g}G를 훔쳤다!`,'gold');}}
+  return;
+ }
+ say(u,'atk',.18);
+ hit(u,t,{magic,verb:magic?'마법 공격':'공격'});
+}
+function pickPT(){const ps=aliveP();const w=ps.map(p=>(p.ref.cls==='knight'?2.2:1)*(p.st.defend?.7:1));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<ps.length;i++){r-=w[i];if(r<=0)return ps[i];}return ps[ps.length-1];}
+function enemyAct(e){
+ B.actor=e;const ps=aliveP();if(!ps.length)return;const s=e.sk;
+ if(s&&chance(e.boss?.35:.22)){
+  if(s.t==='aoe'){blog(`☄️ ${e.icon} ${e.name}의 [${s.n}]!`,'eskill');ps.forEach(p=>{if(p.hp>0)hit(e,p,{mul:.6,aoe:true,sub:true,magic:!!s.m});});return;}
+  if(s.t==='heavy'){blog(`⚡ ${e.icon} ${J(e.name,'이/가')} 힘을 모은다…!`,'eskill');hit(e,pickPT(),{mul:1.7,verb:`[${s.n}]`});return;}
+  if(s.t==='poison'){const t=pickPT();const d=hit(e,t,{verb:`[${s.n}]`});const real=t.st.prot&&t.st.prot.by.hp>0?t.st.prot.by:t;if(d>0&&real.hp>0){real.st.poison=3;blog(`☠️ ${J(real.name,'은/는')} 중독되었다!`,'hurt');}return;}
+  if(s.t==='drain'){const d=hit(e,pickPT(),{verb:`[${s.n}]`,magic:!!s.m});if(d>0){const h=healUnit(e,d);if(h)blog(`└ ${e.name} HP +${h} 흡수`,'eheal sub');}return;}
+  if(s.t==='heal'){const hs=aliveE().filter(x=>x.hp<x.maxHp*.7);if(hs.length){const t=hs[0];const h=healUnit(t,Math.round(t.maxHp*.3));blog(`🩹 ${e.icon} ${e.name}의 [${s.n}]! ${t.name} HP +${h}`,'eheal');return;}}
+ }
+ hit(e,pickPT(),{verb:'공격'});
+}
+function checkEnd(){
+ if(!B)return true;if(B.over)return true;
+ if(!aliveE().length){victory();return true;}
+ if(!aliveP().length){defeat();return true;}
+ return false;
+}
+function victory(){
+ B.over=true;B.result='win';B.actor=null;clearTimeout(B.timer);
+ const xp=B.enemies.reduce((a,e)=>a+e.xp,0),gold=B.enemies.reduce((a,e)=>a+e.gold,0);D.bag.gold+=gold;
+ const msgs=[];
+ B.party.forEach(u=>{const ups=gainXp(u.ref,u.hp>0?xp:Math.round(xp/2),m=>msgs.push(m));if(ups)u.lvUp=true;u.ref.trust=Math.min(100,u.ref.trust+(u.hp>0?0:0));});
+ const drops=[];B.enemies.forEach(e=>{if(chance(e.boss?0:.12))drops.push(rollLoot(D.dg.lv));});
+ blog('🎉 승리!','floor');say(pick(aliveP()),'win');
+ B.rewardHtml=`<p>경험치 <b>+${xp}</b> (쓰러진 동료는 절반) · 💰 <b>+${gold}G</b> (가방)</p>${drops.length?`<p>전리품: ${drops.join(', ')}</p>`:''}${msgs.map(m=>`<div>${m}</div>`).join('')}`;
+ dlog(`⚔️ 전투 승리! 💰+${gold}G, XP+${xp}${drops.length?' · '+drops.join(', '):''}`,'good');msgs.forEach(m=>dlog(m,'good'));
+ render();
+}
+function defeat(){B.over=true;B.result='lose';B.actor=null;clearTimeout(B.timer);blog('💀 파티가 전멸했다…','down');render();}
+function finishBattle(){
+ const r=B.result,o=B.opts;
+ B.party.forEach(u=>{const c=u.ref;c.hp=u.lvUp?maxHp(c):clamp(Math.round(u.hp),0,maxHp(c));if(r==='win'&&c.hp<=0){c.hp=1;}});
+ if(r==='win'&&B.party.some(u=>u.hp<=0))dlog('쓰러졌던 동료가 간신히 몸을 일으켰다. (HP 1)','info');
+ clearTimeout(B.timer);B=null;screen='dungeon';
+ if(r==='win')o.onWin();else if(r==='lose')returnTown('wipe');else returnTown('flee');
+}
+function stIcons(u){const a=[];if(u.st.prot&&u.st.prot.by.hp>0)a.push(`<span title="${u.st.prot.by.name}의 보호">🛡️</span>`);if(u.focus&&u.focus.t.hp>0)a.push(`<span title="${u.focus.t.name} 집중 공격">🎯</span>`);if(u.st.atkUp>0)a.push('<span title="공격력 상승">🔥</span>');if(u.st.poison>0)a.push('<span title="중독">☠️</span>');if(u.st.defend)a.push('<span title="방어 중">💤</span>');if(u.side==='p'&&u.cd===0&&u.hp>0)a.push('<span title="스킬 준비 완료">⭐</span>');return a.join(' ');}
+function vBattle(){
+ const cpd='◆'.repeat(B.cp)+'◇'.repeat(B.cpMax-B.cp);
+ const pc=u=>`<div class="ucard p ${u.hp<=0?'down':''} ${B.actor===u?'acting':''}">${portrait(u.ref,46)}<div class="ui"><div class="un">${u.name} <small>${CLASSES[u.ref.cls].icon} Lv.${u.ref.lv}</small></div>${hpBar(u.hp,u.maxHp)}<div class="st">${stIcons(u)}</div></div></div>`;
+ const ec=u=>{const tg=B.party.some(p=>p.hp>0&&p.focus&&p.focus.t===u);return `<div class="ucard e ${u.boss?'boss':''} ${u.hp<=0?'down':''} ${B.actor===u?'acting':''}"><div class="eicon">${u.icon}</div><div class="ui"><div class="un">${u.name}${u.boss?' 👑':''}</div>${hpBar(u.hp,u.maxHp)}<div class="st">${tg?'🎯 ':''}${stIcons(u)}</div></div></div>`;};
+ let ctrl;
+ if(B.over)ctrl=vResult();else if(B.cmd)ctrl=vCmd();
+ else ctrl=`<div class="bctrl"><button class="big intrude" onclick="intrude()">⚡ 난입! <small>(Space)</small></button><button onclick="toggleSpeed()">⏩ 속도 x${B.speed}</button>${B.brace?'<span class="muted">💪 방어 태세 중</span>':''}</div>`;
+ return `<div class="panel battle ${B.opts.boss?'boss':''}"><div class="bhead"><span>${B.opts.boss?'👑 보스전':'⚔️ 전투'} · ${B.round}라운드</span><span class="cp" title="난입 1회당 1 소모, 라운드마다 1 회복">지휘력 <b>${cpd}</b></span></div>
+ <div class="field"><div class="side">${B.party.map(pc).join('')}</div><div class="vs">VS</div><div class="side">${B.enemies.map(ec).join('')}</div></div>
+ <div class="blog" id="blog">${B.log.map(l=>`<div class="l ${l.cls||''}">${l.t}</div>`).join('')}</div>${ctrl}</div>`;
+}
+function vResult(){
+ if(B.result==='win')return `<div class="result"><h2>🎉 승리!</h2>${B.rewardHtml}<button class="primary big" onclick="finishBattle()">계속 ▶</button></div>`;
+ if(B.result==='lose')return `<div class="result lose"><h2>💀 전멸…</h2><p>파티가 모두 쓰러졌다. 가방 속 전리품을 잃게 된다…</p><button class="big" onclick="finishBattle()">마을로…</button></div>`;
+ return `<div class="result"><h2>🏃 탈출 성공!</h2><p>던전 밖으로 무사히 빠져나왔다. 가방 속 전리품은 챙겼다!</p><button class="primary big" onclick="finishBattle()">마을로</button></div>`;
+}
+function toggleSpeed(){B.speed=B.speed>=4?1:B.speed*2;S.speed=B.speed;render();schedule();}
+function intrude(){if(!B||B.over||B.cmd)return;B.paused=true;clearTimeout(B.timer);B.cmd={stage:'menu'};render();}
+function cmdCancel(){if(!B)return;if(B.cmd&&B.cmd.stage!=='menu'){B.cmd={stage:'menu'};return render();}B.cmd=null;B.paused=false;render();schedule(400);}
+function cmdStage(stage,arg){B.cmd={stage,arg};render();}
+function fleeChance(){const ap=avg(aliveP().map(u=>u.spd)),ae=avg(aliveE().map(u=>u.spd));let p=.5+(ap-ae)/40+(aliveP().some(u=>u.ref.cls==='thief')?.15:0);if(B.opts.boss)p*=.5;return clamp(p,.08,.92);}
+function cb(label,sub,fn,dis){return `<button onclick="${fn}" ${dis?'disabled':''}>${label}${sub?`<small>${sub}</small>`:''}</button>`;}
+function vCmd(){
+ const st=B.cmd.stage,no=B.cp<1;let html='',title='';
+ if(st==='menu'){
+  title=`⚡ 난입! 대장의 지시는? (지휘력 ${B.cp})${no?' — 지휘력이 부족하다! 다음 라운드를 기다리자.':''}`;
+  html=cb('🎯 "저 녀석을 공격해!"','파티 전원이 지정한 적을 2라운드 집중 공격',"cmdStage('focus')",no)
+   +cb('🛡️ "OO를 지켜줘!"','한 동료가 다른 동료를 3라운드 감싼다',"cmdStage('protect')",no||aliveP().length<2)
+   +cb('🧪 아이템 사용','포션·깃털·폭탄·연막탄 등',"cmdStage('item')",no)
+   +cb('💪 "다들 버텨!"','2라운드 동안 받는 피해 크게 감소',"cmdBrace()",no)
+   +cb('📣 "힘내!"','파티 전원 공격력 3라운드 상승',"cmdCheer()",no)
+   +cb('🏃 "도망쳐!"',`던전 탈출 시도 (성공률 ${Math.round(fleeChance()*100)}%) · 전리품 유지`,"cmdFlee()",no);
+ }else if(st==='focus'){title='🎯 누구를 공격시킬까?';html=B.enemies.map((e,i)=>e.hp>0?cb(`${e.icon} ${e.name}`,`HP ${e.hp}/${e.maxHp}`,`cmdFocus(${i})`):'').join('');}
+ else if(st==='protect'){title='🛡️ 누구를 지키게 할까?';html=B.party.map((u,i)=>u.hp>0?cb(`${u.name}`,`HP ${u.hp}/${u.maxHp}`,`cmdStage('protectBy',${i})`):'').join('');}
+ else if(st==='protectBy'){const t=B.party[B.cmd.arg];title=`🛡️ ${J(t.name,'을/를')} 누가 지킬까?`;html=B.party.map((u,i)=>u.hp>0&&i!==B.cmd.arg?cb(`${u.name} ${CLASSES[u.ref.cls].icon}`,`HP ${u.hp}/${u.maxHp}${u.ref.cls==='knight'?' · 수호기사(피해 50% 경감)':''} · 성격 ${PERS[u.ref.per].name}`,`cmdProtect(${B.cmd.arg},${i})`):'').join('');}
+ else if(st==='item'){title='🧪 어떤 아이템을?';html=Object.entries(ITEMS).map(([k,it])=>{const n=S.items[k]||0;const dis=!n||(k==='feather'&&!B.party.some(u=>u.hp<=0));return cb(`${it.i} ${it.n} ×${n}`,it.desc,it.target==='none'?`cmdItem('${k}')`:`cmdStage('itemT','${k}')`,dis);}).join('');}
+ else if(st==='itemT'){const k=B.cmd.arg,it=ITEMS[k];title=`${it.i} ${it.n} — 누구에게?`;html=B.party.map((u,i)=>(it.target==='down'?u.hp<=0:u.hp>0)?cb(u.name,`HP ${u.hp}/${u.maxHp}`,`cmdItem('${k}',${i})`):'').join('');}
+ return `<div class="cmdpanel"><div class="ct">${title}</div><div class="cmdgrid">${html}${cb('↩ '+(st==='menu'?'취소 (전투 재개)':'뒤로'),'','cmdCancel()')}</div></div>`;
+}
+function obeys(u){const p=clamp(PERS[u.ref.per].obey+u.ref.trust/250,.3,.97);if(chance(p))return 1;if(u.ref.per==='tsun'&&chance(.6))return 2;return 0;}
+function react(u,r){if(r===2)blog(`<span class="nm">${u.name}</span>: "${pick(TSUN_SPECIAL)}"`,'say');else say(u,r?'obey':'disobey');}
+function endCmd(){B.cp--;B.cmd=null;B.paused=false;if(checkEnd())return;render();schedule(600);}
+function cmdFocus(i){const t=B.enemies[i];blog(`📣 대장: "${J(t.name,'을/를')} 공격해!"`,'cmd');aliveP().forEach(u=>{const r=obeys(u);react(u,r);if(r)u.focus={t,r:2};});endCmd();}
+function cmdProtect(ti,bi){const t=B.party[ti],by=B.party[bi];blog(`📣 대장: "${by.name}, ${J(t.name,'을/를')} 지켜줘!"`,'cmd');const r=obeys(by);react(by,r);if(r){t.st.prot={by,r:3};blog(`🛡️ ${J(by.name,'이/가')} ${t.name}의 앞을 막아섰다!`,'protect');by.ref.trust=Math.min(100,by.ref.trust+1);}endCmd();}
+function cmdBrace(){blog('📣 대장: "다들 버텨!"','cmd');B.brace=2;blog('💪 파티가 방어 태세를 갖췄다! (받는 피해 감소)','info');endCmd();}
+function cmdCheer(){blog('📣 대장: "힘내! 너희라면 할 수 있어!"','cmd');aliveP().forEach(u=>u.st.atkUp=Math.max(u.st.atkUp||0,3));say(pick(aliveP()),'obey');blog('✨ 파티의 사기가 올랐다! (공격력 상승)','info');endCmd();}
+function fleeSuccess(msg){blog(msg,'info');B.cmd=null;B.over=true;B.result='flee';B.actor=null;clearTimeout(B.timer);render();}
+function cmdFlee(){blog('📣 대장: "후퇴다! 도망쳐!"','cmd');if(chance(fleeChance()))fleeSuccess('🏃 전력으로 도망쳤다! 던전 밖으로 빠져나간다…');else{blog('😵 도망치지 못했다! 퇴로가 막혔다!','hurt');const c=aliveP().find(u=>u.ref.per==='hot');if(c)blog(`<span class="nm">${c.name}</span>: "봐, 싸우라는 계시잖아!"`,'say');endCmd();}}
+function cmdItem(k,ti){
+ const it=ITEMS[k];if(!(S.items[k]>0))return;S.items[k]--;
+ const t=ti!==undefined?B.party[ti]:null;
+ blog(`🎒 대장이 ${it.i} ${J(it.n,'을/를')} 사용했다!${t?` → ${t.name}`:''}`,'cmd');
+ switch(k){
+  case 'potion':{const h=healUnit(t,40+Math.round(t.maxHp*.2));blog(`💚 ${t.name} HP +${h}`,'heal');say(t,'obey',.5);break;}
+  case 'hipotion':{const h=healUnit(t,50+Math.round(t.maxHp*.6));blog(`💖 ${t.name} HP +${h}`,'heal');say(t,'obey',.5);break;}
+  case 'snack':{const h=healUnit(t,20);t.ref.trust=Math.min(100,t.ref.trust+2);blog(`🍪 ${t.name} HP +${h} · 신뢰도 +2`,'heal');blog(`<span class="nm">${t.name}</span>: "${t.ref.per==='glutton'?'쿠키다아! 대장 최고!':'고마워요, 대장!'}"`,'say');break;}
+  case 'feather':{t.hp=Math.round(t.maxHp*.5);t.st={};blog(`🪶 ${J(t.name,'이/가')} 부활했다!`,'heal');say(t,'obey');break;}
+  case 'bomb':{blog('💣 콰과광!','eskill');aliveE().forEach(e=>{const d=15+10*D.dg.lv;e.hp=Math.max(0,e.hp-d);blog(`└ ${e.name}에게 <b>${d}</b> 피해`,'dmg sub');if(e.hp<=0)onDown(e,null);});break;}
+  case 'elixir':{aliveP().forEach(u=>u.st.atkUp=Math.max(u.st.atkUp||0,3));blog('🍯 파티 전원의 공격력이 올랐다!','info');break;}
+  case 'smoke':{B.cp--;return fleeSuccess('💨 펑! 연막 속으로 파티가 사라졌다. 던전 탈출 성공!');}
+ }
+ endCmd();
+}
+
+// ================= 저장 파일 내보내기/불러오기 =================
+function showSaveMenu(){
+ showModal(`<h2>💾 저장 관리</h2>
+ <p>진행 상황은 마을에서 행동할 때마다 이 브라우저에 <b>자동 저장</b>돼요.</p>
+ <div class="row"><div><b>📤 저장 파일 내보내기</b><div class="muted">현재 진행 상황을 .json 파일로 내려받아요. 백업하거나 다른 브라우저·PC로 옮길 때 사용하세요.</div></div><button class="primary" onclick="exportSave()">내보내기</button></div>
+ <div class="row"><div><b>📥 저장 파일 불러오기</b><div class="muted">내보낸 .json 파일을 불러와요. <span style="color:var(--bad)">지금 진행 상황은 덮어써져요!</span></div></div><button onclick="pickSaveFile()">불러오기</button></div>
+ <div class="btnrow"><button onclick="closeModal()">닫기</button></div>`);
+}
+function exportSave(){
+ if(!S)return toast('저장할 데이터가 없어요.');
+ save();
+ const data={game:'kemomimi-dungeon',version:1,exportedAt:new Date().toISOString(),save:S};
+ const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'});
+ const a=document.createElement('a');const d=new Date();const pad=n=>String(n).padStart(2,'0');
+ a.href=URL.createObjectURL(blob);
+ a.download=`케모미미_저장_${S.day}일차_${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}.json`;
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ toast('저장 파일을 내려받았어요!');
+}
+function pickSaveFile(){const el=$('#savefile');el.value='';el.click();}
+function validSave(x){return x&&typeof x==='object'&&typeof x.gold==='number'&&typeof x.day==='number'&&Array.isArray(x.roster)&&Array.isArray(x.party)&&Array.isArray(x.inv)&&x.items&&typeof x.items==='object'&&x.roster.every(c=>c&&CLASSES[c.cls]&&PERS[c.per]&&SPECIES_MAP[c.species]&&c.base&&c.equip&&c.look);}
+function importSave(input){
+ const f=input.files&&input.files[0];if(!f)return;
+ const rd=new FileReader();
+ rd.onload=()=>{
+  let x;try{const j=JSON.parse(rd.result);x=j&&j.save?j.save:j;}catch(e){return toast('파일을 읽을 수 없어요. 올바른 저장 파일인지 확인해주세요.');}
+  if(!validSave(x))return toast('이 게임의 저장 파일이 아니거나 손상된 파일이에요.');
+  pendingImport=x;
+  showModal(`<h2>📥 저장 파일 불러오기</h2><p><b>${f.name}</b></p>
+  <div class="panel"><div>📅 ${x.day}일차 · 💰 ${x.gold}G · 🏆 클리어 ${x.clears||0}회</div><div class="strip" style="margin-top:8px">${x.roster.slice(0,6).map(c=>`<div class="mini">${portrait(c,40)}<div><b>${c.name}</b> <small>Lv.${c.lv}</small></div></div>`).join('')}${x.roster.length>6?`<span class="muted">외 ${x.roster.length-6}명</span>`:''}</div></div>
+  ${S||localStorage.getItem(SAVE_KEY)?'<p style="color:var(--bad)">⚠️ 지금 브라우저에 있는 진행 상황은 이 파일로 덮어써져요.</p>':''}
+  <div class="btnrow"><button onclick="pendingImport=null;closeModal()">취소</button><button class="primary" onclick="confirmImport()">불러오기</button></div>`);
+ };
+ rd.readAsText(f);
+}
+let pendingImport=null;
+function confirmImport(){
+ const x=pendingImport;if(!x)return;pendingImport=null;
+ x.applicants=Array.isArray(x.applicants)?x.applicants:null;x.gates=Array.isArray(x.gates)?x.gates:[];x.shop=Array.isArray(x.shop)?x.shop:[];
+ x.talked=x.talked||[];x.speed=x.speed||1;x.maxClear=x.maxClear||0;x.clears=x.clears||0;
+ x.nextId=Math.max(x.nextId||1,...x.roster.map(c=>(+c.id||0)+1));
+ x.party=x.party.filter(id=>x.roster.some(c=>c.id===id));
+ S=x;D=null;if(B){clearTimeout(B.timer);B=null;}
+ if(!S.gates.length)genGates();if(!S.shop.length)restockShop();
+ save();closeModal();go('town');toast(`불러오기 완료! ${S.day}일차부터 이어서 진행해요.`);
+}
+
+// ================= 도움말 =================
+function showHelp(){showModal(`<h2>❓ 플레이 가이드</h2>
+<p><b>🐾 목표</b> — 케모미미 소녀들을 모집해 탐험대를 꾸리고, 점점 깊은 던전을 정복하자. 캐릭터에 등급은 없다. 모두가 제각각의 개성을 가진 소중한 동료!</p>
+<p><b>📜 모집</b> — 공고를 내면 지원자 3명 중 1명을 영입. 종족(귀 모양·보너스), 직업, 성격, 능력치가 랜덤이다.</p>
+<p><b>💭 성격</b> — 열혈·신중·냉정·상냥·겁쟁이·자유분방·먹보·츤데레·느긋. 성격에 따라 전투에서 노리는 적, 위기 때의 행동, 대장 지시를 따르는 확률이 바뀐다. <b>신뢰도</b>가 높을수록 지시를 잘 따른다.</p>
+<p><b>🌀 던전</b> — 층마다 전투·보물·함정·샘·야영 등의 이벤트. 층을 지날 때마다 <b>전진/귀환</b>을 고를 수 있다. 마지막 층엔 보스. 전멸하면 가방 속 골드·장비를 잃는다.</p>
+<p><b>⚡ 난입</b> — 대장은 직접 싸우지 않는다. 전투 중 <b>난입</b>(Space)으로 전투를 멈추고 지시를 내리자. 지휘력 1을 소모하고, 라운드마다 1씩 회복(최대 3).<br>
+🎯 집중 공격 · 🛡️ 동료 보호 · 🧪 아이템 · 💪 방어 태세 · 📣 응원 · 🏃 도주</p>
+<p><b>🛒 상점 / 🍺 여관</b> — 장비는 직업별 무기 + 공용 방어구·장신구. 여관에서 쉬면 전원 완전 회복 & 하루가 지나 게이트·상점이 갱신된다.</p>
+<p class="muted">진행 상황은 마을에서 행동할 때마다 자동 저장된다 (브라우저 저장소). 던전 안에서는 저장되지 않는다. 상단 💾 저장 버튼으로 저장 파일을 내보내거나 불러올 수 있다.</p>
+<div class="btnrow"><button class="primary" onclick="closeModal()">알겠어!</button></div>`);}
+
+document.addEventListener('keydown',e=>{
+ if(e.code==='Space'&&screen==='battle'&&B&&!B.over&&$('#modal').classList.contains('hidden')){e.preventDefault();if(B.cmd)cmdCancel();else intrude();}
+ if(e.key==='Escape'&&!$('#modal').classList.contains('hidden'))closeModal();
+});
+render();
+</script>
+</body>
+</html>
