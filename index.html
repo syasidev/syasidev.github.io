@@ -207,7 +207,8 @@
       mmss: function (v) { v = Math.floor(v); return Math.floor(v / 60) + ':' + String(v % 60).padStart(2, '0') + ' 생존'; },
       days: function (v) { return v + '일 생존'; },
       stage: function (v) { return v + '스테이지 클리어'; },
-      stars: function (v) { return '별 ' + v + '개'; }
+      stars: function (v) { return '별 ' + v + '개'; },
+      day: function (v) { return v + '일째 영업'; }
     };
 
     var favs = [];
