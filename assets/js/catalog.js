@@ -1,5 +1,5 @@
 /*
- * 샤시데브 목록. 새 게임이나 도구를 만들면 여기에 한 줄 추가하면 된다.
+ * 케모미미 프렌즈 목록. 새 게임이나 도구를 만들면 여기에 한 줄 추가하면 된다.
  *  - group: 'games' 또는 'tools'
  *  - color: base.css의 아이콘 그라디언트 (g-yellow, g-pink, g-violet, g-mint, g-blue, g-orange, g-green, g-sky, g-rose)
  *  - keywords: 검색용 추가 단어 (영어, 다른 이름 등)

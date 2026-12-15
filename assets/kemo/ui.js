@@ -1,4 +1,4 @@
-// 샤시데브 공용: 게임 화면 틀 (창 띄우기, 캔버스 크기, 저장, 입력 보조)
+// 케모미미 프렌즈 공용: 게임 화면 틀 (창 띄우기, 캔버스 크기, 저장, 입력 보조)
 export const FONT = '"Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 export const C = { bg: '#1a1430', panel: '#221a3b', panel2: '#2a2147', line: '#3f3466', text: '#f3efff', muted: '#b3a8d4', pink: '#ff9fc0', accent: '#e0588a', gold: '#ffd27a', good: '#6fdc8c', bad: '#ff7b8a', sky: '#8fc4f0' };
 

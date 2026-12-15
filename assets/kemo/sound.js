@@ -1,4 +1,4 @@
-// 샤시데브 공용: 효과음 (WebAudio로 즉석에서 만든 소리, 파일 없음)
+// 케모미미 프렌즈 공용: 효과음 (WebAudio로 즉석에서 만든 소리, 파일 없음)
 let ac = null, master = null, muted = false;
 try { muted = localStorage.getItem('syasidev:mute') === '1'; } catch (e) {}
 

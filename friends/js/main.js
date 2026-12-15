@@ -1,4 +1,4 @@
-// 케모미미 프렌즈 소개 페이지
+// 소개 페이지: 케모미미 프렌즈 친구들
 import { PALETTES, drawBust, drawChibi } from '../../assets/kemo/char.js';
 import { sfx } from '../../assets/kemo/sound.js';
 

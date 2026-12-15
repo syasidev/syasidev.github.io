@@ -1,5 +1,5 @@
 /*
- * 폴더형 게임/도구에 "← 샤시데브" 버튼을 띄운다 (왼쪽 아래, 작고 반투명).
+ * 폴더형 게임/도구에 "← 케모미미 프렌즈" 버튼을 띄운다 (왼쪽 아래, 작고 반투명).
  * 사용: <script src="../../assets/js/home-button.js"></script>
  *  - data-home: 돌아갈 주소 (기본 ../../)
  * 나가기 전에 확인이 필요하면 페이지에서 window.syasiLeaveGuard 함수를 정의한다.
@@ -26,8 +26,8 @@
     var a = document.createElement('a');
     a.className = 'syasi-home';
     a.href = href;
-    a.setAttribute('aria-label', '샤시데브 메인으로 돌아가기');
-    a.innerHTML = '<span aria-hidden="true">←</span><img src="' + href + 'assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px">샤시데브';
+    a.setAttribute('aria-label', '케모미미 프렌즈 메인으로 돌아가기');
+    a.innerHTML = '<span aria-hidden="true">←</span><img src="' + href + 'assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px">케모미미 프렌즈';
     // 게임의 터치/마우스 조작으로 이벤트가 새어 나가지 않게
     ['pointerdown', 'mousedown', 'touchstart'].forEach(function (t) {
       a.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });

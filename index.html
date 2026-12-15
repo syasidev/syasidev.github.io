@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1a1430">
-  <title>샤시데브</title>
-  <meta name="description" content="샤시데브의 게임과 도구 모음">
+  <title>케모미미 프렌즈</title>
+  <meta name="description" content="케모미미 프렌즈의 게임과 도구 모음">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <script src="assets/js/common.js"></script>
@@ -169,7 +169,7 @@
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="./"><span class="brand-mark">S</span><span class="brand-name">샤시데브</span></a>
+      <a class="brand" href="./"><span class="brand-mark">S</span><span class="brand-name">케모미미 프렌즈</span></a>
       <div class="search">
         <svg class="oc" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.499 4.499 0 1 0-8.997 0A4.499 4.499 0 0 0 11.5 7Z"/></svg>
         <input id="search" type="search" placeholder="게임이나 도구 검색" aria-label="게임이나 도구 검색" autocomplete="off" spellcheck="false">
@@ -182,7 +182,7 @@
   <div class="layout">
     <aside class="side">
       <nav class="nav" id="nav" aria-label="메뉴"></nav>
-      <div class="side-foot">© 샤시데브</div>
+      <div class="side-foot">© 케모미미 프렌즈</div>
     </aside>
 
     <main class="main">
@@ -270,7 +270,7 @@
       html += '<div class="nav-sep"></div><div class="nav-label">분류</div>';
       C.groups.forEach(function (g) { item(g.id, g.id, g.name, itemsOf(g.id).length); });
       html += '<div class="nav-sep"></div><a class="nav-item nav-link" href="friends/">' +
-        '<img src="assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px"><span>케모미미 프렌즈</span></a>';
+        '<img src="assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px"><span>소개</span></a>';
       $('nav').innerHTML = html;
       var cur = $('nav').querySelector('[aria-current="true"]');
       if (cur && window.matchMedia('(max-width: 860px)').matches) {
@@ -333,7 +333,7 @@
         if (view === 'all') {
           title = '전체'; sub = items.length + '개';
           body = '<a class="friends-banner" href="friends/"><img src="assets/favicon.svg" alt="" width="36" height="36">' +
-            '<span class="fb-text"><b>케모미미 프렌즈</b><span>게임마다 나오는 친구 10명을 만나 보세요</span></span><span class="fb-go" aria-hidden="true">→</span></a>' +
+            '<span class="fb-text"><b>소개</b><span>게임마다 나오는 친구 10명을 만나 보세요</span></span><span class="fb-go" aria-hidden="true">→</span></a>' +
             C.groups.map(function (g) {
             var list = itemsOf(g.id);
             if (!list.length) return '';
@@ -354,7 +354,7 @@
       $('title').textContent = title;
       $('subtitle').textContent = sub;
       $('body').innerHTML = body;
-      document.title = (query || currentView() === 'all') ? '샤시데브' : title + ' · 샤시데브';
+      document.title = (query || currentView() === 'all') ? '케모미미 프렌즈' : title + ' · 케모미미 프렌즈';
     }
 
     /* ---------- 즐겨찾기 ---------- */
