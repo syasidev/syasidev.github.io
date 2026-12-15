@@ -3,39 +3,42 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>별빛 수호자</title>
+<meta name="theme-color" content="#1a1430">
+<title>케모미미 별빛 수호자 - 샤시데브</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/home-button.js"></script>
 <script>window.syasiLeaveGuard = function () { return (typeof state === 'string' && (state === 'playing' || state === 'paused' || state === 'levelup')) ? '게임 중이에요. 지금 나가면 이번 판은 기록되지 않아요. 나갈까요?' : ''; };</script>
 <style>
-  html,body{margin:0;height:100%;background:#070912;overflow:hidden;font-family:'Segoe UI','Malgun Gothic',sans-serif;color:#e8ecff;user-select:none;-webkit-user-select:none;touch-action:none}
+  html,body{margin:0;height:100%;background:#120d22;overflow:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#f3efff;user-select:none;-webkit-user-select:none;touch-action:none}
   canvas{display:block}
-  .overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,7,15,.8);backdrop-filter:blur(3px);text-align:center;gap:14px;padding:20px;box-sizing:border-box}
+  .overlay{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(18,12,34,.82);backdrop-filter:blur(3px);text-align:center;gap:14px;padding:20px;box-sizing:border-box}
   .hidden{display:none!important}
-  h1{font-size:clamp(38px,8vw,64px);margin:0;letter-spacing:4px;background:linear-gradient(90deg,#7cf,#c9f,#fc7);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1{font-size:clamp(38px,8vw,64px);margin:0;letter-spacing:2px;color:#f3efff}
+  h1 small{display:block;font-size:.32em;letter-spacing:4px;color:#ff9fc0;margin-bottom:6px}
   h2{font-size:34px;margin:0}
-  p{margin:0;color:#aab3d8;line-height:1.6}
-  .keys{font-size:14px;color:#8892bb}
-  button{font:inherit;font-size:20px;font-weight:600;padding:12px 38px;border-radius:999px;border:none;cursor:pointer;color:#0a0d1c;background:linear-gradient(90deg,#7cf,#c9f);box-shadow:0 0 24px #7cf6;transition:transform .12s}
+  p{margin:0;color:#b3a8d4;line-height:1.6}
+  .keys{font-size:14px;color:#8f84b3}
+  button{font:inherit;font-size:20px;font-weight:700;padding:12px 38px;border-radius:14px;border:none;cursor:pointer;color:#fff;background:#e0588a;transition:transform .12s,background .12s}
+  button:hover{background:#ec6a99}
   button:hover{transform:scale(1.06)}
   .cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;max-width:760px}
-  .card{width:210px;padding:18px 16px;border:2px solid #34406e;border-radius:16px;background:linear-gradient(180deg,#151c3c,#0e1329);cursor:pointer;transition:transform .15s,border-color .15s;text-align:left;box-sizing:border-box}
-  .card:hover{transform:translateY(-6px);border-color:#8cf;box-shadow:0 0 24px #8cf4}
+  .card{width:210px;padding:18px 16px;border:2px solid #3f3466;border-radius:16px;background:#221a3b;cursor:pointer;transition:transform .15s,border-color .15s;text-align:left;box-sizing:border-box}
+  .card:hover{transform:translateY(-6px);border-color:#ff9fc0}
   .card .ic{font-size:34px;line-height:1}
   .card .nm{font-size:19px;font-weight:700;margin:8px 0 2px}
-  .card .lv{font-size:13px;color:#fc7;margin-bottom:8px}
-  .card .ds{font-size:14px;color:#b5bde0;line-height:1.5}
+  .card .lv{font-size:13px;color:#ffd27a;margin-bottom:8px}
+  .card .ds{font-size:14px;color:#b3a8d4;line-height:1.5}
   .card .hk{float:right;font-size:12px;color:#667;border:1px solid #445;border-radius:6px;padding:1px 6px}
-  .stats{font-size:18px;color:#cfd6ff;line-height:1.8}
-  .stats b{color:#fc7}
+  .stats{font-size:18px;color:#e4dcff;line-height:1.8}
+  .stats b{color:#ffd27a}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 
 <div id="title" class="overlay">
-  <h1>별빛 수호자</h1>
+  <h1><small>케모미미</small>별빛 수호자</h1>
   <p>몰려오는 어둠의 무리 속에서 <b style="color:#fc7">10분</b> 동안 살아남으세요.<br>무기는 자동으로 발사되고, 레벨업마다 강화를 고를 수 있습니다.</p>
   <p class="keys">이동: WASD / 방향키 · 모바일은 화면 드래그 &nbsp;|&nbsp; 일시정지: P / Esc &nbsp;|&nbsp; 소리: M</p>
   <p id="bestLine" class="keys"></p>
@@ -545,7 +548,7 @@ function update(dt){
 
 // ───────── 그리기 ─────────
 function draw(){
-  ctx.fillStyle = '#070912';
+  ctx.fillStyle = '#120d22';
   ctx.fillRect(0, 0, W, H);
   if (!G) { drawStars(0, 0); return; }
   const p = G.p;

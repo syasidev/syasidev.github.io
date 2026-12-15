@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1430">
   <title>샤시데브</title>
   <meta name="description" content="샤시데브의 게임과 도구 모음">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -16,8 +17,8 @@
     .topbar-inner { gap: 16px; }
     .search { position: relative; flex: 0 1 320px; margin-left: auto; }
     .search input {
-      width: 100%; height: 32px; padding: 0 34px 0 32px;
-      border-radius: 6px; border: 1px solid var(--line);
+      width: 100%; height: 34px; padding: 0 34px 0 32px;
+      border-radius: 10px; border: 1px solid var(--line);
       background: var(--surface); outline: none;
     }
     .search input:focus { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -42,7 +43,7 @@
     .nav-item {
       position: relative;
       display: flex; align-items: center; gap: 8px;
-      width: 100%; height: 32px; padding: 0 8px; border: 0; border-radius: 6px;
+      width: 100%; height: 36px; padding: 0 10px; border: 0; border-radius: 10px;
       background: transparent; cursor: pointer; text-align: left; color: var(--text);
     }
     .nav-item:hover { background: var(--surface-3); }
@@ -81,14 +82,16 @@
       position: relative;
       display: flex; flex-direction: column;
       padding: 16px; min-width: 0;
-      border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
+      transition: border-color .12s, transform .12s;
     }
+    .ri:hover { border-color: var(--accent); transform: translateY(-2px); }
     .ri:hover { background: var(--surface-2); }
     .ri-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
     .ri-icon {
       width: 44px; height: 44px; flex: none;
       display: grid; place-items: center; font-size: 22px;
-      border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2);
+      border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2);
     }
     .ri:hover .ri-icon { background: var(--surface); }
     .ri-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -106,20 +109,20 @@
     }
     .ri-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 12px; font-size: 12px; color: var(--muted); }
     .ri-meta span { display: inline-flex; align-items: center; gap: 4px; }
-    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot, var(--muted)); border: 1px solid rgba(31, 35, 40, .1); }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot, var(--muted)); border: 1px solid rgba(0, 0, 0, .12); }
 
     .star {
       position: relative; z-index: 1; flex: none;
       display: inline-flex; align-items: center; gap: 6px;
-      height: 28px; padding: 0 7px; border-radius: 6px;
+      height: 30px; padding: 0 8px; border-radius: 9px;
       border: 1px solid var(--line); background: var(--surface-2); color: var(--text);
       font-size: 12px; font-weight: 500; cursor: pointer;
     }
     .star:hover { background: var(--surface-3); }
     .star .oc { color: var(--muted); }
-    .star[aria-pressed="true"] .oc { color: #e3b341; }
+    .star[aria-pressed="true"] .oc { color: var(--gold); }
 
-    .blank { border: 1px solid var(--line); border-radius: 6px; background: var(--surface); padding: 40px 16px; text-align: center; color: var(--muted); }
+    .blank { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 40px 16px; text-align: center; color: var(--muted); }
     .blank h3 { margin: 0 0 4px; font-size: 16px; color: var(--text); }
     .blank p { margin: 0; }
 
@@ -138,7 +141,7 @@
       .nav::-webkit-scrollbar { display: none; }
       .nav-sep, .nav-label, .side-foot { display: none; }
       .nav-item { width: auto; flex: none; height: 48px; padding: 0 10px; border-radius: 0; background: transparent !important; }
-      .nav-item[aria-current="true"]::before { left: 8px; right: 8px; top: auto; bottom: 0; width: auto; height: 2px; border-radius: 0; background: #fd8c73; }
+      .nav-item[aria-current="true"]::before { left: 8px; right: 8px; top: auto; bottom: 0; width: auto; height: 2px; border-radius: 0; background: var(--accent); }
       .nav-item .counter { margin-left: 2px; }
       .main { padding: 16px; }
       .rows { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }

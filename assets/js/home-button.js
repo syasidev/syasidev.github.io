@@ -10,13 +10,13 @@
   var href = (script && script.getAttribute('data-home')) || '../../';
 
   var CSS = '.syasi-home{position:fixed;left:12px;bottom:12px;z-index:2147483000;' +
-    'display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:6px;' +
-    'background:rgba(22,27,34,.78);color:#f0f6fc;border:1px solid rgba(240,246,252,.18);' +
-    'font:500 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;' +
+    'display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:10px;' +
+    'background:rgba(28,21,48,.82);color:#f3efff;border:1px solid rgba(255,159,192,.35);' +
+    'font:600 13px/1 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;' +
     'text-decoration:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);' +
     'opacity:.72;transition:opacity .15s;-webkit-user-select:none;user-select:none}' +
     '.syasi-home:hover,.syasi-home:focus-visible{opacity:1;text-decoration:none;color:#fff}' +
-    '.syasi-home:focus-visible{outline:2px solid #4493f8;outline-offset:2px}';
+    '.syasi-home:focus-visible{outline:2px solid #ff9fc0;outline-offset:2px}';
 
   function add() {
     var style = document.createElement('style');
@@ -27,7 +27,7 @@
     a.className = 'syasi-home';
     a.href = href;
     a.setAttribute('aria-label', '샤시데브 메인으로 돌아가기');
-    a.innerHTML = '<span aria-hidden="true">←</span>샤시데브';
+    a.innerHTML = '<span aria-hidden="true">←</span><img src="' + href + 'assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px">샤시데브';
     // 게임의 터치/마우스 조작으로 이벤트가 새어 나가지 않게
     ['pointerdown', 'mousedown', 'touchstart'].forEach(function (t) {
       a.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });

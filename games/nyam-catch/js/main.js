@@ -1,4 +1,4 @@
-// 모모의 냠냠 캐치: 화면, 입력, 그리기, 저장
+// 케모미미 냠냠 캐치: 화면, 입력, 그리기, 저장
 import { VW, VH, GROUND, CATCH_Y, MAX_HP, FOODS, BADS, SPECIALS, SHOP, MAGNET_T, SLOW_T, weightStep, comboMul, coinsFor } from './data.js';
 import { newGame, step, catchWidth } from './game.js';
 import { drawItem, drawDanger, drawMomo, rr } from './draw.js';
@@ -89,7 +89,7 @@ function titleScreen() {
   const b = app.best;
   show(`<div class="title">
     <canvas id="pv" aria-hidden="true"></canvas>
-    <h1>모모의 <em>냠냠</em> 캐치</h1>
+    <h1>케모미미 <em>냠냠</em> 캐치</h1>
     <p class="lead">하늘에서 떨어지는 음식을 받아먹어요.<br>음식이 아닌 건 피하고, 연속으로 먹으면 콤보!</p>
     <div class="stats">
       <div><b>${(b.s || 0).toLocaleString('ko-KR')}</b><span>최고 점수</span></div>
@@ -299,32 +299,42 @@ cv.addEventListener('pointercancel', endDrag);
 
 // ───────────── 그리기 ─────────────
 
-const clouds = Array.from({ length: 7 }, (_, i) => ({ x: Math.random(), y: 0.05 + Math.random() * 0.5, s: 0.6 + Math.random() * 0.8, v: 0.006 + Math.random() * 0.01 }));
+const clouds = Array.from({ length: 6 }, () => ({ x: Math.random(), y: 0.08 + Math.random() * 0.45, s: 0.6 + Math.random() * 0.8, v: 0.005 + Math.random() * 0.008 }));
+const stars = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random() * 0.7, r: 0.6 + Math.random() * 1.4, p: Math.random() * 6 }));
 
 function drawBg(t) {
-  ctx.fillStyle = '#bfe6ff';
+  // 밤하늘 (사이트 공통 색)
+  ctx.fillStyle = '#1f1842';
   ctx.fillRect(0, 0, W, H);
-  // 위쪽은 조금 진하게 (띠 두 장)
-  ctx.fillStyle = 'rgba(120,190,245,.25)'; ctx.fillRect(0, 0, W, H * 0.25);
-  ctx.fillStyle = 'rgba(120,190,245,.12)'; ctx.fillRect(0, H * 0.25, W, H * 0.2);
-  // 해
-  ctx.fillStyle = '#fff3b0'; ctx.beginPath(); ctx.arc(W - 70, 110, 36, 0, Math.PI * 2); ctx.fill();
-  // 구름
+  ctx.fillStyle = 'rgba(10,6,30,.35)'; ctx.fillRect(0, 0, W, H * 0.3);
+  ctx.fillStyle = 'rgba(90,60,140,.18)'; ctx.fillRect(0, H * 0.55, W, H * 0.45);
+  for (const st of stars) {
+    ctx.globalAlpha = 0.45 + 0.4 * Math.sin(t * 1.6 + st.p);
+    ctx.fillStyle = '#fff6d8';
+    ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  // 달
+  ctx.fillStyle = '#fff3c4'; ctx.beginPath(); ctx.arc(W - 70, 110, 30, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(220,200,140,.45)';
+  ctx.beginPath(); ctx.arc(W - 80, 102, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(W - 60, 122, 4, 0, Math.PI * 2); ctx.fill();
+  // 옅은 구름
   for (const c of clouds) {
     const x = ((c.x + t * c.v) % 1.2) * (W + 200) - 150, y = c.y * H;
-    ctx.fillStyle = 'rgba(255,255,255,.85)';
+    ctx.fillStyle = 'rgba(200,180,255,.1)';
     for (const [dx, dy, r] of [[0, 0, 26], [26, -10, 30], [54, 0, 24], [26, 8, 26]]) {
       ctx.beginPath(); ctx.arc(x + dx * c.s, y + dy * c.s, r * c.s, 0, Math.PI * 2); ctx.fill();
     }
   }
   // 땅 (화면 전체 폭)
   const gy = app.oy + GROUND * app.sc;
-  ctx.fillStyle = '#8fd46a'; ctx.fillRect(0, gy, W, H - gy);
-  ctx.fillStyle = '#7cc25a'; ctx.fillRect(0, gy, W, 6 * app.sc);
-  ctx.fillStyle = '#b5845a'; ctx.fillRect(0, gy + 18 * app.sc, W, H);
-  // 판 양옆이 넓으면 울타리로 경계 표시
+  ctx.fillStyle = '#3f7a48'; ctx.fillRect(0, gy, W, H - gy);
+  ctx.fillStyle = '#56a05c'; ctx.fillRect(0, gy, W, 6 * app.sc);
+  ctx.fillStyle = '#4a3328'; ctx.fillRect(0, gy + 18 * app.sc, W, H);
+  // 판 양옆이 넓으면 경계 표시
   if (app.ox > 8) {
-    ctx.fillStyle = 'rgba(255,255,255,.35)';
+    ctx.fillStyle = 'rgba(255,159,192,.18)';
     ctx.fillRect(app.ox - 3, 0, 3, gy);
     ctx.fillRect(app.ox + VW * app.sc, 0, 3, gy);
   }
@@ -350,7 +360,7 @@ function drawWorld() {
   });
   // 받는 폭 표시 (바닥에 옅게)
   const cw = catchWidth(G);
-  ctx.fillStyle = 'rgba(255,255,255,.35)';
+  ctx.fillStyle = 'rgba(255,255,255,.3)';
   rr(ctx, G.px - cw / 2, GROUND + 8, cw, 5, 2.5); ctx.fill();
 
   // 떨어지는 것
@@ -389,8 +399,8 @@ function heart(x, y, s, full) {
   ctx.moveTo(0, s * 0.9);
   ctx.bezierCurveTo(-s * 1.3, s * 0.1, -s * 0.9, -s, 0, -s * 0.35);
   ctx.bezierCurveTo(s * 0.9, -s, s * 1.3, s * 0.1, 0, s * 0.9);
-  ctx.fillStyle = full ? '#ff5c93' : 'rgba(255,255,255,.55)'; ctx.fill();
-  ctx.lineWidth = 2; ctx.strokeStyle = full ? '#fff' : 'rgba(120,80,90,.35)'; ctx.stroke();
+  ctx.fillStyle = full ? '#ff5c93' : 'rgba(255,255,255,.18)'; ctx.fill();
+  ctx.lineWidth = 2; ctx.strokeStyle = full ? '#fff' : 'rgba(255,255,255,.3)'; ctx.stroke();
   ctx.restore();
 }
 
@@ -402,10 +412,10 @@ function drawHud() {
   // 점수 (가운데 위)
   ctx.textAlign = 'center';
   ctx.font = `800 30px ${FONT}`;
-  ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineJoin = 'round';
+  ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(20,12,40,.9)'; ctx.lineJoin = 'round';
   const sx = W / 2;
   ctx.strokeText(G.score.toLocaleString('ko-KR'), sx, 26);
-  ctx.fillStyle = '#4a3426'; ctx.fillText(G.score.toLocaleString('ko-KR'), sx, 26);
+  ctx.fillStyle = '#fff'; ctx.fillText(G.score.toLocaleString('ko-KR'), sx, 26);
   // 콤보
   if (G.combo > 0) {
     const mul = comboMul(G.combo);
@@ -414,7 +424,7 @@ function drawHud() {
     ctx.font = `800 ${G.combo >= 10 ? 22 : 18}px ${FONT}`;
     const txt = G.combo + ' 콤보' + (mul > 1 ? '  ×' + mul : '');
     ctx.strokeText(txt, 0, 0);
-    ctx.fillStyle = mul >= 3 ? '#ff6b3d' : mul > 1 ? '#f0a020' : '#6a5040';
+    ctx.fillStyle = mul >= 3 ? '#ff8a5b' : mul > 1 ? '#ffd27a' : '#e4dcff';
     ctx.fillText(txt, 0, 0);
     ctx.restore();
   }
@@ -425,19 +435,19 @@ function drawHud() {
   const ws = weightStep(G.weight);
   ctx.textAlign = 'right';
   ctx.font = `700 12px ${FONT}`;
-  ctx.fillStyle = '#4a3426';
+  ctx.fillStyle = '#e4dcff';
   ctx.fillText('통통함 · ' + ws.name, right, gy - 10);
-  ctx.fillStyle = 'rgba(255,255,255,.7)'; rr(ctx, gx, gy, gw, 10, 5); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.15)'; rr(ctx, gx, gy, gw, 10, 5); ctx.fill();
   ctx.fillStyle = G.weight >= 70 ? '#ff7a59' : G.weight >= 40 ? '#ffb347' : '#7cc25a';
   if (G.weight > 0.5) { rr(ctx, gx, gy, Math.max(10, gw * G.weight / 100), 10, 5); ctx.fill(); }
-  ctx.fillStyle = 'rgba(74,52,38,.4)';
+  ctx.fillStyle = 'rgba(255,255,255,.35)';
   ctx.fillRect(gx + gw * 0.4, gy, 1.5, 10); ctx.fillRect(gx + gw * 0.7, gy, 1.5, 10);
   // 효과 시간
   let bx = left, by = top + 66;
   const buff = (label, left_, total, col) => {
-    ctx.fillStyle = 'rgba(255,255,255,.8)'; rr(ctx, bx, by, 96, 22, 11); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; rr(ctx, bx, by, 96, 22, 11); ctx.fill();
     ctx.fillStyle = col; rr(ctx, bx, by, 96 * left_ / total, 22, 11); ctx.fill();
-    ctx.fillStyle = '#4a3426'; ctx.textAlign = 'center'; ctx.font = `700 12px ${FONT}`;
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 12px ${FONT}`;
     ctx.fillText(label + ' ' + left_.toFixed(1), bx + 48, by + 11);
     by += 28;
   };
@@ -449,10 +459,10 @@ function drawHud() {
   if (app.readyT > 0) {
     ctx.textAlign = 'center';
     ctx.font = `800 44px ${FONT}`;
-    ctx.lineWidth = 7; ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(20,12,40,.9)';
     const s = app.readyT > 0.6 ? '준비~' : '냠냠!';
     ctx.strokeText(s, W / 2, H * 0.4);
-    ctx.fillStyle = '#ff7a59'; ctx.fillText(s, W / 2, H * 0.4);
+    ctx.fillStyle = '#ff9fc0'; ctx.fillText(s, W / 2, H * 0.4);
   }
 }
 

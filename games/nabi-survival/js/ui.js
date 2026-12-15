@@ -317,7 +317,7 @@ export function showTitle(app, h) {
   const best = loadBest();
   const html = `<div class="title">
     <div class="logo">🐱🧟</div>
-    <h1>나비의 <em>좀비 생존기</em></h1>
+    <h1>케모미미 <em>좀비 생존기</em></h1>
     <p class="lead">고양이 귀를 가진 나비가 좀비로 가득한 도시를 떠돌며 살아남는 이야기.<br>매번 다른 장소를 뒤져서 쓸 만한 물건을 찾아요.</p>
     <div class="btns col">
       ${save ? `<button class="btn primary block" data-act="cont">이어하기 · ${save.day}일째 ${PLACES[save.place.type].name}</button>` : ''}

@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이세계 케모미미 : 던전 탐험대 동료 모집중!</title>
+<meta name="theme-color" content="#1a1430">
+<title>케모미미 던전 탐험대 - 샤시데브</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/home-button.js"></script>
@@ -127,6 +128,38 @@ h1,h2,h3{margin:.3em 0}
 #toast.on{opacity:.93}
 .flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .space{justify-content:space-between}
+
+/* ── 샤시데브 밤하늘 테마 (사이트 통일, 2026-12-15) ── */
+:root{--bg:#1a1430;--panel:#221a3b;--ink:#f3efff;--muted:#b3a8d4;--accent:#ff9fc0;--accent2:#8fc4f0;--gold:#ffd27a;--line:#3f3466;--good:#6fdc8c;--bad:#ff7b8a;--shadow:0 3px 10px rgba(0,0,0,.3)}
+body{background:#1a1430;font-family:"Pretendard Variable",Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+button{background:#2a2147;box-shadow:0 2px 0 #3f3466}
+button.primary{background:#e0588a;border-color:#e0588a;box-shadow:0 2px 0 #a83a64}
+button.danger{border-color:#7a3a4a;color:#ff9a9a}
+.tb-info .chip,.bld,.mini,.ccard,.gate,.ucard,.eqslot{background:#2a2147}
+.portrait{background:#31284f}
+.title-screen h1{color:#ff9fc0;text-shadow:0 3px 0 #2a1f4a}
+.title-screen h1 small{color:#a9c8f5;text-shadow:none}
+.title-girls .portrait{border-color:#3f3466}
+.town-hero{background:#2a2147}
+.bar,.stats .sb{background:#352a58}
+.bar span{color:#f3efff}
+.ccard.inparty{background:#3a2448;border-color:#ff9fc0}
+.tag{background:#352a58}.tag.per{background:#4a2840;color:#ffb0c8}.tag.cls{background:#23365a;color:#9cc6f0}.tag.sp{background:#4a3a1a;color:#ffd27a}
+.quote{background:#2e2440;border-left-color:#ffc98a}
+.sttxt{color:#8fd08a}
+.tabs button.on{background:#4a2840}
+.fl{background:#352a58;color:#8f84b3}.fl.done{background:#234a33;color:#8fe0a0}.fl.cur{box-shadow:0 0 0 3px #6a3050}
+.dlog,.blog{background:#1e1736}
+.l.floor{color:#b9a0ff}.l.say{color:#ff9fc0}.l.good,.l.heal{color:#8fe0a0}.l.bad,.l.hurt,.l.down{color:#ff8a8a}.l.info{color:#a8b8d0}.l.boss{color:#ff7aa8}
+.l.dmg{color:#e4dcff}.l.kill{color:#ffc46b}.l.cmd{color:#9cc6f0;background:#23365a}.l.skill{color:#c9a0ff}.l.eskill{color:#ff9a6b}.l.miss,.l.round{color:#8f84b3}.l.protect{color:#7fd0d8}.l.eheal{color:#d9a070}.l em{color:#ff8a6b}
+.battle.boss .bhead{color:#ff7aa8}.cp b{color:#9cc6f0}.vs{color:#ff9fc0}
+.ucard.acting{box-shadow:0 0 0 3px #5a4410}
+.ucard.e.boss{background:#3a2238;border-color:#a84a70}
+.cmdpanel{background:#1f2a48;border-color:#3a5a8a}.cmdpanel .ct{color:#9cc6f0}
+.result{background:#3a3020;border-color:#8a6a2a}.result.lose{background:#3a2028;border-color:#8a3a4a}
+#modal{background:rgba(10,6,20,.6)}
+#modal .box{border:1px solid #3f3466;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#toast{background:#352a58}
 </style>
 </head>
 <body>
@@ -376,7 +409,7 @@ function render(){
 function renderTop(){
  const t=$('#topbar');if(screen==='title'||!S){t.innerHTML='';return;}
  const inTown=!['dungeon','battle'].includes(screen);
- t.innerHTML=`<div class="tb-title">🐾 이세계 케모미미<small>던전 탐험대 동료 모집중!</small></div>
+ t.innerHTML=`<div class="tb-title">🐾 케모미미 던전 탐험대<small>이세계 동료 모집중!</small></div>
  <div class="tb-info"><span class="chip">💰 ${S.gold}G</span><span class="chip">📅 ${S.day}일차</span><span class="chip">🏆 클리어 ${S.clears}</span>
  ${inTown&&screen!=='town'?`<button onclick="go('town')">🏠 마을로</button>`:''}${inTown?`<button onclick="showSaveMenu()">💾 저장</button>`:''}<button onclick="showHelp()">❓ 도움말</button></div>`;
 }
@@ -386,7 +419,7 @@ let titleGirls=null;
 function vTitle(){
  if(!titleGirls)titleGirls=[makeChar('warrior'),makeChar('mage'),makeChar('archer')];
  const has=!!localStorage.getItem(SAVE_KEY);
- return `<div class="title-screen"><h1>이세계 케모미미<small>던전 탐험대 동료 모집중!</small></h1>
+ return `<div class="title-screen"><h1>케모미미 던전 탐험대<small>이세계 동료 모집중!</small></h1>
  <div class="title-girls">${titleGirls.map(c=>`<div>${portrait(c,120)}</div>`).join('')}</div>
  <div class="flex" style="justify-content:center"><button class="primary big" onclick="newGame()">✨ 새로 시작하기</button>${has?`<button class="big" onclick="continueGame()">📖 이어하기</button>`:''}<button class="big" onclick="pickSaveFile()">📂 저장 파일 불러오기</button></div>
  <p class="muted" style="margin-top:20px">케모미미 소녀들과 함께하는 텍스트 던전 탐험. 대장은 싸우지 않는다 — <b>난입</b>으로 전황을 바꿀 뿐!</p></div>`;
@@ -570,7 +603,7 @@ function vDungeon(){
  const dg=D.dg,th=dTheme();
  const prog=Array.from({length:dg.floors},(_,i)=>`<span class="fl ${i+1<D.floor?'done':i+1===D.floor?'cur':''}">${i+1===dg.floors?'👑':i+1}</span>`).join('');
  return `<div class="panel"><div class="dhead"><div><h2>${th.icon} ${dg.name}</h2><div class="muted">위험도 Lv.${dg.lv} · 지하 ${D.floor}/${dg.floors}층</div></div>
- <div class="chip" style="background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 12px">🎒 가방: 💰 <b>${D.bag.gold}G</b> · 장비 <b>${D.bag.equips.length}</b>개<br><span class="muted">소지품 ${Object.entries(S.items).filter(([k,n])=>n>0).map(([k,n])=>ITEMS[k].i+n).join(' ')||'없음'}</span></div></div>
+ <div class="chip" style="background:#2a2147;border:2px solid var(--line);border-radius:14px;padding:6px 12px">🎒 가방: 💰 <b>${D.bag.gold}G</b> · 장비 <b>${D.bag.equips.length}</b>개<br><span class="muted">소지품 ${Object.entries(S.items).filter(([k,n])=>n>0).map(([k,n])=>ITEMS[k].i+n).join(' ')||'없음'}</span></div></div>
  <div class="floors">${prog}</div><div class="strip">${D.party.map(miniCard).join('')}</div>
  <div class="dlog" id="dlog">${D.log.map(l=>`<div class="l ${l.cls||''}">${l.t}</div>`).join('')}</div>
  <div class="choices">${D.choices.map((c,i)=>`<button class="${c.cls||''} big" onclick="choose(${i})">${c.t}</button>`).join('')}</div></div>`;

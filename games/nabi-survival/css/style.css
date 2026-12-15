@@ -1,12 +1,12 @@
-/* 나비의 좀비 생존기: 게임 전용 디자인 (어두운 세계 + 따뜻한 포인트 색) */
+/* 케모미미 좀비 생존기: 사이트 공통 밤하늘 디자인 */
 :root {
-  --bg: #0b0d10;
-  --panel: #14181d;
-  --panel-2: #1b2027;
-  --line: #2c333c;
-  --text: #e6edf3;
-  --muted: #8b949e;
-  --accent: #ff9fb5;
+  --bg: #120d22;
+  --panel: #1d1633;
+  --panel-2: #271f40;
+  --line: #3f3466;
+  --text: #f3efff;
+  --muted: #b3a8d4;
+  --accent: #ff9fc0;
   --accent-2: #ffd27a;
   --good: #3fb950;
   --hp: #e5534b;
@@ -26,7 +26,7 @@ body.touch kbd { display: none; }
 /* HUD */
 #hud { position: fixed; inset: 0; pointer-events: none; }
 .hud-top { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.bars { display: grid; gap: 5px; background: rgba(11,13,16,.72); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 210px; }
+.bars { display: grid; gap: 5px; background: rgba(18,13,34,.78); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; min-width: 210px; }
 .bar { display: grid; grid-template-columns: 42px 1fr 30px; align-items: center; gap: 8px; font-size: 12px; }
 .bar span { color: var(--muted); }
 .bar b { font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
@@ -37,12 +37,12 @@ body.touch kbd { display: none; }
 .bar.warn .track { animation: warn 1s infinite; }
 @keyframes warn { 50% { background: rgba(255,80,80,.25); } }
 .hud-right { display: grid; justify-items: end; gap: 6px; }
-.where { background: rgba(11,13,16,.72); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; display: flex; gap: 8px; align-items: baseline; }
+.where { background: rgba(18,13,34,.78); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 13px; display: flex; gap: 8px; align-items: baseline; }
 .where b { color: var(--accent-2); }
 .where span { color: var(--muted); }
 .hud-btns { display: flex; gap: 6px; pointer-events: auto; }
 .hud-btns button { background: rgba(11,13,16,.8); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; font-size: 13px; display: inline-flex; align-items: center; }
-.hud-btns button:hover { border-color: #444c56; }
+.hud-btns button:hover { border-color: #5a4a8a; }
 .prompt { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); background: rgba(11,13,16,.85); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font-size: 13px; white-space: nowrap; }
 .prompt kbd { margin: 0 6px 0 0; color: var(--accent-2); border-color: #5a4a2a; }
 .weapon { position: absolute; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); background: rgba(11,13,16,.8); border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 13px; display: flex; gap: 10px; align-items: center; min-width: 170px; }
@@ -78,10 +78,10 @@ body.touch .syasi-home { bottom: auto; top: calc(max(10px, env(safe-area-inset-t
 .box .head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
 .x { background: none; border: 1px solid var(--line); border-radius: 6px; width: 32px; height: 32px; color: var(--muted); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel-2); font-size: 14px; font-weight: 500; }
-.btn:hover:not(:disabled) { border-color: #4a525c; }
+.btn:hover:not(:disabled) { border-color: #5a4a8a; }
 .btn:disabled { opacity: .45; cursor: default; }
-.btn.primary { background: #238636; border-color: rgba(240,246,252,.1); color: #fff; }
-.btn.primary:hover:not(:disabled) { background: #2ea043; }
+.btn.primary { background: #e0588a; border-color: transparent; color: #fff; }
+.btn.primary:hover:not(:disabled) { background: #ec6a99; }
 .btn.pink { background: #b04a68; border-color: rgba(255,255,255,.1); color: #fff; }
 .btn.danger { color: #ff7b72; }
 .btn.block { width: 100%; height: 42px; }
@@ -95,7 +95,7 @@ body.touch .syasi-home { bottom: auto; top: calc(max(10px, env(safe-area-inset-t
 .sec { font-size: 12px; color: var(--muted); margin: 12px 0 6px; display: flex; justify-content: space-between; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; }
 .slot { position: relative; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 6px; background: var(--panel-2); display: grid; place-items: center; font-size: 26px; padding: 0; }
-.slot.empty { color: #3a414a; font-size: 11px; }
+.slot.empty { color: #4a3f6e; font-size: 11px; }
 .slot.sel { outline: 2px solid var(--accent); outline-offset: -1px; }
 .slot .n { position: absolute; right: 4px; bottom: 2px; font-size: 11px; font-weight: 600; text-shadow: 0 1px 2px #000; }
 .slot .lab { position: absolute; left: 0; right: 0; top: 3px; font-size: 10px; color: var(--muted); text-align: center; }
@@ -111,7 +111,7 @@ body.in-panel .syasi-home { display: none; }
 .detail .t { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .detail .t b { font-size: 15px; }
 .detail .rar { font-size: 12px; }
-.detail p { margin: 6px 0 10px; color: #c9d1d9; font-size: 13px; }
+.detail p { margin: 6px 0 10px; color: #d8d0f0; font-size: 13px; }
 .detail .st { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
 .detail .none { color: var(--muted); font-size: 13px; }
 
@@ -130,7 +130,7 @@ body.in-panel .syasi-home { display: none; }
 .card b { font-size: 16px; }
 .card small { color: var(--muted); font-size: 12px; }
 .danger-dots { color: #ff7b72; letter-spacing: 2px; font-size: 12px; }
-.danger-dots i { color: #3a414a; font-style: normal; }
+.danger-dots i { color: #4a3f6e; font-style: normal; }
 
 /* 첫 화면 */
 .title { text-align: center; padding: 10px 4px 4px; }
@@ -139,7 +139,7 @@ body.in-panel .syasi-home { display: none; }
 .title h1 em { font-style: normal; color: var(--accent); }
 .title .lead { margin-bottom: 18px; }
 .best { margin-top: 14px; color: var(--muted); font-size: 13px; }
-.help { font-size: 13px; color: #c9d1d9; line-height: 1.7; }
+.help { font-size: 13px; color: #d8d0f0; line-height: 1.7; }
 .help h3 { font-size: 14px; margin: 14px 0 4px; color: var(--text); }
 .help ul { margin: 0; padding-left: 18px; }
 .help kbd { margin: 0 2px; color: var(--text); }

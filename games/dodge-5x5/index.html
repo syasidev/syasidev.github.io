@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5×5 회피 게임</title>
+<meta name="theme-color" content="#1a1430">
+<title>케모미미 5×5 회피 - 샤시데브</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/home-button.js"></script>
@@ -11,14 +12,14 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background: #14161c; color: #eee; font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+    background: #1a1430; color: #f3efff; font-family: "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     min-height: 100vh; user-select: none; overflow: hidden;
   }
   #hud { display: flex; gap: 28px; margin-bottom: 10px; font-size: 18px; }
-  #hud b { color: #ffd34d; }
-  canvas { background: #1e2129; border-radius: 12px; box-shadow: 0 8px 30px #0008; max-width: 96vw; max-height: 80vh; touch-action: none; }
-  #help { margin-top: 10px; color: #889; font-size: 14px; }
+  #hud b { color: #ffd27a; }
+  canvas { background: #221a3b; border-radius: 14px; border: 1px solid #3f3466; max-width: 96vw; max-height: 80vh; touch-action: none; }
+  #help { margin-top: 10px; color: #b3a8d4; font-size: 14px; }
 </style>
 </head>
 <body>
@@ -277,7 +278,7 @@ function roundRect(x, y, w, h, r) {
 
 function drawBoard() {
   for (let gy = 0; gy < N; gy++) for (let gx = 0; gx < N; gx++) {
-    ctx.fillStyle = (gx + gy) % 2 ? '#2b303b' : '#323845';
+    ctx.fillStyle = (gx + gy) % 2 ? '#2a2147' : '#332959';
     roundRect(M + gx * CELL + 3, M + gy * CELL + 3, CELL - 6, CELL - 6, 10);
     ctx.fill();
   }
@@ -425,7 +426,7 @@ function drawEffects() {
 }
 
 function overlay(title, lines) {
-  ctx.fillStyle = '#000b'; ctx.fillRect(0, 0, W, W);
+  ctx.fillStyle = 'rgba(18,12,34,.78)'; ctx.fillRect(0, 0, W, W);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#fff'; ctx.font = 'bold 46px sans-serif';
   ctx.fillText(title, W / 2, W / 2 - 60);
@@ -445,8 +446,8 @@ function draw() {
   drawEffects();
   ctx.restore();
 
-  if (state === 'title') overlay('5×5 DODGE', ['구르는 돌 · 레이저 · 투석기를 피하세요!', 'WASD / 방향키로 이동', '', '아무 방향키나 스페이스로 시작']);
-  if (state === 'over') overlay('GAME OVER', [`점수: ${Math.floor(score)}   레벨: ${level}`, `최고 기록: ${best}`, '', '스페이스 / 클릭으로 다시 시작']);
+  if (state === 'title') overlay('케모미미 5×5 회피', ['구르는 돌 · 레이저 · 투석기를 피하세요!', 'WASD / 방향키로 이동', '', '아무 방향키나 스페이스로 시작']);
+  if (state === 'over') overlay('게임 오버', [`점수: ${Math.floor(score)}   레벨: ${level}`, `최고 기록: ${best}`, '', '스페이스 / 클릭으로 다시 시작']);
 
   elScore.textContent = Math.floor(score);
   elLevel.textContent = level;
