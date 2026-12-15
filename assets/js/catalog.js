@@ -21,6 +21,8 @@ window.CATALOG = {
     // 게임
     { href: 'games/nabi-survival/', name: '케모미미 좀비 생존기', desc: '고양이 귀 소녀 나비가 좀비로 가득한 도시를 떠돌며 살아남는 탑다운 생존. 매번 새로 만들어지는 장소를 뒤져 쓸 만한 물건을 찾는다', emoji: '🐱', color: 'g-orange',
       group: 'games', keywords: '좀비 생존 서바이벌 아포칼립스 케모미미 고양이 나비 탑다운 로그라이트 루팅 파밍 zombie survival', bestKey: 'nabi_survival_best', bestField: 'd', fmt: 'days', status: 'wip', updated: '2026-12-15' },
+    { href: 'games/kemo-fishing/', name: '케모미미 낚시 일기', desc: '꾹 눌러 던지고, 찌가 들어가면 낚아채고, 줄이 끊어지지 않게 감아 올리는 낚시. 4곳의 낚시터에서 물고기 28종 도감을 채운다', emoji: '🎣', color: 'g-sky',
+      group: 'games', keywords: '낚시 물고기 도감 수집 힐링 케모미미 fishing', bestKey: 'kemo_fishing_best', fmt: 'fish', status: 'beta', updated: '2026-12-15' },
     { href: 'games/kemo-cafe/', name: '케모미미 카페 냥냥', desc: '손님 주문을 보고 커피와 과자를 쟁반에 담아 내주는 카페 경영. 번 돈으로 기계를 늘리고 가게를 꾸며 매일 목표를 넘긴다', emoji: '☕', color: 'g-orange',
       group: 'games', keywords: '카페 타이쿤 경영 요리 주문 커피 손님 케모미미 cafe tycoon', bestKey: 'kemo_cafe_best', fmt: 'day', status: 'beta', updated: '2026-12-15' },
     { href: 'games/kemo-rhythm/', name: '케모미미 리듬 파티', desc: '내려오는 노트를 박자에 맞춰 누르는 4줄 리듬 게임. 음악은 모두 코드로 만들어 연주한다. 6곡 × 3난이도', emoji: '🎵', color: 'g-pink',

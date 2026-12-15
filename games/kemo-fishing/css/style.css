@@ -1,0 +1,8 @@
+/* 케모미미 낚시 일기 */
+#bar { position: fixed; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; justify-content: center; padding: 10px 10px max(12px, env(safe-area-inset-bottom)); z-index: 4; }
+#bar[hidden] { display: none; }
+#bar .btn { height: 44px; background: rgba(42,33,71,.92); }
+.grid.dex { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.grid.dex .tile { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; font-size: 13px; }
+.grid.dex .tile span { font-size: 11px; }
+.grid.dex .tile:not(.on) b { color: var(--muted); }
