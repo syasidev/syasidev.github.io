@@ -440,7 +440,7 @@ function chooseUpgrade(cancel, done) {
 function shopModal(stock) {
   const r = app.run;
   app.stock = stock;
-  show(`<div class="head"><h2>🛒 너구리 상점</h2><span class="gold" style="font-weight:800">🪙 ${r.gold}</span><button class="x" data-act="back" aria-label="나가기">✕</button></div>
+  show(`<div class="head"><h2>🛒 포코의 상점</h2><span class="gold" style="font-weight:800">🪙 ${r.gold}</span><button class="x" data-act="back" aria-label="나가기">✕</button></div>
     <div class="cardGrid">${stock.cards.map((s, i) => `<div class="item ${s.sold ? 'sold' : ''}">${cardHTML({ id: s.id, up: 0 }, { cls: 'static pick', attr: `data-act="buyC" data-i="${i}"` })}<span class="price" style="${r.gold < s.price ? 'color:var(--muted)' : ''}">${s.price}냥</span></div>`).join('')}</div>
     <div style="margin-top:10px">${stock.relics.map((s, i) => `<div class="rw ${s.sold ? 'sold' : ''}"><div class="ic">${RELICS[s.id].icon}</div><div class="grow"><b>${RELICS[s.id].name}</b><div class="muted" style="font-size:13px">${RELICS[s.id].desc}</div></div><button class="btn small ${r.gold >= s.price ? 'primary' : ''}" data-act="buyR" data-i="${i}" ${r.gold >= s.price ? '' : 'disabled'}>${s.price}냥</button></div>`).join('')}
     <div class="rw ${stock.removed ? 'sold' : ''}"><div class="ic">🗑️</div><div class="grow"><b>카드 없애기</b><div class="muted" style="font-size:13px">덱에서 카드 1장을 영영 빼요</div></div><button class="btn small ${r.gold >= r.removeCost ? 'primary' : ''}" data-act="remove" ${r.gold >= r.removeCost && !stock.removed ? '' : 'disabled'}>${r.removeCost}냥</button></div></div>

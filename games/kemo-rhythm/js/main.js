@@ -48,7 +48,7 @@ function selectScreen() {
   show(`<div class="head"><h2>곡 고르기</h2><button class="x" data-act="back" aria-label="뒤로">✕</button></div>
     <ul class="list">${SONGS.map((S, i) => {
       const sd = songData(i), len = Math.round(sd.total);
-      return `<li style="flex-wrap:wrap"><canvas class="sg" data-i="${i}"></canvas><div class="grow"><b>${S.name}</b><span class="sub">BPM ${S.bpm} · ${Math.floor(len / 60)}:${String(len % 60).padStart(2, '0')}</span></div>
+      return `<li style="flex-wrap:wrap"><canvas class="sg" data-i="${i}"></canvas><div class="grow"><b>${S.name}</b><span class="sub">노래 ${S.by} · BPM ${S.bpm} · ${Math.floor(len / 60)}:${String(len % 60).padStart(2, '0')}</span></div>
         <div class="diffs">${DIFFS.map((D) => { const b = bestOf(i, D.id); return `<button class="dbtn" data-act="go" data-i="${i}" data-d="${D.id}" style="--dc:${D.color}"><span>${D.name}</span><b>Lv.${S.lv[D.id]}</b><em>${b ? b.r + (b.fc ? ' FC' : '') : '-'}</em></button>`; }).join('')}</div></li>`;
     }).join('')}</ul>`, 'narrow');
   document.querySelectorAll('canvas.sg').forEach((c) => { const S = SONGS[+c.dataset.i]; paint(c, 44, 48, (x) => { x.fillStyle = S.color + '33'; x.beginPath(); x.arc(22, 26, 21, 0, Math.PI * 2); x.fill(); drawChibi(x, S.singer, 22, 46, 44, { t: 1, arms: 'up', happy: true }); }); });

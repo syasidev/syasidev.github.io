@@ -1,13 +1,13 @@
 // 콩이의 점프 모험: 화면, 입력, 그리기, 저장
 import { TILE, ROWS, WORLDS, PER_WORLD } from './data.js';
 import { newGame, step, PH } from './game.js';
-import { drawChibi, rr } from '../../../assets/kemo/char.js';
+import { drawChibi, rr, PALETTES } from '../../../assets/kemo/char.js';
 import { show, hide, bind, pauseButton, canvas, paint, load, save, loop, label, isTouch, clamp, C } from '../../../assets/kemo/ui.js';
 import { sfx, beep } from '../../../assets/kemo/sound.js';
 
 const SAVE_KEY = 'kemo_jump_save_v1', BEST_KEY = 'kemo_jump_best';
 const $ = (id) => document.getElementById(id);
-const HERO = { animal: 'dog', hair: '#c9925a', hair2: '#8a5a32', eye: '#4a3020', cloth: '#ff8a6b' };
+const HERO = PALETTES.dog; // 콩이 (케모미미 프렌즈)
 const TOTAL = WORLDS.length * PER_WORLD;
 const app = { mode: 'title', G: null, cam: 0, t: 0, save: Object.assign({ lv: {} }, load(SAVE_KEY, {})) };
 window.__kj = app;

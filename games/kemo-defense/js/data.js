@@ -7,11 +7,11 @@ export const WAVES = 15;
 
 // 수비대: range(칸), dmg, rate(초당), cost, up(강화 비용 2단계)
 export const TOWERS = [
-  { id: 'cat',    name: '고양이 궁수', key: '1', pal: PALETTES.cat,    cost: 50,  up: [40, 75],  range: 2.6, dmg: 9,  rate: 1.6, kind: 'arrow', desc: '빠르게 화살을 쏜다' },
-  { id: 'bear',   name: '곰 망치',     key: '2', pal: PALETTES.bear,   cost: 70,  up: [55, 95],  range: 1.5, dmg: 22, rate: 0.7, kind: 'smash', splash: 1.0, desc: '주변을 한꺼번에 내려친다' },
-  { id: 'rabbit', name: '토끼 얼음술사', key: '3', pal: PALETTES.rabbit, cost: 60,  up: [45, 80],  range: 2.3, dmg: 4,  rate: 1.0, kind: 'ice', slow: 0.4, desc: '맞은 적을 느리게 한다' },
-  { id: 'fox',    name: '여우 불꽃',   key: '4', pal: PALETTES.fox,    cost: 90,  up: [70, 120], range: 2.3, dmg: 10, rate: 0.8, kind: 'fire', splash: 0.9, burn: 6, desc: '불덩이로 태운다 (주변 + 화상)' },
-  { id: 'wolf',   name: '늑대 저격수', key: '5', pal: PALETTES.wolf,   cost: 110, up: [85, 140], range: 4.6, dmg: 55, rate: 0.45, kind: 'snipe', pierce: true, desc: '멀리서 강하게. 갑옷 무시' }
+  { id: 'cat',    name: '궁수 미유', key: '1', pal: PALETTES.cat,    cost: 50,  up: [40, 75],  range: 2.6, dmg: 9,  rate: 1.6, kind: 'arrow', desc: '빠르게 화살을 쏜다' },
+  { id: 'bear',   name: '망치 보리',   key: '2', pal: PALETTES.bear,   cost: 70,  up: [55, 95],  range: 1.5, dmg: 22, rate: 0.7, kind: 'smash', splash: 1.0, desc: '주변을 한꺼번에 내려친다' },
+  { id: 'rabbit', name: '얼음술사 토토', key: '3', pal: PALETTES.rabbit, cost: 60,  up: [45, 80],  range: 2.3, dmg: 4,  rate: 1.0, kind: 'ice', slow: 0.4, desc: '맞은 적을 느리게 한다' },
+  { id: 'fox',    name: '불꽃 코코',   key: '4', pal: PALETTES.fox,    cost: 90,  up: [70, 120], range: 2.3, dmg: 10, rate: 0.8, kind: 'fire', splash: 0.9, burn: 6, desc: '불덩이로 태운다 (주변 + 화상)' },
+  { id: 'wolf',   name: '저격수 루', key: '5', pal: PALETTES.wolf,   cost: 110, up: [85, 140], range: 4.6, dmg: 55, rate: 0.45, kind: 'snipe', pierce: true, desc: '멀리서 강하게. 갑옷 무시' }
 ];
 export const LV_DMG = [1, 1.65, 2.6];
 export const LV_RANGE = [0, 0.3, 0.6];

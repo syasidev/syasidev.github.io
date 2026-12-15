@@ -39,7 +39,9 @@ export const UPGRADES = [
   { id: 'tray5', name: '아주 큰 쟁반', desc: '한 번에 5개까지 들 수 있어요', cost: 100, need: 10, req: 'tray4' }
 ];
 
-export const GUESTS = [PALETTES.cat, PALETTES.fox, PALETTES.wolf, PALETTES.bear, PALETTES.tanuki, PALETTES.rabbit, PALETTES.hamster, PALETTES.dog];
+// 손님: 사장 미유를 뺀 케모미미 프렌즈 (나비, 코코, 루, 보리, 포코, 토토, 모모, 콩이)
+export const NABI = { animal: 'cat', hair: '#e8964a', hair2: '#c4733a', eye: '#5a3a2a', cloth: '#79c7b6' };
+export const GUESTS = [NABI, PALETTES.fox, PALETTES.wolf, PALETTES.bear, PALETTES.tanuki, PALETTES.rabbit, PALETTES.hamster, PALETTES.dog];
 export const OWNER = PALETTES.cat; // 사장 미유 (케모미미 프렌즈)
 
 export const DAY_LEN = 100;               // 영업 시간 (초)

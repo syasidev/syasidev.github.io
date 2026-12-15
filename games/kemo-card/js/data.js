@@ -151,7 +151,7 @@ export const RELICS = {
 // 이벤트 (? 칸)
 export const EVENTS = [
   { id: 'spring', title: '반짝이는 샘', text: '숲 한가운데 맑은 샘이 반짝여요. 마시면 기운이 날 것 같아요.', opts: [{ t: '마신다 (체력 20 회복)', fx: { heal: 20 } }, { t: '동전을 던진다 (-30냥, 부적 하나)', fx: { gold: -30, relic: 1 }, need: { gold: 30 } }, { t: '그냥 간다', fx: {} }] },
-  { id: 'merchant', title: '수상한 너구리 상인', text: '"손님~ 카드 한 장 버려 주면 냥을 드리지~"', opts: [{ t: '카드 1장 없애고 40냥 받기', fx: { remove: 1, gold: 40 } }, { t: '사양한다', fx: {} }] },
+  { id: 'merchant', title: '수상한 상인 포코', text: '"손님~ 카드 한 장 버려 주면 냥을 드리지~"', opts: [{ t: '카드 1장 없애고 40냥 받기', fx: { remove: 1, gold: 40 } }, { t: '사양한다', fx: {} }] },
   { id: 'altar', title: '오래된 제단', text: '제단에 빛나는 카드가 놓여 있어요. 손을 대면 따끔할 것 같아요.', opts: [{ t: '집는다 (체력 8 잃고 귀한 카드)', fx: { lose: 8, card: 3 } }, { t: '기도한다 (카드 1장 강화)', fx: { upgrade: 1 } }] },
   { id: 'picnic', title: '버려진 소풍 바구니', text: '맛있는 냄새가 나요. 누가 두고 간 걸까요?', opts: [{ t: '먹는다 (최대 체력 +5)', fx: { maxHp: 5 } }, { t: '팔러 간다 (+50냥)', fx: { gold: 50 } }] },
   { id: 'dojo', title: '케모미미 수련장', text: '사범님이 한 수 가르쳐 준대요. 대신 조금 아플 거래요.', opts: [{ t: '수련한다 (체력 10 잃고 카드 2장 강화)', fx: { lose: 10, upgrade: 2 } }, { t: '구경만 한다 (카드 하나 얻기)', fx: { card: 1 } }] },

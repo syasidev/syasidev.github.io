@@ -168,7 +168,7 @@ function orderModal() {
   show(`<div class="head"><h2>📋 마을 주문</h2><button class="x" data-act="back" aria-label="닫기">✕</button></div>
     ${S.orders.length ? `<ul class="list">${S.orders.map((o, i) => { const I = F.itemInfo(o.key), have = S.inv[o.key] || 0; return `<li><canvas class="vb" data-p="${o.pal}"></canvas><div class="grow"><b>${o.who}: ${I.icon} ${I.name} ${o.n}개</b><span class="sub">가진 것 ${have}/${o.n} · ${o.days}일 남음</span></div><button class="btn small ${have >= o.n ? 'primary' : ''}" data-act="give" data-i="${i}" ${have >= o.n ? '' : 'disabled'}>${o.reward}냥</button></li>`; }).join('')}</ul>` : '<p class="muted">지금은 주문이 없어요. 내일 또 와 봐요.</p>'}
     <p class="muted" style="font-size:12.5px;margin:10px 0 0">주문은 그냥 파는 것보다 훨씬 많이 줘요. 끝낸 주문 ${S.ordersDone}개.</p>`, 'narrow');
-  document.querySelectorAll('canvas.vb').forEach((c) => paint(c, 40, 40, (x) => drawBust(x, PALETTES[c.dataset.p], 20, 40, 40, {})));
+  document.querySelectorAll('canvas.vb').forEach((c) => paint(c, 40, 40, (x) => drawBust(x, PALETTES[c.dataset.p], 20, 22, 34, {})));
   bind({ back: resume, give: (b) => { const v = F.deliver(S, +b.dataset.i); if (v) { sfx.win(); toast(`고마워요! +${v}냥`); persist(); hud(); } orderModal(); } });
 }
 

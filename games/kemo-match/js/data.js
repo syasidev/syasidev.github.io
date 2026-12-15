@@ -39,7 +39,7 @@ export const CHARS = {
            hair: '#f4ede6', hair2: '#d9cbbd', eye: '#c2455a', cloth: '#6cc58a',
            skill: 'heal', skillName: '당근 수프', skillDesc: '체력 +70' },
   koko:  { name: '코코', animal: 'fox', title: '장난꾸러기 여우', type: 'jam', spec: 4, color: 0, hp: 500, gauge: 45,
-           hair: '#ef7b3a', hair2: '#c95a22', eye: '#5a2a14', cloth: '#f0d27a',
+           hair: '#f08a4b', hair2: '#d0652b', eye: '#7a4ad0', cloth: '#7a5ad0',
            skill: 'junk', skillName: '여우 장난', skillDesc: '상대 보드에 방해 블록 8개' },
   ruga:  { name: '루', animal: 'wolf', title: '달밤의 늑대 검사', type: 'atk', spec: 5, color: 4, hp: 500, gauge: 60,
            hair: '#8d96a8', hair2: '#646d80', eye: '#d9a23a', cloth: '#5a4a8a',

@@ -70,7 +70,7 @@ function worldScreen(w) {
       return `<button class="tile ${r ? 'on' : ''}" data-act="go" data-i="${i}" ${u ? '' : 'disabled'} style="padding:8px 2px"><b style="display:block;font-size:17px">${u ? k + 1 : '🔒'}</b><span style="font-size:11px" class="gold">${r ? starStr(r.s) : u ? '&nbsp;' : ''}</span></button>`;
     }).join('')}</div>
     <p class="muted" style="font-size:12px;margin:10px 0 0">바로 앞 세 판 중 하나를 깨면 다음 판이 열려요. 막히면 건너뛰어도 돼요.</p>`, 'narrow');
-  paint($('host'), 56, 56, (x) => drawBust(x, W.host, 28, 62, 56, { time: 0 }));
+  paint($('host'), 56, 56, (x) => drawBust(x, W.host, 28, 31, 48, { time: 0 }));
   bind({ back: titleScreen, world: (b) => worldScreen(+b.dataset.i), go: (b) => startLevel(+b.dataset.i) });
 }
 
