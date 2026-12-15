@@ -20,7 +20,8 @@ const G = {
   rhythm: ['kemo-rhythm', '리듬 파티'],
   nemo: ['kemo-nemo', '네모 그림'],
   train: ['kemo-train', '기찻길'],
-  dunggap: ['kemo-dunggap', '둔갑 퍼즐']
+  dunggap: ['kemo-dunggap', '둔갑 퍼즐'],
+  dosirak: ['kemo-dosirak', '도시락 채우기']
 };
 
 // games: [게임, 역할, 주인공?]
@@ -52,7 +53,7 @@ export const FRIENDS = [
   { id: 'momo', name: '모모', animal: '햄스터', ch: PALETTES.hamster, color: '#e8b07a',
     tag: '먹보', desc: '볼 주머니에 간식을 가득 넣고 다니는 햄스터. 하늘에서 음식이 떨어지면 누구보다 빨라요.',
     likes: '해바라기씨, 그리고 전부', motto: '배고파… 아까 먹었는데도!',
-    games: [['nyam', '주인공', 1], ['farm', '마을 친구'], ['rhythm', '가수'], ['cafe', '손님'], ['train', '승객']] },
+    games: [['dosirak', '주인공', 1], ['nyam', '주인공', 1], ['farm', '마을 친구'], ['rhythm', '가수'], ['cafe', '손님'], ['train', '승객']] },
   { id: 'poko', name: '포코', animal: '너구리', ch: PALETTES.tanuki, color: '#9a7a5c',
     tag: '둔갑 견습생', desc: '나뭇잎 한 장으로 둔갑을 연습하는 너구리. 지금은 할머니께 물려받은 농장을 가꾸고 있어요.',
     likes: '밭에서 막 딴 옥수수', motto: '이번엔 진짜 성공이야!',

@@ -20,6 +20,8 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/kemo-dosirak/', name: '모모의 도시락 채우기', desc: '주먹밥, 계란말이, 문어 소시지… 반찬 조각을 돌리고 끼워 도시락 통을 빈틈없이 채우는 퍼즐. 40판, 빨리 채울수록 별이 많다', emoji: '🍱', color: 'g-rose',
+      group: 'games', keywords: '도시락 반찬 퍼즐 블록 테트리스 조각 채우기 햄스터 모모 케모미미 bento puzzle', bestKey: 'kemo_dosirak_best', fmt: 'stars', updated: '2026-12-15' },
     { href: 'games/kemo-dunggap/', name: '포코의 둔갑 퍼즐', desc: '나뭇잎을 머리에 얹고 펑! 너구리 포코가 돌·새·물고기로 둔갑하며 깃발까지 가는 퍼즐. 금 간 바닥, 물속 굴, 단추와 문이 있는 12판', emoji: '🦝', color: 'g-green',
       group: 'games', keywords: '둔갑 변신 퍼즐 너구리 포코 두뇌 케모미미 puzzle transform', bestKey: 'kemo_dunggap_best', fmt: 'stars', updated: '2026-12-15' },
     { href: 'games/kemo-train/', name: '콩이의 기찻길', desc: '선로 조각을 돌려 터널부터 역까지 길을 잇는 퍼즐. 길이 이어지면 콩이가 기차를 몰고 친구를 태우러 간다. 30판', emoji: '🚂', color: 'g-orange',
