@@ -90,11 +90,69 @@
     } catch (e) {}
   }
 
+  // 방문자 수와 플레이 횟수 (Firestore, 로그인 없이 +1만 허용하는 보안 규칙)
+  //  - 방문: 브라우저마다 하루(한국 시각) 한 번 → stats/site, stats/day-날짜
+  //  - 플레이: 게임/도구 페이지를 탭에서 처음 열 때 한 번 → plays/games-이름
+  var STATS_DB = 'https://firestore.googleapis.com/v1/projects/kemomimi-25016/databases/(default)/documents';
+  var STATS_DOC = 'projects/kemomimi-25016/databases/(default)/documents';
+  function kstDay() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  function playId(href) { return String(href).replace(/(\.html|\/)$/, '').replace('/', '-'); }
+  function bump(paths) {
+    return fetch(STATS_DB + ':commit', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+      body: JSON.stringify({ writes: paths.map(function (p) {
+        return { update: { name: STATS_DOC + '/' + p, fields: {} }, updateMask: { fieldPaths: [] },
+          updateTransforms: [{ fieldPath: 'n', increment: { integerValue: '1' } }] };
+      }) })
+    }).then(function (r) { return r.ok; }, function () { return false; });
+  }
+  var statsLive = /(^|\.)syasidev\.github\.io$/.test(location.hostname);
+  try { if (sessionStorage.getItem('kemo-stats-test')) statsLive = true; } catch (e) {}
+  if (statsLive) {
+    try {
+      var today = kstDay(), VK = 'syasidev:visit-day';
+      if (localStorage.getItem(VK) !== today) {
+        localStorage.setItem(VK, today);
+        bump(['stats/site', 'stats/day-' + today]).then(function (ok) { if (!ok) try { localStorage.removeItem(VK); } catch (e) {} });
+      }
+      if (m) {
+        var pid = playId(visited), PK = 'kemo-played:' + pid;
+        if (!sessionStorage.getItem(PK)) { sessionStorage.setItem(PK, '1'); bump(['plays/' + pid]); }
+      }
+    } catch (e) {}
+  }
+  function intOf(doc) { return doc && doc.fields && doc.fields.n ? +doc.fields.n.integerValue || 0 : 0; }
+  var statsP = null;
+  function readStats() {
+    if (statsP) return statsP;
+    var day = 'stats/day-' + kstDay();
+    var visits = fetch(STATS_DB + ':batchGet', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ documents: [STATS_DOC + '/stats/site', STATS_DOC + '/' + day] }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (list) {
+        var o = { total: 0, today: 0 };
+        list.forEach(function (x) { if (!x.found) return; if (/\/stats\/site$/.test(x.found.name)) o.total = intOf(x.found); else o.today = intOf(x.found); });
+        return o;
+      });
+    var plays = fetch(STATS_DB + '/plays?pageSize=300')
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        var o = {};
+        (d.documents || []).forEach(function (doc) { o[doc.name.split('/').pop()] = intOf(doc); });
+        return o;
+      });
+    statsP = Promise.all([visits.catch(function () { return null; }), plays.catch(function () { return null; })])
+      .then(function (r) { statsP = null; return { visits: r[0], plays: r[1] }; });
+    return statsP;
+  }
+
   var toastEl, toastTimer;
 
   window.Syasi = {
     lang: lang,
     /* 지금 언어에 맞는 문구: Syasi.t('한국어', 'English') */
+    stats: readStats,
+    playId: playId,
     t: function (ko, en) { return lang === 'en' && en != null ? en : ko; },
     get: function (key, fallback) {
       try {

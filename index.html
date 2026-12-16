@@ -125,6 +125,9 @@
     }
     .ri-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: auto; padding-top: 12px; font-size: 12px; color: var(--muted); }
     .ri-meta span { display: inline-flex; align-items: center; gap: 4px; }
+    .site-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 28px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 13px; color: var(--muted); }
+    .site-stats[hidden] { display: none; }
+    .site-stats b { color: var(--text); font-variant-numeric: tabular-nums; }
     .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot, var(--muted)); border: 1px solid rgba(0, 0, 0, .12); }
 
     .star {
@@ -219,6 +222,7 @@
         <p id="subtitle"></p>
       </header>
       <div id="body"></div>
+      <div class="site-stats" id="site-stats" hidden></div>
     </main>
   </div>
 
@@ -311,6 +315,8 @@
         var v = it.best ? Syasi.get(it.best, null) : rawNumber(it.bestKey, it.bestField);
         if (v !== null) meta += '<span>' + T('최고 기록 ', 'Best ') + FORMATS[it.fmt](v) + '</span>';
       }
+      var pn = plays && plays[Syasi.playId(it.href)];
+      if (pn) meta += '<span title="' + T('모두가 연 횟수', 'Times opened by everyone') + '">▶ ' + num(pn) + (it.group === 'tools' ? T('회 사용', pn === 1 ? ' use' : ' uses') : T('회 플레이', pn === 1 ? ' play' : ' plays')) + '</span>';
       if (it.updated) meta += '<span>' + T('업데이트 ', 'Updated ') + it.updated + '</span>';
       var status = it.status && STATUS[it.status] ? ' <span class="label ' + it.status + '">' + STATUS[it.status] + '</span>' : '';
       var fav = favs.indexOf(it.href) !== -1;
@@ -447,9 +453,27 @@
     window.addEventListener('hashchange', render);
     // 게임을 하고 뒤로 가기로 돌아왔을 때 기록, 최근 목록을 다시 읽는다
     window.addEventListener('pageshow', function (e) { if (e.persisted) { loadFavs(); render(); syncBoards(); } });
+    /* ---------- 방문자 수, 플레이 횟수 ---------- */
+    var plays = null;
+    function num(n) { return Number(n).toLocaleString(isEn ? 'en-US' : 'ko-KR'); }
+    function loadStats() {
+      Syasi.stats().then(function (r) {
+        if (r.plays) { plays = r.plays; render(); }
+        var el = $('site-stats');
+        if (r.visits) {
+          el.innerHTML = '<span>👀 ' + T('오늘 방문 ', 'Visitors today ') + '<b>' + num(r.visits.today) + '</b></span>' +
+            '<span>' + T('전체 방문 ', 'All-time visits ') + '<b>' + num(r.visits.total) + '</b></span>' +
+            (r.plays ? '<span>🎮 ' + T('전체 플레이 ', 'Total plays ') + '<b>' + num(Object.keys(r.plays).reduce(function (a, k) { return a + r.plays[k]; }, 0)) + '</b></span>' : '');
+          el.hidden = false;
+        }
+      });
+    }
+    window.addEventListener('pageshow', function (e) { if (e.persisted) loadStats(); });
+
     loadFavs();
     render();
     syncBoards();
+    setTimeout(loadStats, 400);
   </script>
 </body>
 </html>

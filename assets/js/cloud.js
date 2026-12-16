@@ -11,7 +11,7 @@
   if (window.KemoCloud || !window.KemoAuth || !window.__kemoCloud) return;
   var A = window.KemoAuth, ST = window.__kemoCloud, hash = ST.hash;
   var META = 'syasidev:cloud';
-  var SKIP = { 'syasidev:lb-auth': 1, 'syasidev:lb-sent': 1, 'syasidev:cloud': 1 };
+  var SKIP = { 'syasidev:lb-auth': 1, 'syasidev:lb-sent': 1, 'syasidev:cloud': 1, 'syasidev:visit-day': 1 };
   var OK = /^[A-Za-z0-9_:.\-]{1,100}$/, MAX = 900000;
 
   function tracked(k) { return k != null && !SKIP[k] && OK.test(k); }
