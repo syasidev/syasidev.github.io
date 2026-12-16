@@ -410,7 +410,7 @@ function drawHud(G, t) {
     const ph = b.def.phases;
     ctx.fillStyle = 'rgba(0,0,0,.5)'; rr(ctx, 40, 46, PW - 80, 8, 4); ctx.fill();
     ctx.fillStyle = C.accent; rr(ctx, 40, 46, (PW - 80) * Math.max(0, b.hp / b.max), 8, 4); ctx.fill();
-    for (let i = 0; i < ph.length; i++) drawStar(46 + i * 12, 64, 4.5, 0, i > b.pi ? C.gold : 'rgba(255,255,255,.25)');
+    for (let i = 0; i < ph.length; i++) drawStar(46 + i * 12, 64, 4.5, 0, i >= b.pi ? C.gold : 'rgba(255,255,255,.25)'); // 지금 단계까지 포함한 남은 단계
     label(ctx, b.def.name, PW / 2, 66, { size: 11, color: C.muted, lw: 3 });
     label(ctx, Math.ceil(Math.max(0, b.left)) + '', PW - 46, 66, { size: 12, align: 'right', color: b.left < 10 ? C.bad : '#fff', lw: 3 });
   }
