@@ -15,7 +15,7 @@ const G = {
   nyam: ['nyam-catch', '냠냠 캐치'],
   nabi: ['nabi-survival', '좀비 생존기'],
   star: ['starguard', '별빛 수호자'],
-  dodge: ['dodge-5x5', '5×5 회피'],
+  dodge: ['dodge-5x5', '여우불 수련'],
   def: ['kemo-defense', '디펜스'],
   rhythm: ['kemo-rhythm', '리듬 파티'],
   nemo: ['kemo-nemo', '네모 그림'],
@@ -82,7 +82,7 @@ const EN = {
   ari: { name: 'Ari', animal: 'gumiho', tag: 'Thousand-year rival', desc: "A nine-tailed fox who charms friends with her fox orb. She's always in the way, but she seems to just want to play.", likes: 'Watching foxfire', motto: 'Hehe, you still have a long way to go.' }
 };
 const ROLE_EN = { '가수': 'singer', '간호사': 'nurse', '검사': 'swordsman', '과자점 주인': 'sweet shop owner', '궁수': 'archer', '권투선수': 'boxer', '다락방 주인': 'attic owner', '당근 밭 주인': 'carrot farmer', '도서관 사서': 'librarian', '마법 견습생': 'apprentice mage', '마을 친구': 'villager', '망치 수비대': 'hammer guard', '방해꾼': 'troublemaker', '별빛 수호자': 'guardian', '불꽃술사': 'fire mage', '선수': 'racer', '손님': 'customer', '수련 선생님': 'teacher', '수상한 상인': 'shady merchant', '수호대': 'guardian', '승객': 'passenger', '얼음술사': 'ice mage', '우체국장': 'postmaster', '저격수': 'sniper', '주인공': 'hero', '창고 주인': 'warehouse owner', '최종 보스': 'final boss', '카페 사장': 'cafe owner', '홀린 보스': 'charmed boss' };
-const G_EN = { shooter: 'Shooting Star', card: 'Card Adventure', cafe: 'Meow Cafe', match: 'Match Battle', kart: 'Kart Grand Prix', farm: 'Farm Diary', box: 'Box Pushing', fishing: 'Fishing Diary', jump: 'Jump Adventure', nyam: 'Yum Catch', nabi: 'Zombie Survival', star: 'Starlight Guardian', dodge: '5×5 Dodge', def: 'Defense', rhythm: 'Rhythm Party', nemo: 'Picture Logic', train: 'Railway', dunggap: 'Shape-Shift Puzzle', dosirak: 'Lunchbox' };
+const G_EN = { shooter: 'Shooting Star', card: 'Card Adventure', cafe: 'Meow Cafe', match: 'Match Battle', kart: 'Kart Grand Prix', farm: 'Farm Diary', box: 'Box Pushing', fishing: 'Fishing Diary', jump: 'Jump Adventure', nyam: 'Yum Catch', nabi: 'Zombie Survival', star: 'Starlight Guardian', dodge: 'Foxfire Training', def: 'Defense', rhythm: 'Rhythm Party', nemo: 'Picture Logic', train: 'Railway', dunggap: 'Shape-Shift Puzzle', dosirak: 'Lunchbox' };
 const T = (ko, en) => (window.Syasi ? Syasi.t(ko, en) : ko);
 if (window.Syasi && Syasi.lang === 'en') {
   for (const f of FRIENDS) { Object.assign(f, EN[f.id]); f.games = f.games.map(([k, r, m]) => [k, ROLE_EN[r] || r, m]); }

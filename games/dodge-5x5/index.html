@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#1a1430">
-<title>코코의 5×5 회피 - 케모미미 프렌즈</title>
+<title>코코의 여우불 수련 - 케모미미 프렌즈</title>
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <script src="../../assets/js/common.js"></script>
 <script src="../../assets/js/home-button.js"></script>
@@ -476,7 +476,7 @@ function draw() {
   ctx.restore();
 
   if (state === 'title') {
-    overlay('코코의 5×5 회피', ['아리 선생님의 여우불 수련 시간!', '여우 구슬 · 여우불 줄기 · 불덩이를 피하세요', 'WASD / 방향키로 이동 · 모바일은 스와이프', '아무 방향키나 스페이스로 시작']);
+    overlay('코코의 여우불 수련', ['5×5 칸 위에서 아리 선생님과 수련 시간!', '여우 구슬 · 여우불 줄기 · 불덩이를 피하세요', 'WASD / 방향키로 이동 · 모바일은 스와이프', '아무 방향키나 스페이스로 시작']);
     if (window.KEMO) { window.KEMO.drawChibi(ctx, window.KEMO.PALETTES.fox, W / 2 - 70, W / 2 - 95, 96, { t: performance.now() / 1000, happy: true, arms: 'up' }); drawAri(W / 2 + 70, W / 2 - 95, 96); }
   }
   if (state === 'over') {
