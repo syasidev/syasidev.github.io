@@ -142,20 +142,20 @@ addEventListener('pointercancel', () => { joy.on = false; });
 // ───────── 강화 목록 ─────────
 const UPG = [
   { id:'bolt',  icon:'✦', name:'별빛 화살', max:8, weapon:true,
-    desc:l => `가장 가까운 적에게 화살 발사. 피해 ${12+4*l}, ${1+Math.floor((l-1)/2)}발` + (l>=3 ? `, 관통 ${Math.floor(l/3)}` : '') },
+    desc:l => `가장 가까운 적에게 화살 발사. 피해 ${14+6*l}, ${1+Math.floor((l-1)/2)}발` + (l>=3 ? `, 관통 ${Math.floor(l/3)}` : '') },
   { id:'orbit', icon:'❂', name:'수호 칼날', max:6, weapon:true,
-    desc:l => `몸 주위를 도는 칼날 ${l+1}개. 피해 ${8+4*l}` },
+    desc:l => `몸 주위를 도는 칼날 ${l+2}개. 피해 ${12+7*l}, 닿는 적 탄환을 막음` },
   { id:'nova',  icon:'◎', name:'성운 파동', max:6, weapon:true,
-    desc:l => `주기적으로 충격파 방출. 반경 ${110+20*l}, 피해 ${15+8*l}` },
+    desc:l => `주기적으로 충격파 방출. 반경 ${180+35*l}, 피해 ${22+14*l}` },
   { id:'chain', icon:'ϟ', name:'연쇄 번개', max:6, weapon:true,
-    desc:l => `적 사이를 ${2+l}번 튀는 번개. 피해 ${14+6*l}` },
-  { id:'hp',    icon:'♥', name:'강인함',   max:6, desc:() => '최대 체력 +20, 체력 20 회복', apply:p => { p.maxHp += 20; p.hp += 20; } },
-  { id:'spd',   icon:'➶', name:'질주',     max:5, desc:() => '이동 속도 +8%',               apply:p => { p.speed *= 1.08; } },
-  { id:'dmg',   icon:'✸', name:'별의 분노', max:6, desc:() => '모든 피해 +15%',             apply:p => { p.dmgMul += 0.15; } },
-  { id:'cd',    icon:'⧗', name:'가속',     max:5, desc:() => '무기 재사용 대기시간 -8%',    apply:p => { p.cdMul *= 0.92; } },
-  { id:'mag',   icon:'⊕', name:'인력',     max:4, desc:() => '경험치 흡수 범위 +35%',       apply:p => { p.magnet *= 1.35; } },
-  { id:'regen', icon:'✚', name:'재생',     max:5, desc:() => '초당 체력 회복 +0.6',         apply:p => { p.regen += 0.6; } },
-  { id:'armor', icon:'⛨', name:'방호막',   max:5, desc:() => '받는 피해 -2',                apply:p => { p.armor += 2; } },
+    desc:l => `적 사이를 ${2+l}번 튀는 번개. 피해 ${16+9*l}` },
+  { id:'hp',    icon:'♥', name:'강인함',   max:6, desc:() => '최대 체력 +30, 체력 30 회복', apply:p => { p.maxHp += 30; p.hp += 30; } },
+  { id:'spd',   icon:'➶', name:'질주',     max:5, desc:() => '이동 속도 +12%',              apply:p => { p.speed *= 1.12; } },
+  { id:'dmg',   icon:'✸', name:'별의 분노', max:6, desc:() => '모든 피해 +25%',             apply:p => { p.dmgMul += 0.25; } },
+  { id:'cd',    icon:'⧗', name:'가속',     max:5, desc:() => '무기 재사용 대기시간 -12%',   apply:p => { p.cdMul *= 0.88; } },
+  { id:'mag',   icon:'⊕', name:'인력',     max:4, desc:() => '경험치 흡수 범위 +50%',       apply:p => { p.magnet *= 1.5; } },
+  { id:'regen', icon:'✚', name:'재생',     max:5, desc:() => '초당 체력 회복 +1',           apply:p => { p.regen += 1; } },
+  { id:'armor', icon:'⛨', name:'방호막',   max:5, desc:() => '받는 피해 -3',                apply:p => { p.armor += 3; } },
 ];
 const HEAL_CARD = { id:'heal', icon:'❤', name:'응급 치료', max:99, desc:() => '체력 40 회복', apply:p => { p.hp = Math.min(p.maxHp, p.hp + 40); } };
 
@@ -287,7 +287,7 @@ function updWeapons(dt){
         const n = 1 + Math.floor((U.bolt - 1) / 2), base = Math.atan2(tg.y - p.y, tg.x - p.x);
         for (let i = 0; i < n; i++) {
           const a = base + (i - (n - 1) / 2) * 0.13;
-          G.bullets.push({ x: p.x, y: p.y, vx: Math.cos(a) * 580, vy: Math.sin(a) * 580, r: 5, dmg: (12 + 4 * U.bolt) * p.dmgMul, pierce: Math.floor(U.bolt / 3), life: 1.2, hit: new Set() });
+          G.bullets.push({ x: p.x, y: p.y, vx: Math.cos(a) * 580, vy: Math.sin(a) * 580, r: 5, dmg: (14 + 6 * U.bolt) * p.dmgMul, pierce: Math.floor(U.bolt / 3), life: 1.2, hit: new Set() });
         }
         p.face = base;
         sfx('shoot');
@@ -297,13 +297,19 @@ function updWeapons(dt){
   // 수호 칼날
   if (U.orbit) {
     G.orbAng += dt * 3.3;
-    const n = U.orbit + 1, R = 70 + U.orbit * 6, dmg = (8 + 4 * U.orbit) * p.dmgMul;
+    const n = U.orbit + 2, R = 75 + U.orbit * 8, dmg = (12 + 7 * U.orbit) * p.dmgMul;
     for (let i = 0; i < n; i++) {
       const a = G.orbAng + i * Math.PI * 2 / n, bx = p.x + Math.cos(a) * R, by = p.y + Math.sin(a) * R;
       for (const e of G.enemies) {
         if (e.dead || e.orbCd > 0) continue;
-        const rr = e.r + 11;
-        if ((e.x - bx) ** 2 + (e.y - by) ** 2 < rr * rr) { hurt(e, dmg, e.x - p.x, e.y - p.y, 140); e.orbCd = 0.35; }
+        const rr = e.r + 14;
+        if ((e.x - bx) ** 2 + (e.y - by) ** 2 < rr * rr) { hurt(e, dmg, e.x - p.x, e.y - p.y, 40); e.orbCd = 0.25; }
+      }
+      // 적 탄환 막기
+      for (const b of G.eBullets) {
+        if (b.life <= 0) continue;
+        const rr = b.r + 16;
+        if ((b.x - bx) ** 2 + (b.y - by) ** 2 < rr * rr) { b.life = 0; burst(b.x, b.y, '#ffe08a', 6, 120); }
       }
     }
   }
@@ -311,8 +317,8 @@ function updWeapons(dt){
   if (U.nova) {
     G.cd.nova -= dt;
     if (G.cd.nova <= 0) {
-      G.cd.nova = (3.6 - 0.3 * U.nova) * p.cdMul;
-      const R = 110 + 20 * U.nova, dmg = (15 + 8 * U.nova) * p.dmgMul;
+      G.cd.nova = (3.2 - 0.3 * U.nova) * p.cdMul;
+      const R = 180 + 35 * U.nova, dmg = (22 + 14 * U.nova) * p.dmgMul;
       G.rings.push({ x: p.x, y: p.y, r: 0, max: R, life: 0.4 });
       for (const e of G.enemies) {
         if (e.dead) continue;
@@ -329,11 +335,11 @@ function updWeapons(dt){
       let tg = nearestEnemy(p.x, p.y, 420);
       if (tg) {
         G.cd.chain = (2.3 - 0.15 * U.chain) * p.cdMul;
-        const hit = new Set(), pts = [[p.x, p.y]], dmg = (14 + 6 * U.chain) * p.dmgMul;
+        const hit = new Set(), pts = [[p.x, p.y]], dmg = (16 + 9 * U.chain) * p.dmgMul;
         for (let j = 0; j < 2 + U.chain && tg; j++) {
           hit.add(tg); pts.push([tg.x, tg.y]);
           hurt(tg, dmg, 0, 0, 0);
-          tg = nearestEnemy(tg.x, tg.y, 200, hit);
+          tg = nearestEnemy(tg.x, tg.y, 230, hit);
         }
         G.zaps.push({ pts, life: 0.18 });
         sfx('zap');
@@ -508,6 +514,7 @@ function update(dt){
 
   // 적 탄환
   for (const b of G.eBullets) {
+    if (b.life <= 0) continue; // 수호 칼날에 막힘
     b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt;
     const rr = p.r + b.r - 3;
     if ((p.x - b.x) ** 2 + (p.y - b.y) ** 2 < rr * rr) { damagePlayer(b.dmg); b.life = 0; }
@@ -639,12 +646,13 @@ function draw(){
 
   // 수호 칼날
   if (G.up.orbit) {
-    const n = G.up.orbit + 1, R = 70 + G.up.orbit * 6;
+    const n = G.up.orbit + 2, R = 75 + G.up.orbit * 8;
     for (let i = 0; i < n; i++) {
       const a = G.orbAng + i * Math.PI * 2 / n, bx = p.x + Math.cos(a) * R, by = p.y + Math.sin(a) * R;
       ctx.save(); ctx.translate(bx, by); ctx.rotate(a + Math.PI / 2);
+      ctx.fillStyle = 'rgba(255,224,138,.18)'; ctx.beginPath(); ctx.arc(0, 0, 14, 0, Math.PI * 2); ctx.fill(); // 탄환을 막는 범위
       ctx.fillStyle = '#ffe08a';
-      ctx.beginPath(); ctx.moveTo(0, -12); ctx.lineTo(6, 0); ctx.lineTo(0, 12); ctx.lineTo(-6, 0); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(0, -16); ctx.lineTo(7, 0); ctx.lineTo(0, 16); ctx.lineTo(-7, 0); ctx.closePath(); ctx.fill();
       ctx.restore();
     }
   }
