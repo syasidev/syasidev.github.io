@@ -8,23 +8,27 @@ function rng(seed) {
   return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
 }
 
-export function newGame(heroIdx, stageIdx) {
+// mode: 'story'(1스테이지부터) 또는 'rush'(보스런: 보스 다섯과 연달아, 파워 최대로 시작)
+export function newGame(heroIdx, mode = 'story') {
+  const rush = mode === 'rush', stageIdx = 0;
   const G = {
-    hero: HEROES[heroIdx], heroIdx, stage: stageIdx, startStage: stageIdx,
+    hero: HEROES[heroIdx], heroIdx, stage: stageIdx, startStage: stageIdx, rush, mode, beaten: 0,
     score: 0, lives: LIVES, bombs: BOMBS, power: 0, pp: 0, graze: 0, ext: 0,
     p: { x: PW / 2, y: PH - 80, inv: 2, dead: 0 },
     shots: [], bullets: [], enemies: [], items: [], fx: [],
     t: 0, st: 0, fireT: 0, bombT: 0, boss: null, phase: 'stage', clearT: 0,
     over: false, won: false, ev: [], miss: 0, bombsUsed: 0
   };
+  if (rush) G.power = POWER_MAX;
   startStage(G, stageIdx);
   return G;
 }
 
 function startStage(G, i) {
   G.stage = i; G.st = 0; G.boss = null; G.phase = 'stage';
-  G.script = makeScript(i);
+  G.script = G.rush ? [] : makeScript(i);
   G.si = 0;
+  if (G.rush) G.st = STAGE_TIME - 1.6; // 보스런: 잡몹 없이 곧 보스
   G.bullets.length = 0; G.enemies.length = 0;
   G.ev.push({ type: 'stage', i });
 }
@@ -34,12 +38,13 @@ function makeScript(i) {
   const d = STAGES[i].d, R = rng(1234 + i * 77);
   const out = [];
   let t = 2;
-  const forms = ['line', 'drop', 'v', 'line', 'drop', 'big', 'orb', 'v', 'line', 'big'];
+  const forms = STAGES[i].forms;
+  const long = { big: 1, orb: 1, bigFlower: 1, orbRedir: 1, wall: 1 };
   let k = 0;
   while (t < STAGE_TIME - 4) {
     const f = forms[(k + Math.floor(R() * 3)) % forms.length];
     out.push({ t, f, side: R() < 0.5 ? -1 : 1, x: 60 + R() * (PW - 120) });
-    t += (f === 'big' || f === 'orb' ? 5 : 3.2) - d * 0.25;
+    t += (long[f] ? 5 : 3.2) - d * 0.25;
     k++;
   }
   return out;
@@ -49,8 +54,10 @@ function spawnForm(G, w) {
   const d = STAGES[G.stage].d;
   const add = (kind, x, y, o) => {
     const E = ENEMIES[kind];
-    G.enemies.push(Object.assign({ kind, x, y, vx: 0, vy: 0, ax: 0, ay: 0, hp: E.hp * (1 + d * 0.25), max: E.hp * (1 + d * 0.25), r: E.r, t: 0, fire: 0, ang: 0, flash: 0 }, o));
+    const fc = STAGES[G.stage].fc, col = kind === 'fairy' ? fc[0] : kind === 'fairy2' ? fc[1] : null;
+    G.enemies.push(Object.assign({ kind, x, y, vx: 0, vy: 0, ax: 0, ay: 0, hp: E.hp * (1 + d * 0.25), max: E.hp * (1 + d * 0.25), r: E.r, t: 0, fire: 0, ang: 0, flash: 0, col }, o));
   };
+  const s = w.side;
   if (w.f === 'line') {
     for (let n = 0; n < 5 + d; n++) {
       const sx = w.side < 0 ? -20 : PW + 20;
@@ -73,6 +80,44 @@ function spawnForm(G, w) {
     for (let j = 0; j < 2; j++) {
       add('orb', j ? PW - 60 : 60, -25, { delay: j * 0.4, vy: 140, stop: { at: 0.7, dur: 3.5, vx: j ? -60 : 60, vy: 110 }, shoot: { pat: 'fan', n: 5 + d, spread: 0.18, every: 1.2 - d * 0.1, spd: 115 + d * 14, first: 0.9 } });
     }
+  // ── 반딧불 숲: 흔들흔들 내려오며 아래로 흩뿌림, 곡선으로 돌아 나가며 줄탄
+  } else if (w.f === 'sway') {
+    for (let j = 0; j < 6; j++) {
+      add(j % 3 === 1 ? 'fairy2' : 'fairy', 40 + j * (PW - 80) / 5, -20 - (j % 2) * 30, { delay: j * 0.15, vy: 70 + d * 6, sway: { a: 36, f: 2.4 + (j % 2) * 0.6 },
+        shoot: { pat: 'scatter', n: 2 + Math.floor(d), every: 1.5 - d * 0.12, spd: 90 + d * 12, first: 0.8 } });
+    }
+  } else if (w.f === 'swoop') {
+    for (let j = 0; j < 6; j++) {
+      add(j % 2 ? 'fairy2' : 'fairy', s < 0 ? -20 : PW + 20, 50, { delay: j * 0.32, vx: -s * 230, vy: 50, ax: s * 150, ay: 25,
+        shoot: { pat: 'stream', n: 3, every: 1.3 - d * 0.1, spd: 150 + d * 15, first: 0.7 } });
+    }
+  // ── 구름 위 정원: 양쪽에서 엇갈려 지나가며 작은 고리탄
+  } else if (w.f === 'cross') {
+    for (let j = 0; j < 8; j++) {
+      const L = j % 2 === 0;
+      add(L ? 'fairy' : 'fairy2', L ? -20 : PW + 20, L ? 110 : 160, { delay: Math.floor(j / 2) * 0.45, vx: (L ? 1 : -1) * (130 + d * 10), vy: 8,
+        shoot: { pat: 'ring', n: 6 + Math.floor(d * 1.5), every: 1.4 - d * 0.1, spd: 80 + d * 10, first: 0.5, times: 2 } });
+    }
+  // ── 달그림자 성: 위에 한 줄로 서서 곧게 내리꽂는 벽, 플레이어 쪽으로 돌진
+  } else if (w.f === 'wall') {
+    const n = 7;
+    for (let j = 0; j < n; j++) {
+      add('fairy2', 26 + j * (PW - 52) / (n - 1), -20, { delay: j * 0.08, vy: 170, stop: { at: 0.55, dur: 3.2, vx: 0, vy: -150 },
+        shoot: { pat: 'down', n: 1, every: 0.55 - d * 0.04, spd: 150 + d * 12, first: 0.7 + (j % 2) * 0.27 } });
+    }
+  } else if (w.f === 'dive') {
+    for (let j = 0; j < 5; j++) {
+      const x = 40 + ((j * 67 + w.x) % (PW - 80));
+      add('fairy', x, -20, { delay: j * 0.4, vy: 70, aimDive: 260 + d * 20,
+        shoot: { pat: 'ring', n: 8, every: 9, spd: 70 + d * 10, first: 0.4, times: 1 } });
+    }
+  // ── 큰 요정·구슬의 다른 패턴
+  } else if (w.f === 'bigFlower') {
+    add('big', w.x, -30, { vy: 150, stop: { at: 0.8, dur: 4.5, vx: 0, vy: 90 }, shoot: { pat: 'flower', n: 8 + Math.floor(d * 2), every: 0.42 - d * 0.03, spd: 85 + d * 10, first: 1 } });
+  } else if (w.f === 'orbRedir') {
+    for (let j = 0; j < 2; j++) {
+      add('orb', j ? PW - 70 : 70, -25, { delay: j * 0.5, vy: 140, stop: { at: 0.7, dur: 3.6, vx: 0, vy: 110 }, shoot: { pat: 'redirRing', n: 8 + Math.floor(d), every: 1.5 - d * 0.1, spd: 140, first: 1 } });
+    }
   }
 }
 
@@ -94,6 +139,19 @@ function enemyShoot(G, e) {
   } else if (s.pat === 'spiral') {
     e.ang += s.turn;
     for (let i = 0; i < s.n; i++) bullet(G, e.x, e.y, e.ang + i * Math.PI * 2 / s.n, s.spd, { col, r: 4.5 });
+  } else if (s.pat === 'scatter') { // 아래로 흩뿌림
+    for (let i = 0; i < s.n; i++) bullet(G, e.x, e.y, Math.PI / 2 + (Math.random() - 0.5) * 1.0, s.spd * (0.75 + Math.random() * 0.4), { col: 4, r: 4.5 });
+  } else if (s.pat === 'stream') { // 같은 방향으로 줄지어 가는 조준탄
+    const a = aimAt(G, e.x, e.y);
+    for (let i = 0; i < s.n; i++) bullet(G, e.x, e.y, a, s.spd * (1 - i * 0.16), { col, r: 4.5 });
+  } else if (s.pat === 'down') { // 곧게 아래로
+    bullet(G, e.x, e.y, Math.PI / 2, s.spd, { col: 3, r: 5 });
+  } else if (s.pat === 'flower') { // 돌아가는 꽃잎 고리
+    e.ang += 0.33;
+    for (let i = 0; i < s.n; i++) bullet(G, e.x, e.y, e.ang + i * Math.PI * 2 / s.n, s.spd, { col: i % 2 ? 0 : 1, r: 5 });
+  } else if (s.pat === 'redirRing') { // 멈췄다가 나를 향해 다시 날아오는 고리
+    const off = Math.random() * Math.PI;
+    for (let i = 0; i < s.n; i++) bullet(G, e.x, e.y, off + i * Math.PI * 2 / s.n, s.spd, { col: 4, acc: -150, redir: { at: 0.95, spd: 115 + d * 12 } });
   }
   void d;
 }
@@ -265,7 +323,7 @@ function phaseDone(G, beaten) {
   if (b.pi + 1 < b.def.phases.length) setPhase(G, b.pi + 1);
   else {
     G.fx.push({ k: 'boom', x: b.x, y: b.y, t: 0 });
-    G.boss = null; G.phase = 'clear'; G.clearT = 3.5;
+    G.boss = null; G.phase = 'clear'; G.clearT = G.rush ? 2.6 : 3.5; G.beaten++;
     addScore(G, 10000 * (G.stage + 1));
     G.ev.push({ type: 'bossdie', wake: b.def.wake });
   }
@@ -288,7 +346,7 @@ function die(G) {
   if (lost) drop(G, p.x, p.y - 30, ['P']);
   G.ev.push({ type: 'die' });
   if (G.lives < 0) { G.lives = 0; G.over = true; G.ev.push({ type: 'lose' }); }
-  else G.bombs = Math.max(G.bombs, BOMBS);
+  else G.bombs = BOMBS; // 목숨마다 폭탄 2개로 다시 시작
 }
 
 // 입력: { mx, my } (이동 방향 -1~1) 또는 { tx, ty } (손가락 위치로 이동), focus, bomb
@@ -365,7 +423,11 @@ export function step(G, dt, inp) {
       e.vx *= 0.85; e.vy *= 0.85;
       if (e.t >= e.stop.at + e.stop.dur) { e.stopped = true; e.vx = e.stop.vx; e.vy = e.stop.vy; }
     } else { e.vx += e.ax * dt; e.vy += e.ay * dt; }
+    if (e.aimDive && e.t > 0.6 && !e.dived) { // 잠깐 멈칫한 뒤 내 쪽으로 돌진
+      e.dived = true; const a = aimAt(G, e.x, e.y); e.vx = Math.cos(a) * e.aimDive; e.vy = Math.max(120, Math.sin(a) * e.aimDive);
+    }
     e.x += e.vx * dt; e.y += e.vy * dt;
+    if (e.sway) e.x += Math.cos(e.t * e.sway.f) * e.sway.a * e.sway.f * dt;
     if (e.shoot && e.y > 0 && e.y < PH * 0.75) {
       if (!e.armed) { e.armed = true; e.fire = -e.shoot.first; }
       e.fire += dt;

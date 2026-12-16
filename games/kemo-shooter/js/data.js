@@ -2,7 +2,7 @@
 import { PALETTES } from '../../../assets/kemo/char.js';
 
 export const PW = 360, PH = 640;          // 게임 판 크기 (논리 좌표)
-export const LIVES = 3, BOMBS = 3;
+export const LIVES = 3, BOMBS = 2;          // 목숨마다 폭탄 2개 (2026-12-16 사용자 요청)
 export const HIT_R = 3, GRAZE_R = 18;
 export const SPEED = 240, FOCUS_SPEED = 115;
 export const POWER_MAX = 4;               // 파워 0~4 (단계)
@@ -25,13 +25,18 @@ export const ENEMIES = {
   orb: { hp: 26, r: 15, score: 600, drop: ['p', 'p', 's'], col: '#ffd27a' }
 };
 
-// 스테이지 (난이도 d: 0~4)
+// 스테이지 (난이도 d: 0~4). forms = 그 스테이지에 나오는 잡몹 편대 (game.js의 spawnForm), fc = 잡몹 색 [작은, 분홍]
 export const STAGES = [
-  { name: '별빛 언덕', sky: ['#1a1430', '#2b1e4f'], boss: 0, d: 0 },
-  { name: '반딧불 숲', sky: ['#101d2a', '#1d3a3a'], boss: 1, d: 1 },
-  { name: '구름 위 정원', sky: ['#1c1838', '#3a2d63'], boss: 2, d: 1.7 },
-  { name: '달그림자 성', sky: ['#160f26', '#3b1a3a'], boss: 3, d: 2.4 },
-  { name: '은하의 끝', sky: ['#0c0a1e', '#251a4f'], boss: 4, d: 3 }
+  { name: '별빛 언덕', sky: ['#1a1430', '#2b1e4f'], boss: 0, d: 0, fc: ['#8fc4f0', '#ff9fc0'],
+    forms: ['line', 'drop', 'v', 'line', 'v', 'drop', 'big'] },
+  { name: '반딧불 숲', sky: ['#101d2a', '#1d3a3a'], boss: 1, d: 1, fc: ['#9fe08a', '#ffe27a'],
+    forms: ['sway', 'swoop', 'sway', 'orb', 'swoop', 'sway', 'bigFlower'] },
+  { name: '구름 위 정원', sky: ['#1c1838', '#3a2d63'], boss: 2, d: 1.7, fc: ['#e8f0ff', '#9fd8ff'],
+    forms: ['cross', 'drop', 'cross', 'bigFlower', 'cross', 'orb', 'swoop'] },
+  { name: '달그림자 성', sky: ['#160f26', '#3b1a3a'], boss: 3, d: 2.4, fc: ['#c08aff', '#ff7b9a'],
+    forms: ['wall', 'swoop', 'dive', 'wall', 'big', 'dive', 'orbRedir'] },
+  { name: '은하의 끝', sky: ['#0c0a1e', '#251a4f'], boss: 4, d: 3, fc: ['#ffd27a', '#ff9fc0'],
+    forms: ['dive', 'sway', 'orbRedir', 'wall', 'cross', 'bigFlower', 'dive', 'orbRedir', 'swoop'] }
 ];
 export const STAGE_TIME = 62; // 잡몹 구간 (초), 그다음 보스
 

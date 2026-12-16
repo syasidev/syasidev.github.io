@@ -8,6 +8,7 @@ import { sfx, beep } from '../../../assets/kemo/sound.js';
 const SAVE_KEY = 'kemo_shooter_save_v1', BEST_KEY = 'kemo_shooter_best';
 const $ = (id) => document.getElementById(id);
 const app = { mode: 'title', G: null, time: 0, L: null, banner: null, save: load(SAVE_KEY, { reach: 0, hero: 0 }), best: load(BEST_KEY, null) };
+// app.save.rush: 보스런 최고 { n: 쓰러뜨린 보스 수, s: 점수, t: 다 깬 시간(초) }
 window.__sh = app;
 
 const cvs = canvas('cv', layout);
@@ -26,6 +27,13 @@ function layout(W, H) {
 
 // ───────────── 저장 ─────────────
 function persist() { save(SAVE_KEY, app.save); }
+function recordRush(G) {
+  const r = app.save.rush, n = G.beaten, t = Math.round(G.t);
+  const better = !r || n > r.n || (n === r.n && (n === BOSSES.length ? t < r.t : G.score > r.s));
+  if (better) { app.save.rush = { n, s: G.score, t }; persist(); }
+  return better;
+}
+function fmtTime(t) { return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
 function recordBest(G) {
   const st = G.won ? STAGES.length : G.stage;
   const b = app.best;
@@ -41,7 +49,7 @@ function titleScreen() {
     <div class="series">케모미미</div>
     <h1>별똥별 <em>탄막</em></h1>
     <p class="lead">아리가 여우 구슬로 친구들을 홀려 버렸어요! 쏟아지는 별탄을 피하며 친구들을 깨워 줘요.<br>탄은 저절로 나가요. 피하는 것만 신경 쓰면 돼요!</p>
-    <div class="stats"><div><b>${app.best ? app.best.s.toLocaleString() : '-'}</b><span>최고 점수</span></div><div><b>${app.save.reach + 1}/${STAGES.length}</b><span>열린 스테이지</span></div><div><b>${HEROES.length}</b><span>주인공</span></div></div>
+    <div class="stats"><div><b>${app.best ? app.best.s.toLocaleString() : '-'}</b><span>최고 점수</span></div><div><b>${app.save.rush ? app.save.rush.n + '/' + BOSSES.length : '-'}</b><span>보스런</span></div><div><b>${HEROES.length}</b><span>주인공</span></div></div>
     <div class="btns col">
       <button class="btn primary block" data-act="ready">출발 준비</button>
       <button class="btn block" data-act="help">하는 방법</button>
@@ -58,14 +66,14 @@ function readyScreen() {
     <p class="muted" style="margin:0 0 8px;font-size:13px">주인공</p>
     <div class="grid" style="grid-template-columns:repeat(3,1fr)">${HEROES.map((h, i) => `<button class="tile ${sv.hero === i ? 'on' : ''}" data-act="hero" data-i="${i}"><canvas class="hp" data-i="${i}"></canvas><b style="display:block">${h.name}</b><span style="font-size:12px;color:var(--pink)">${h.shot}</span></button>`).join('')}</div>
     <p class="muted" style="font-size:13px;margin:8px 2px 12px;min-height:2.6em">${HEROES[sv.hero].desc} 폭탄: ${HEROES[sv.hero].bomb}</p>
-    <p class="muted" style="margin:0 0 8px;font-size:13px">시작 스테이지</p>
-    <ul class="list">${STAGES.map((S, i) => {
-      const open = i <= sv.reach;
-      return `<li><div class="grow"><b>${i + 1}. ${S.name}</b><span class="sub">${open ? '보스: ' + BOSSES[S.boss].name : '앞 스테이지를 깨면 열려요'}</span></div>
-      <button class="btn small ${open ? 'primary' : ''}" data-act="go" data-i="${i}" ${open ? '' : 'disabled'}>${open ? '출발' : '잠김'}</button></li>`;
-    }).join('')}</ul>`, 'narrow');
+    <ul class="list">
+      <li><div class="grow"><b>이야기 모드</b><span class="sub">1스테이지부터 ${STAGES.length}스테이지까지. 잡몹을 지나 보스를 깨워요.</span></div>
+        <button class="btn small primary" data-act="go">출발</button></li>
+      <li><div class="grow"><b>보스런</b><span class="sub">보스 ${BOSSES.length}명과 쉬지 않고 연달아 싸워요. 파워 최대로 시작.${sv.rush ? ' 최고 ' + sv.rush.n + '/' + BOSSES.length + (sv.rush.n === BOSSES.length ? ' · ' + fmtTime(sv.rush.t) : '') : ''}</span></div>
+        <button class="btn small primary" data-act="rush">도전</button></li>
+    </ul>`, 'narrow');
   document.querySelectorAll('canvas.hp').forEach((c) => { const i = +c.dataset.i; paint(c, 64, 70, (x) => drawChibi(x, HEROES[i].pal, 32, 66, 62, { t: i, arms: 'front' })); });
-  bind({ back: titleScreen, hero: (b) => { sv.hero = +b.dataset.i; persist(); sfx.click(); readyScreen(); }, go: (b) => startGame(+b.dataset.i) });
+  bind({ back: titleScreen, hero: (b) => { sv.hero = +b.dataset.i; persist(); sfx.click(); readyScreen(); }, go: () => startGame('story'), rush: () => startGame('rush') });
 }
 
 function helpScreen(back) {
@@ -83,7 +91,8 @@ function helpScreen(back) {
       <ul>
         <li>맞는 곳은 몸 가운데의 작은 점 하나뿐이에요. 천천히 움직이면 점이 보여요.</li>
         <li>탄을 스치면 점수가 올라요 (스침).</li>
-        <li>위험하면 폭탄! 화면의 탄이 모두 사라지고 잠깐 무적이에요. 목숨을 잃으면 폭탄이 다시 3개로 채워져요.</li>
+        <li>위험하면 폭탄! 화면의 탄이 모두 사라지고 잠깐 무적이에요. 목숨마다 폭탄 2개로 시작해요 (목숨을 잃으면 다시 2개).</li>
+        <li><b>보스런</b>: 잡몹 없이 보스 5명과 연달아 싸워요. 다 깨면 걸린 시간이 기록돼요.</li>
         <li>P를 모으면 샷이 강해져요. 화면 위쪽(점선 위)으로 올라가면 아이템이 저절로 모여요.</li>
         <li>보스는 단계마다 공격이 바뀌어요. 제한 시간 안에 쓰러뜨리면 보너스.</li>
       </ul>
@@ -106,27 +115,29 @@ function resume() { hide(); app.mode = 'play'; setTouch(true); loopCtl.reset(); 
 
 function resultScreen(G, quit) {
   app.mode = 'result'; setTouch(false);
-  const newBest = recordBest(G);
-  const reached = G.won ? '모두 클리어!' : `${G.stage + 1}스테이지 ${STAGES[G.stage].name}`;
+  const newBest = G.rush ? recordRush(G) : recordBest(G);
+  const reached = G.rush ? (G.won ? `보스런 완주! ${fmtTime(Math.round(G.t))}` : `보스 ${G.beaten}명 쓰러뜨림`)
+    : G.won ? '모두 클리어!' : `${G.stage + 1}스테이지 ${STAGES[G.stage].name}`;
   show(`<div class="title">
     <canvas id="pv"></canvas>
     <h1>${G.won ? '<em>친구들을 모두 구했어요!</em>' : quit ? '그만했어요' : '게임 오버'}</h1>
     <div class="big">${G.score.toLocaleString()}<small>점</small></div>
-    ${newBest ? '<p class="gain">★ 최고 기록! ★</p>' : ''}
-    <div class="stats"><div><b>${G.won ? STAGES.length : G.stage + 1}</b><span>도착 스테이지</span></div><div><b>${G.graze}</b><span>스침</span></div><div><b>${G.miss}</b><span>맞음</span></div></div>
+    ${newBest ? `<p class="gain">★ ${G.rush ? '보스런 ' : ''}최고 기록! ★</p>` : ''}
+    <div class="stats">${G.rush ? `<div><b>${G.beaten}/${BOSSES.length}</b><span>쓰러뜨린 보스</span></div>` : `<div><b>${G.won ? STAGES.length : G.stage + 1}</b><span>도착 스테이지</span></div>`}<div><b>${G.graze}</b><span>스침</span></div><div><b>${G.miss}</b><span>맞음</span></div></div>
     <p class="lead">${reached}</p>
     <div class="btns col"><button class="btn primary block" data-act="again">다시 하기</button><button class="btn block" data-act="title">처음 화면</button></div>
   </div>`, 'narrow');
   paint($('pv'), 120, 100, (x) => drawChibi(x, G.hero.pal, 60, 96, 86, { happy: G.won, lose: !G.won, arms: G.won ? 'up' : 'down', t: 1 }));
-  bind({ again: () => startGame(G.startStage), title: titleScreen });
+  bind({ again: () => startGame(G.mode), title: titleScreen });
   (G.won ? sfx.win : sfx.lose)();
 }
 
 // ───────────── 진행 ─────────────
-function startGame(stage) {
-  app.G = newGame(app.save.hero, stage);
+function startGame(mode) {
+  app.G = newGame(app.save.hero, mode === 'rush' ? 'rush' : 'story');
   app.mode = 'play'; app.fx = [];
-  setBanner(`STAGE ${stage + 1}`, C.text, 2.6, false, STAGES[stage].name);
+  if (app.G.rush) setBanner('BOSS RUSH', C.gold, 2.2, false, `보스 ${BOSSES.length}명 연달아!`);
+  else setBanner('STAGE 1', C.text, 2.6, false, STAGES[0].name);
   hide(); setTouch(true); keys.clear(); drag = null;
   loopCtl.reset();
   sfx.click();
@@ -209,7 +220,7 @@ function handle(ev) {
       case 'bomb': sfx.boom(); flash = 0.6; break;
       case 'powerUp': sfx.pop(); setBanner('파워 업!', C.gold, 0.9, true); break;
       case 'extend': sfx.up(); setBanner('목숨 +1', C.pink, 1.4); break;
-      case 'stage': setBanner(`STAGE ${e.i + 1}`, C.text, 2.6, false, STAGES[e.i].name); break;
+      case 'stage': if (G.rush) { if (e.i) setBanner(`BOSS ${e.i + 1}/${BOSSES.length}`, C.gold, 1.8, false, '다음 보스!'); } else setBanner(`STAGE ${e.i + 1}`, C.text, 2.6, false, STAGES[e.i].name); break;
       case 'boss': sfx.hurt(); setBanner('경고! 보스 등장', C.bad, 2.2, false, e.name); break;
       case 'phase': setBanner(e.name, C.pink, 1.6, true); break;
       case 'phaseEnd': if (e.beaten) sfx.coin(); break;
@@ -273,7 +284,7 @@ function drawStar(x, y, r, rot, col) {
 
 function drawEnemy(e, t) {
   if (e.delay > 0) return;
-  const col = e.flash > 0 ? '#fff' : { fairy: '#8fc4f0', fairy2: '#ff9fc0', big: '#b99cff', orb: '#ffd27a' }[e.kind];
+  const col = e.flash > 0 ? '#fff' : e.col || { fairy: '#8fc4f0', fairy2: '#ff9fc0', big: '#b99cff', orb: '#ffd27a' }[e.kind];
   ctx.save(); ctx.translate(e.x, e.y);
   if (e.kind === 'orb') {
     ctx.rotate(t * 2);
@@ -451,7 +462,7 @@ function render(t) {
     const x = L.ox + L.fw + 24;
     const lines = [['이동', '방향키 / WASD'], ['천천히', 'Shift'], ['폭탄', 'X'], ['일시정지', 'Esc']];
     label(ctx, G.hero.name + ' · ' + G.hero.shot, x, L.oy + 30, { size: 15, align: 'left', color: C.pink, stroke: false });
-    label(ctx, `${G.stage + 1}스테이지 ${STAGES[G.stage].name}`, x, L.oy + 54, { size: 13, align: 'left', color: C.muted, stroke: false, weight: 600 });
+    label(ctx, G.rush ? `보스런 ${G.stage + 1}/${BOSSES.length}` : `${G.stage + 1}스테이지 ${STAGES[G.stage].name}`, x, L.oy + 54, { size: 13, align: 'left', color: C.muted, stroke: false, weight: 600 });
     lines.forEach(([a, b], i) => {
       label(ctx, a, x, L.oy + 96 + i * 24, { size: 13, align: 'left', color: C.muted, stroke: false, weight: 600 });
       label(ctx, b, x + 70, L.oy + 96 + i * 24, { size: 13, align: 'left', color: C.text, stroke: false, weight: 700 });
