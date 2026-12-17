@@ -1,0 +1,82 @@
+{
+"코코의 여우불 수련 - 케모미미 프렌즈": [
+"Koko's Foxfire Training - Kemomimi Friends",
+"ココの狐火修行 - ケモミミフレンズ",
+"可可的狐火修行 - 兽耳朋友"
+],
+"점수": [
+"Score",
+"得点",
+"分数"
+],
+"레벨": [
+"Level",
+"レベル",
+"等级"
+],
+"아리 선생님의 여우불 수련! WASD / 방향키로 이동 · 모바일은 스와이프": [
+"Teacher Ari's foxfire training! Move with WASD / arrows · swipe on mobile",
+"アリ先生の狐火修行!WASD / 矢印で移動 · スマホはスワイプ",
+"阿丽老师的狐火修行!WASD / 方向键移动 · 手机滑动"
+],
+"코코의 여우불 수련": [
+"Koko's Foxfire Training",
+"ココの狐火修行",
+"可可的狐火修行"
+],
+"5×5 칸 위에서 아리 선생님과 수련 시간!": [
+"Training time with Teacher Ari on a 5×5 grid!",
+"5×5マスの上でアリ先生と修行の時間!",
+"在5×5格子上和阿丽老师修行!"
+],
+"여우 구슬 · 여우불 줄기 · 불덩이를 피하세요": [
+"Dodge fox beads · foxfire streams · fireballs",
+"キツネ玉 · 狐火の筋 · 火の玉をよけよう",
+"躲开狐狸珠 · 狐火光束 · 火球"
+],
+"WASD / 방향키로 이동 · 모바일은 스와이프": [
+"Move with WASD / arrows · swipe on mobile",
+"WASD / 矢印で移動 · スマホはスワイプ",
+"WASD / 方向键移动 · 手机滑动"
+],
+"아무 방향키나 스페이스로 시작": [
+"Press any arrow key or Space to start",
+"どれかの矢印キーかスペースでスタート",
+"按任意方向键或空格开始"
+],
+"수련 끝!": [
+"Training over!",
+"修行おしまい!",
+"修行结束!"
+],
+"점수: {} 레벨: {}": [
+"Score: {} Level: {}",
+"得点:{} レベル:{}",
+"分数:{} 等级:{}"
+],
+"최고 기록: {}": [
+"Best: {}",
+"最高記録:{}",
+"最佳纪录:{}"
+],
+"스페이스 / 클릭으로 다시 시작": [
+"Space / click to restart",
+"スペース / クリックでもう一度",
+"空格 / 点击重新开始"
+],
+"탭해서 시작": [
+"Tap to start",
+"タップでスタート",
+"点击开始"
+],
+"탭해서 다시 시작": [
+"Tap to restart",
+"タップでもう一度",
+"点击重新开始"
+],
+"게임 중이에요. 지금 나가면 이번 판은 기록되지 않아요. 나갈까요?": [
+"You're mid-game. If you leave now, this round won't be recorded. Leave?",
+"ゲーム中です。今やめるとこの回は記録されません。やめますか?",
+"游戏进行中。现在离开的话本局不会记录。要离开吗?"
+]
+}
