@@ -20,6 +20,8 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/kemo-hide/', name: '나비의 숨바꼭질', desc: '불 꺼진 집에서 손전등 하나로 친구들을 찾는다. 킥킥 웃음소리가 들리는 쪽(왼쪽·오른쪽 소리와 물결)을 따라가 옷장·침대·상자 속을 뒤지는 숨바꼭질 15집', emoji: '🔦', color: 'g-violet',
+      group: 'games', keywords: '숨바꼭질 숨은친구 소리 어둠 손전등 탐색 고양이 나비 케모미미 hide and seek', bestKey: 'kemo_hide_best', fmt: 'found', updated: '2026-12-17' },
     { href: 'games/kemo-plane/', name: '미유의 종이비행기', desc: '언덕 위에서 종이비행기를 던져 바람 고리와 뭉게구름을 타고 멀리 날린다. 누르면 머리를 들고 떼면 미끄러지듯 활공. 모은 동전으로 날개·종이·던지기·바람 병을 강화', emoji: '✈️', color: 'g-sky',
       group: 'games', keywords: '종이비행기 비행 활공 멀리 날리기 강화 업그레이드 고양이 미유 케모미미 paper plane flight', bestKey: 'kemo_plane_best', fmt: 'meter', updated: '2026-12-17' },
     { href: 'games/kemo-golf/', name: '콩이의 미니골프', desc: '공을 당겨서 톡! 벽에 튕기고 모래·연못·비탈·버섯·풍차를 넘어 컵에 넣는 위에서 보는 미니골프. 코스 3곳 18홀', emoji: '⛳', color: 'g-green',
@@ -101,6 +103,7 @@ window.CATALOG_EN = {
   "games/kemo-tower/": ["Bori's Tower Stack", "Drop the swinging crate from the crane right on top and stack it to the sky. Lean too far one way and it all comes crashing down. A friend moves in every 5 floors."],
   "games/kemo-golf/": ["Kongi's Mini Golf", "Pull back and tap! Bank off walls and get past sand, ponds, slopes, bouncy mushrooms and windmills into the cup. 3 courses, 18 holes."],
   "games/kemo-plane/": ["Miyu's Paper Plane", "Throw a paper plane from the hilltop and ride wind rings and puffy clouds as far as you can. Hold to pull up, let go to glide. Spend coins on wings, paper, throwing power and wind bottles."],
+  "games/kemo-hide/": ["Nabi's Hide and Seek", "Lights out! Follow the giggles with your flashlight and find the friends hiding in wardrobes, beds and boxes. 15 houses."],
   "games/kemo-dosirak/": ["Momo's Lunchbox", "Rice balls, rolled omelette, octopus sausages… Rotate and fit food pieces to fill the lunchbox with no gaps. 40 boxes, faster means more stars."],
   "games/kemo-dunggap/": ["Poko's Shape-Shift Puzzle", "A leaf on the head and poof! Poko the tanuki turns into a rock, a bird or a fish to reach the flag. Cracked floors, underwater tunnels, buttons and doors across 12 levels."],
   "games/kemo-train/": ["Kongi's Railway", "Rotate track pieces to link the tunnel to the station. When the line connects, Kongi drives the train to pick up a friend. 30 levels."],
