@@ -20,6 +20,8 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/kemo-tower/', name: '보리의 탑 쌓기', desc: '크레인에 매달려 흔들리는 상자를 딱 맞춰 떨어뜨려 하늘까지 쌓는다. 한쪽으로 쏠리면 와르르 무너지니 균형을 잡을 것. 5층마다 친구가 이사 온다', emoji: '🏗️', color: 'g-yellow',
+      group: 'games', keywords: '탑쌓기 쌓기 타워 블록 상자 크레인 균형 물리 곰 보리 케모미미 tower stack', bestKey: 'kemo_tower_best', fmt: 'tower', updated: '2026-12-17' },
     { href: 'games/kemo-spot/', name: '토토의 다른 그림 찾기', desc: '토토가 코드로 그린 그림 두 장에서 색이 바뀌고, 없어지고, 커지고, 뒤집힌 곳을 시간 안에 찾는다. 당근 밭부터 별빛 마을까지 6곳 30판', emoji: '🔍', color: 'g-sky',
       group: 'games', keywords: '다른그림찾기 틀린그림찾기 숨은그림 관찰력 퍼즐 토끼 토토 케모미미 spot the difference', bestKey: 'kemo_spot_best', fmt: 'found', updated: '2026-12-17' },
     { href: 'games/kemo-maze/', name: '아리의 오늘의 미로', desc: '날마다 한국 시각 자정에 새 미로가 하나 열리고, 모두 같은 미로를 풀어 오늘의 순위를 겨룬다. 여우 구슬을 주우면 3초 단축, 지난 7일 미로와 연습 미로도', emoji: '🌀', color: 'g-violet',
@@ -92,6 +94,7 @@ window.CATALOG_EN = {
   groups: { games: 'Games', tools: 'Tools' },
   "games/kemo-maze/": ["Ari's Daily Maze", "A new maze opens every day at midnight (KST), and everyone races the same one for today's ranking. Fox orbs take 3 seconds off. Past 7 days and practice mazes too."],
   "games/kemo-spot/": ["Toto's Spot the Difference", "Two pictures drawn by Toto: find what changed color, vanished, grew, shrank or flipped before time runs out. 6 places, 30 pictures."],
+  "games/kemo-tower/": ["Bori's Tower Stack", "Drop the swinging crate from the crane right on top and stack it to the sky. Lean too far one way and it all comes crashing down. A friend moves in every 5 floors."],
   "games/kemo-dosirak/": ["Momo's Lunchbox", "Rice balls, rolled omelette, octopus sausages… Rotate and fit food pieces to fill the lunchbox with no gaps. 40 boxes, faster means more stars."],
   "games/kemo-dunggap/": ["Poko's Shape-Shift Puzzle", "A leaf on the head and poof! Poko the tanuki turns into a rock, a bird or a fish to reach the flag. Cracked floors, underwater tunnels, buttons and doors across 12 levels."],
   "games/kemo-train/": ["Kongi's Railway", "Rotate track pieces to link the tunnel to the station. When the line connects, Kongi drives the train to pick up a friend. 30 levels."],

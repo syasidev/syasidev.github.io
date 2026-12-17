@@ -22,6 +22,7 @@ const G = {
   train: ['kemo-train', '기찻길'],
   dunggap: ['kemo-dunggap', '둔갑 퍼즐'],
   dosirak: ['kemo-dosirak', '도시락 채우기'],
+  tower: ['kemo-tower', '탑 쌓기'],
   spot: ['kemo-spot', '다른 그림 찾기'],
   maze: ['kemo-maze', '오늘의 미로']
 };
@@ -43,7 +44,7 @@ export const FRIENDS = [
   { id: 'bori', name: '보리', animal: '곰', ch: PALETTES.bear, color: '#8a5a3c',
     tag: '느긋한 힘쟁이', desc: '서두르는 법이 없는 곰. 무거운 상자도 번쩍 드는 힘으로 친구들을 지켜 줘요. 낮잠이 취미.',
     likes: '꿀 바른 빵', motto: '천천히 해도 괜찮아~',
-    games: [['box', '주인공', 1], ['match', '수호대'], ['kart', '선수'], ['farm', '마을 친구'], ['def', '망치 수비대'], ['cafe', '손님'], ['shooter', '홀린 보스'], ['train', '승객']] },
+    games: [['tower', '주인공', 1], ['box', '주인공', 1], ['match', '수호대'], ['kart', '선수'], ['farm', '마을 친구'], ['def', '망치 수비대'], ['cafe', '손님'], ['shooter', '홀린 보스'], ['train', '승객']] },
   { id: 'toto', name: '토토', animal: '토끼', ch: PALETTES.rabbit, color: '#f4ede6',
     tag: '다정한 간호사', desc: '다친 친구를 그냥 지나치지 못하는 토끼. 쉬는 날엔 강가에 앉아 느긋하게 낚싯대를 드리워요.',
     likes: '당근 수프', motto: '아프면 바로 말해 줘!',

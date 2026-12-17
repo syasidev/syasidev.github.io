@@ -1,0 +1,7 @@
+/* 보리의 탑 쌓기 */
+#hud { position: fixed; top: calc(max(8px, env(safe-area-inset-top)) + 40px); left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; z-index: 4; }
+#hud[hidden] { display: none; }
+#hud .fl { font-size: 40px; font-weight: 800; line-height: 1; text-shadow: 0 2px 0 rgba(20,12,40,.6), 0 0 12px rgba(20,12,40,.5); }
+#hud .fl small { font-size: 16px; margin-left: 2px; }
+#hud .hearts { font-size: 15px; letter-spacing: 2px; }
+#hud .combo { font-size: 13px; font-weight: 800; color: var(--gold); text-shadow: 0 1px 0 rgba(20,12,40,.8); }
