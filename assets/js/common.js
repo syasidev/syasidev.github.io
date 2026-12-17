@@ -52,21 +52,45 @@
     });
   }
 
-  // 언어: 고른 적이 없으면 브라우저 언어를 따른다 (한국어가 아니면 영어). 지금은 홈·소개·홈 버튼만 영어가 있다
+  // 언어: 한국어·영어·일본어·중국어. 고른 적이 없으면 브라우저 언어를 따른다 (그 밖은 영어). 홈·소개·순위·홈 버튼만 번역이 있다
   var LANG_KEY = 'syasidev:lang', lang = null;
   try { lang = JSON.parse(localStorage.getItem(LANG_KEY)); } catch (e) {}
-  if (lang !== 'ko' && lang !== 'en') lang = /^ko\b/i.test(navigator.language || 'ko') ? 'ko' : 'en';
-  root.lang = lang;
+  var LANGS = { ko: '한국어', en: 'English', ja: '日本語', zh: '中文' }, SHORT = { ko: '한', en: 'EN', ja: '日', zh: '中' };
+  if (!LANGS[lang]) {
+    var nl = (navigator.language || 'ko').toLowerCase();
+    lang = /^ko/.test(nl) ? 'ko' : /^ja/.test(nl) ? 'ja' : /^zh/.test(nl) ? 'zh' : 'en';
+  }
+  root.lang = lang === 'zh' ? 'zh-Hans' : lang;
 
   document.addEventListener('DOMContentLoaded', function () {
     paintToggles();
+    // 언어 고르기: 누르면 네 언어 메뉴가 뜬다 (2026-12-17 일본어·중국어 추가)
     document.querySelectorAll('.lang-toggle').forEach(function (b) {
-      b.textContent = lang === 'ko' ? 'EN' : '한';
-      b.setAttribute('aria-label', lang === 'ko' ? 'Switch to English' : '한국어로 보기');
+      b.textContent = SHORT[lang];
+      b.setAttribute('aria-label', 'Language · 언어 · 言語 · 语言');
+      b.setAttribute('aria-haspopup', 'menu');
       b.title = b.getAttribute('aria-label');
-      b.addEventListener('click', function () {
-        try { localStorage.setItem(LANG_KEY, JSON.stringify(lang === 'ko' ? 'en' : 'ko')); } catch (e) {}
-        location.reload();
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var old = document.querySelector('.lang-menu');
+        if (old) { old.remove(); return; }
+        var m = document.createElement('div');
+        m.className = 'lang-menu'; m.setAttribute('role', 'menu');
+        Object.keys(LANGS).forEach(function (k) {
+          var it = document.createElement('button');
+          it.type = 'button'; it.setAttribute('role', 'menuitemradio'); it.setAttribute('aria-checked', String(k === lang));
+          it.lang = k; it.textContent = LANGS[k];
+          it.addEventListener('click', function () {
+            try { localStorage.setItem(LANG_KEY, JSON.stringify(k)); } catch (err) {}
+            location.reload();
+          });
+          m.appendChild(it);
+        });
+        var r = b.getBoundingClientRect();
+        m.style.top = (r.bottom + 6) + 'px';
+        m.style.right = Math.max(8, window.innerWidth - r.right) + 'px';
+        document.body.appendChild(m);
+        setTimeout(function () { document.addEventListener('click', function close() { m.remove(); document.removeEventListener('click', close); }); });
       });
     });
     document.querySelectorAll('.theme-toggle').forEach(function (b) {
@@ -150,10 +174,36 @@
 
   window.Syasi = {
     lang: lang,
-    /* 지금 언어에 맞는 문구: Syasi.t('한국어', 'English') */
     stats: readStats,
     playId: playId,
-    t: function (ko, en) { return lang === 'en' && en != null ? en : ko; },
+    langs: LANGS,
+    /* Syasi.t('한국어', 'English', '日本語', '中文'). 일본어·중국어를 안 주면 i18n.js의 사전(한국어 문구가 열쇠)을 찾고, 없으면 영어 */
+    t: function (ko, en, ja, zh) {
+      if (lang === 'ko' || en == null) return ko;
+      if (lang === 'en') return en;
+      var own = lang === 'ja' ? ja : zh;
+      if (own != null) return own;
+      var d = window.KEMO_I18N && KEMO_I18N[lang];
+      return d && d[ko] != null ? d[ko] : en;
+    },
+    /* 목록 항목의 [이름, 설명]을 지금 언어로 (한국어면 null) */
+    catText: function (href) {
+      if (lang === 'ko') return null;
+      var L = lang === 'en' ? null : window.KEMO_I18N && KEMO_I18N['cat_' + lang];
+      return (L && L[href]) || (window.CATALOG_EN && CATALOG_EN[href]) || null;
+    },
+    groupName: function (id, ko) {
+      if (lang === 'ko') return ko;
+      var L = lang === 'en' ? null : window.KEMO_I18N && KEMO_I18N['cat_' + lang];
+      return (L && L.groups && L.groups[id]) || (window.CATALOG_EN && CATALOG_EN.groups && CATALOG_EN.groups[id]) || ko;
+    },
+    /* 공유: 휴대폰은 공유 창, 안 되면 주소 복사 */
+    share: function (title, text, url) {
+      url = url || location.href.split('#')[0];
+      if (navigator.share) {
+        navigator.share({ title: title, text: text, url: url }).catch(function () {});
+      } else Syasi.copy(url);
+    },
     get: function (key, fallback) {
       try {
         var v = localStorage.getItem('syasidev:' + key);
@@ -176,7 +226,7 @@
       toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
     },
     copy: function (text) {
-      var done = function () { Syasi.toast('복사했어요 📋'); };
+      var done = function () { Syasi.toast(Syasi.t('주소를 복사했어요 📋', 'Link copied 📋', 'リンクをコピーしました 📋', '已复制链接 📋')); };
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
       } else { fallbackCopy(text); done(); }

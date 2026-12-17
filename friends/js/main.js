@@ -13,7 +13,6 @@ const G = {
   fishing: ['kemo-fishing', '낚시 일기'],
   jump: ['kemo-jump', '점프 모험'],
   nyam: ['nyam-catch', '냠냠 캐치'],
-  nabi: ['nabi-survival', '좀비 생존기'],
   star: ['starguard', '별빛 수호자'],
   dodge: ['dodge-5x5', '여우불 수련'],
   def: ['kemo-defense', '디펜스'],
@@ -66,16 +65,16 @@ export const FRIENDS = [
     likes: '밭에서 막 딴 옥수수', motto: '이번엔 진짜 성공이야!',
     games: [['dunggap', '주인공', 1], ['farm', '주인공', 1], ['match', '마법 견습생'], ['card', '수상한 상인'], ['rhythm', '가수'], ['cafe', '손님'], ['box', '다락방 주인'], ['shooter', '홀린 보스'], ['train', '승객']] },
   { id: 'nabi', name: '나비', animal: '고양이', ch: { animal: 'cat', hair: '#e8964a', hair2: '#c4733a', eye: '#5a3a2a', cloth: '#79c7b6' }, color: '#e8964a',
-    tag: '홀로 걷는 생존자', desc: '좀비로 가득한 도시를 혼자 떠도는 고양이. 귀가 밝아서 보이지 않는 곳의 소리도 놓치지 않아요.',
-    likes: '통조림', motto: '조용히… 귀를 기울여.',
-    games: [['hide', '주인공', 1], ['nabi', '주인공', 1], ['cafe', '손님']] },
+    tag: '귀 밝은 술래', desc: '조용하고 귀가 아주 밝은 고양이. 불 꺼진 방에서도 작은 웃음소리 하나 놓치지 않고 숨은 친구를 찾아내요.',
+    likes: '통조림, 조용한 밤', motto: '쉿… 어디서 킥킥 소리가 나.',
+    games: [['hide', '주인공', 1], ['cafe', '손님']] },
   { id: 'ari', name: '아리', animal: '구미호', ch: { animal: 'gumiho', hair: '#f3f0f7', hair2: '#cfc6dc', eye: '#c23a6a', cloth: '#8a3a6a' }, color: '#c23a6a',
     tag: '천 년 묵은 라이벌', desc: '꼬리가 아홉 개인 구미호. 여우 구슬로 친구들을 홀리는 장난꾸러기. 늘 앞을 가로막지만, 사실은 같이 놀고 싶은 것 같아요.',
     likes: '여우불 구경', motto: '후훗, 아직 멀었단다.',
     games: [['maze', '주인공', 1], ['match', '최종 보스'], ['dodge', '수련 선생님'], ['shooter', '최종 보스']] }
 ];
 
-// ───────── 영어 (홈에서 EN을 고르면) ─────────
+// ───────── 다른 언어 (언어 메뉴에서 고르면) ─────────
 const EN = {
   miyu: { name: 'Miyu', animal: 'cat', tag: 'Brave leader', desc: 'A cheerful cat who always tries things first. She runs a cafe by day and races karts or goes adventuring on her days off.', likes: 'Fresh-baked cookies', motto: "Let's just try it, meow!" },
   koko: { name: 'Koko', animal: 'fox', tag: 'Little trickster', desc: 'A clever fox who loves pranks. She hates losing, so in races and duels she schemes right up to the edge of cheating.', likes: 'Inari sushi', motto: 'Busted? Then on to the next prank!' },
@@ -85,24 +84,59 @@ const EN = {
   kongi: { name: 'Kongi', animal: 'dog', tag: 'Bouncy little one', desc: 'A puppy who runs around all day without getting tired. If he sees somewhere high, he jumps for it.', likes: 'Playing ball', motto: 'Woof! Race you over there!' },
   momo: { name: 'Momo', animal: 'hamster', tag: 'Big eater', desc: 'A hamster who stuffs her cheeks with snacks. When food falls from the sky, nobody is faster.', likes: 'Sunflower seeds, and everything else', motto: "I'm hungry… even though I just ate!" },
   poko: { name: 'Poko', animal: 'tanuki', tag: 'Shape-shifter in training', desc: "A tanuki practicing transformations with a single leaf. For now he looks after the farm his grandma left him.", likes: 'Corn fresh from the field', motto: 'This time it really worked!' },
-  nabi: { name: 'Nabi', animal: 'cat', tag: 'Lone survivor', desc: "A cat wandering alone through a zombie-filled city. Her sharp ears catch sounds from places she can't see.", likes: 'Canned food', motto: 'Quiet… listen closely.' },
+  nabi: { name: 'Nabi', animal: 'cat', tag: 'Sharp-eared seeker', desc: "A quiet cat with very keen ears. Even in a dark room she never misses a tiny giggle, and always finds who's hiding.", likes: 'Canned food, quiet nights', motto: "Shh… someone's giggling over there." },
   ari: { name: 'Ari', animal: 'gumiho', tag: 'Thousand-year rival', desc: "A nine-tailed fox who charms friends with her fox orb. She's always in the way, but she seems to just want to play.", likes: 'Watching foxfire', motto: 'Hehe, you still have a long way to go.' }
 };
-const ROLE_EN = { '가수': 'singer', '간호사': 'nurse', '검사': 'swordsman', '과자점 주인': 'sweet shop owner', '궁수': 'archer', '권투선수': 'boxer', '다락방 주인': 'attic owner', '당근 밭 주인': 'carrot farmer', '도서관 사서': 'librarian', '마법 견습생': 'apprentice mage', '마을 친구': 'villager', '망치 수비대': 'hammer guard', '방해꾼': 'troublemaker', '별빛 수호자': 'guardian', '불꽃술사': 'fire mage', '선수': 'racer', '손님': 'customer', '수련 선생님': 'teacher', '수상한 상인': 'shady merchant', '수호대': 'guardian', '승객': 'passenger', '얼음술사': 'ice mage', '우체국장': 'postmaster', '저격수': 'sniper', '주인공': 'hero', '창고 주인': 'warehouse owner', '최종 보스': 'final boss', '카페 사장': 'cafe owner', '홀린 보스': 'charmed boss' };
-const G_EN = { shooter: 'Shooting Star', card: 'Card Adventure', cafe: 'Meow Cafe', match: 'Match Battle', kart: 'Kart Grand Prix', farm: 'Farm Diary', box: 'Box Pushing', fishing: 'Fishing Diary', jump: 'Jump Adventure', nyam: 'Yum Catch', nabi: 'Zombie Survival', star: 'Starlight Guardian', dodge: 'Foxfire Training', def: 'Defense', rhythm: 'Rhythm Party', nemo: 'Picture Logic', train: 'Railway', dunggap: 'Shape-Shift Puzzle', dosirak: 'Lunchbox', maze: 'Daily Maze' };
-const T = (ko, en) => (window.Syasi ? Syasi.t(ko, en) : ko);
-if (window.Syasi && Syasi.lang === 'en') {
-  for (const f of FRIENDS) { Object.assign(f, EN[f.id]); f.games = f.games.map(([k, r, m]) => [k, ROLE_EN[r] || r, m]); }
-  for (const k in G_EN) if (G[k]) G[k][1] = G_EN[k];
-  document.title = 'Friends · Kemomimi Friends';
+const ROLE = {"가수": {"en": "singer", "ja": "歌手", "zh": "歌手"}, "간호사": {"en": "nurse", "ja": "看護師", "zh": "护士"}, "검사": {"en": "swordsman", "ja": "剣士", "zh": "剑士"}, "과자점 주인": {"en": "sweet shop owner", "ja": "お菓子屋さん", "zh": "点心店老板"}, "궁수": {"en": "archer", "ja": "弓使い", "zh": "弓箭手"}, "권투선수": {"en": "boxer", "ja": "ボクサー", "zh": "拳击手"}, "다락방 주인": {"en": "attic owner", "ja": "屋根裏部屋の主", "zh": "阁楼主人"}, "당근 밭 주인": {"en": "carrot farmer", "ja": "にんじん畑の主", "zh": "胡萝卜田主人"}, "도서관 사서": {"en": "librarian", "ja": "図書館司書", "zh": "图书管理员"}, "마법 견습생": {"en": "apprentice mage", "ja": "魔法見習い", "zh": "魔法学徒"}, "마을 친구": {"en": "villager", "ja": "村の友だち", "zh": "村里的朋友"}, "망치 수비대": {"en": "hammer guard", "ja": "ハンマー守備隊", "zh": "铁锤守卫"}, "방해꾼": {"en": "troublemaker", "ja": "おじゃま虫", "zh": "捣乱鬼"}, "별빛 수호자": {"en": "guardian", "ja": "星明かりの守護者", "zh": "星光守护者"}, "불꽃술사": {"en": "fire mage", "ja": "炎術師", "zh": "火焰术士"}, "선수": {"en": "racer", "ja": "選手", "zh": "选手"}, "손님": {"en": "customer", "ja": "お客さん", "zh": "客人"}, "수련 선생님": {"en": "teacher", "ja": "修行の先生", "zh": "修炼老师"}, "수상한 상인": {"en": "shady merchant", "ja": "あやしい商人", "zh": "可疑商人"}, "수호대": {"en": "guardian", "ja": "守護隊", "zh": "守护队"}, "승객": {"en": "passenger", "ja": "乗客", "zh": "乘客"}, "얼음술사": {"en": "ice mage", "ja": "氷術師", "zh": "冰术士"}, "우체국장": {"en": "postmaster", "ja": "郵便局長", "zh": "邮局局长"}, "저격수": {"en": "sniper", "ja": "狙撃手", "zh": "狙击手"}, "주인공": {"en": "hero", "ja": "主人公", "zh": "主角"}, "창고 주인": {"en": "warehouse owner", "ja": "倉庫の主", "zh": "仓库主人"}, "최종 보스": {"en": "final boss", "ja": "ラスボス", "zh": "最终首领"}, "카페 사장": {"en": "cafe owner", "ja": "カフェの店長", "zh": "咖啡店老板"}, "홀린 보스": {"en": "charmed boss", "ja": "操られたボス", "zh": "被迷惑的首领"}};
+const G_L = {"shooter": {"en": "Shooting Star", "ja": "流れ星弾幕", "zh": "流星弹幕"}, "card": {"en": "Card Adventure", "ja": "カード冒険", "zh": "卡牌冒险"}, "cafe": {"en": "Meow Cafe", "ja": "ニャンニャンカフェ", "zh": "喵喵咖啡馆"}, "match": {"en": "Match Battle", "ja": "マッチバトル", "zh": "消除对战"}, "kart": {"en": "Kart Grand Prix", "ja": "カートグランプリ", "zh": "卡丁车大奖赛"}, "farm": {"en": "Farm Diary", "ja": "農場日記", "zh": "农场日记"}, "box": {"en": "Box Pushing", "ja": "箱押し", "zh": "推箱子"}, "fishing": {"en": "Fishing Diary", "ja": "釣り日記", "zh": "钓鱼日记"}, "jump": {"en": "Jump Adventure", "ja": "ジャンプ冒険", "zh": "跳跃冒险"}, "nyam": {"en": "Yum Catch", "ja": "もぐもぐキャッチ", "zh": "美食接接乐"}, "star": {"en": "Starlight Guardian", "ja": "星明かりの守護者", "zh": "星光守护者"}, "dodge": {"en": "Foxfire Training", "ja": "狐火修行", "zh": "狐火修炼"}, "def": {"en": "Defense", "ja": "ディフェンス", "zh": "塔防"}, "rhythm": {"en": "Rhythm Party", "ja": "リズムパーティー", "zh": "节奏派对"}, "nemo": {"en": "Picture Logic", "ja": "お絵かきロジック", "zh": "数织拼图"}, "train": {"en": "Railway", "ja": "線路パズル", "zh": "铁轨拼图"}, "dunggap": {"en": "Shape-Shift Puzzle", "ja": "化け術パズル", "zh": "变身拼图"}, "dosirak": {"en": "Lunchbox", "ja": "お弁当づめ", "zh": "便当填装"}, "maze": {"en": "Daily Maze", "ja": "今日の迷路", "zh": "今日迷宫"}, "garden": {"en": "Garden", "ja": "お庭", "zh": "花园"}, "hide": {"en": "Hide and Seek", "ja": "かくれんぼ", "zh": "捉迷藏"}, "plane": {"en": "Paper Plane", "ja": "紙飛行機", "zh": "纸飞机"}, "golf": {"en": "Mini Golf", "ja": "ミニゴルフ", "zh": "迷你高尔夫"}, "tower": {"en": "Tower Stack", "ja": "タワー積み", "zh": "叠高塔"}, "spot": {"en": "Spot the Difference", "ja": "まちがい探し", "zh": "找不同"}};
+// 일본어·중국어 친구 소개 (2026-12-17)
+const FR = {
+  en: EN,
+  ja: {
+    miyu: {"name": "ミユ", "animal": "ネコ", "tag": "元気なリーダー", "desc": "なんでもまず試してみる明るいネコ。昼はカフェを切り盛りし、休みの日はカートに乗ったり冒険に出かけたりします。", "likes": "焼きたてクッキー", "motto": "とりあえずやってみるにゃ！"},
+    koko: {"name": "ココ", "animal": "キツネ", "tag": "いたずらっ子", "desc": "知恵がまわっていたずら好きのキツネ。負けず嫌いで、レースでも勝負でも反則ギリギリまで頭をひねります。", "likes": "いなり寿司", "motto": "バレた？じゃあ次のいたずら！"},
+    ru: {"name": "ルー", "animal": "オオカミ", "tag": "月夜の剣士", "desc": "口数が少なくぶっきらぼうに見えるけど、友だちのことなら一番に駆けつけるオオカミ。満月の夜は力があふれます。", "likes": "月を見ながらの散歩", "motto": "…大丈夫。オレが行く。"},
+    bori: {"name": "ボリ", "animal": "クマ", "tag": "のんびり力持ち", "desc": "急ぐことのないクマ。重い箱もひょいと持ち上げる力で友だちを守ります。趣味は昼寝。", "likes": "はちみつパン", "motto": "ゆっくりでいいよ〜"},
+    toto: {"name": "トト", "animal": "ウサギ", "tag": "やさしい看護師", "desc": "ケガをした友だちを放っておけないウサギ。休みの日は川辺でのんびり釣り糸を垂らします。", "likes": "にんじんスープ", "motto": "痛かったらすぐ言ってね！"},
+    kongi: {"name": "コンイ", "animal": "イヌ", "tag": "元気な末っ子", "desc": "一日中走り回っても疲れない子イヌ。高い所を見つけると、とりあえず跳んでみます。", "likes": "ボール遊び", "motto": "ワン！あそこまで競争だ！"},
+    momo: {"name": "モモ", "animal": "ハムスター", "tag": "食いしんぼう", "desc": "ほっぺ袋におやつをいっぱい詰めたハムスター。空から食べ物が降ってきたら誰より速いです。", "likes": "ひまわりの種、それと全部", "motto": "おなかすいた…さっき食べたのに！"},
+    poko: {"name": "ポコ", "animal": "タヌキ", "tag": "化け術見習い", "desc": "葉っぱ一枚で化け術を練習中のタヌキ。今はおばあちゃんから受け継いだ農場を育てています。", "likes": "畑でとれたてのトウモロコシ", "motto": "今度こそ本当に成功だ！"},
+    nabi: {"name": "ナビ", "animal": "ネコ", "tag": "耳のいい鬼", "desc": "静かでとても耳のいいネコ。真っ暗な部屋でも小さな笑い声ひとつ聞き逃さず、隠れた友だちを見つけ出します。", "likes": "缶詰、静かな夜", "motto": "しっ…どこかでクスクス聞こえる。"},
+    ari: {"name": "アリ", "animal": "九尾の狐", "tag": "千年来のライバル", "desc": "しっぽが九本ある九尾の狐。狐の玉で友だちを化かすいたずらっ子。いつも行く手をふさぐけど、本当は一緒に遊びたいみたい。", "likes": "狐火見物", "motto": "ふふっ、まだまだね。"}
+  },
+  zh: {
+    miyu: {"name": "美柚", "animal": "猫", "tag": "勇敢的队长", "desc": "什么都抢先尝试的开朗小猫。白天经营咖啡店，休息日就去开卡丁车或出门冒险。", "likes": "刚烤好的饼干", "motto": "先试试看喵！"},
+    koko: {"name": "可可", "animal": "狐狸", "tag": "捣蛋鬼", "desc": "鬼点子多、爱恶作剧的狐狸。不服输，比赛和对决里总是绞尽脑汁，差一点就算犯规。", "likes": "豆皮寿司", "motto": "被发现了？那就下一个恶作剧！"},
+    ru: {"name": "露", "animal": "狼", "tag": "月夜剑士", "desc": "话少、看起来冷冰冰，但朋友有事总是第一个赶到的狼。满月时力气满满。", "likes": "赏月散步", "motto": "……没事。我去。"},
+    bori: {"name": "波莉", "animal": "熊", "tag": "慢悠悠的大力士", "desc": "从不着急的熊。能轻松举起重箱子，用力气保护朋友。爱好是午睡。", "likes": "抹蜂蜜的面包", "motto": "慢慢来也没关系~"},
+    toto: {"name": "托托", "animal": "兔子", "tag": "温柔的护士", "desc": "看到受伤的朋友就没法不管的兔子。休息日会坐在河边悠闲地钓鱼。", "likes": "胡萝卜汤", "motto": "哪里痛要马上告诉我！"},
+    kongi: {"name": "小豆", "animal": "小狗", "tag": "活泼的老幺", "desc": "跑一整天也不累的小狗。看到高的地方就先跳上去试试。", "likes": "玩球", "motto": "汪！比赛跑到那边！"},
+    momo: {"name": "桃桃", "animal": "仓鼠", "tag": "小吃货", "desc": "颊囊里塞满零食的仓鼠。天上掉吃的时谁都没她快。", "likes": "葵花籽，还有所有东西", "motto": "好饿……明明刚吃过！"},
+    poko: {"name": "波可", "animal": "狸猫", "tag": "变身见习生", "desc": "用一片叶子练习变身的狸猫。现在正打理奶奶留下的农场。", "likes": "刚从田里摘的玉米", "motto": "这次真的成功了！"},
+    nabi: {"name": "纳比", "animal": "猫", "tag": "耳朵灵的鬼", "desc": "安静、耳朵特别灵的猫。在漆黑的房间里也不会漏掉一点笑声，总能找到躲起来的朋友。", "likes": "罐头、安静的夜晚", "motto": "嘘……那边有人在偷笑。"},
+    ari: {"name": "阿丽", "animal": "九尾狐", "tag": "千年宿敌", "desc": "有九条尾巴的九尾狐。用狐珠迷惑朋友们的捣蛋鬼。总是挡在前面，其实好像只是想一起玩。", "likes": "看狐火", "motto": "呵呵，你还差得远呢。"}
+  }
+};
+const PAGE = {
+  en: { title: 'Friends', h1: 'Meet the <b>friends</b>', sub: 'The 10 friends who pop up all over Kemomimi Friends games', intro: "They all live in the Kemomimi universe. Their jobs change from game to game, but they're the same friends: cafe owner Miyu also races karts, and fishing-loving Toto sets off on card adventures. Tap a picture to say hi.", chips: ['All', 'Has own game', 'Appears often'], note: "★ marks a game where that friend is the hero.<br>Party members in 'Kemomimi Dungeon Party' get random names, so even if a name matches, it's a different character." },
+  ja: { title: '紹介', h1: '<b>なかま</b>紹介', sub: 'ケモミミフレンズのゲームのあちこちに登場する10人の友だち', intro: 'みんなケモミミ・ユニバースに住む友だちです。ゲームごとに役割は違っても同じ友だち。カフェの店長ミユがカートレースにも出て、釣り好きのトトがカード冒険にも出かけます。絵を押すとあいさつします。', chips: ['すべて', '主人公のゲームがある友だち', 'よく出る友だち'], note: '★は、その友だちが主人公のゲームです。<br>「ケモミミ ダンジョン探検隊」の仲間の名前はランダムなので、ここの友だちと同じ名前でも別の子です。' },
+  zh: { title: '介绍', h1: '认识<b>朋友们</b>', sub: '在兽耳朋友的游戏里到处登场的10位朋友', intro: '大家都住在兽耳宇宙里。每个游戏里的工作不同，但都是同一群朋友：咖啡店老板美柚也会参加卡丁车比赛，爱钓鱼的托托也会去卡牌冒险。点一下图片就会打招呼。', chips: ['全部', '有主角游戏的朋友', '经常登场的朋友'], note: '★表示该朋友担任主角的游戏。<br>《兽耳地下城探险队》的伙伴名字是随机的，即使和这里的朋友同名也是不同的角色。' }
+};
+const T = (ko, en, ja, zh) => (window.Syasi ? Syasi.t(ko, en, ja, zh) : ko);
+const LANG = window.Syasi ? Syasi.lang : 'ko';
+if (LANG !== 'ko') {
+  for (const f of FRIENDS) { Object.assign(f, FR[LANG][f.id]); f.games = f.games.map(([k, r, m]) => [k, (ROLE[r] && ROLE[r][LANG]) || r, m]); }
+  for (const k in G_L) if (G[k]) G[k][1] = G_L[k][LANG];
+  const P = PAGE[LANG], site = T('케모미미 프렌즈', 'Kemomimi Friends');
+  document.title = P.title + ' · ' + site;
   const q = (sel) => document.querySelector(sel);
-  q('.brand-name').textContent = 'Kemomimi Friends'; q('.crumb').textContent = 'Friends';
-  q('.hero-text h1').innerHTML = 'Meet the <b>friends</b>';
-  q('.hero-text p').textContent = 'The 10 friends who pop up all over Kemomimi Friends games';
-  q('.intro').textContent = "They all live in the Kemomimi universe. Their jobs change from game to game, but they're the same friends: cafe owner Miyu also races karts, and fishing-loving Toto sets off on card adventures. Tap a picture to say hi.";
+  q('.brand-name').textContent = site; q('.crumb').textContent = P.title;
+  q('.hero-text h1').innerHTML = P.h1;
+  q('.hero-text p').textContent = P.sub;
+  q('.intro').textContent = P.intro;
   const chips = document.querySelectorAll('#filters .chip');
-  ['All', 'Has own game', 'Appears often'].forEach((t, i) => { if (chips[i]) chips[i].textContent = t; });
-  q('.note').innerHTML = "★ marks a game where that friend is the hero.<br>Party members in 'Kemomimi Dungeon Party' get random names, so even if a name matches, it's a different character.";
+  P.chips.forEach((t, i) => { if (chips[i]) chips[i].textContent = t; });
+  q('.note').innerHTML = P.note;
 }
 
 const $ = (id) => document.getElementById(id);
@@ -114,11 +148,11 @@ function cardHtml(f) {
   const games = f.games.map(([k, role, main]) =>
     `<a class="gl${main ? ' main' : ''}" href="../games/${G[k][0]}/">${G[k][1]} <em>${role}</em></a>`).join('');
   return `<article class="friend" style="--c:${f.color}" data-id="${f.id}">
-    <div class="pic" title="${T(f.name + '에게 인사하기', 'Say hi to ' + f.name)}"><canvas width="${112 * DPR}" height="${112 * DPR}"></canvas></div>
+    <div class="pic" title="${T(f.name + '에게 인사하기', 'Say hi to ' + f.name, f.name + 'にあいさつ', '和' + f.name + '打招呼')}"><canvas width="${112 * DPR}" height="${112 * DPR}"></canvas></div>
     <h2>${f.name} <small>${f.animal}</small></h2>
     <div class="tag">${f.tag}</div>
     <p class="desc">${f.desc}</p>
-    <div class="facts"><span>${T('좋아하는 것', 'Likes')} <b>${f.likes}</b></span><span>${T('말버릇', 'Catchphrase')} <b>“${f.motto}”</b></span></div>
+    <div class="facts"><span>${T('좋아하는 것', 'Likes', '好きなもの', '喜欢')} <b>${f.likes}</b></span><span>${T('말버릇', 'Catchphrase', '口ぐせ', '口头禅')} <b>“${f.motto}”</b></span></div>
     <div class="games">${games}</div>
   </article>`;
 }

@@ -151,7 +151,7 @@
           '<p>' + T('이 기기와 클라우드에 서로 다른 저장이 있어요. 게임마다 남길 쪽을 골라 주세요. 고르지 않은 쪽은 덮어써져요.', 'This device and the cloud have different saves. Pick one for each game; the other will be replaced.') + '</p><ul class="acct-list">' +
           order.map(function (id) {
             var g = groups[id], it = g.it;
-            var name = it ? (Syasi.lang === 'en' && EN[it.href] ? EN[it.href][0] : it.name) : T('사이트 설정 (즐겨찾기, 이름 등)', 'Site settings (favorites, name, …)');
+            var name = it ? ((Syasi.catText(it.href) || [it.name])[0]) : T('사이트 설정 (즐겨찾기, 이름 등)', 'Site settings (favorites, name, …)');
             return '<li data-id="' + esc(id) + '"><span class="nm">' + (it ? it.emoji + ' ' : '⚙️ ') + esc(name) + '</span><div class="acct-seg">' +
               '<button type="button" data-p="local" aria-pressed="' + (g.pick === 'local') + '">' + T('이 기기', 'This device') + (g.lb != null ? '<small>' + esc(show(it, g.lb)) + '</small>' : '') + '</button>' +
               '<button type="button" data-p="cloud" aria-pressed="' + (g.pick === 'cloud') + '">' + T('클라우드', 'Cloud') + (g.cb != null ? '<small>' + esc(show(it, g.cb)) + '</small>' : '') + '</button></div></li>';

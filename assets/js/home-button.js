@@ -29,9 +29,11 @@
     var a = document.createElement('a');
     a.className = 'syasi-home';
     a.href = href;
-    var en = window.Syasi && Syasi.lang === 'en';
-    a.setAttribute('aria-label', en ? 'Back to Kemomimi Friends' : '케모미미 프렌즈 메인으로 돌아가기');
-    a.innerHTML = '<span aria-hidden="true">←</span><img src="' + href + 'assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px">' + (en ? 'Kemomimi Friends' : '케모미미 프렌즈');
+    var lang = (window.Syasi && Syasi.lang) || 'ko';
+    var NAME = { ko: '케모미미 프렌즈', en: 'Kemomimi Friends', ja: 'ケモミミフレンズ', zh: '兽耳朋友' }[lang] || '케모미미 프렌즈';
+    var BACK = { ko: '케모미미 프렌즈 메인으로 돌아가기', en: 'Back to Kemomimi Friends', ja: 'ケモミミフレンズのトップへ戻る', zh: '返回兽耳朋友首页' }[lang];
+    a.setAttribute('aria-label', BACK);
+    a.innerHTML = '<span aria-hidden="true">←</span><img src="' + href + 'assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px">' + NAME;
     // 게임의 터치/마우스 조작으로 이벤트가 새어 나가지 않게
     ['pointerdown', 'mousedown', 'touchstart'].forEach(function (t) {
       a.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true });

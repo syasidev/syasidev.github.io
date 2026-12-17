@@ -4,12 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1a1430">
-  <title>케모미미 프렌즈</title>
-  <meta name="description" content="케모미미 프렌즈의 게임과 도구 모음">
+  <title>케모미미 프렌즈 - 귀여운 무료 브라우저 게임 모음</title>
+  <!-- seo -->
+  <meta name="description" content="케모미미 친구들이 나오는 무료 브라우저 게임 모음. 설치 없이 휴대폰과 컴퓨터에서 바로: 퍼즐, 카트 레이싱, 리듬 게임, 탄막 슈팅, 농장·카페 경영, 낚시, 미니골프, 숨바꼭질과 오늘의 미로까지.">
+  <meta name="keywords" content="케모미미, 무료 게임, 브라우저 게임, 웹게임, 퍼즐 게임, 귀여운 게임, 모바일 게임, kemomimi, ケモミミ, ブラウザゲーム, 兽耳, 网页游戏">
+  <link rel="canonical" href="https://syasidev.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="케모미미 프렌즈">
+  <meta property="og:title" content="케모미미 프렌즈 - 귀여운 무료 브라우저 게임 모음">
+  <meta property="og:description" content="케모미미 친구들이 나오는 무료 브라우저 게임 30여 개. 설치 없이 바로 플레이!">
+  <meta property="og:url" content="https://syasidev.github.io/">
+  <meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ja_JP">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"케모미미 프렌즈","alternateName":["Kemomimi Friends","ケモミミフレンズ","兽耳朋友"],"url":"https://syasidev.github.io/","inLanguage":["ko","en","ja","zh"],"description":"케모미미 친구들이 나오는 무료 브라우저 게임 모음"}</script>
+  <!-- /seo -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <script src="assets/js/common.js"></script>
   <script src="assets/js/catalog.js"></script>
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/auth.js"></script>
   <script src="assets/js/leaderboard.js"></script>
   <script src="assets/js/account.js"></script>
@@ -228,21 +247,22 @@
 
   <script>
     var $ = function (id) { return document.getElementById(id); };
-    var C = window.CATALOG, EN = window.CATALOG_EN || {}, T = Syasi.t, isEn = Syasi.lang === 'en';
-    // 영어로 볼 때 목록 이름과 설명을 바꿔 둔다 (검색은 두 언어 모두로)
-    C.items.forEach(function (it) { it.koName = it.name; it.koDesc = it.desc; if (isEn && EN[it.href]) { it.name = EN[it.href][0]; it.desc = EN[it.href][1]; } });
-    if (isEn && EN.groups) C.groups.forEach(function (g) { g.name = EN.groups[g.id] || g.name; });
+    var C = window.CATALOG, T = Syasi.t, isEn = Syasi.lang !== 'ko';
+    // 다른 언어로 볼 때 목록 이름과 설명을 바꿔 둔다 (검색은 한국어와 그 언어 모두로)
+    C.items.forEach(function (it) { it.koName = it.name; it.koDesc = it.desc; var L = Syasi.catText(it.href); if (L) { it.name = L[0]; it.desc = L[1]; } });
+    C.groups.forEach(function (g) { g.name = Syasi.groupName(g.id, g.name); });
     if (isEn) {
-      $('search').placeholder = 'Search games and tools'; $('search').setAttribute('aria-label', 'Search games and tools');
-      document.querySelector('.side-foot').textContent = '© Kemomimi Friends';
-      document.querySelector('.brand-name').textContent = 'Kemomimi Friends';
-      document.querySelector('.theme-toggle').setAttribute('aria-label', 'Light/dark theme');
+      $('search').placeholder = T('게임이나 도구 검색', 'Search games and tools'); $('search').setAttribute('aria-label', $('search').placeholder);
+      document.querySelector('.side-foot').textContent = '© ' + T('케모미미 프렌즈', 'Kemomimi Friends');
+      document.querySelector('.brand-name').textContent = T('케모미미 프렌즈', 'Kemomimi Friends');
+      document.querySelector('.theme-toggle').setAttribute('aria-label', T('밝게/어둡게 바꾸기', 'Light/dark theme'));
     }
     var byHref = {};
     C.items.forEach(function (it) { byHref[it.href] = it; });
 
     var ICONS = {
       all: '<path d="M1 2.75C1 1.784 1.784 1 2.75 1h2.5C6.216 1 7 1.784 7 2.75v2.5A1.75 1.75 0 0 1 5.25 7h-2.5A1.75 1.75 0 0 1 1 5.25Zm1.75-.25a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25ZM9 2.75C9 1.784 9.784 1 10.75 1h2.5c.966 0 1.75.784 1.75 1.75v2.5A1.75 1.75 0 0 1 13.25 7h-2.5A1.75 1.75 0 0 1 9 5.25Zm1.75-.25a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25ZM1 10.75C1 9.784 1.784 9 2.75 9h2.5C6.216 9 7 9.784 7 10.75v2.5A1.75 1.75 0 0 1 5.25 15h-2.5A1.75 1.75 0 0 1 1 13.25Zm1.75-.25a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25ZM9 10.75C9 9.784 9.784 9 10.75 9h2.5c.966 0 1.75.784 1.75 1.75v2.5A1.75 1.75 0 0 1 13.25 15h-2.5A1.75 1.75 0 0 1 9 13.25Zm1.75-.25a.25.25 0 0 0-.25.25v2.5c0 .138.112.25.25.25h2.5a.25.25 0 0 0 .25-.25v-2.5a.25.25 0 0 0-.25-.25Z"/>',
+      share: '<path d="M8 .25a.75.75 0 0 1 .53.22l3 3a.75.75 0 0 1-1.06 1.06L8.75 2.81v7.44a.75.75 0 0 1-1.5 0V2.81L5.53 4.53a.75.75 0 0 1-1.06-1.06l3-3A.75.75 0 0 1 8 .25ZM2.75 7.5a.75.75 0 0 1 .75.75v5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-5a.75.75 0 0 1 1.5 0v5A1.75 1.75 0 0 1 12.25 15h-8.5A1.75 1.75 0 0 1 2 13.25v-5a.75.75 0 0 1 .75-.75Z"/>',
       star: '<path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"/>',
       starFill: '<path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>',
       recent: '<path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"/>',
@@ -290,7 +310,8 @@
       C.groups.forEach(function (g) { item(g.id, g.id, g.name, itemsOf(g.id).length); });
       html += '<div class="nav-sep"></div><a class="nav-item nav-link" href="friends/">' +
         '<img src="assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px"><span>' + T('소개', 'Friends') + '</span></a>' +
-        '<a class="nav-item nav-link" href="ranks/"><span aria-hidden="true" style="width:16px;text-align:center;font-size:13px">🏆</span><span>' + T('순위', 'Leaderboards') + '</span></a>';
+        '<a class="nav-item nav-link" href="ranks/"><span aria-hidden="true" style="width:16px;text-align:center;font-size:13px">🏆</span><span>' + T('순위', 'Leaderboards') + '</span></a>' +
+        '<button type="button" class="nav-item nav-link" id="site-share"><span aria-hidden="true" style="width:16px;text-align:center;font-size:13px">🔗</span><span>' + T('사이트 공유', 'Share site', 'サイトをシェア', '分享网站') + '</span></button>';
       $('nav').innerHTML = html;
       var cur = $('nav').querySelector('[aria-current="true"]');
       if (cur && window.matchMedia('(max-width: 860px)').matches) {
@@ -299,6 +320,7 @@
     }
 
     $('nav').addEventListener('click', function (e) {
+      if (e.target.closest('#site-share')) return Syasi.share(T('케모미미 프렌즈', 'Kemomimi Friends'), T('귀여운 케모미미 친구들이 나오는 무료 브라우저 게임 모음', 'Free browser games starring cute kemomimi friends', 'かわいいケモミミたちの無料ブラウザゲーム集', '可爱兽耳朋友们登场的免费网页游戏合集'), location.origin + location.pathname);
       var b = e.target.closest('.nav-item');
       if (!b || !b.dataset.view) return;
       if (query) { $('search').value = ''; query = ''; }
@@ -323,7 +345,8 @@
       return '<li class="ri">' +
         '<div class="ri-top">' +
           '<div class="ri-icon" aria-hidden="true">' + it.emoji + '</div>' +
-          '<div class="ri-btns">' + ((it.best || it.bestKey) ? '<button type="button" class="star lb-btn" data-lb="' + it.href + '" aria-label="' + it.name + ' ' + T('순위 보기', 'leaderboard') + '" title="' + T('모두의 순위', 'Leaderboard') + '">🏆</button>' : '') +
+          '<div class="ri-btns">' + (KemoBoard.ranked(it) ? '<button type="button" class="star lb-btn" data-lb="' + it.href + '" aria-label="' + it.name + ' ' + T('순위 보기', 'leaderboard') + '" title="' + T('모두의 순위', 'Leaderboard') + '">🏆</button>' : '') +
+          '<button type="button" class="star share-btn" data-share="' + it.href + '" aria-label="' + it.name + ' ' + T('공유하기', 'share', 'をシェア', '分享') + '" title="' + T('공유하기', 'Share', 'シェア', '分享') + '">' + icon('share') + '</button>' +
           '<button type="button" class="star" data-href="' + it.href + '" aria-pressed="' + fav + '" aria-label="' + it.name + ' ' + T('즐겨찾기', 'favorite') + '" title="' + (fav ? T('즐겨찾기 해제', 'Remove favorite') : T('즐겨찾기', 'Add to favorites')) + '">' + icon(fav ? 'starFill' : 'star') + '</button></div>' +
         '</div>' +
         '<div class="ri-title"><a class="ri-name" href="' + it.href + '">' + it.name + '</a>' + status + '</div>' +
@@ -377,13 +400,15 @@
       $('title').textContent = title;
       $('subtitle').textContent = sub;
       $('body').innerHTML = body;
-      var site = T('케모미미 프렌즈', 'Kemomimi Friends'); document.title = (query || currentView() === 'all') ? site : title + ' · ' + site;
+      var site = T('케모미미 프렌즈', 'Kemomimi Friends'); document.title = query ? site : currentView() === 'all' ? site + T(' - 귀여운 무료 브라우저 게임 모음', ' - Cute free browser games', ' - かわいい無料ブラウザゲーム集', ' - 可爱的免费网页游戏合集') : title + ' · ' + site;
     }
 
     /* ---------- 즐겨찾기 ---------- */
     $('body').addEventListener('click', function (e) {
       var lb = e.target.closest('.lb-btn');
       if (lb) return openBoard(byHref[lb.dataset.lb]);
+      var sh = e.target.closest('.share-btn');
+      if (sh) { var si = byHref[sh.dataset.share]; return Syasi.share(si.name + ' · ' + T('케모미미 프렌즈', 'Kemomimi Friends'), si.desc, new URL(si.href, location.href).href); }
       var star = e.target.closest('.star');
       if (!star) return;
       var h = star.dataset.href, i = favs.indexOf(h), on = i === -1;
@@ -455,7 +480,7 @@
     window.addEventListener('pageshow', function (e) { if (e.persisted) { loadFavs(); render(); syncBoards(); } });
     /* ---------- 방문자 수, 플레이 횟수 ---------- */
     var plays = null;
-    function num(n) { return Number(n).toLocaleString(isEn ? 'en-US' : 'ko-KR'); }
+    function num(n) { return Number(n).toLocaleString({ ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', zh: 'zh-CN' }[Syasi.lang]); }
     function loadStats() {
       Syasi.stats().then(function (r) {
         if (r.plays) { plays = r.plays; render(); }

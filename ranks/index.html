@@ -5,11 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1a1430">
   <title>순위 · 케모미미 프렌즈</title>
-  <meta name="description" content="케모미미 프렌즈 게임마다 모두의 순위">
+  <!-- seo -->
+  <meta name="description" content="케모미미 프렌즈 게임마다 가장 잘한 친구들. 모든 게임의 리더보드를 한곳에서 봐요.">
+  <link rel="canonical" href="https://syasidev.github.io/ranks/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="케모미미 프렌즈">
+  <meta property="og:title" content="모두의 순위 - 케모미미 프렌즈">
+  <meta property="og:description" content="케모미미 프렌즈 게임마다 가장 잘한 친구들. 모든 게임의 리더보드를 한곳에서 봐요.">
+  <meta property="og:url" content="https://syasidev.github.io/ranks/">
+  <meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/base.css">
   <script src="../assets/js/common.js"></script>
   <script src="../assets/js/catalog.js"></script>
+  <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/auth.js"></script>
   <script src="../assets/js/leaderboard.js"></script>
   <script src="../assets/js/account.js"></script>
@@ -116,7 +130,7 @@
 
   <script>
   (function () {
-    var C = window.CATALOG, EN = window.CATALOG_EN || {}, LB = window.KemoBoard, T = Syasi.t, isEn = Syasi.lang === 'en';
+    var C = window.CATALOG, LB = window.KemoBoard, T = Syasi.t;
     var SHORT = 5, LIMIT = 20;
     function $(id) { return document.getElementById(id); }
     function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -128,11 +142,13 @@
     $('sub').textContent = T('게임마다 가장 잘한 친구들', 'The best players in every game');
     $('filters').setAttribute('aria-label', T('보기', 'View'));
     $('note').innerHTML = T(
-      '기록은 홈 화면이나 이 페이지에 올 때 이 브라우저에 남은 최고 기록으로 올라가요. 한 사람당 게임마다 기록 하나예요.<br>게임마다 상위 ' + LIMIT + '명까지 보여요. 걸린 시간처럼 작을수록 좋은 기록은 작은 순서대로 세워요.',
-      'Your best scores in this browser are sent when you open the home page or this page. One record per game per player.<br>The top ' + LIMIT + ' are shown for each game. Records like time are ranked lowest first.');
+      '기록은 홈 화면이나 이 페이지에 올 때 이 브라우저에 남은 최고 기록으로 올라가요. 한 사람당 게임마다 기록 하나예요.<br>게임마다 상위 ' + LIMIT + '명까지 보여요. 걸린 시간처럼 작을수록 좋은 기록은 작은 순서대로 세워요.<br>판·스테이지를 깨 나가는 게임은 순위가 없어요.',
+      'Your best scores in this browser are sent when you open the home page or this page. One record per game per player.<br>The top ' + LIMIT + ' are shown for each game. Records like time are ranked lowest first.<br>Level-by-level games have no leaderboard.',
+      'ホーム画面かこのページを開くと、このブラウザに残っている最高記録が送られます。ゲームごとに一人一つの記録です。<br>各ゲーム上位' + LIMIT + '人まで表示します。時間のように小さいほど良い記録は小さい順に並べます。<br>ステージをクリアしていくゲームはランキングがありません。',
+      '打开主页或本页面时，会上传这个浏览器里的最佳记录。每个游戏每人一条记录。<br>每个游戏显示前' + LIMIT + '名。像用时这样越小越好的记录按从小到大排列。<br>逐关通关类游戏没有排行榜。');
 
-    var items = C.items.filter(function (it) { return it.best || it.bestKey; }).map(function (it) {
-      var e = isEn && EN[it.href];
+    var items = C.items.filter(LB.ranked).map(function (it) {
+      var e = Syasi.catText(it.href);
       return { it: it, id: LB.id(it), name: e ? e[0] : it.name, rows: null, err: false, open: false };
     });
 
