@@ -20,6 +20,8 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/kemo-maze/', name: '아리의 오늘의 미로', desc: '날마다 한국 시각 자정에 새 미로가 하나 열리고, 모두 같은 미로를 풀어 오늘의 순위를 겨룬다. 여우 구슬을 주우면 3초 단축, 지난 7일 미로와 연습 미로도', emoji: '🌀', color: 'g-violet',
+      group: 'games', keywords: '미로 메이즈 데일리 오늘의 순위 타임어택 구미호 아리 케모미미 maze daily', bestKey: 'kemo_maze_best', fmt: 'maze', updated: '2026-12-17' },
     { href: 'games/kemo-dosirak/', name: '모모의 도시락 채우기', desc: '주먹밥, 계란말이, 문어 소시지… 반찬 조각을 돌리고 끼워 도시락 통을 빈틈없이 채우는 퍼즐. 40판, 빨리 채울수록 별이 많다', emoji: '🍱', color: 'g-rose',
       group: 'games', keywords: '도시락 반찬 퍼즐 블록 테트리스 조각 채우기 햄스터 모모 케모미미 bento puzzle', bestKey: 'kemo_dosirak_best', fmt: 'stars', updated: '2026-12-15' },
     { href: 'games/kemo-dunggap/', name: '포코의 둔갑 퍼즐', desc: '나뭇잎을 머리에 얹고 펑! 너구리 포코가 돌·새·물고기로 둔갑하며 깃발까지 가는 퍼즐. 금 간 바닥, 물속 굴, 단추와 문이 있는 12판', emoji: '🦝', color: 'g-green',
@@ -86,6 +88,7 @@ window.CATALOG = {
 // 영어 이름과 설명 (홈 화면을 영어로 볼 때). 새 항목을 넣으면 여기에도 한 줄
 window.CATALOG_EN = {
   groups: { games: 'Games', tools: 'Tools' },
+  "games/kemo-maze/": ["Ari's Daily Maze", "A new maze opens every day at midnight (KST), and everyone races the same one for today's ranking. Fox orbs take 3 seconds off. Past 7 days and practice mazes too."],
   "games/kemo-dosirak/": ["Momo's Lunchbox", "Rice balls, rolled omelette, octopus sausages… Rotate and fit food pieces to fill the lunchbox with no gaps. 40 boxes, faster means more stars."],
   "games/kemo-dunggap/": ["Poko's Shape-Shift Puzzle", "A leaf on the head and poof! Poko the tanuki turns into a rock, a bird or a fish to reach the flag. Cracked floors, underwater tunnels, buttons and doors across 12 levels."],
   "games/kemo-train/": ["Kongi's Railway", "Rotate track pieces to link the tunnel to the station. When the line connects, Kongi drives the train to pick up a friend. 30 levels."],
