@@ -22,6 +22,7 @@ const G = {
   train: ['kemo-train', '기찻길'],
   dunggap: ['kemo-dunggap', '둔갑 퍼즐'],
   dosirak: ['kemo-dosirak', '도시락 채우기'],
+  spot: ['kemo-spot', '다른 그림 찾기'],
   maze: ['kemo-maze', '오늘의 미로']
 };
 
@@ -46,7 +47,7 @@ export const FRIENDS = [
   { id: 'toto', name: '토토', animal: '토끼', ch: PALETTES.rabbit, color: '#f4ede6',
     tag: '다정한 간호사', desc: '다친 친구를 그냥 지나치지 못하는 토끼. 쉬는 날엔 강가에 앉아 느긋하게 낚싯대를 드리워요.',
     likes: '당근 수프', motto: '아프면 바로 말해 줘!',
-    games: [['fishing', '주인공', 1], ['card', '주인공', 1], ['match', '간호사'], ['kart', '선수'], ['farm', '마을 친구'], ['def', '얼음술사'], ['rhythm', '가수'], ['cafe', '손님'], ['box', '당근 밭 주인'], ['shooter', '홀린 보스'], ['train', '승객']] },
+    games: [['spot', '주인공', 1], ['fishing', '주인공', 1], ['card', '주인공', 1], ['match', '간호사'], ['kart', '선수'], ['farm', '마을 친구'], ['def', '얼음술사'], ['rhythm', '가수'], ['cafe', '손님'], ['box', '당근 밭 주인'], ['shooter', '홀린 보스'], ['train', '승객']] },
   { id: 'kongi', name: '콩이', animal: '강아지', ch: PALETTES.dog, color: '#c9925a',
     tag: '뛰어노는 막내', desc: '하루 종일 뛰어다녀도 지치지 않는 강아지. 높은 곳만 보면 일단 뛰어올라 봐요.',
     likes: '공놀이', motto: '멍! 저기까지 경주야!',
