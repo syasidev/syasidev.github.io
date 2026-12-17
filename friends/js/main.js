@@ -22,6 +22,7 @@ const G = {
   train: ['kemo-train', '기찻길'],
   dunggap: ['kemo-dunggap', '둔갑 퍼즐'],
   dosirak: ['kemo-dosirak', '도시락 채우기'],
+  golf: ['kemo-golf', '미니골프'],
   tower: ['kemo-tower', '탑 쌓기'],
   spot: ['kemo-spot', '다른 그림 찾기'],
   maze: ['kemo-maze', '오늘의 미로']
@@ -52,7 +53,7 @@ export const FRIENDS = [
   { id: 'kongi', name: '콩이', animal: '강아지', ch: PALETTES.dog, color: '#c9925a',
     tag: '뛰어노는 막내', desc: '하루 종일 뛰어다녀도 지치지 않는 강아지. 높은 곳만 보면 일단 뛰어올라 봐요.',
     likes: '공놀이', motto: '멍! 저기까지 경주야!',
-    games: [['train', '주인공', 1], ['jump', '주인공', 1], ['kart', '선수'], ['farm', '마을 친구'], ['cafe', '손님'], ['box', '창고 주인'], ['shooter', '홀린 보스']] },
+    games: [['golf', '주인공', 1], ['train', '주인공', 1], ['jump', '주인공', 1], ['kart', '선수'], ['farm', '마을 친구'], ['cafe', '손님'], ['box', '창고 주인'], ['shooter', '홀린 보스']] },
   { id: 'momo', name: '모모', animal: '햄스터', ch: PALETTES.hamster, color: '#e8b07a',
     tag: '먹보', desc: '볼 주머니에 간식을 가득 넣고 다니는 햄스터. 하늘에서 음식이 떨어지면 누구보다 빨라요.',
     likes: '해바라기씨, 그리고 전부', motto: '배고파… 아까 먹었는데도!',
