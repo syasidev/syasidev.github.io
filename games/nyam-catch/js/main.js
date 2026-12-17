@@ -228,7 +228,7 @@ function resultScreen() {
     </div>
     <p class="gain">+${coins.toLocaleString('ko-KR')} 코인 <span>(가진 코인 ${app.save.coins.toLocaleString('ko-KR')})</span></p>
     <div class="btns col">
-      <button class="btn primary block" data-act="play">한 판 더</button>
+      <button class="btn primary block" data-act="play">한 판 더</button><button class="btn block" data-syasi-share data-record="${G.score.toLocaleString('ko-KR')}점">📤 결과 공유</button>
       <div class="btns two">
         <button class="btn block" data-act="shop">꾸미기</button>
         <button class="btn block" data-act="title">처음으로</button>

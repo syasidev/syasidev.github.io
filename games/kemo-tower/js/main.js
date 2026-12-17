@@ -69,7 +69,7 @@ function resultScreen() {
     <h1>${g.collapse ? '와르르!' : '상자가 <em>다 떨어졌어요</em>'}</h1>
     <p class="big">${n}<small>층</small></p>
     <p class="lead">딱 맞춘 수 ${g.perfect} · 최고 콤보 ${g.bestCombo}${rec ? '<br><span class="gold">최고 기록!</span>' : `<br>최고 높이 ${s.best}층`}</p>
-    <div class="btns col"><button class="btn primary block" data-act="again">다시 쌓기</button><button class="btn block" data-act="title">처음 화면</button></div></div>`, 'narrow');
+    <div class="btns col"><button class="btn primary block" data-act="again">다시 쌓기</button><button class="btn block" data-syasi-share data-record="${n}층">📤 결과 공유</button><button class="btn block" data-act="title">처음 화면</button></div></div>`, 'narrow');
   paint($('pv'), 220, 100, (x) => drawChibi(x, PALETTES.bear, 110, 96, 88, { t: 2, arms: rec ? 'up' : 'down', happy: rec, lose: !rec }));
   bind({ again: start, title: titleScreen });
 }

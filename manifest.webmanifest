@@ -1,0 +1,20 @@
+{
+  "name": "케모미미 프렌즈",
+  "short_name": "케모미미",
+  "description": "귀여운 케모미미 친구들이 나오는 무료 브라우저 게임 모음",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a1430",
+  "theme_color": "#1a1430",
+  "lang": "ko",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

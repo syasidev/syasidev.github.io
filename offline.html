@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1430">
+<meta name="robots" content="noindex">
+<title>오프라인 - 케모미미 프렌즈</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<style>
+  html, body { margin: 0; height: 100%; background: #1a1430; color: #f3efff;
+    font: 15px/1.6 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  img { width: 88px; height: 88px; border-radius: 20px; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { color: #b3a8d4; margin: 0 0 20px; max-width: 340px; }
+  .row { display: flex; gap: 8px; }
+  a, button { height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid #3f3466; background: #2a2147; color: #f3efff; font: inherit; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; cursor: pointer; }
+  button { background: #e0588a; border-color: #e0588a; }
+</style>
+</head>
+<body>
+<main>
+  <img src="/assets/favicon.svg" alt="">
+  <h1 id="h">인터넷이 끊겼어요</h1>
+  <p id="p">한 번 열어 본 게임은 인터넷 없이도 할 수 있어요. 연결되면 다시 시도해 주세요.</p>
+  <div class="row"><button type="button" id="r" onclick="location.reload()">다시 시도</button><a id="a" href="/">처음으로</a></div>
+</main>
+<script>
+  (function () {
+    var l = 'ko';
+    try { l = JSON.parse(localStorage.getItem('syasidev:lang')) || ''; } catch (e) {}
+    if (!l) { var n = (navigator.language || '').slice(0, 2); l = ['ko', 'ja', 'zh'].indexOf(n) >= 0 ? n : 'en'; }
+    var T = {
+      en: ['You are offline', 'Games you have opened before still work without the internet. Try again once you are connected.', 'Try again', 'Home'],
+      ja: ['オフラインです', '一度開いたゲームはインターネットなしでも遊べます。つながったらもう一度お試しください。', '再試行', 'トップへ'],
+      zh: ['网络已断开', '打开过的游戏没有网络也能玩。连上网络后请再试一次。', '重试', '首页']
+    }[l];
+    if (!T) return;
+    document.documentElement.lang = l;
+    document.getElementById('h').textContent = T[0];
+    document.getElementById('p').textContent = T[1];
+    document.getElementById('r').textContent = T[2];
+    document.getElementById('a').textContent = T[3];
+  })();
+</script>
+</body>
+</html>

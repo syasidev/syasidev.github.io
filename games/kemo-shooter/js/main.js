@@ -125,7 +125,7 @@ function resultScreen(G, quit) {
     ${newBest ? `<p class="gain">★ ${G.rush ? '보스런 ' : ''}최고 기록! ★</p>` : ''}
     <div class="stats">${G.rush ? `<div><b>${G.beaten}/${BOSSES.length}</b><span>쓰러뜨린 보스</span></div>` : `<div><b>${G.won ? STAGES.length : G.stage + 1}</b><span>도착 스테이지</span></div>`}<div><b>${G.graze}</b><span>스침</span></div><div><b>${G.miss}</b><span>맞음</span></div></div>
     <p class="lead">${reached}</p>
-    <div class="btns col"><button class="btn primary block" data-act="again">다시 하기</button><button class="btn block" data-act="title">처음 화면</button></div>
+    <div class="btns col"><button class="btn primary block" data-act="again">다시 하기</button><button class="btn block" data-syasi-share data-record="${G.score.toLocaleString()}점">📤 결과 공유</button><button class="btn block" data-act="title">처음 화면</button></div>
   </div>`, 'narrow');
   paint($('pv'), 120, 100, (x) => drawChibi(x, G.hero.pal, 60, 96, 86, { happy: G.won, lose: !G.won, arms: G.won ? 'up' : 'down', t: 1 }));
   bind({ again: () => startGame(G.mode), title: titleScreen });

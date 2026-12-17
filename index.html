@@ -24,12 +24,21 @@
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"케모미미 프렌즈","alternateName":["Kemomimi Friends","ケモミミフレンズ","兽耳朋友"],"url":"https://syasidev.github.io/","inLanguage":["ko","en","ja","zh"],"description":"케모미미 친구들이 나오는 무료 브라우저 게임 모음"}</script>
   <!-- /seo -->
+  <!-- pwa -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="케모미미">
+  <!-- /pwa -->
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <script src="assets/js/common.js"></script>
   <script src="assets/js/catalog.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/auth.js"></script>
+  <script src="assets/js/formats.js"></script>
   <script src="assets/js/leaderboard.js"></script>
   <script src="assets/js/account.js"></script>
   <style>
@@ -146,6 +155,8 @@
     .ri-meta span { display: inline-flex; align-items: center; gap: 4px; }
     .site-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin: 28px 0 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 13px; color: var(--muted); }
     .site-stats[hidden] { display: none; }
+    .site-links { margin: 14px 0 0; text-align: center; font-size: 12.5px; }
+    .site-links a { color: var(--muted); }
     .site-stats b { color: var(--text); font-variant-numeric: tabular-nums; }
     .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--dot, var(--muted)); border: 1px solid rgba(0, 0, 0, .12); }
 
@@ -242,6 +253,7 @@
       </header>
       <div id="body"></div>
       <div class="site-stats" id="site-stats" hidden></div>
+      <p class="site-links"><a href="privacy/" id="privacy-link">개인정보 처리방침</a></p>
     </main>
   </div>
 
@@ -254,6 +266,7 @@
     if (isEn) {
       $('search').placeholder = T('게임이나 도구 검색', 'Search games and tools'); $('search').setAttribute('aria-label', $('search').placeholder);
       document.querySelector('.side-foot').textContent = '© ' + T('케모미미 프렌즈', 'Kemomimi Friends');
+      $('privacy-link').textContent = T('개인정보 처리방침', 'Privacy Policy', 'プライバシーポリシー', '隐私政策');
       document.querySelector('.brand-name').textContent = T('케모미미 프렌즈', 'Kemomimi Friends');
       document.querySelector('.theme-toggle').setAttribute('aria-label', T('밝게/어둡게 바꾸기', 'Light/dark theme'));
     }
@@ -311,7 +324,8 @@
       html += '<div class="nav-sep"></div><a class="nav-item nav-link" href="friends/">' +
         '<img src="assets/favicon.svg" alt="" width="16" height="16" style="border-radius:4px"><span>' + T('소개', 'Friends') + '</span></a>' +
         '<a class="nav-item nav-link" href="ranks/"><span aria-hidden="true" style="width:16px;text-align:center;font-size:13px">🏆</span><span>' + T('순위', 'Leaderboards') + '</span></a>' +
-        '<button type="button" class="nav-item nav-link" id="site-share"><span aria-hidden="true" style="width:16px;text-align:center;font-size:13px">🔗</span><span>' + T('사이트 공유', 'Share site', 'サイトをシェア', '分享网站') + '</span></button>';
+        '<button type="button" class="nav-item nav-link" id="site-share"><span aria-hidden="true" style="width:16px;text-align:center;font-size:13px">🔗</span><span>' + T('사이트 공유', 'Share site', 'サイトをシェア', '分享网站') + '</span></button>' +
+        (Syasi.installed() ? '' : '<button type="button" class="nav-item nav-link" id="app-install"><span aria-hidden="true" style="width:16px;text-align:center;font-size:13px">📲</span><span>' + T('앱으로 설치', 'Install app', 'アプリとして追加', '安装应用') + '</span></button>');
       $('nav').innerHTML = html;
       var cur = $('nav').querySelector('[aria-current="true"]');
       if (cur && window.matchMedia('(max-width: 860px)').matches) {
@@ -320,6 +334,14 @@
     }
 
     $('nav').addEventListener('click', function (e) {
+      if (e.target.closest('#app-install')) {
+        return Syasi.install().then(function (ok) {
+          if (ok) return;
+          window.alert(Syasi.ios()
+            ? T('Safari 아래쪽의 공유 버튼(□↑)을 누르고 \'홈 화면에 추가\'를 골라 주세요.', 'In Safari, tap the Share button (□↑) and choose "Add to Home Screen".', 'Safari下部の共有ボタン(□↑)から「ホーム画面に追加」を選んでください。', '请在 Safari 下方点分享按钮(□↑)，然后选择"添加到主屏幕"。')
+            : T('브라우저 메뉴(⋮)에서 \'앱 설치\' 또는 \'홈 화면에 추가\'를 눌러 주세요.', 'Open the browser menu (⋮) and choose "Install app" or "Add to Home screen".', 'ブラウザのメニュー(⋮)から「アプリをインストール」または「ホーム画面に追加」を選んでください。', '请在浏览器菜单(⋮)中选择"安装应用"或"添加到主屏幕"。'));
+        });
+      }
       if (e.target.closest('#site-share')) return Syasi.share(T('케모미미 프렌즈', 'Kemomimi Friends'), T('귀여운 케모미미 친구들이 나오는 무료 브라우저 게임 모음', 'Free browser games starring cute kemomimi friends', 'かわいいケモミミたちの無料ブラウザゲーム集', '可爱兽耳朋友们登场的免费网页游戏合集'), location.origin + location.pathname);
       var b = e.target.closest('.nav-item');
       if (!b || !b.dataset.view) return;

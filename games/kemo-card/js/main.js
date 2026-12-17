@@ -492,7 +492,7 @@ function gameOver() {
   show(`<div class="title"><canvas id="pv"></canvas><h1>모험 끝</h1>
     <p class="lead">${HEROES[r.hero].name}는 ${r.floor}층 ${ACTS[r.act].name}에서 쓰러졌어요.</p>
     <div class="stats"><div><b>${r.floor}층</b><span>도달</span></div><div><b>${r.kills}</b><span>쓰러뜨린 적</span></div><div><b>${r.deck.length}</b><span>덱</span></div></div>
-    <div class="btns col"><button class="btn primary block" data-act="again">새 모험</button><button class="btn block" data-act="title">처음 화면</button></div></div>`, 'narrow');
+    <div class="btns col"><button class="btn primary block" data-act="again">새 모험</button><button class="btn block" data-syasi-share data-record="${r.floor}층" data-label="도달한 층">📤 결과 공유</button><button class="btn block" data-act="title">처음 화면</button></div></div>`, 'narrow');
   paint($('pv'), 140, 100, (x) => drawChibi(x, PALETTES[HEROES[r.hero].pal], 70, 96, 86, { t: 1, lose: true }));
   bind({ again: heroScreen, title: titleScreen });
   app.run = null;
@@ -506,7 +506,7 @@ function victory() {
   show(`<div class="title"><div style="font-size:60px">🏆</div><canvas id="pv"></canvas><h1>모험 성공!</h1>
     <p class="lead">${H.name}가 꿈먹는 맥을 물리치고 모두의 꿈을 지켰어요!</p>
     <div class="stats"><div><b>${G.TOTAL_FLOORS}층</b><span>도달</span></div><div><b>${r.kills}</b><span>쓰러뜨린 적</span></div><div><b class="gold">${app.meta.wins}</b><span>총 클리어</span></div></div>
-    <div class="btns col"><button class="btn primary block" data-act="again">새 모험</button><button class="btn block" data-act="title">처음 화면</button></div></div>`, 'narrow');
+    <div class="btns col"><button class="btn primary block" data-act="again">새 모험</button><button class="btn block" data-syasi-share data-record="모험 성공! 🏆">📤 결과 공유</button><button class="btn block" data-act="title">처음 화면</button></div></div>`, 'narrow');
   paint($('pv'), 140, 100, (x) => drawChibi(x, PALETTES[H.pal], 70, 96, 86, { t: 1, arms: 'up', happy: true }));
   bind({ again: heroScreen, title: titleScreen });
   app.run = null;

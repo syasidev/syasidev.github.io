@@ -198,14 +198,14 @@
         '<p>' + T('게임 저장, 최고 기록, 즐겨찾기, 순위 이름이 이 계정에 저장돼요. 다른 기기에서 같은 계정으로 로그인하면 이어서 할 수 있어요.', 'Game saves, best records, favorites and your leaderboard name are kept in this account. Log in on another device to pick up where you left off.') + '</p>' +
         '<p class="acct-err" hidden></p>' +
         '<div class="acct-row"><button type="button" class="acct-btn main" data-sync>' + T('지금 맞추기', 'Sync now') + '</button><button type="button" class="acct-btn" data-out>' + T('로그아웃', 'Log out') + '</button></div>' +
-        '<p style="font-size:12.5px">' + T('로그아웃해도 이 기기의 저장은 지워지지 않아요.', 'Logging out keeps the saves on this device.') + '</p></div>';
+        '<p style="font-size:12.5px">' + T('로그아웃해도 이 기기의 저장은 지워지지 않아요.', 'Logging out keeps the saves on this device.') + ' <a href="' + BASE + '../privacy/" style="color:inherit">' + T('개인정보 처리방침', 'Privacy Policy', 'プライバシーポリシー', '隐私政策') + '</a>' + '</p></div>';
     } else {
       d.innerHTML = '<div class="acct-in">' + head +
         '<p>' + T('구글 계정으로 로그인하면 휴대폰과 컴퓨터에서 같은 게임 저장과 순위 기록을 이어서 쓸 수 있어요.', 'Log in with Google to keep the same game saves and leaderboard records on your phone and computer.') + '</p>' +
         '<p>' + T('로그인하지 않아도 지금처럼 이 브라우저에 저장돼요.', 'Without logging in, everything stays in this browser as before.') + '</p>' +
         '<button type="button" class="acct-g" data-in disabled>' + G_ICON + '<span>' + T('Google로 로그인', 'Continue with Google') + '</span></button>' +
         '<p class="acct-err" hidden></p>' +
-        '<p style="font-size:12.5px">' + T('이름, 이메일, 프로필 사진만 받아요. 순위에는 따로 정한 이름만 보여요.', 'We only get your name, email and profile picture. Leaderboards show only the name you pick.') + '</p></div>';
+        '<p style="font-size:12.5px">' + T('이름, 이메일, 프로필 사진만 받아요. 순위에는 따로 정한 이름만 보여요.', 'We only get your name, email and profile picture. Leaderboards show only the name you pick.') + ' <a href="' + BASE + '../privacy/" style="color:inherit">' + T('개인정보 처리방침', 'Privacy Policy', 'プライバシーポリシー', '隐私政策') + '</a>' + '</p></div>';
       var gb = d.querySelector('[data-in]');
       if (ready) gb.disabled = false;
       else loadSdk().then(function (r) { ready = r; gb.disabled = false; }, function () { err(T('로그인 기능을 불러오지 못했어요. 잠시 뒤에 다시 해 주세요.', 'Could not load sign-in. Please try again later.')); });

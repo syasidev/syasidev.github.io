@@ -125,7 +125,7 @@ function resultScreen() {
     ${ap ? '<p class="gain">★ 올 퍼펙트! ★</p>' : fc ? '<p class="gain">★ 풀 콤보! ★</p>' : ''}${isNew && old ? '<p class="gain">최고 기록!</p>' : ''}
     <div class="stats four">${JUDGE.map((J, i) => `<div><b style="color:${J.col}">${R.cnt[i]}</b><span>${J.name}</span></div>`).join('')}<div><b>${R.cnt[3]}</b><span>놓침</span></div></div>
     <p class="lead">최대 콤보 <b>${R.maxCombo}</b> / ${R.total}</p>
-    <div class="btns col"><button class="btn primary block" data-act="retry">다시 하기</button><button class="btn block" data-act="select">곡 고르기</button></div>
+    <div class="btns col"><button class="btn primary block" data-act="retry">다시 하기</button><button class="btn block" data-syasi-share data-record="${score.toLocaleString()}점 (${rank})" data-label="${R.S.name} · ${DIFFS[R.diff].name}">📤 결과 공유</button><button class="btn block" data-act="select">곡 고르기</button></div>
   </div>`, 'narrow');
   paint($('pv'), 120, 96, (x) => drawChibi(x, R.S.singer, 60, 92, 82, { t: 1, arms: 'SAB'.includes(rank) ? 'up' : 'down', happy: 'SAB'.includes(rank) }));
   bind({ retry: () => startSong(R.si, R.diff), select: selectScreen });

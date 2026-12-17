@@ -128,7 +128,7 @@ function resultScreen(ms, raw) {
     <p class="big">${fmt(ms).replace('초', '')}<small>초</small></p>
     <p class="lead">걸린 시간 ${fmt(raw)} · 여우 구슬 ${app.got.length}개 (−${app.got.length * 3}초)${rec ? '<br><span class="gold">기록 갱신!</span>' : best < ms ? `<br>최고 기록 ${fmt(best)}` : ''}</p>
     ${ranked ? `<h3 class="rank-h">오늘의 순위</h3>${nameForm()}<ol class="rank" id="rank">${rankHTML(null)}</ol>` : ''}
-    <div class="btns col" style="margin-top:12px"><button class="btn primary block" data-act="again">다시 도전</button>
+    <div class="btns col" style="margin-top:12px"><button class="btn primary block" data-act="again">다시 도전</button><button class="btn block" data-syasi-share data-record="${fmt(ms)}" data-label="${titleOf()}">📤 결과 공유</button>
     <button class="btn block" data-act="title">처음 화면</button></div></div>`, 'narrow');
   paint($('pv'), 220, 100, (x) => drawChibi(x, ARI, 110, 96, 88, { t: 2, arms: 'up', happy: true }));
   bind({ again: () => start(k, app.arg), title: titleScreen });

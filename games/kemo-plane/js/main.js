@@ -82,7 +82,7 @@ function resultScreen() {
     <h1>${rec ? '<em>최고 기록!</em>' : '도착!'}</h1>
     <p class="big">${m.toLocaleString()}<small>m</small></p>
     <p class="lead">주운 동전 ${f.coins} + 거리 보너스 ${bonus} = <b class="gold">🪙 ${got}</b><br>최고 높이 ${Math.round(f.maxY / 10)}m · 바람 고리 ${f.rings}개${rec ? '' : `<br>최고 거리 ${s.best.toLocaleString()}m`}</p>
-    <div class="btns col"><button class="btn primary block" data-act="again">다시 날리기</button>
+    <div class="btns col"><button class="btn primary block" data-act="again">다시 날리기</button><button class="btn block" data-syasi-share data-record="${m.toLocaleString()}m">📤 결과 공유</button>
     <button class="btn block ${can ? 'gold' : ''}" data-act="shop">비행기 고치기${can ? ' (살 수 있어요!)' : ''}</button><button class="btn block" data-act="title">처음 화면</button></div></div>`, 'narrow');
   paint($('pv'), 220, 100, (x) => drawChibi(x, PALETTES.cat, 110, 96, 88, { t: 2, arms: 'up', happy: true }));
   bind({ again: start, shop: () => shopScreen(resultScreen2), title: titleScreen });

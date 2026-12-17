@@ -127,7 +127,7 @@ function endScreen() {
     ${ok ? `<div class="big gold" style="letter-spacing:4px">${'★'.repeat(st)}${'☆'.repeat(3 - st)}</div>` : `<p class="lead">목표 ${goal}냥에 ${goal - G.money}냥 모자라요. 번 돈은 남으니 가게를 꾸미고 다시 해 봐요!</p>`}
     <div class="stats"><div><b>${G.money}</b><span>번 냥 (팁 ${G.tips})</span></div><div><b>${G.served}</b><span>손님</span></div><div><b>${G.angry}</b><span>화난 손님</span></div></div>
     <p class="lead">가진 돈 <b class="gold">${sv.coins}냥</b></p>
-    <div class="btns col"><button class="btn primary block" data-act="next">${ok ? `${sv.day}일째로` : '다시 하기'}</button><button class="btn block" data-act="shop">가게 꾸미기</button><button class="btn block" data-act="title">처음 화면</button></div>
+    <div class="btns col"><button class="btn primary block" data-act="next">${ok ? `${sv.day}일째로` : '다시 하기'}</button><button class="btn block" data-syasi-share data-record="${G.day}일째 ${G.money}냥">📤 결과 공유</button><button class="btn block" data-act="shop">가게 꾸미기</button><button class="btn block" data-act="title">처음 화면</button></div>
   </div>`, 'narrow');
   paint($('pv'), 120, 100, (x) => drawChibi(x, OWNER, 60, 96, 86, { happy: ok, lose: !ok, arms: ok ? 'up' : 'down', t: 1 }));
   bind({ next: dayIntro, shop: () => shopScreen(endScreenAgain), title: titleScreen });
@@ -365,9 +365,10 @@ function render(t, dt) {
   if (G.up.decor2) for (let i = 0; i < 12; i++) { ctx.fillStyle = ['#ffd27a', '#ff9fc0', '#8fc4f0'][i % 3]; ctx.beginPath(); ctx.arc(30 + i * (L.LW - 60) / 11, 30 + Math.sin(i) * 8, 6 + Math.sin(t * 3 + i) * 1.5, 0, Math.PI * 2); ctx.fill(); }
   // 시계
   const prog = Math.min(1, G.t / DAY_LEN), hour = 9 + Math.floor(prog * 9), min = Math.floor((prog * 9 % 1) * 6) * 10;
-  label(ctx, G.open ? `${hour}:${String(min).padStart(2, '0')}` : '문 닫음', L.LW / 2, 34, { size: 30, color: G.open ? '#fff' : C.bad, lw: 5 });
-  ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(ctx, L.LW / 2 - 110, 56, 220, 8, 4); ctx.fill();
-  ctx.fillStyle = C.pink; rr(ctx, L.LW / 2 - 110, 56, 220 * prog, 8, 4); ctx.fill();
+  const ckx = L.land ? L.LW / 2 : L.LW - 220, bw = L.land ? 110 : 90; // 세로 화면은 왼쪽 위 홈·공유 버튼을 피해 오른쪽으로
+  label(ctx, G.open ? `${hour}:${String(min).padStart(2, '0')}` : '문 닫음', ckx, 34, { size: 30, color: G.open ? '#fff' : C.bad, lw: 5 });
+  ctx.fillStyle = 'rgba(0,0,0,.35)'; rr(ctx, ckx - bw, 56, bw * 2, 8, 4); ctx.fill();
+  ctx.fillStyle = C.pink; rr(ctx, ckx - bw, 56, bw * 2 * prog, 8, 4); ctx.fill();
   const goal = target(G.day);
   label(ctx, `${G.money}냥`, L.LW - 26, 104, { size: 30, align: 'right', color: G.money >= goal ? C.gold : '#fff', lw: 5 });
   label(ctx, `목표 ${goal}냥${G.money >= goal ? ' ✓' : ''}`, L.LW - 26, 136, { size: 18, align: 'right', color: G.money >= goal ? C.gold : C.muted, lw: 4 });

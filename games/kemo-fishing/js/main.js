@@ -269,8 +269,9 @@ function render(t, dt) {
   if (!G) return;
   // 위쪽 정보
   label(ctx, `${sv.coins}냥`, W - 70, 24, { size: 18, align: 'right', color: C.gold, lw: 4 });
-  label(ctx, S.name, W / 2, 24, { size: 16, color: '#fff', lw: 4 });
-  label(ctx, `${RODS[sv.rod].name} · ${BAITS[sv.bait].name}`, W / 2, 46, { size: 12, color: C.muted, lw: 3 });
+  const ty = W < 520 ? 66 : 24; // 좁은 화면은 왼쪽 위 홈·공유 버튼 아래로
+  label(ctx, S.name, W / 2, ty, { size: 16, color: '#fff', lw: 4 });
+  label(ctx, `${RODS[sv.rod].name} · ${BAITS[sv.bait].name}`, W / 2, ty + 22, { size: 12, color: C.muted, lw: 3 });
   // 힘 모으기
   if (phase === 'charge') {
     const bx2 = px - 50, by2 = py - 140, h = 110;

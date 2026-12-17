@@ -255,6 +255,31 @@
     }
   };
 
+  // 앱 설치와 오프라인 (2026-12-17): 서비스 워커는 사이트 맨 위 sw.js
+  var installEvt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault(); installEvt = e;
+    document.dispatchEvent(new Event('kemo-installable'));
+  });
+  window.addEventListener('appinstalled', function () { installEvt = null; document.dispatchEvent(new Event('kemo-installable')); });
+  Syasi.installed = function () {
+    return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  };
+  Syasi.ios = function () { return /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); };
+  // 설치 창을 띄운다. 브라우저가 창을 못 띄우면 false (그때는 방법을 안내)
+  Syasi.install = function () {
+    if (!installEvt) return Promise.resolve(false);
+    var ev = installEvt; installEvt = null;
+    ev.prompt();
+    return (ev.userChoice || Promise.resolve({})).then(function () { return true; });
+  };
+  Syasi.canInstall = function () { return !!installEvt; };
+  if ('serviceWorker' in navigator && BASE && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register(BASE.replace(/assets\/$/, '') + 'sw.js').catch(function () {});
+    });
+  }
+
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
     ta.value = text;

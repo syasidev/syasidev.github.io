@@ -402,6 +402,7 @@ function drawScene() {
 function drawHud() {
   const G = app.G, W = cvs.W, H = cvs.H, me = G.karts.find((k) => k.me);
   const top = 58;
+  if (me.rank == null) ranks(G); // 출발 전 첫 그림에도 등수가 있게
   // 등수
   label(ctx, `${me.rank + 1}`, 18, top + 16, { size: 44, align: 'left', color: me.rank === 0 ? C.gold : '#fff', lw: 6 });
   label(ctx, '등', 18 + (me.rank + 1 >= 10 ? 52 : 28), top + 24, { size: 16, align: 'left' });
