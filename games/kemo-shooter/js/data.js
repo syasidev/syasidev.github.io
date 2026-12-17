@@ -33,14 +33,20 @@ export const STAGES = [
     forms: ['sway', 'swoop', 'sway', 'orb', 'swoop', 'sway', 'bigFlower'] },
   { name: '구름 위 정원', sky: ['#1c1838', '#3a2d63'], boss: 2, d: 1.7, fc: ['#e8f0ff', '#9fd8ff'],
     forms: ['cross', 'drop', 'cross', 'bigFlower', 'cross', 'orb', 'swoop'] },
-  { name: '달그림자 성', sky: ['#160f26', '#3b1a3a'], boss: 3, d: 2.4, fc: ['#c08aff', '#ff7b9a'],
+  // 2026-12-17 추가: 해바라기 들판(모모)
+  { name: '한밤의 해바라기 들판', sky: ['#151228', '#3d2c24'], boss: 3, d: 2.05, fc: ['#ffd27a', '#ff9a6b'],
+    forms: ['swoop', 'line', 'orb', 'sway', 'bigFlower', 'v', 'swoop', 'orb'] },
+  { name: '달그림자 성', sky: ['#160f26', '#3b1a3a'], boss: 4, d: 2.4, fc: ['#c08aff', '#ff7b9a'],
     forms: ['wall', 'swoop', 'dive', 'wall', 'big', 'dive', 'orbRedir'] },
-  { name: '은하의 끝', sky: ['#0c0a1e', '#251a4f'], boss: 4, d: 3, fc: ['#ffd27a', '#ff9fc0'],
+  // 2026-12-17 추가: 오로라 호수(나비)
+  { name: '오로라 호수', sky: ['#0b1426', '#183a4a'], boss: 5, d: 2.7, fc: ['#8ff0d8', '#c08aff'],
+    forms: ['cross', 'dive', 'sway', 'orbRedir', 'wall', 'bigFlower', 'dive', 'swoop'] },
+  { name: '은하의 끝', sky: ['#0c0a1e', '#251a4f'], boss: 6, d: 3, fc: ['#ffd27a', '#ff9fc0'],
     forms: ['dive', 'sway', 'orbRedir', 'wall', 'cross', 'bigFlower', 'dive', 'orbRedir', 'swoop'] }
 ];
 export const STAGE_TIME = 62; // 잡몹 구간 (초), 그다음 보스
 
-// 보스: 아리의 여우 구슬에 홀린 친구들(눈이 보랏빛), 마지막은 아리. 이기면 wake 문구.
+// 보스: 아리의 여우 구슬에 홀린 친구들(포코·토토·콩이·모모·보리·나비)(눈이 보랏빛), 마지막은 아리. 이기면 wake 문구.
 // (색 묶음, 공격 단계: 패턴 이름은 game.js의 PATTERNS)
 const charmed = (p) => ({ ...p, eye: '#c45aff' });
 export const BOSSES = [
@@ -50,8 +56,12 @@ export const BOSSES = [
     phases: [{ name: '반딧불 비', pat: 'rain', hp: 260 }, { name: '초록 꽃잎', pat: 'flower', hp: 280 }, { name: '숲의 숨결', pat: 'wave', hp: 300 }] },
   { name: '홀린 콩이', pal: charmed(PALETTES.dog), wake: '콩이가 정신을 차렸어요!',
     phases: [{ name: '솜구름 터뜨리기', pat: 'burst', hp: 300 }, { name: '되돌아오는 바람', pat: 'redir', hp: 320 }, { name: '쌍둥이 회오리', pat: 'spiral2', hp: 340 }] },
+  { name: '홀린 모모', pal: charmed(PALETTES.hamster), wake: '모모가 정신을 차렸어요!',
+    phases: [{ name: '해바라기씨 튕기기', pat: 'seeds', hp: 310 }, { name: '빙글빙글 해바라기', pat: 'sunflower', hp: 330 }, { name: '볼 빵빵 연사', pat: 'fans', hp: 350 }] },
   { name: '홀린 보리', pal: charmed(PALETTES.bear), wake: '보리가 정신을 차렸어요!',
     phases: [{ name: '꿀단지 부채', pat: 'fans', hp: 320 }, { name: '붉은 달 장막', pat: 'wave', hp: 340 }, { name: '그림자 추격', pat: 'redir', hp: 360 }, { name: '피어나는 달', pat: 'star', hp: 380 }] },
+  { name: '홀린 나비', pal: charmed({ animal: 'cat', hair: '#e8964a', hair2: '#c4733a', eye: '#5a3a2a', cloth: '#79c7b6' }), wake: '나비가 정신을 차렸어요!',
+    phases: [{ name: '오로라 나비 날개', pat: 'butterfly', hp: 330 }, { name: '살금살금 발자국', pat: 'paw', hp: 350 }, { name: '물방울 튕기기', pat: 'seeds', hp: 370, cols: [2] }, { name: '꿈나비 소용돌이', pat: 'sunflower', hp: 390, cols: [3, 2] }] },
   { name: '구미호 아리', pal: { animal: 'gumiho', hair: '#f3f0f7', hair2: '#cfc6dc', eye: '#c23a6a', cloth: '#8a3a6a' }, wake: '아리가 장난을 멈췄어요!',
     phases: [{ name: '은하수 꽃', pat: 'flower', hp: 340 }, { name: '유성우', pat: 'rain', hp: 360 }, { name: '별의 탄생', pat: 'star', hp: 380 }, { name: '은하 소용돌이', pat: 'spiral2', hp: 400 }, { name: '마지막 별빛', pat: 'burst', hp: 440 }] }
 ];

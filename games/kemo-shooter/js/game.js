@@ -8,7 +8,7 @@ function rng(seed) {
   return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
 }
 
-// mode: 'story'(1스테이지부터) 또는 'rush'(보스런: 보스 다섯과 연달아, 파워 최대로 시작)
+// mode: 'story'(1스테이지부터) 또는 'rush'(보스런: 보스 전원과 연달아, 파워 최대로 시작)
 export function newGame(heroIdx, mode = 'story') {
   const rush = mode === 'rush', stageIdx = 0;
   const G = {
@@ -123,7 +123,8 @@ function spawnForm(G, w) {
 
 // ───────────── 적 탄 ─────────────
 function bullet(G, x, y, a, spd, o = {}) {
-  G.bullets.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: o.r || 5, col: o.col ?? 0, acc: o.acc || 0, t: 0, redir: o.redir, spd, gz: false, max: o.max });
+  G.bullets.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, r: o.r || 5, col: o.col ?? 0, acc: o.acc || 0, t: 0, redir: o.redir, spd, gz: false, max: o.max,
+    turn: o.turn || 0, turnFor: o.turnFor || 0, bounce: o.bounce || 0 });
 }
 function aimAt(G, x, y) { return Math.atan2(G.p.y - y, G.p.x - x); }
 
@@ -226,8 +227,44 @@ const PATTERNS = {
       }
     }
     if (tick(b, 'b', 0.8)) fan(G, b, 1, 0, 170, 0);
+  },
+  // 2026-12-17 추가 (모모·나비)
+  seeds(G, b, dt, lv) { // 아래로 넓게 뿌려 옆 벽에서 한 번 튕기는 씨앗
+    if (tick(b, 'a', 0.8 - lv * 0.05)) {
+      const n = 7 + lv, off = (b.k++ % 2) * 0.09;
+      for (let i = 0; i < n; i++) bullet(G, b.x, b.y, Math.PI * 0.12 + off + i * (Math.PI * 0.76) / (n - 1), 120 + lv * 9, { col: pcol(b, 0, 1), r: 4.5, bounce: 1 });
+    }
+    if (tick(b, 'b', 1.7 - lv * 0.1)) fan(G, b, 3, 0.18, 145 + lv * 10, 5);
+  },
+  sunflower(G, b, dt, lv) { // 휘어 나가는 꽃잎 소용돌이
+    if (tick(b, 'a', 0.17 - lv * 0.01)) {
+      b.ang += 0.37; const arms = 4;
+      for (let i = 0; i < arms; i++) bullet(G, b.x, b.y, b.ang + i * Math.PI * 2 / arms, 85 + lv * 8, { col: pcol(b, i % 2, i % 2 ? 1 : 5), turn: 0.7, turnFor: 2.4 });
+    }
+    if (tick(b, 'b', 2.0 - lv * 0.15)) fan(G, b, 5, 0.13, 120 + lv * 10, 0);
+  },
+  butterfly(G, b, dt, lv) { // 양옆으로 퍼졌다가 안쪽으로 휘는 나비 날개
+    if (tick(b, 'a', 0.55 - lv * 0.04)) {
+      const n = 5 + lv;
+      for (const sd of [-1, 1]) for (let i = 0; i < n; i++) {
+        bullet(G, b.x + sd * 18, b.y, Math.PI / 2 + sd * (0.35 + i * 0.2), 95 + lv * 8 + i * 5, { col: i % 2 ? 3 : 2, turn: -sd * 0.85, turnFor: 1.5 });
+      }
+    }
+    if (tick(b, 'b', 1.5 - lv * 0.1)) fan(G, b, 1, 0, 165 + lv * 10, 0);
+  },
+  paw(G, b, dt, lv) { // 플레이어 쪽으로 날아오는 고양이 발자국 모양 탄 덩어리
+    if (tick(b, 'a', 1.15 - lv * 0.08)) {
+      const a = aimAt(G, b.x, b.y) + (b.k++ % 2 ? 0.28 : -0.28), spd = 120 + lv * 10;
+      const fx = Math.cos(a), fy = Math.sin(a), sx = -fy, sy = fx;
+      const at = (f, s) => [b.x + fx * f + sx * s, b.y + fy * f + sy * s];
+      for (let i = 0; i < 6; i++) { const [x, y] = at(Math.cos(i * Math.PI / 3) * 11, Math.sin(i * Math.PI / 3) * 11); bullet(G, x, y, a, spd, { col: 0, r: 5 }); }
+      for (const [f, s2] of [[22, -24], [30, -9], [30, 9], [22, 24]]) { const [x, y] = at(f, s2); bullet(G, x, y, a, spd, { col: 3, r: 6 }); }
+    }
+    if (tick(b, 'b', 2.4 - lv * 0.15)) { const n = 16 + lv * 2; for (let i = 0; i < n; i++) bullet(G, b.x, b.y, i * Math.PI * 2 / n + b.pt, 70 + lv * 6, { col: 2, r: 4 }); }
   }
 };
+// 단계에 cols: [색 번호…]가 있으면 그 색 (같은 패턴을 다른 보스가 다른 색으로 쓸 때)
+function pcol(b, i, def) { const c = b.def.phases[b.pi].cols; return c ? c[i % c.length] : def; }
 function tick(b, k, every) {
   b.tm[k] = (b.tm[k] || 0) + b.dt;
   if (b.tm[k] >= every) { b.tm[k] -= every; return true; }
@@ -469,7 +506,13 @@ export function step(G, dt, inp) {
     if (u.redir && u.t >= u.redir.at) {
       const a = aimAt(G, u.x, u.y); u.vx = Math.cos(a) * u.redir.spd; u.vy = Math.sin(a) * u.redir.spd; u.acc = 0; u.redir = null; u.col = 0;
     }
+    if (u.turn) { // 휘어지는 탄 (초당 각도)
+      const a = Math.atan2(u.vy, u.vx) + u.turn * dt, sp = Math.hypot(u.vx, u.vy);
+      u.vx = Math.cos(a) * sp; u.vy = Math.sin(a) * sp;
+      if (u.turnFor && u.t >= u.turnFor) u.turn = 0;
+    }
     u.x += u.vx * dt; u.y += u.vy * dt;
+    if (u.bounce && ((u.x < 5 && u.vx < 0) || (u.x > PW - 5 && u.vx > 0))) { u.vx = -u.vx; u.bounce--; } // 옆 벽에서 튕기는 탄
     if (alive) {
       const dx = u.x - p.x, dy = u.y - p.y, d2 = dx * dx + dy * dy;
       if (!u.gz && d2 < (GRAZE_R + u.r) ** 2) { u.gz = true; G.graze++; addScore(G, 20); G.ev.push({ type: 'graze', x: u.x, y: u.y }); }
