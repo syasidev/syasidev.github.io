@@ -54,7 +54,7 @@ export const STAGES = [
   { name: '은하의 끝', sky: ['#0c0a1e', '#251a4f'], boss: 6, d: 4.6, gap: 1.6, fc: ['#ffd27a', '#ff9fc0'], rev: 3,
     forms: ['masks', 'meteors', 'mirror', 'masks', 'galaxyBig', 'meteors', 'mirror', 'masks'] }
 ];
-export const STAGE_TIME = 62; // 잡몹 구간 (초), 그다음 보스
+export const STAGE_TIME = 43; // 잡몹 구간 (초), 그다음 보스 (2026-12-18 사용자 요청으로 62초 → 70%)
 
 // 보스: 아리의 여우 구슬에 홀린 친구들(포코·토토·콩이·모모·보리·나비)(눈이 보랏빛), 마지막은 아리. 이기면 wake 문구.
 // (색 묶음, 공격 단계: 패턴 이름은 game.js의 PATTERNS). 패턴은 모두 한 번씩만 나온다 (2026-12-18 사용자 요청: 재탕 금지)

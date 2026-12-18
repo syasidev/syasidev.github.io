@@ -395,7 +395,7 @@ const PATTERNS = {
       for (let i = 0; i < n; i++) bullet(G, b.x, b.y, i * PI * 2 / n + b.pt, 150, { col: 4, acc: -160, redir: { at: 1.0, spd: 150 } });
     }
   },
-  gust(G, b, dt, lv) { // 꼬리 돌풍: 바람이 나와 탄을 함께 옆으로 밀어요
+  gust(G, b, dt, lv) { // 꼬리 돌풍: 바람이 탄을 옆으로 밀어요 (플레이어는 안 밀림, 2026-12-18 사용자 요청)
     G.wind = Math.sin(b.pt * 0.8) * 105;
     if (tick(b, 'a', 0.065)) bullet(G, b.x, b.y, PI / 2 + (Math.random() - 0.5) * 1.7, 100 + Math.random() * 45, { col: 2, r: 4.5, sh: 'rice', wind: 1 });
     if (tick(b, 'b', 1.3)) fan(G, b, 5, 0.15, 165, 0);
@@ -448,11 +448,13 @@ const PATTERNS = {
     if (tick(b, 'b', 0.1)) { b.ang += 0.31; for (let i = 0; i < 3; i++) bullet(G, b.x, b.y, b.ang + i * PI * 2 / 3, 120, { col: 3 }); }
   },
   shadow(G, b, dt, lv) { // 그림자 포위: 내 주위에 탄이 둥글게 나타났다가 한가운데로 모임
-    if (tick(b, 'a', 1.05)) {
-      const n = 13, R = 135, cx = G.p.x, cy = G.p.y, off = Math.random() * PI;
+    // 2026-12-18 사용자 요청('너무 촘촘해 불합리'): 더 멀리서(반지름 200), 탄 사이를 넓게, 두 칸은 비워 빠져나갈 길을 만듦
+    if (tick(b, 'a', 1.4)) {
+      const n = 12, R = 200, cx = G.p.x, cy = G.p.y, off = Math.random() * PI, gap = Math.floor(Math.random() * n);
       for (let i = 0; i < n; i++) {
+        if (i === gap || i === (gap + 1) % n) continue;
         const a = off + i * PI * 2 / n, x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
-        bullet(G, x, y, a + PI, 0, { col: 3, r: 5.5, redir: { at: 0.75, spd: 140, a: a + PI, col: 3 } });
+        bullet(G, x, y, a + PI, 0, { col: 3, r: 5.5, redir: { at: 0.95, spd: 120, a: a + PI, col: 3 } });
       }
     }
     if (tick(b, 'b', 0.5)) fan(G, b, 1, 0, 225, 0);
@@ -748,7 +750,6 @@ export function step(G, dt, inp) {
       if (m > 1) { mx /= m; my /= m; }
       p.x += mx * sp * dt; p.y += my * sp * dt;
     }
-    p.x += G.wind * dt; // 돌풍
     p.x = Math.max(10, Math.min(PW - 10, p.x)); p.y = Math.max(20, Math.min(PH - 14, p.y));
     // 샷
     G.fireT -= dt;
