@@ -4,12 +4,20 @@ import { newGame, step } from './game.js';
 import { drawChibi, rr } from '../../../assets/kemo/char.js';
 import { show, hide, bind, canvas, paint, load, save, loop, label, C, FONT, isTouch } from '../../../assets/kemo/ui.js';
 import { sfx, beep } from '../../../assets/kemo/sound.js';
+import { bgm, bgmOn, bgmToggle, onBgmChange } from '../../../assets/kemo/bgm.js';
+import { SONG } from './song.js';
 
 const SAVE_KEY = 'kemo_shooter_save_v1', BEST_KEY = 'kemo_shooter_best';
 const $ = (id) => document.getElementById(id);
 const app = { mode: 'title', G: null, time: 0, L: null, banner: null, save: load(SAVE_KEY, { reach: 0, hero: 0 }), best: load(BEST_KEY, null) };
 // app.save.rush: 보스런 최고 { n: 쓰러뜨린 보스 수, s: 점수, t: 다 깬 시간(초) }
 window.__sh = app;
+
+// 배경 음악: 게임 중에만, 일시정지·게임 오버 때 멈춤. 🎵 버튼으로 끄고 켜기 (효과음과 따로)
+const music = bgm(SONG); app.music = music;
+function bgmIcon() { const b = $('bgmBtn'); if (b) { b.textContent = bgmOn() ? '🎵' : '🔇'; b.classList.toggle('off', !bgmOn()); } }
+$('bgmBtn').onclick = (e) => { e.currentTarget.blur(); bgmToggle(); };
+onBgmChange(bgmIcon); bgmIcon();
 
 const cvs = canvas('cv', layout);
 const ctx = cvs.ctx;
@@ -43,7 +51,7 @@ function recordBest(G) {
 
 // ───────────── 창 ─────────────
 function titleScreen() {
-  app.mode = 'title'; setTouch(false);
+  app.mode = 'title'; setTouch(false); music.stop();
   show(`<div class="title">
     <canvas id="pv"></canvas>
     <div class="series">케모미미</div>
@@ -103,7 +111,7 @@ function helpScreen(back) {
 
 function pauseScreen() {
   if (app.mode !== 'play') return;
-  app.mode = 'pause'; setTouch(false); keys.clear();
+  app.mode = 'pause'; setTouch(false); keys.clear(); music.pause();
   show(`<div class="title"><h1>일시정지</h1><p class="lead">${STAGES[app.G.stage].name} · 점수 ${app.G.score.toLocaleString()}</p>
     <div class="btns col"><button class="btn primary block" data-act="resume">계속하기</button>
     <button class="btn block" data-act="help">하는 방법</button>
@@ -111,10 +119,10 @@ function pauseScreen() {
   bind({ resume, help: () => helpScreen(pauseScreen2), quit: () => endGame(true) });
 }
 function pauseScreen2() { app.mode = 'play'; pauseScreen(); }
-function resume() { hide(); app.mode = 'play'; setTouch(true); loopCtl.reset(); }
+function resume() { hide(); app.mode = 'play'; setTouch(true); loopCtl.reset(); music.resume(); }
 
 function resultScreen(G, quit) {
-  app.mode = 'result'; setTouch(false);
+  app.mode = 'result'; setTouch(false); music.stop();
   const newBest = G.rush ? recordRush(G) : recordBest(G);
   const reached = G.rush ? (G.won ? `보스런 완주! ${fmtTime(Math.round(G.t))}` : `보스 ${G.beaten}명 쓰러뜨림`)
     : G.won ? '모두 클리어!' : `${G.stage + 1}스테이지 ${STAGES[G.stage].name}`;
@@ -141,6 +149,7 @@ function startGame(mode) {
   hide(); setTouch(true); keys.clear(); drag = null;
   loopCtl.reset();
   sfx.click();
+  music.play();
 }
 function endGame(quit) {
   const G = app.G;
@@ -149,6 +158,7 @@ function endGame(quit) {
 function setTouch(on) {
   const tb = $('touchBar'); if (tb) tb.hidden = !(on && isTouch());
   $('pauseBtn').hidden = !on;
+  $('bgmBtn').classList.toggle('beside', on);
   $('pauseBtn').onclick = pauseScreen;
 }
 
@@ -229,8 +239,8 @@ function handle(ev) {
       case 'stageClear':
         if (e.i + 1 > app.save.reach && e.i + 1 < STAGES.length) { app.save.reach = e.i + 1; persist(); }
         break;
-      case 'win': app.mode = 'ending'; setTouch(false); setTimeout(() => endGame(false), 900); break;
-      case 'lose': app.mode = 'ending'; setTouch(false); setTimeout(() => endGame(false), 1400); break;
+      case 'win': music.stop(); app.mode = 'ending'; setTouch(false); setTimeout(() => endGame(false), 900); break;
+      case 'lose': music.stop(); app.mode = 'ending'; setTouch(false); setTimeout(() => endGame(false), 1400); break;
     }
   }
   void G;
