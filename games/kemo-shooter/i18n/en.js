@@ -199,5 +199,20 @@ window.KEMO_TR = {
 "게임 중이에요. 나가면 이번 판은 사라져요. 나갈까요?": "You're mid-game. If you leave, this run is lost. Leave?",
 "케모미미 별똥별 탄막 - 케모미미 프렌즈": "Kemomimi Shooting Star Barrage - Kemomimi Friends",
 "★ 폭탄": "★ Bomb",
-"점수": "Score"
+"점수": "Score",
+"둔갑 분신술": "Shapeshift clones",
+"멈춰!": "Freeze!",
+"데굴데굴 도토리 폭탄": "Rolling acorn bombs",
+"깜깜한 숨바꼭질": "Hide-and-seek in the dark",
+"꿀단지 분수": "Honey-pot fountain",
+"볼 빵빵 씨앗 폭탄": "Puffy-cheek seed bombs",
+"깡충깡충 착지": "Hop-hop landing",
+"오로라 커튼": "Aurora curtain",
+"쳇바퀴 굴리기": "Spinning wheel",
+"그림자 포위": "Shadow siege",
+"멈춰 버린 별": "Frozen stars",
+"꼬리 흔들기 돌풍": "Tail-wag gust",
+"붉은 달 레이저": "Red moon laser",
+"아홉 개의 여우 구슬": "Nine fox orbs",
+"거울 속 여우": "Fox in the mirror"
 };
