@@ -128,5 +128,6 @@ window.KEMO_TR = {
 "앗!": "Oops!",
 "흔들흔들! 반대쪽으로 놓아요": "Wobbly! Drop on the other side",
 "탑을 쌓는 중이에요. 나가면 이번 탑은 사라져요. 나갈까요?": "You're building a tower. If you leave, this tower will be lost. Leave?",
-"보리의 탑 쌓기 - 케모미미 프렌즈": "Bori's Tower Stack - Kemomimi Friends"
+"보리의 탑 쌓기 - 케모미미 프렌즈": "Bori's Tower Stack - Kemomimi Friends",
+"콤보 {}": "Combo {}"
 };

@@ -169,7 +169,13 @@ function draw(t, dt) {
     const vx = b.x + (g.wobble * 0.25 + g.lean * 400) * f;
     const bx = sx(vx), by = sy(b.y);
     if (by < -BH * K * 2 || by - BH * K > H + 40) return;
-    if (i === 0) { ctx.fillStyle = '#8a8aa0'; rr(ctx, bx - BW * 0.65 * K, by - BH * 0.5 * K, BW * 1.3 * K, BH * 0.5 * K, 6 * K); ctx.fill(); ctx.fillStyle = '#a8a8c0'; ctx.fillRect(bx - BW * 0.65 * K, by - BH * 0.5 * K, BW * 1.3 * K, 6 * K); return; }
+    if (i === 0) { // 받침돌: 물리에서 높이 BH라 그림도 BH (예전엔 반만 그려서 첫 상자가 떠 보였음)
+      const L = bx - BW * 0.65 * K, T = by - BH * K, w = BW * 1.3 * K, h = BH * K;
+      ctx.fillStyle = '#8a8aa0'; rr(ctx, L, T, w, h, 6 * K); ctx.fill();
+      ctx.fillStyle = '#a8a8c0'; ctx.fillRect(L, T, w, 6 * K);
+      ctx.strokeStyle = 'rgba(40,30,70,.25)'; ctx.lineWidth = Math.max(1, 2 * K);
+      ctx.beginPath(); ctx.moveTo(L, T + h * 0.5); ctx.lineTo(L + w, T + h * 0.5); ctx.moveTo(L + w * 0.35, T + 6 * K); ctx.lineTo(L + w * 0.35, T + h * 0.5); ctx.moveTo(L + w * 0.7, T + h * 0.5); ctx.lineTo(L + w * 0.7, T + h); ctx.stroke();
+      return; }
     ctx.save(); ctx.translate(bx, by); ctx.rotate((g.wobble * 0.0006 + g.lean) * f * 2);
     crate(ctx, 0, 0, BW * K, BH * K, b.c, i % 5 === 0 ? MOVERS[(i / 5 - 1) % MOVERS.length] : null, t);
     ctx.restore();
