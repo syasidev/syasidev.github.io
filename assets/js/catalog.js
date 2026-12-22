@@ -21,6 +21,8 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/kemo-pinball/', name: '케모미미 핀볼 축제', desc: '플리퍼로 공을 받아 치고 범퍼·고무줄·표적·궤도를 노리는 핀볼. 아리의 구멍에 세 번 넣으면 멀티볼, 친구들의 부탁을 들어주면 큰 점수', emoji: '🎰', color: 'g-pink',
+      group: 'games', keywords: '핀볼 플리퍼 범퍼 멀티볼 잭팟 아케이드 공 케모미미 pinball flipper arcade', bestKey: 'kemo_pinball_best', fmt: 'pts', updated: '2026-12-22' },
     { href: 'games/kemo-garden/', name: '토토의 정원', desc: '씨앗을 심어 두면 게임을 꺼 둔 동안에도 꽃이 자라는 방치형 정원. 물 주기로 빨리 키우고, 옆 칸에 핀 두 꽃으로 새 씨앗을 얻어 16종 꽃 도감을 채운다', emoji: '🌷', color: 'g-green',
       group: 'games', keywords: '정원 꽃 방치형 키우기 수집 도감 교배 토끼 토토 케모미미 idle garden', bestKey: 'kemo_garden_best', fmt: 'flower', updated: '2026-12-17' },
     { href: 'games/kemo-hide/', name: '나비의 숨바꼭질', desc: '불 꺼진 집에서 손전등 하나로 친구들을 찾는다. 킥킥 웃음소리가 들리는 쪽(왼쪽·오른쪽 소리와 물결)을 따라가 옷장·침대·상자 속을 뒤지는 숨바꼭질 15집', emoji: '🔦', color: 'g-violet',
@@ -99,6 +101,7 @@ window.CATALOG = {
 // 영어 이름과 설명 (홈 화면을 영어로 볼 때). 새 항목을 넣으면 여기에도 한 줄
 window.CATALOG_EN = {
   groups: { games: 'Games', tools: 'Tools' },
+  "games/kemo-pinball/": ["Kemomimi Pinball Festival", "Catch the ball with the flippers and aim for bumpers, slingshots, targets and the orbit. Sink Ari's hole three times for multiball, and grant your friends' requests for big points."],
   "games/kemo-maze/": ["Ari's Daily Maze", "A new maze opens every day at midnight (KST), and everyone races the same one for today's ranking. Fox orbs take 3 seconds off. Past 7 days and practice mazes too."],
   "games/kemo-spot/": ["Toto's Spot the Difference", "Two pictures drawn by Toto: find what changed color, vanished, grew, shrank or flipped before time runs out. 6 places, 30 pictures."],
   "games/kemo-tower/": ["Bori's Tower Stack", "Drop the swinging crate from the crane right on top and stack it to the sky. Lean too far one way and it all comes crashing down. A friend moves in every 5 floors."],
