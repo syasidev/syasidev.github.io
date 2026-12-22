@@ -1,5 +1,5 @@
 // 미유의 종이비행기: 배경 음악 (assets/kemo/bgm.js로 연주, index.html 끝의 autoMusic이 틀고 멈춤)
-// 바람을 타는 하늘: 112 BPM 라장조, 사인파와 펼친 화음, 긴 메아리. 8마디 A·B를 A B A B로 되풀이.
+// 바람을 타는 하늘: 112 BPM 라장조, 사인파와 펼친 화음, 긴 메아리. 8마디 A·B 한 바퀴, 바퀴마다 bgm.js가 편곡을 바꿈(받침 선율·쉬어 가기·조 올림).
 const A = [
   { ch: 'D', m: 'A5 - - - F#5 - - -' },
   { ch: 'A', m: 'E5 - - - C#5 - A4 -' },
@@ -20,4 +20,4 @@ const B = [
   { ch: 'Em', m: 'G5 - F#5 - E5 - D5 -' },
   { ch: 'A7', m: 'E5 - - - . . . .' }
 ];
-export const SONG = { bpm: 112, d: "soft", inst: {"lead": "sine", "bass": "triangle", "echo": 0.45, "drum": 0.6, "arp": {"oct": 5, "rate": 1, "wave": "triangle", "vol": 0.28}}, bars: [...A, ...B, ...A, ...B] };
+export const SONG = { bpm: 112, d: "soft", inst: {"lead": "sine", "bass": "triangle", "echo": 0.45, "drum": 0.6, "arp": {"oct": 5, "rate": 1, "wave": "triangle", "vol": 0.28}}, bars: [...A, ...B] };

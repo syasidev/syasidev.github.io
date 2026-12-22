@@ -1,5 +1,5 @@
 // 루의 별빛 수호자: 배경 음악 (assets/kemo/bgm.js로 연주, index.html 끝의 autoMusic이 틀고 멈춤)
-// 악몽과 싸우는 밤: 140 BPM 라단조, 톱니파, 록 비트. 8마디 A·B를 A B A B로 되풀이.
+// 악몽과 싸우는 밤: 140 BPM 라단조, 톱니파, 록 비트. 8마디 A·B 한 바퀴, 바퀴마다 bgm.js가 편곡을 바꿈(받침 선율·쉬어 가기·조 올림).
 const A = [
   { ch: 'Dm', m: 'D5 - - A5 - - D6 -' },
   { ch: 'Dm', m: 'C6 - A5 - F5 - E5 -' },
@@ -20,4 +20,4 @@ const B = [
   { ch: 'Gm', m: 'D5 - G5 - Bb5 - D6 -' },
   { ch: 'A7', m: 'C#6 - E6 - A5 - . .', d: 'fill' }
 ];
-export const SONG = { bpm: 140, d: "rock", inst: {"lead": "saw", "bass": "square", "echo": 0.25}, bars: [...A, ...B, ...A, ...B] };
+export const SONG = { bpm: 140, d: "rock", inst: {"lead": "saw", "bass": "square", "echo": 0.25}, bars: [...A, ...B] };

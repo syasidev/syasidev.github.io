@@ -1,5 +1,5 @@
 // 보리의 탑 쌓기: 배경 음악 (assets/kemo/bgm.js로 연주, index.html 끝의 autoMusic이 틀고 멈춤)
-// 한 층씩 차곡차곡: 124 BPM 다장조, 올라가는 멜로디. 8마디 A·B를 A B A B로 되풀이.
+// 한 층씩 차곡차곡: 124 BPM 다장조, 올라가는 멜로디. 8마디 A·B 한 바퀴, 바퀴마다 bgm.js가 편곡을 바꿈(받침 선율·쉬어 가기·조 올림).
 const A = [
   { ch: 'C', m: 'C5 - E5 - G5 - C6 -' },
   { ch: 'G', m: 'B5 - - - G5 - . .' },
@@ -20,4 +20,4 @@ const B = [
   { ch: 'Dm', m: 'F6 - E6 - D6 - A5 -' },
   { ch: 'G7', m: 'B5 - - - G5 - . .', d: 'fill' }
 ];
-export const SONG = { bpm: 124, inst: {"lead": "pulse25", "bass": "triangle", "arp": {"oct": 4, "rate": 2, "wave": "square", "vol": 0.2}}, bars: [...A, ...B, ...A, ...B] };
+export const SONG = { bpm: 124, inst: {"lead": "pulse25", "bass": "triangle", "arp": {"oct": 4, "rate": 2, "wave": "square", "vol": 0.2}}, bars: [...A, ...B] };

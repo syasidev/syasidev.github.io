@@ -42,6 +42,7 @@ function chord(c) {
   if (ext === '7') iv.push(q === 'dim' ? 9 : 10); else if (ext === 'maj7') iv.push(11); else if (ext === '6') iv.push(9);
   return { r: (r + 12) % 12, iv };
 }
+function rng(x) { let t = x >>> 0; return () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 const NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 const nm = (x) => NAMES[x % 12] + (Math.floor(x / 12) - 1);
 
@@ -72,33 +73,83 @@ export function bgm(song, o = {}) {
   const vol = o.vol ?? song.vol ?? 0.055; // 효과음(약 0.02~0.17)보다 작게: 최고 약 0.07
   const I = song.inst || {};
   const beat = song.beat || 4, SPB = beat * 4; // 마디 칸 수
-  const steps = []; // 16분음 칸마다 [{t, n, len}]
-  song.bars.forEach((bar) => {
-    const base = steps.length;
-    for (let i = 0; i < SPB; i++) steps.push([]);
-    const line = (str, kind, dflt) => {
-      const tok = str ? str.trim().split(/\s+/) : dflt;
-      const per = SPB / tok.length;
-      tok.forEach((tk, i) => {
-        if (tk === '-' || tk === '.') return;
-        const n = midi(tk); if (n == null) return;
-        let len = 1; while (tok[i + len] === '-') len++;
-        steps[base + Math.round(i * per)].push({ t: kind, n, len: len * per });
-      });
-    };
-    line(bar.m, 'm');
-    const C = chord(bar.ch), r = C.r + 36;
-    const fifth = r + (C.iv[2] ?? 7);
-    const dflt = beat === 3 ? [nm(r), '.', nm(fifth), '.', nm(r + 12), '.'] : [nm(r), nm(r + 12), nm(r), nm(r + 12), nm(r), nm(r + 12), nm(fifth), nm(r + 12)];
-    if (bar.b !== '') line(bar.b, 'b', dflt);
-    if (I.arp) { // 펼친 화음: 위아래로
-      const oc = (I.arp.oct ?? 5) * 12 + 12, rate = I.arp.rate || 1;
-      const ns = C.iv.map((v) => oc + C.r + v - 12), seq = [...ns, ...ns.slice(1, -1).reverse()];
-      for (let i = 0, j = 0; i < SPB; i += rate, j++) steps[base + i].push({ t: 'a', n: seq[j % seq.length], len: rate });
-    }
-    const [d1, d2] = DRUMS[bar.d || song.d || (beat === 3 ? 'waltz' : 'beat')] || DRUMS.none;
-    for (let i = 0; i < SPB; i++) for (const c of [d1[i], d2[i]]) if (c && c !== '.') steps[base + i].push({ t: c });
-  });
+  // 한 바퀴(곡의 bars 전체)를 돌 때마다 편곡을 바꾼다 (같은 소리가 되풀이되는 느낌 줄이기, 2026-12-22):
+  //  0 처음 그대로 · 1 화음 받침 선율 + 펼친 화음 + 드럼 한 단계 세게 · 2 쉬어 가기: 음색 바꾸고 긴 음을 화음 꾸밈음으로 채움, 드럼 약하게
+  //  3 한 음(온음) 올려서 전부 겹쳐 연주 → 다시 0. 꾸밈음·필인은 바퀴마다 다른 난수라 똑같이 되풀이되지 않는다.
+  //  song.calm: 드럼 세기는 안 바꿈 (조용한 곡)
+  const UP = { soft: 'beat', beat: 'busy', clap: 'beat', march: 'march', rock: 'busy', wsoft: 'waltz', tick: 'tick', train: 'train', bossa: 'bossa', shuffle: 'shuffle', busy: 'busy', dnb: 'dnb', none: 'none', waltz: 'waltz' };
+  const DOWN = { busy: 'beat', beat: 'soft', rock: 'beat', dnb: 'beat', march: 'soft', clap: 'soft', train: 'train', bossa: 'bossa', shuffle: 'soft', soft: 'soft', tick: 'tick', waltz: 'wsoft', wsoft: 'wsoft', none: 'none' };
+  const ALT = { pulse25: 'triangle', pulse12: 'triangle', square: 'pulse12', triangle: 'pulse12', sine: 'bell', saw: 'pulse25', organ: 'bell', bell: 'triangle' };
+  const tones = (C, lo, hi) => { const out = []; for (let n = lo; n <= hi; n++) if (C.iv.some((v) => (n - C.r - v) % 12 === 0)) out.push(n); return out; };
+  function build(cycle) {
+    const v = cycle % 4, rnd = rng(cycle * 7919 + song.bpm);
+    const steps = []; // 16분음 칸마다 [{t, n, len, w?}]
+    const tr = v === 3 ? 2 : 0;
+    const lead = v === 2 ? (I.alt || ALT[I.lead || 'pulse25']) : null;
+    const nbar = song.bars.length;
+    song.bars.forEach((bar, bi) => {
+      const base = steps.length;
+      for (let i = 0; i < SPB; i++) steps.push([]);
+      const C = chord(bar.ch);
+      const line = (tok, kind, extra) => {
+        const per = SPB / tok.length;
+        tok.forEach((tk, i) => {
+          if (tk === '-' || tk === '.') return;
+          const n = typeof tk === 'number' ? tk : midi(tk); if (n == null) return;
+          let len = 1; while (tok[i + len] === '-') len++;
+          steps[base + Math.round(i * per)].push({ t: kind, n: n + tr, len: len * per, ...extra });
+        });
+      };
+      // 멜로디 (쉬어 가기 바퀴에는 긴 음을 화음 꾸밈음으로)
+      let mt = bar.m ? bar.m.trim().split(/\s+/) : [];
+      if (v === 2 && mt.length) {
+        mt = mt.slice();
+        for (let i = 0; i < mt.length; i++) {
+          const n = midi(mt[i]); if (n == null) continue;
+          let L = 1; while (mt[i + L] === '-') L++;
+          if (L >= 3 && rnd() < 0.7) {
+            const T = tones(C, n - 12, n + 12), up = rnd() < 0.5;
+            let k = T.indexOf(T.reduce((a2, b2) => Math.abs(b2 - n) < Math.abs(a2 - n) ? b2 : a2, T[0]));
+            for (let j = 1; j < L - (rnd() < 0.5 ? 1 : 0); j++) { k = Math.max(0, Math.min(T.length - 1, k + (up ? 1 : -1))); mt[i + j] = T[k]; }
+          }
+          i += L - 1;
+        }
+      }
+      line(mt, 'm', lead ? { w: lead } : {});
+      // 받침 선율: 멜로디 음 아래 가장 가까운 화음 음 (3도 이상 아래)
+      if ((v === 1 || v === 3) && mt.length) {
+        const per = SPB / mt.length;
+        mt.forEach((tk, i) => {
+          const n = typeof tk === 'number' ? tk : midi(tk); if (n == null) return;
+          let len = 1; while (mt[i + len] === '-') len++;
+          const T = tones(C, n - 12, n - 3); if (!T.length) return;
+          steps[base + Math.round(i * per)].push({ t: 'v', n: T[T.length - 1] + tr, len: len * per });
+        });
+      }
+      const r = C.r + 36, fifth = r + (C.iv[2] ?? 7);
+      const dflt = beat === 3 ? [nm(r), '.', nm(fifth), '.', nm(r + 12), '.'] : [nm(r), nm(r + 12), nm(r), nm(r + 12), nm(r), nm(r + 12), nm(fifth), nm(r + 12)];
+      if (bar.b !== '') {
+        let bt = bar.b ? bar.b.trim().split(/\s+/) : dflt;
+        if (v === 2 && !bar.b) bt = beat === 3 ? [nm(r), '-', '-', '.', nm(fifth), '.'] : [nm(r), '-', '-', '.', nm(fifth), '-', '.', '.']; // 쉬어 가기: 느긋한 베이스
+        line(bt, 'b');
+      }
+      const arp = I.arp || ((v === 1 || v === 3) ? (song.calm ? { oct: 5, rate: 2, wave: 'sine', vol: 0.25 } : { oct: 5, rate: 2, wave: 'pulse12', vol: 0.32 }) : null);
+      if (arp && !(v === 2 && !I.arp)) {
+        const oc = (arp.oct ?? 5) * 12 + 12, rate = arp.rate || 1;
+        const ns = C.iv.map((x) => oc + C.r + x - 12), seq = [...ns, ...ns.slice(1, -1).reverse()];
+        for (let i = 0, j = 0; i < SPB; i += rate, j++) steps[base + i].push({ t: 'a', n: seq[j % seq.length] + tr, len: rate, w: arp.wave || 'triangle', av: arp.vol ?? 0.5 });
+      }
+      // 드럼: 바퀴에 따라 세기, 8마디 끝에는 가끔 필인
+      let dn = bar.d || song.d || (beat === 3 ? 'waltz' : 'beat');
+      if (!song.calm && dn !== 'fill') { if (v === 1 || v === 3) dn = UP[dn] || dn; else if (v === 2) dn = DOWN[dn] || dn; }
+      if (!song.calm && beat === 4 && (bi % 8 === 7) && dn !== 'fill' && rnd() < 0.5) dn = 'fill';
+      if (!song.calm && beat === 4 && v === 0 && bi === nbar - 1 && cycle > 0) dn = 'fill';
+      const [d1, d2] = DRUMS[dn] || DRUMS.none;
+      for (let i = 0; i < SPB; i++) for (const c of [d1[i], d2[i]]) if (c && c !== '.') steps[base + i].push({ t: c });
+    });
+    return steps;
+  }
+  let cycle = 0, steps = build(0);
 
   const spb = 60 / song.bpm / 4; // 16분음 길이(초)
   const swing = (I.swing || 0) * spb * 2;
@@ -140,11 +191,11 @@ export function bgm(song, o = {}) {
   }
   function voice(ev, t) {
     const dk = I.drum ?? 1;
-    if (ev.t === 'm' || ev.t === 'a') { // 멜로디(메아리) / 펼친 화음(작게)
-      const arp = ev.t === 'a', kind = arp ? (I.arp.wave || 'triangle') : (I.lead || 'pulse25');
-      const len = ev.len * spb * (arp ? 0.7 : (I.stac ?? 0.92)), g = a.createGain();
+    if (ev.t === 'm' || ev.t === 'a' || ev.t === 'v') { // 멜로디(메아리) / 펼친 화음·받침 선율(작게)
+      const arp = ev.t !== 'm', kind = ev.t === 'v' ? 'triangle' : (ev.w || I.lead || 'pulse25');
+      const len = ev.len * spb * (ev.t === 'a' ? 0.7 : (I.stac ?? 0.92)), g = a.createGain();
       const os = osc(kind, hz(ev.n));
-      const peak = (LEADV[kind] || 0.22) * (arp ? (I.arp.vol ?? 0.5) : 1);
+      const peak = (LEADV[kind] || 0.22) * (ev.t === 'a' ? ev.av : ev.t === 'v' ? 0.4 : 1);
       let end = len;
       if (kind === 'bell') { // 종소리: 빨리 사라짐 + 높은 배음
         end = Math.max(len, 0.5);
@@ -182,7 +233,8 @@ export function bgm(song, o = {}) {
     while (next < a.currentTime + 0.15) {
       if (next < a.currentTime - 0.05) next = a.currentTime + 0.02; // 탭이 멈췄다 돌아온 경우
       for (const ev of steps[pos]) voice(ev, at(pos, next));
-      pos = (pos + 1) % steps.length; next += spb;
+      pos++; next += spb;
+      if (pos >= steps.length) { pos = 0; cycle++; steps = build(cycle); }
     }
   }
   function fade(v, dur) {
@@ -196,19 +248,20 @@ export function bgm(song, o = {}) {
     clearInterval(timer); timer = setInterval(pump, 25); pump();
   }
   function halt(rewind) {
-    if (rewind) pos = 0;
+    if (rewind) { pos = 0; if (cycle) { cycle = 0; steps = build(0); } }
     if (state === 'play') { clearInterval(timer); timer = null; if (a) fade(0, 0.12); }
     state = rewind ? 'stop' : 'pause';
   }
   const api = {
-    play() { wanted = true; pos = 0; start(); },     // 처음부터
+    play() { wanted = true; pos = 0; if (cycle) { cycle = 0; steps = build(0); } start(); },     // 처음부터
     resume() { wanted = true; if (state !== 'play') start(); },
     pause() { wanted = false; halt(false); },        // 그 자리에서 멈춤
     stop() { wanted = false; halt(true); },          // 멈추고 처음으로
     get playing() { return state === 'play'; },
-    get length() { return steps.length * spb; }, // 한 바퀴 길이(초)
+    get length() { return steps.length * spb; }, // 한 바퀴 길이(초). 편곡이 4바퀴마다 돌아옴
+    get cycle() { return cycle; },
     // 시험용: o.ac(OfflineAudioContext)에 한 바퀴를 통째로 예약
-    renderLoop() { setup(); bus.gain.value = vol; steps.forEach((evs, i) => evs.forEach((ev) => voice(ev, 0.05 + at(i, i * spb)))); }
+    renderLoop(n = 1, from = 0) { setup(); bus.gain.value = vol; let t0 = 0.05; for (let c = from; c < from + n; c++) { const st = build(c); st.forEach((evs, i) => evs.forEach((ev) => voice(ev, t0 + at(i, i * spb)))); t0 += st.length * spb; } }
   };
   // 음악 끄기/켜기를 누르면 바로 반영
   onBgmChange((on) => { if (!on) halt(false); else if (wanted && state !== 'play') start(); });

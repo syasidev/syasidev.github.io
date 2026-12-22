@@ -1,5 +1,5 @@
 // 케모미미 매치 배틀: 배경 음악 (assets/kemo/bgm.js로 연주, index.html 끝의 autoMusic이 틀고 멈춤)
-// 퍼즐 대결: 148 BPM 가단조, 록 비트. 8마디 A·B를 A B A B로 되풀이.
+// 퍼즐 대결: 148 BPM 가단조, 록 비트. 8마디 A·B 한 바퀴, 바퀴마다 bgm.js가 편곡을 바꿈(받침 선율·쉬어 가기·조 올림).
 const A = [
   { ch: 'Am', m: 'A5 - E5 A5 - E5 C6 B5' },
   { ch: 'G', m: 'B5 - D5 G5 - D5 B5 A5' },
@@ -20,4 +20,4 @@ const B = [
   { ch: 'Am', m: 'C6 - E6 - A6 - G#6 -' },
   { ch: 'E', m: 'B5 - - - G#5 - E5 -', d: 'fill' }
 ];
-export const SONG = { bpm: 148, d: "rock", inst: {"lead": "pulse25", "bass": "square"}, bars: [...A, ...B, ...A, ...B] };
+export const SONG = { bpm: 148, d: "rock", inst: {"lead": "pulse25", "bass": "square"}, bars: [...A, ...B] };

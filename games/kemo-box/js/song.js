@@ -1,5 +1,5 @@
 // 보리의 상자 밀기: 배경 음악 (assets/kemo/bgm.js로 연주, index.html 끝의 autoMusic이 틀고 멈춤)
-// 느긋한 곰돌이 퍼즐: 100 BPM F장조, 세모파 멜로디, 살짝 스윙. 8마디 A·B를 A B A B로 되풀이.
+// 느긋한 곰돌이 퍼즐: 100 BPM F장조, 세모파 멜로디, 살짝 스윙. 8마디 A·B 한 바퀴, 바퀴마다 bgm.js가 편곡을 바꿈(받침 선율·쉬어 가기·조 올림).
 const A = [
   { ch: 'F', m: 'A4 - C5 - F5 - E5 D5' },
   { ch: 'C', m: 'C5 - - - G4 - . .' },
@@ -20,4 +20,4 @@ const B = [
   { ch: 'Gm7', m: 'Bb4 - A4 - G4 - E4 -' },
   { ch: 'C7', m: 'F4 - - - . . . .', b: 'fill' }
 ];
-export const SONG = { bpm: 100, d: "soft", inst: {"lead": "triangle", "bass": "sine", "swing": 0.12}, bars: [...A, ...B, ...A, ...B] };
+export const SONG = { bpm: 100, d: "soft", inst: {"lead": "triangle", "bass": "sine", "swing": 0.12}, bars: [...A, ...B] };

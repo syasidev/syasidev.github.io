@@ -1,5 +1,5 @@
 // 콩이의 점프 모험: 배경 음악 (assets/kemo/bgm.js로 연주, index.html 끝의 autoMusic이 틀고 멈춤)
-// 통통 튀는 모험: 150 BPM 다장조, 네모파. 8마디 A·B를 A B A B로 되풀이.
+// 통통 튀는 모험: 150 BPM 다장조, 네모파. 8마디 A·B 한 바퀴, 바퀴마다 bgm.js가 편곡을 바꿈(받침 선율·쉬어 가기·조 올림).
 const A = [
   { ch: 'C', m: 'C5 - E5 G5 - E5 C6 -' },
   { ch: 'C', m: 'B5 A5 G5 - E5 - . .' },
@@ -20,4 +20,4 @@ const B = [
   { ch: 'D', m: 'F#5 - A5 - D6 - C6 -' },
   { ch: 'G', m: 'B5 - - - G5 - . .', d: 'fill' }
 ];
-export const SONG = { bpm: 150, inst: {"lead": "square", "bass": "triangle", "stac": 0.75}, bars: [...A, ...B, ...A, ...B] };
+export const SONG = { bpm: 150, inst: {"lead": "square", "bass": "triangle", "stac": 0.75}, bars: [...A, ...B] };
