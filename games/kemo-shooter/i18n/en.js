@@ -1,5 +1,7 @@
 // 자동 생성 (assets/i18n/build.py). 고칠 때는 tr.json
 window.KEMO_TR = {
+"배경 음악 끄기/켜기": "Music on/off",
+"배경 음악": "Music",
 "미유": "Miyu",
 "코코": "Koko",
 "루": "Ru",
@@ -214,7 +216,5 @@ window.KEMO_TR = {
 "꼬리 흔들기 돌풍": "Tail-wag gust",
 "붉은 달 레이저": "Red moon laser",
 "아홉 개의 여우 구슬": "Nine fox orbs",
-"거울 속 여우": "Fox in the mirror",
-"배경 음악 끄기/켜기": "Music on/off",
-"배경 음악": "Music"
+"거울 속 여우": "Fox in the mirror"
 };

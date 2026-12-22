@@ -879,5 +879,6 @@ requestAnimationFrame(loop);
 // 디버그/테스트용 훅
 window.__game = { get G(){ return G; }, get state(){ return state; } };
 </script>
+<script type="module">import { SONG } from './js/song.js'; import { autoMusic } from '../../assets/kemo/bgm.js'; autoMusic(SONG, { active: () => state === 'playing' || state === 'levelup' });</script>
 </body>
 </html>

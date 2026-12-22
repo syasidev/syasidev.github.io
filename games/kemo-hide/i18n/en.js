@@ -1,5 +1,7 @@
 // 자동 생성 (assets/i18n/build.py). 고칠 때는 tr.json
 window.KEMO_TR = {
+"배경 음악 끄기/켜기": "Music on/off",
+"배경 음악": "Music",
 "미유": "Miyu",
 "코코": "Koko",
 "루": "Ru",

@@ -521,5 +521,6 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 </script>
+<script type="module">import { SONG } from './js/song.js'; import { autoMusic } from '../../assets/kemo/bgm.js'; autoMusic(SONG, { active: () => state === 'play' });</script>
 </body>
 </html>

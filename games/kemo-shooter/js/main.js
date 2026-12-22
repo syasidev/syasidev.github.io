@@ -4,7 +4,7 @@ import { newGame, step } from './game.js';
 import { drawChibi, rr } from '../../../assets/kemo/char.js';
 import { show, hide, bind, canvas, paint, load, save, loop, label, C, FONT, isTouch } from '../../../assets/kemo/ui.js';
 import { sfx, beep } from '../../../assets/kemo/sound.js';
-import { bgm, bgmOn, bgmToggle, onBgmChange } from '../../../assets/kemo/bgm.js';
+import { bgm, musicButton } from '../../../assets/kemo/bgm.js';
 import { SONG } from './song.js';
 
 const SAVE_KEY = 'kemo_shooter_save_v1', BEST_KEY = 'kemo_shooter_best';
@@ -15,9 +15,7 @@ window.__sh = app;
 
 // 배경 음악: 게임 중에만, 일시정지·게임 오버 때 멈춤. 🎵 버튼으로 끄고 켜기 (효과음과 따로)
 const music = bgm(SONG); app.music = music;
-function bgmIcon() { const b = $('bgmBtn'); if (b) { b.textContent = bgmOn() ? '🎵' : '🔇'; b.classList.toggle('off', !bgmOn()); } }
-$('bgmBtn').onclick = (e) => { e.currentTarget.blur(); bgmToggle(); };
-onBgmChange(bgmIcon); bgmIcon();
+musicButton();
 
 const cvs = canvas('cv', layout);
 const ctx = cvs.ctx;
@@ -158,7 +156,6 @@ function endGame(quit) {
 function setTouch(on) {
   const tb = $('touchBar'); if (tb) tb.hidden = !(on && isTouch());
   $('pauseBtn').hidden = !on;
-  $('bgmBtn').classList.toggle('beside', on);
   $('pauseBtn').onclick = pauseScreen;
 }
 
