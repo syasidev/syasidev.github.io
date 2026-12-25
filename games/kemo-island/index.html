@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1430">
+<title>케모미미 꿈섬 개척기 - 케모미미 프렌즈</title>
+<!-- seo -->
+<meta name="description" content="아리의 꿈속 섬에서 나무를 베고 집을 짓는 샌드박스 어드벤처. 재료를 모아 도구와 가구를 만들고, 던전의 퍼즐과 보스를 넘어 갇힌 친구들을 구해 마을을 꾸민다">
+<link rel="canonical" href="https://syasidev.github.io/games/kemo-island/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="케모미미 프렌즈">
+<meta property="og:title" content="케모미미 꿈섬 개척기 - 케모미미 프렌즈">
+<meta property="og:description" content="아리의 꿈속 섬에서 나무를 베고 집을 짓는 샌드박스 어드벤처. 재료를 모아 도구와 가구를 만들고, 던전의 퍼즐과 보스를 넘어 갇힌 친구들을 구해 마을을 꾸민다">
+<meta property="og:url" content="https://syasidev.github.io/games/kemo-island/">
+<meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<!-- pwa -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="케모미미">
+<!-- /pwa -->
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/kemo/game.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/game-i18n.js"></script>
+<script src="../../assets/js/home-button.js"></script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<button type="button" id="pauseBtn" hidden aria-label="일시정지">Ⅱ</button>
+<div id="hud" hidden>
+  <div id="heldName"></div>
+  <div id="hotbar"></div>
+  <div id="pad">
+    <button type="button" id="bBag" class="pbtn small" aria-label="가방">🎒</button>
+    <button type="button" id="bMap" class="pbtn small" aria-label="지도">🗺️</button>
+    <button type="button" id="bSwap" class="pbtn small" aria-label="특기 바꾸기">⇄</button>
+    <button type="button" id="bSkill" class="pbtn" aria-label="특기"><canvas></canvas></button>
+    <button type="button" id="bAct" class="pbtn" aria-label="살펴보기">✋</button>
+    <button type="button" id="bUse" class="pbtn big" aria-label="쓰기">⚔</button>
+  </div>
+</div>
+<div id="talk" hidden><canvas id="talkFace"></canvas><div class="tbody"><b id="talkWho"></b><p id="talkText"></p><span class="more">▼</span></div></div>
+<div id="screen" hidden><div class="box" id="screenBox" role="dialog" aria-modal="true"></div></div>
+<script type="module" src="js/main.js"></script>
+<script type="module">import { SONG } from './js/song.js'; import { autoMusic } from '../../assets/kemo/bgm.js'; autoMusic(SONG);</script>
+</body>
+</html>
