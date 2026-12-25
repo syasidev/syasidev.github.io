@@ -3,7 +3,7 @@ import { show, hide, bind, pauseButton, canvas, paint, load, save, loop, label, 
 import { drawBust, drawChibi, rr } from '../../../assets/kemo/char.js';
 import { sfx, beep, noise, isMuted, setMuted } from '../../../assets/kemo/sound.js';
 import * as G from './game.js';
-import { T, ITEMS, OBJ_LIST, FRIENDS, HEROES, RECIPES, STATION_NAME, BLUEPRINTS, INTRO, ENDING, DUNGEONS, FOES } from './data.js';
+import { T, ITEMS, OBJ_LIST, FRIENDS, HEROES, RECIPES, STATION_NAME, BLUEPRINTS, INTRO, ENDING, STORIES, TIER_N, DUNGEONS, FOES } from './data.js';
 import { renderChunk, drawObj, drawPlate, drawIcon, drawTool, drawFoe, tileColor, clearSprites, SHOT_COL } from './draw.js';
 import { hash } from './world.js';
 
@@ -32,6 +32,7 @@ const { ctx } = st;
 let camX = 0, camY = 0, shake = 0, flash = 0;
 const fx = [], msgs = [];
 let banner = null, fade = 0, fadeText = '';
+let boltFx = [];
 let lastSave = 0;
 
 function layout(W, H) {
@@ -289,8 +290,15 @@ function handleEvents() {
       case 'mapChange': chunkCache.clear(); fade = 0.8; camX = g.p.x; camY = g.p.y; break;
       case 'banner': banner = { text: e.text, t: 2.6 }; break;
       case 'boss': banner = { text: FOES[e.foe].n, sub: '보스', t: 2.6, red: 1 }; shake = 6; sfx.boom(); break;
-      case 'bossDown': sfx.win(); msg('보스를 물리쳤어요! 가운데의 새장을 살펴봐요'); break;
-      case 'rescue': rescueStory(e.id); break;
+      case 'bossDown': sfx.win(); if (!e.ari) msg('보스를 물리쳤어요! 가운데의 새장을 살펴봐요'); break;
+      case 'rescue': rescueStory(e.id, e.map, e.how); break;
+      case 'env': flash = 0.25; sfx.hurt(); msg(e.kind === 'cold' ? '🥶 너무 추워요! 불 곁으로 가거나 털 외투를 만들어요' : e.kind === 'heat' ? '🥵 너무 더워요! 그늘(밤)을 기다리거나 밀짚모자를 만들어요' : '🔥 화산의 열기! 얼음 망토가 있어야 해요'); break;
+      case 'melt': burst(e.x, e.y - 0.4, '#bfefff', 22, 4); beep(900, 0.25, { type: 'sine', to: 300, vol: 0.1 }); break;
+      case 'cs': beep(e.cs ? 660 : 440, 0.12, { type: 'triangle', vol: 0.1 }); beep(e.cs ? 990 : 330, 0.12, { type: 'triangle', vol: 0.06 }); flash = 0; break;
+      case 'spring': beep(300, 0.18, { type: 'sine', to: 900, vol: 0.1 }); burst(e.x, e.y, '#fff', 8, 2); break;
+      case 'lavaFall': sfx.hurt(); flash = 0.4; burst(g.p.x, g.p.y, '#ff8a3a', 14, 3); break;
+      case 'bolt': noise(0.2, { freq: 3000, vol: 0.15 }); shake = Math.max(shake, 4); boltFx.push({ x: e.x, y: e.y, t: 0.25 }); break;
+      case 'ariPhase': sfx.boom(); shake = 8; burst(g.bossFight ? g.bossFight.e.x : g.p.x, g.bossFight ? g.bossFight.e.y : g.p.y, '#ff9fc0', 30, 6); break;
       case 'movein': sfx.win(); talk([[e.id, '와아, 내 집이다! 고마워! 앞으로 잘 부탁해!'], ['sys', `${FRIENDS[e.id].n}[이/가] 이사 왔어요! 말을 걸면 가게와 부탁을 볼 수 있어요`]]); break;
       case 'quest': sfx.up(); msg('✔ 할 일 완료! 다음: ' + josa(G.questText(g))); break;
       case 'skill': beep(520, 0.1, { type: 'triangle', to: 1040, vol: 0.12 }); if (e.id === 'bori') shake = 6; break;
@@ -345,17 +353,23 @@ function story(key) {
   if (key === 'intro') talk(INTRO, () => msg('할 일: ' + G.questText(g)));
   else if (key === 'altar') talk([['sys', '꿈의 제단이에요. 둘레에 별 모양 홈이 여덟 개 파여 있어요.'], ['ari', '별조각 여덟 개를 다 모으면 내 꿈이 풀려. …그럴 수 있다면 말이지.'], ['hero', '던전에 갇힌 친구들이 별조각을 하나씩 갖고 있는 것 같아. 동쪽 바위 언덕에 동굴이 있었지?'], ['sys', '제단 둘레(마을)에는 몬스터가 나오지 않아요. 여기에 집을 지으면 좋아요!']]);
   else if (key === 'ending') talk(ENDING, () => { sfx.win(); banner = { text: '1장 끝', sub: '고마워요! 섬은 계속 꾸밀 수 있어요', t: 4 }; saveNow(); });
+  else if (key === 'true_end') { const lines = STORIES.true_end; talk(lines, () => { sfx.win(); G.leaveDungeon(g); handleEvents(); drawPad(); banner = { text: '꿈섬 개척기 완결!', sub: '아리도 이제 친구예요', t: 5 }; saveNow(); }); }
+  else if (STORIES[key]) {
+    const after = { open_snow: ['2장 · 눈산', '숲 북쪽의 안개가 걷혔어요'], open_desert: ['3장 · 사막', '바닷가 서쪽의 안개가 걷혔어요'], open_volcano: ['4장 · 화산', '바닷가 동쪽의 안개가 걷혔어요'], rainbow: ['5장 · 구름 정원', '제단 곁에 무지개 계단이 생겼어요'], castle: ['마지막 장 · 꿈의 성', '제단 곁에 꿈의 문이 열렸어요'] }[key];
+    talk(STORIES[key], () => { if (after) { sfx.win(); banner = { text: after[0], sub: after[1], t: 4 }; chunkCache.clear(); } saveNow(); });
+  }
 }
-function rescueStory(id) {
+function rescueStory(id, where, how) {
   const f = FRIENDS[id];
   sfx.win();
+  const world = where === 'world';
   talk([
-    [id, `…여기 어디야? 아, {hero}!`],
-    [id, '구해 줘서 고마워! 아리가 나를 이 새장에 가둬 버렸어.'],
+    [id, world ? (how === 'ice' ? '…추, 추워! 앗, {hero}? 얼음을 녹여 준 거야?' : '푸핫! 모래가 입에 들어갔어… {hero}, 파내 줘서 고마워!') : `…여기 어디야? 아, {hero}!`],
+    [id, world ? (how === 'ice' ? '아리가 나를 얼음 속에 가둬 버렸어. 꽁꽁 언 채로 꿈만 꾸고 있었지 뭐야.' : '아리가 나를 모래 속에 묻어 버렸어. 오벨리스크가 표시해 줘서 다행이야!') : '구해 줘서 고마워! 아리가 나를 이 새장에 가둬 버렸어.'],
     [id, f.motto],
     ['sys', `${f.n}[을/를] 구했어요! 별조각을 얻었어요. 이제 특기 「${f.skill.n}」[을/를] 쓸 수 있어요 (⇄ 또는 R로 바꾸기)`],
     [id, '내가 살 집이 있으면 좋겠어… 마을(꿈의 제단 둘레)에서 기다릴게!']
-  ], () => { G.leaveDungeon(g); handleEvents(); drawPad(); saveNow(); });
+  ], () => { if (!world) G.leaveDungeon(g); handleEvents(); drawPad(); saveNow(); });
 }
 
 // ───────── 창: 가방 / 만들기 / 할 일 ─────────
@@ -373,7 +387,7 @@ function renderBag() {
     const s = g.p.inv[bagSel];
     if (s) {
       const it = ITEMS[s[0]];
-      const what = it.tool ? (it.tool === 'sword' ? `검 · 공격력 ${it.dmg}` : `도구 · ${['', '돌', '구리'][it.tier] || ''} 등급`) : it.heal ? `먹으면 하트 ${it.heal / 2}칸 회복` : it.place ? '들고 땅을 누르면 놓여요' : it.floor != null ? (it.floor === T.BRIDGE ? '들고 물을 누르면 다리가 깔려요' : '들고 땅을 누르면 바닥이 깔려요') : it.plant ? '풀밭에 심으면 이틀 뒤 나무가 돼요' : it.keep ? '꿈의 제단에 바쳐요' : '재료';
+      const what = it.tool ? (it.tool === 'sword' ? `검 · 공격력 ${it.dmg}` : `도구 · ${TIER_N[it.tier] || ''} 등급`) : it.wear ? '가방에 있으면 입은 거예요' : it.heal ? `먹으면 하트 ${it.heal / 2}칸 회복` : it.place ? '들고 땅을 누르면 놓여요' : it.floor != null ? (it.floor === T.BRIDGE ? '들고 물을 누르면 다리가 깔려요' : '들고 땅을 누르면 바닥이 깔려요') : it.plant ? '풀밭에 심으면 이틀 뒤 나무가 돼요' : it.keep ? '꿈의 제단에 바쳐요' : '재료';
       body += `<div class="detail"><b>${it.n}</b> <span class="muted">${what}</span><div class="btns">
         ${bagSel >= 8 ? `<button class="btn small primary" data-act="hold">손에 들기</button>` : ''}
         ${it.heal ? `<button class="btn small primary" data-act="eat">먹기</button>` : ''}
@@ -459,7 +473,8 @@ const CHAT = {
   kongi: ['킁킁! 이 섬엔 묻힌 보물이 잔뜩 있어!', '삽으로 땅을 파면 진흙이 나와. 화로 만들 때 필요해!'],
   momo: ['배고파… 구운 버섯 하나만…', '모닥불에서 요리하면 훨씬 배부른 음식이 돼!'],
   poko: ['펑! …어라, 이번엔 안 변했네.', '다리는 물 위에 깔 수 있어. 얕은 바닷물에도!'],
-  nabi: ['쉿, 지금 숨어 있는 중이야.', '어두운 동굴도 나한텐 잘 보여.']
+  nabi: ['쉿, 지금 숨어 있는 중이야.', '어두운 동굴도 나한텐 잘 보여.', '피아노 설계도 있어? 밤에 조용히 치면 기분이 좋아져.'],
+  ari: ['…뭐, 뭘 봐. 집은 마음에 들어. 고마워.', '꿈은 이제 안 가둘 거야. 대신 내일도 같이 놀아 줄 거지?', '여우 구슬 아홉 개! 내 특기 멋있지?', '별빛 검 설계도는 나만 팔아. 특별히 싸게 해 줄게.']
 };
 function openTalk(id) {
   const f = g.friends[id], F = FRIENDS[id];
@@ -523,7 +538,7 @@ function openMap() {
   openMenu();
   const inDun = g.map !== 'world';
   show(`<div class="head"><h2>🗺️ ${inDun ? DUNGEONS[g.map].n : '꿈섬 지도'}</h2><button class="x" data-act="close">✕</button></div><canvas id="mapcv"></canvas>
-    <p class="muted tiny">${inDun ? `작은 열쇠 ${g.dstate[g.map].keys}개 · 큰 열쇠 ${g.dstate[g.map].bosskey ? '있음' : '없음'}` : '⭐ 제단 · 🌀 던전 · 🏠 친구 집 · 가 본 곳만 보여요'}</p>`, 'wide');
+    <p class="muted tiny">${inDun ? `작은 열쇠 ${g.dstate[g.map].keys}개 · 큰 열쇠 ${g.dstate[g.map].bosskey ? '있음' : '없음'}` : '⭐ 제단 · 🌀 던전 · 🏠 친구 집 · 🌈 무지개 · 🌙 꿈의 문 · ♨️ 온천 · 가 본 곳만 보여요'}</p>`, 'wide');
   const box = $('screenBox'), w = Math.min(560, box.clientWidth - 36);
   const A = G.curArea(g);
   const sc = w / A.w, h = A.h * sc;
@@ -543,7 +558,9 @@ function openMap() {
     if (!inDun) {
       const inf = g.world.info;
       if (g.explored[inf.altar[1] * 160 + inf.altar[0]]) mark(inf.altar[0] + 0.5, inf.altar[1], '⭐');
-      for (const p of [inf.cave, inf.temple]) if (g.explored[p[1] * 160 + p[0]]) mark(p[0] + 0.5, p[1], '🌀');
+      for (const p of [inf.cave, inf.temple, inf.icecave, inf.pyramid, inf.forge]) if (p && g.explored[p[1] * 160 + p[0]]) mark(p[0] + 0.5, p[1], '🌀');
+      for (const k of ['rainbowAt', 'gateAt']) { const i = g.flags[k]; if (i != null) mark(i % 160 + 0.5, Math.floor(i / 160), k === 'rainbowAt' ? '🌈' : '🌙'); }
+      if (inf.onsen && g.explored[inf.onsen[1] * 160 + inf.onsen[0]]) mark(inf.onsen[0] + 0.5, inf.onsen[1], '♨️');
       for (const f of Object.values(g.friends)) if (f.home != null) mark(f.home % 160 + 0.5, Math.floor(f.home / 160), '🏠');
     }
     c.fillStyle = '#ff9fc0'; c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.arc(g.p.x * sc, g.p.y * sc, Math.max(4, sc * 1.6), 0, 7); c.fill(); c.stroke();
@@ -615,6 +632,7 @@ function render(t) {
       ctx.beginPath(); const bx = WX(x) + S * (0.2 + hash(x, y, 7) * 0.4) + Math.sin(ph) * S * 0.05, by = WY(y) + S * (0.3 + hash(x, y, 8) * 0.4);
       ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx + S * 0.12, by - S * 0.06, bx + S * 0.24, by); ctx.stroke();
     }
+    if ((tt === T.LAVA || tt === T.DLAVA) && hash(x, y, 5) > 0.5) { const a = (Math.sin(t * 2 + hash(x, y, 6) * 6.28) + 1) / 2; ctx.fillStyle = `rgba(255,220,90,${0.1 + a * 0.3})`; ctx.beginPath(); ctx.ellipse(WX(x) + S * (0.3 + hash(x, y, 7) * 0.4), WY(y) + S * 0.5, S * 0.18 * (0.6 + a * 0.5), S * 0.08, 0, 0, 7); ctx.fill(); }
     if (tt === T.FOG && hash(x, y, 9) > 0.7) { const a = (Math.sin(t * 0.8 + hash(x, y, 10) * 6.28) + 1) / 2; ctx.fillStyle = `rgba(255,255,255,${0.12 + a * 0.2})`; ctx.beginPath(); ctx.arc(WX(x) + S * 0.5 + Math.sin(t * 0.3 + x) * S * 0.3, WY(y) + S * 0.5, S * (0.6 + a * 0.3), 0, 7); ctx.fill(); }
   }
   for (const [i, left] of g.ice) { const x = i % A.w, y = (i / A.w) | 0; ctx.fillStyle = left < 3 && Math.floor(t * 6) % 2 ? 'rgba(200,240,255,.55)' : 'rgba(210,245,255,.92)'; ctx.fillRect(WX(x), WY(y), S + 0.5, S + 0.5); ctx.strokeStyle = 'rgba(140,200,240,.8)'; ctx.lineWidth = 1; ctx.strokeRect(WX(x) + 2, WY(y) + 2, S - 4, S - 4); }
@@ -672,6 +690,11 @@ function render(t) {
       if (o.id === 'spike') opt.up = spikesUp;
       if (o.id === 'altar') opt.stars = g.flags.stars || 0;
       if (o.id === 'cage') opt.friend = G.slotFriend(g, DUNGEONS[g.map].friendSlot);
+      if (o.id === 'frozen') opt.friend = G.slotFriend(g, 2);
+      if (o.id === 'crystal') opt.cs = g.dstate[g.map] ? g.dstate[g.map].cs : 0;
+      if (o.id === 'jet') { opt.on = G.jetOn(g, i, A.w); opt.warn = !opt.on && G.jetOn({ t: g.t + 0.5 }, i, A.w); if (opt.on) lights.push([x + 0.5, y + 0.5, 2.2]); }
+      if (o.id === 'spring' && g.dun) opt.dir = g.dun.springs[i];
+      if (o.id === 'turret' && g.dun) opt.dir = g.dun.turrets[i];
       const hp = g.objHp.get(i);
       if (hp) { ctx.save(); ctx.translate(WX(x) + S / 2, WY(y) + S); ctx.rotate(Math.sin(t * 40) * 0.03 * hp.t); ctx.translate(-WX(x) - S / 2, -WY(y) - S); }
       drawObj(ctx, o.id, WX(x), WY(y), S, opt);
@@ -684,13 +707,30 @@ function render(t) {
   // 탄과 위험 구역
   for (const z of g.zones) {
     if (z.ring) { ctx.strokeStyle = 'rgba(255,120,120,.85)'; ctx.lineWidth = S * 0.25; ctx.beginPath(); ctx.arc(WX(z.x), WY(z.y), z.r * S, 0, 7); ctx.stroke(); }
+    else if (z.rect) { const k = Math.min(1, z.t / z.delay); const [a, b, c2, d2] = z.rect; ctx.fillStyle = z.hit ? 'rgba(255,250,160,.9)' : `rgba(255,230,90,${0.12 + k * 0.3})`; ctx.fillRect(WX(a), WY(b), (c2 - a) * S, (d2 - b) * S); }
+    else if (z.kind && z.kind !== 'root') { const k = Math.min(1, z.t / z.delay); const col = { icicle: '160,220,255', meteor: '255,120,40', sand: '220,170,90', shadow: '40,30,70', foxrain: '255,159,192' }[z.kind] || '255,90,90'; ctx.fillStyle = z.hit ? `rgba(${col},.85)` : `rgba(${col},${0.18 + k * 0.32})`; ctx.beginPath(); ctx.arc(WX(z.x), WY(z.y), z.r * S * (z.hit ? 1 : k), 0, 7); ctx.fill(); if (!z.hit && z.kind !== 'shadow') { ctx.strokeStyle = `rgba(${col},.9)`; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(WX(z.x), WY(z.y), z.r * S, 0, 7); ctx.stroke(); const fy = (1 - k) * S * 4; if (z.kind === 'icicle' || z.kind === 'meteor' || z.kind === 'foxrain') { ctx.fillStyle = `rgb(${col})`; ctx.beginPath(); ctx.arc(WX(z.x), WY(z.y) - fy, S * 0.25, 0, 7); ctx.fill(); } } }
     else { const k = Math.min(1, z.t / z.delay); ctx.fillStyle = z.hit ? 'rgba(90,176,90,.8)' : `rgba(255,90,90,${0.15 + k * 0.3})`; ctx.beginPath(); ctx.arc(WX(z.x), WY(z.y), z.r * S * (z.hit ? 1 : k), 0, 7); ctx.fill(); if (z.hit) { ctx.fillStyle = '#3a8a3a'; for (let j = 0; j < 5; j++) { const a = j / 5 * 6.28; ctx.beginPath(); ctx.moveTo(WX(z.x) + Math.cos(a) * S * 0.4, WY(z.y) + Math.sin(a) * S * 0.2); ctx.lineTo(WX(z.x) + Math.cos(a) * S * 0.2, WY(z.y) - S * 0.9); ctx.lineTo(WX(z.x) + Math.cos(a + 0.4) * S * 0.3, WY(z.y)); ctx.fill(); } } }
   }
   for (const s of g.shots) {
     ctx.fillStyle = SHOT_COL[s.kind] || '#fff';
     ctx.beginPath(); ctx.arc(WX(s.x), WY(s.y) - S * 0.3, s.r * S, 0, 7); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.arc(WX(s.x) - s.r * S * 0.3, WY(s.y) - S * 0.3 - s.r * S * 0.3, s.r * S * 0.35, 0, 7); ctx.fill();
-    if (s.kind === 'fire' || s.kind === 'fireorb') lights.push([s.x, s.y, 2]);
+    if (s.kind === 'fire' || s.kind === 'fireorb' || s.kind === 'ember' || s.kind === 'foxfire') lights.push([s.x, s.y, 2]);
+  }
+  for (const b of boltFx) { ctx.strokeStyle = `rgba(255,255,200,${b.t * 4})`; ctx.lineWidth = S * 0.12; ctx.beginPath(); let yy = WY(b.y) - S * 6; ctx.moveTo(WX(b.x), yy); while (yy < WY(b.y)) { yy += S * 0.8; ctx.lineTo(WX(b.x) + (Math.random() - 0.5) * S * 0.8, yy); } ctx.stroke(); b.t -= 1 / 60; }
+  boltFx = boltFx.filter((b) => b.t > 0);
+  // 지역 분위기: 눈·불티
+  if (g.map === 'world') {
+    const rg = g.world.region[A.i(Math.floor(p.x), Math.floor(p.y))];
+    if (rg === 5 || rg === 7) for (let k = 0; k < 40; k++) {
+      const hx = hash(k, 1, 31), hy = hash(k, 2, 32), sp = 0.3 + hash(k, 3, 33) * 0.4;
+      const yy = ((hy + t * sp * (rg === 5 ? 0.12 : -0.08)) % 1 + 1) % 1, xx = ((hx + Math.sin(t * 0.7 + k) * 0.01 + (rg === 5 ? t * 0.01 : 0)) % 1 + 1) % 1;
+      ctx.fillStyle = rg === 5 ? 'rgba(255,255,255,.8)' : `rgba(255,${120 + k * 3},40,.75)`;
+      ctx.beginPath(); ctx.arc(xx * W, yy * H, rg === 5 ? 2 + hash(k, 4, 34) * 2 : 1.5, 0, 7); ctx.fill();
+    }
+    if (g.climate === 'heat') { ctx.fillStyle = 'rgba(255,170,60,.08)'; ctx.fillRect(0, 0, W, H); }
+    if (g.climate === 'cold') { ctx.fillStyle = 'rgba(160,200,255,.1)'; ctx.fillRect(0, 0, W, H); }
+    if (g.climate === 'lava') { ctx.fillStyle = 'rgba(255,80,40,.08)'; ctx.fillRect(0, 0, W, H); }
   }
   // 반짝이·글자
   for (const f of fx) {
@@ -769,6 +809,8 @@ function drawPlayer(WX, WY, t) {
   drawChibi(ctx, FRIENDS[g.hero].ch, X, Y, S * 1.4, { t, walk: p.walk, flip, hurt: p.iframe > 0.6, arms: p.swing > 0 ? 'front' : 'down', look: p.fx });
   if (!back) drawHeld();
   if (p.dash > 0) { ctx.fillStyle = 'rgba(200,220,255,.5)'; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.arc(X - p.fx * S * k * 0.4, Y - S * 0.5 - p.fy * S * k * 0.4, S * 0.3 / k, 0, 7); ctx.fill(); } }
+  if (p.orbs > 0) for (let k = 0; k < 9; k++) { const a = t * 4 + k / 9 * 6.28; ctx.fillStyle = k % 2 ? '#ff9fc0' : '#9ad8ff'; ctx.beginPath(); ctx.arc(X + Math.cos(a) * S * 1.6, Y - S * 0.4 + Math.sin(a) * S * 1.2, S * 0.14, 0, 7); ctx.fill(); }
+  if (p.jump) { ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(X, Y, S * 0.4, S * 0.12, 0, 0, 7); ctx.fill(); }
   if (p.punch > 0) { ctx.fillStyle = '#ffe6d2'; ctx.beginPath(); ctx.arc(X + p.fx * S * 0.8, Y - S * 0.5 + p.fy * S * 0.6, S * 0.16, 0, 7); ctx.fill(); }
   ctx.globalAlpha = 1;
 }
@@ -798,6 +840,8 @@ function drawHud(t) {
     ctx.fillStyle = '#5a4a7a'; heart(x, y, 17);
     if (v > 0) { ctx.save(); ctx.beginPath(); ctx.rect(x - 10, y - 12, v === 2 ? 20 : 10, 24); ctx.clip(); ctx.fillStyle = '#ff5a7a'; heart(x, y, 17); ctx.restore(); }
   }
+  if (g.climate && g.climate !== 'warm') { const ic = { cold: '🥶', heat: '🥵', lava: '🔥' }[g.climate]; label(ctx, ic, 18 + p.hearts * 22 + (p.pieces ? 50 : 8), top + 8, { size: 16, align: 'left', lw: 0, stroke: false }); }
+  else if (g.climate === 'warm' || p.warm > 0) label(ctx, '♨️', 18 + p.hearts * 22 + (p.pieces ? 50 : 8), top + 8, { size: 14, align: 'left', lw: 0, stroke: false });
   if (p.pieces) label(ctx, '◆'.repeat(p.pieces), 18 + p.hearts * 22 + 4, top + 8, { size: 11, color: '#ff9fc0', align: 'left', lw: 3 });
   // 할 일
   const q = josa(G.questText(g));

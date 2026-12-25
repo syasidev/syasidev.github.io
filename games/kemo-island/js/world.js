@@ -2,7 +2,8 @@
 import { T, SOLID_T, OBJ, OBJ_LIST, DUNGEONS } from './data.js';
 
 export const WW = 160, WH = 160; // 섬 크기(칸)
-export const REG = { SEA: 0, BEACH: 1, MEADOW: 2, FOREST: 3, FOG: 4 };
+export const REG = { SEA: 0, BEACH: 1, MEADOW: 2, FOREST: 3, FOG: 4, SNOW: 5, DESERT: 6, VOLCANO: 7 };
+export const REG_KEY = { 1: 'beach', 2: 'meadow', 3: 'forest', 5: 'snow', 6: 'desert', 7: 'volcano' };
 const SEED = 2026;
 
 // ───────── 칸 지도 ─────────
@@ -27,7 +28,7 @@ export class Area {
     if (!this.in(x, y)) return true;
     const i = y * this.w + x, t = this.tile[i];
     if (SOLID_T.has(t) && !(o.ice && o.ice.has(i))) return true;
-    if (t === T.PIT && !o.pit) return true;
+    if ((t === T.PIT || t === T.DLAVA) && !o.pit) return true;
     const ob = OBJ_LIST[this.obj[i]];
     if (ob && ob.solid) { if (ob.id === 'door' && this.od.get(i)) return false; return true; }
     return false;
@@ -220,11 +221,198 @@ export function genWorld() {
   sign(cc[0] + 2, info.cave[1] + 1, 'cave');
   sign(83, 63, 'temple');
   sign(77, 114, 'village');
-  sign(44, 70, 'fog'); sign(116, 70, 'fog'); sign(80, 47, 'fog');
+  sign(44, 70, 'fogW'); sign(116, 70, 'fogE'); sign(80, 47, 'fogN');
   // 물가·벼랑 아래 물건 정리 (길이 막히지 않게)
   for (const [x, y] of [[al[0], al[1] + 1], [80, sy - 1], [80, sy]]) A.obj[I(x, y)] = 0;
+  // 13. (2차) 안개 너머 지역: 안개 칸만 바꾼다 (1차 저장과 맞추려고 위의 칸·난수는 건드리지 않음)
+  expandRegions(A, region, info);
   A.base = { tile: A.tile.slice(), obj: A.obj.slice() };
   return { area: A, region, info };
+}
+
+// ───────── 2차: 눈산·사막·화산 ─────────
+const BAND = 6; // 열리기 전까지 안개로 남는 띠 두께
+function expandRegions(A, region, info) {
+  const I = (x, y) => y * WW + x, N = WW * WH;
+  const xl = (y) => 40 + (fbm(0.5, y * 0.1, SEED + 3) - 0.5) * 8, xr = (y) => 120 + (fbm(2.5, y * 0.1, SEED + 4) - 0.5) * 8, yt = (x) => 44 + (fbm(x * 0.1, 0.5, SEED + 5) - 0.5) * 8;
+  const R2 = rng(SEED + 777);
+  const rid = new Uint8Array(N); // 안개 칸의 새 지역 (0 = 아님, 255 = 지역 사이 안개)
+  for (let i = 0; i < N; i++) {
+    if (region[i] !== REG.FOG) continue;
+    const x = i % WW, y = (i / WW) | 0;
+    const c = [[yt(x) - y, REG.SNOW], [xl(y) - x, REG.DESERT], [x - xr(y), REG.VOLCANO]].sort((a, b) => b[0] - a[0]);
+    rid[i] = c[1][0] > 0 && c[0][0] - c[1][0] < 3 ? 255 : c[0][1];
+  }
+  // 띠: 지금 갈 수 있는 곳(안개 아닌 땅·얕은 물)에서 안개를 따라 BAND칸 안
+  const dist = new Int16Array(N).fill(-1), q = [];
+  for (let i = 0; i < N; i++) if (region[i] !== REG.FOG && A.tile[i] !== T.DEEP) { dist[i] = 0; q.push(i); }
+  for (let h = 0; h < q.length; h++) {
+    const c = q[h], x = c % WW, y = (c / WW) | 0;
+    if (dist[c] >= BAND) continue;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (!A.in(nx, ny)) continue; const n = I(nx, ny); if (dist[n] >= 0 || region[n] !== REG.FOG) continue; dist[n] = dist[c] + 1; q.push(n); }
+  }
+  const band = new Uint8Array(N);
+  for (let i = 0; i < N; i++) if (rid[i] && dist[i] > 0) band[i] = 1;
+  // 땅 모양 다시 계산 → 지역별 땅
+  const under = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    if (!rid[i]) continue;
+    const x = i % WW, y = (i / WW) | 0, r = rid[i] === 255 ? REG.SNOW : rid[i];
+    const dx = (x - 80) / 72, dy = (y - 80) / 74;
+    const L = 1 - (Math.sqrt(dx * dx + dy * dy) + (fbm(x * 0.06, y * 0.06, SEED) - 0.5) * 0.32);
+    let t;
+    if (L < -0.08) t = T.DEEP; else if (L < 0) t = T.WATER;
+    else if (r === REG.SNOW) t = T.SNOW;
+    else if (r === REG.DESERT) t = L < 0.06 ? T.SAND : T.DSAND;
+    else t = L < 0.05 ? T.SAND : T.ASH;
+    if (t !== T.DEEP && t !== T.WATER && !band[i] && rid[i] !== 255) {
+      const n1 = fbm(x * 0.11, y * 0.11, SEED + 40), n2 = fbm(x * 0.09, y * 0.09, SEED + 41);
+      if (r === REG.SNOW) { if (n1 > 0.69) t = T.CLIFF; else if (n2 < 0.26) t = T.WATER; }
+      else if (r === REG.DESERT) { if (n1 > 0.73) t = T.CLIFF; }
+      else { const lv = Math.abs(fbm(x * 0.07, y * 0.07, SEED + 50) - 0.5); if (lv < 0.026) t = T.LAVA; else if (n1 > 0.72) t = T.CLIFF; }
+    }
+    under[i] = t;
+  }
+  const keyOf = { [REG.SNOW]: 'snow', [REG.DESERT]: 'desert', [REG.VOLCANO]: 'volcano' };
+  const inner = (i) => rid[i] && rid[i] !== 255 && !band[i];
+  const land = (i) => { const t = under[i]; return t === T.SNOW || t === T.DSAND || t === T.ASH || t === T.SAND; };
+  const clear = new Uint8Array(N);
+  const setU = (x, y, t) => { if (A.in(x, y) && inner(I(x, y))) under[I(x, y)] = t; };
+  const disc = (cx, cy, r, f) => { for (let y = Math.floor(cy - r); y <= Math.ceil(cy + r); y++) for (let x = Math.floor(cx - r); x <= Math.ceil(cx + r); x++) { if (!A.in(x, y)) continue; const d = Math.hypot(x - cx, y - cy); if (d <= r) f(x, y, d, I(x, y)); } };
+  const find = (tx, ty, rg, room = 3) => {
+    for (let r = 0; r < 30; r++) for (let k = -r; k <= r; k++) for (let m = -r; m <= r; m++) {
+      if (Math.max(Math.abs(k), Math.abs(m)) !== r) continue;
+      const x = tx + m, y = ty + k; let ok = true;
+      for (let yy = y - room; yy <= y + room && ok; yy++) for (let xx = x - room; xx <= x + room; xx++) if (!A.in(xx, yy) || rid[I(xx, yy)] !== rg || band[I(xx, yy)] || under[I(xx, yy)] === T.DEEP) { ok = false; break; }
+      if (ok) return [x, y];
+    }
+    return [tx, ty];
+  };
+  const objs = new Map(); // i → 물건 id
+  const put = (x, y, id) => { objs.set(I(x, y), id); clear[I(x, y)] = 1; };
+  const clearDisc = (cx, cy, r, t) => disc(cx, cy, r, (x, y, d, i) => { if (inner(i)) { clear[i] = 1; if (t != null) under[i] = t; } });
+  const imp = []; // 꼭 닿아야 하는 곳
+  // ── 눈산 ──
+  {
+    const [cx, cy] = find(82, 18, REG.SNOW, 5);
+    disc(cx, cy - 2, 4.6, (x, y, d) => { if (d > 0.8 || y < cy - 1) setU(x, y, T.CLIFF); });
+    for (let y = cy - 1; y <= cy + 3; y++) setU(cx, y, T.SNOW);
+    setU(cx, cy, T.SNOW); clearDisc(cx, cy + 2, 2.5, T.SNOW);
+    put(cx, cy, 'icecave'); info.icecave = [cx, cy]; imp.push([cx, cy + 1]);
+    put(cx + 2, cy + 2, 'sign'); info.signs[I(cx + 2, cy + 2)] = 'icecave';
+  }
+  {
+    const [cx, cy] = find(52, 26, REG.SNOW, 5);
+    disc(cx, cy, 5.2, (x, y, d) => { if (d > 3.4) setU(x, y, T.CLIFF); else setU(x, y, T.SNOW); });
+    for (let y = cy + 3; y <= cy + 6; y++) for (let x = cx - 1; x <= cx + 1; x++) setU(x, y, T.SNOW);
+    clearDisc(cx, cy, 3.4);
+    put(cx, cy, 'frozen'); info.frozen = I(cx, cy);
+    for (let x = cx - 1; x <= cx + 1; x++) put(x, cy + 4, 'bigice');
+    put(cx + 2, cy + 7, 'sign'); info.signs[I(cx + 2, cy + 7)] = 'frozen';
+    imp.push([cx, cy + 6]);
+  }
+  {
+    const [cx, cy] = find(106, 30, REG.SNOW, 3);
+    clearDisc(cx, cy, 2.5, T.SNOW);
+    put(cx, cy, 'onsen'); info.onsen = [cx, cy];
+    put(cx + 2, cy + 1, 'sign'); info.signs[I(cx + 2, cy + 1)] = 'onsen';
+    imp.push([cx, cy + 1]);
+  }
+  // ── 사막 ──
+  {
+    const [cx, cy] = find(22, 46, REG.DESERT, 5);
+    for (let k = 0; k <= 8; k++) for (let x = cx - k; x <= cx + k; x++) setU(x, cy - 8 + k, T.PYR);
+    setU(cx, cy, T.FSTONE); clearDisc(cx, cy + 2, 2.5, T.DSAND); setU(cx, cy + 1, T.DSAND);
+    put(cx, cy, 'pyramid'); info.pyramid = [cx, cy]; imp.push([cx, cy + 1]);
+    put(cx + 3, cy + 2, 'sign'); info.signs[I(cx + 3, cy + 2)] = 'pyramid';
+  }
+  {
+    const [cx, cy] = find(20, 74, REG.DESERT, 5);
+    clearDisc(cx, cy, 4.5, T.DSAND);
+    for (const [a, b] of [[-3, -3], [3, -3], [-3, 3], [3, 3]]) put(cx + a, cy + b, 'obelisk');
+    info.friendDig = I(cx, cy);
+    put(cx, cy - 5, 'sign'); info.signs[I(cx, cy - 5)] = 'obelisk';
+    imp.push([cx, cy]);
+  }
+  {
+    const [cx, cy] = find(30, 60, REG.DESERT, 4);
+    disc(cx, cy, 4.5, (x, y, d, i) => { if (!inner(i)) return; clear[i] = 1; under[i] = d < 2.6 ? T.WATER : T.SAND; });
+    for (let k = 0; k < 6; k++) { const a = k / 6 * 6.28 + 0.4; const x = Math.round(cx + Math.cos(a) * 3.6), y = Math.round(cy + Math.sin(a) * 3.6); if (inner(I(x, y))) put(x, y, 'palm'); }
+    put(cx, cy + 5, 'sign'); info.signs[I(cx, cy + 5)] = 'oasis'; clear[I(cx, cy + 5)] = 1; setU(cx, cy + 5, T.DSAND);
+  }
+  // ── 화산 ──
+  {
+    const [cx, cy] = find(140, 24, REG.VOLCANO, 6);
+    disc(cx, cy, 7.5, (x, y, d) => { if (d > 5.2) setU(x, y, T.CLIFF); else setU(x, y, T.LAVA); });
+    put(cx, cy + 9, 'sign'); info.signs[I(cx, cy + 9)] = 'crater'; setU(cx, cy + 9, T.ASH);
+    info.crater = [cx, cy];
+  }
+  {
+    const [cx, cy] = find(138, 54, REG.VOLCANO, 5);
+    disc(cx, cy, 4.2, (x, y, d, i) => { if (!inner(i)) return; clear[i] = 1; under[i] = d < 2.2 ? T.ASH : d < 3.5 ? T.LAVA : T.ASH; });
+    put(cx, cy, 'forge'); info.forge = [cx, cy];
+    put(cx + 1, cy + 5, 'sign'); info.signs[I(cx + 1, cy + 5)] = 'forge';
+    imp.push([cx, cy + 1]);
+  }
+  // 보물 상자 (지역마다 셋)
+  const chest = (tx, ty, rg, what) => { const [x, y] = find(tx, ty, rg, 1); put(x, y, 'wchest'); info.wchest[I(x, y)] = what; imp.push([x, y + 1]); disc(x, y, 1.5, (xx, yy, d, i) => { if (inner(i)) clear[i] = 1; if (inner(i) && under[i] === T.CLIFF) under[i] = land(i) ? under[i] : (rg === REG.SNOW ? T.SNOW : rg === REG.DESERT ? T.DSAND : T.ASH); }); };
+  chest(64, 12, REG.SNOW, 'heart'); chest(112, 16, REG.SNOW, 'item:iron:5'); chest(96, 36, REG.SNOW, 'bp:clock');
+  chest(14, 30, REG.DESERT, 'heart'); chest(30, 84, REG.DESERT, 'item:gold:3'); chest(12, 58, REG.DESERT, 'coins:150');
+  chest(150, 40, REG.VOLCANO, 'heart'); chest(128, 70, REG.VOLCANO, 'item:obsidian:3'); chest(148, 66, REG.VOLCANO, 'bp:piano');
+  // 갈 수 있는지 확인: 막히면 길을 뚫는다 (띠는 지나갈 수 있다고 봄)
+  const pass = (i) => { const t = band[i] || inner(i) ? under[i] : A.tile[i]; return !(t === T.CLIFF || t === T.RUIN || t === T.PYR || t === T.DEEP || t === T.FOG) && rid[i] !== 255; };
+  const reach = new Uint8Array(N), rq = [];
+  for (let i = 0; i < N; i++) if (region[i] !== REG.FOG && region[i] !== REG.SEA && !SOLID_T.has(A.tile[i])) { reach[i] = 1; rq.push(i); }
+  const flood = () => { for (let h = 0; h < rq.length; h++) { const c = rq[h], x = c % WW, y = (c / WW) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (!A.in(nx, ny)) continue; const n = I(nx, ny); if (reach[n] || !pass(n)) continue; reach[n] = 1; rq.push(n); } } rq.length = 0; };
+  flood();
+  for (const [x, y] of imp) {
+    const s0 = I(x, y); if (reach[s0]) continue;
+    const prev = new Int32Array(N).fill(-1), bq = [s0]; prev[s0] = s0; let hit = -1;
+    for (let h = 0; h < bq.length && hit < 0; h++) { const c = bq[h], cx = c % WW, cy = (c / WW) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = cx + dx, ny = cy + dy; if (!A.in(nx, ny)) continue; const n = I(nx, ny); if (prev[n] >= 0 || rid[n] === 255 || under[n] === T.DEEP && !reach[n]) continue; if (!rid[n] && !reach[n]) continue; prev[n] = c; if (reach[n]) { hit = n; break; } bq.push(n); } }
+    for (let c = hit >= 0 ? prev[hit] : -1; c >= 0 && c !== prev[c]; c = prev[c]) { if (!pass(c) && objs.get(c) !== 'frozen') { const r = rid[c]; under[c] = r === REG.SNOW ? T.SNOW : r === REG.DESERT ? T.DSAND : T.ASH; } reach[c] = 1; rq.push(c); }
+    if (!pass(s0)) under[s0] = rid[s0] === REG.SNOW ? T.SNOW : rid[s0] === REG.DESERT ? T.DSAND : T.ASH;
+    reach[s0] = 1; rq.push(s0); flood();
+  }
+  info.unreach = imp.filter(([x, y]) => !reach[I(x, y)]).length;
+  // 물건 뿌리기
+  for (let i = 0; i < N; i++) {
+    if (!inner(i) || clear[i] || !land(i)) continue;
+    const x = i % WW, y = (i / WW) | 0, h = hash(x, y, SEED + 61), h2 = hash(x, y, SEED + 62), r = rid[i];
+    let nearW = false;
+    for (let k = -1; k <= 1; k++) for (let m = -1; m <= 1; m++) { const t = under[I(x + m, y + k)]; if (t === T.WATER || t === T.LAVA) nearW = true; }
+    const tn = fbm(x * 0.08, y * 0.08, SEED + 63);
+    let o = null;
+    if (r === REG.SNOW) {
+      if (h < (tn > 0.55 ? 0.3 : 0.05) && !nearW) o = 'snowpine';
+      else if (h2 < 0.03) o = 'snowpile'; else if (h2 < 0.05) o = 'ice_rock'; else if (h2 < 0.062) o = 'iron_rock'; else if (h2 < 0.072) o = 'frostbush'; else if (h2 < 0.08) o = 'pebble'; else if (h2 < 0.085) o = 'twig';
+    } else if (r === REG.DESERT) {
+      if (under[i] === T.SAND) { if (h2 < 0.03) o = 'shell'; else if (h2 < 0.04) o = 'driftwood'; }
+      else if (h < 0.03 && !nearW) o = 'cactus';
+      else if (h2 < 0.03) o = 'drybush'; else if (h2 < 0.05) o = 'sandstone_rock'; else if (h2 < 0.058) o = 'gold_rock'; else if (h2 < 0.068) o = 'bones'; else if (h2 < 0.074) o = 'fossil'; else if (h2 < 0.08) o = 'pebble';
+    } else {
+      if (h < (tn > 0.55 ? 0.18 : 0.03) && !nearW) o = 'ashtree';
+      else if (h2 < 0.03) o = 'ashpile'; else if (h2 < 0.05) o = 'ember_rock'; else if (h2 < 0.06) o = 'obsidian_rock'; else if (h2 < 0.07) o = 'pepper'; else if (h2 < 0.08) o = 'rock';
+    }
+    if (o) objs.set(i, o);
+  }
+  // 묻힌 보물
+  const loot = ['coins:80', 'item:iron:3', 'item:ice_crystal:3', 'coins:120', 'item:gold:2', 'item:fur:4', 'coins:100', 'item:obsidian:2', 'item:fire_crystal:2', 'coins:150', 'item:star_dust:1', 'item:pearl:2'];
+  for (let placed = 0, tries = 0; placed < loot.length && tries < 8000; tries++) {
+    const i = Math.floor(R2() * N);
+    if (!inner(i) || !land(i) || objs.has(i) || info.buried[i] || i === info.friendDig) continue;
+    const rg = rid[i]; if ((placed % 3 === 0 && rg !== REG.SNOW) || (placed % 3 === 1 && rg !== REG.DESERT) || (placed % 3 === 2 && rg !== REG.VOLCANO)) continue;
+    info.buried[i] = loot[placed++];
+  }
+  // 적용: 안쪽은 바로, 띠는 열릴 때
+  info.band = { snow: [], desert: [], volcano: [], sep: [] };
+  for (let i = 0; i < N; i++) {
+    if (!rid[i]) continue;
+    if (rid[i] === 255) { region[i] = REG.FOG; info.band.sep.push([i, under[i] === T.CLIFF ? T.SNOW : under[i]]); continue; }
+    region[i] = rid[i];
+    if (band[i]) { info.band[keyOf[rid[i]]].push([i, under[i]]); continue; }
+    A.tile[i] = under[i];
+    const o = objs.get(i); A.obj[i] = o ? OBJ[o].i : 0;
+  }
 }
 
 // ───────── 던전 만들기 ─────────
@@ -234,7 +422,7 @@ export function makeDungeon(id) {
   const A = new Area(w, h, 'dungeon');
   A.tile.fill(T.DWALL);
   const room = new Int16Array(w * h).fill(-1);
-  const out = { id, def: D, area: A, room, rooms: [], foes: [], chests: {}, hidden: {}, plates: {}, braziers: {}, levers: {}, gates: {}, start: null, boss: null };
+  const out = { id, def: D, area: A, room, rooms: [], foes: [], chests: {}, hidden: {}, plates: {}, braziers: {}, levers: {}, gates: {}, springs: {}, turrets: {}, start: null, boss: null };
   D.rooms.forEach((r, ri) => {
     const x0 = r.x * 12 + 1, y0 = r.y * 8 + 1, iw = (r.w || 1) * 12 - 1, ih = (r.h || 1) * 8 - 1;
     let map = r.map;
@@ -271,6 +459,15 @@ export function makeDungeon(id) {
       else if (ch >= 'a' && ch <= 'i') { out.plates[i] = String(ch.charCodeAt(0) - 96); }
       else if (ch >= 'j' && ch <= 'r') { O('brazier'); out.braziers[i] = String(ch.charCodeAt(0) - 105); }
       else if (ch >= 's' && ch <= 'w') { O('lever'); out.levers[i] = String(ch.charCodeAt(0) - 114); }
+      else if (ch === 'I') A.tile[i] = T.DICE;
+      else if (ch === 'L') A.tile[i] = T.DLAVA;
+      else if (ch === 'Q') O('crystal');
+      else if (ch === 'R') O('rpost');
+      else if (ch === 'U') O('bpost_d');
+      else if (ch === 'F') O('iceblock');
+      else if (ch === 'J') O('jet');
+      else if ('NKDG'.includes(ch)) { O('spring'); out.springs[i] = { N: [0, -1], K: [0, 1], D: [1, 0], G: [-1, 0] }[ch]; }
+      else if ('<>VA'.includes(ch)) { O('turret'); out.turrets[i] = { '<': [-1, 0], '>': [1, 0], V: [0, 1], A: [0, -1] }[ch]; }
     }
   });
   for (const [rx, ry, dir, type] of D.doors) {

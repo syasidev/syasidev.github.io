@@ -21,7 +21,7 @@ window.CATALOG = {
 
   items: [
     // 게임
-    { href: 'games/kemo-island/', name: '케모미미 꿈섬 개척기', desc: '아리의 꿈속 섬에 떨어진 친구들의 샌드박스 개척 어드벤처. 나무를 베고 돌을 캐 도구와 가구를 만들고, 벽과 바닥을 마음대로 지어 마을을 꾸미고, 던전의 퍼즐과 보스를 넘어 갇힌 친구들을 구해 이사시킨다', emoji: '🏝️', color: 'g-green',
+    { href: 'games/kemo-island/', name: '케모미미 꿈섬 개척기', desc: '아리의 꿈속 섬에 떨어진 친구들의 샌드박스 개척 어드벤처. 나무를 베고 돌을 캐 도구와 가구를 만들고, 벽과 바닥을 마음대로 지어 마을을 꾸민다. 들판·숲·눈산·사막·화산 다섯 지역과 던전 일곱 곳의 퍼즐과 보스를 넘어 갇힌 친구 여덟 명을 구하고, 꿈의 성에서 아리와 마지막 승부를 겨룬다', emoji: '🏝️', color: 'g-green',
       group: 'games', keywords: '섬 개척 샌드박스 건축 제작 크래프트 생존 어드벤처 던전 마을 집짓기 케모미미 island sandbox craft build adventure dungeon', bestKey: 'kemo_island_best', fmt: 'friends', board: false, updated: '2026-12-25' },
     { href: 'games/kemo-pinball/', name: '케모미미 핀볼 축제', desc: '플리퍼로 공을 받아 치고 범퍼·고무줄·표적·궤도를 노리는 핀볼. 아리의 구멍에 세 번 넣으면 멀티볼, 친구들의 부탁을 들어주면 큰 점수', emoji: '🎰', color: 'g-pink',
       group: 'games', keywords: '핀볼 플리퍼 범퍼 멀티볼 잭팟 아케이드 공 케모미미 pinball flipper arcade', bestKey: 'kemo_pinball_best', fmt: 'pts', updated: '2026-12-22' },
@@ -103,7 +103,7 @@ window.CATALOG = {
 // 영어 이름과 설명 (홈 화면을 영어로 볼 때). 새 항목을 넣으면 여기에도 한 줄
 window.CATALOG_EN = {
   groups: { games: 'Games', tools: 'Tools' },
-  "games/kemo-island/": ["Kemomimi Dream Island", "A sandbox adventure on the island inside Ari's dream. Chop trees and mine rocks to craft tools and furniture, freely build walls and floors to grow a village, and beat dungeon puzzles and bosses to rescue trapped friends and move them in."],
+  "games/kemo-island/": ["Kemomimi Dream Island", "A sandbox adventure on the island inside Ari's dream. Chop trees and mine rocks to craft tools and furniture, freely build walls and floors to grow a village, and cross five regions — meadow, forest, snow mountain, desert and volcano — and seven dungeons of puzzles and bosses to rescue eight friends, then face Ari in the Dream Castle."],
   "games/kemo-pinball/": ["Kemomimi Pinball Festival", "Catch the ball with the flippers and aim for bumpers, slingshots, targets and the orbit. Sink Ari's hole three times for multiball, and grant your friends' requests for big points."],
   "games/kemo-maze/": ["Ari's Daily Maze", "A new maze opens every day at midnight (KST), and everyone races the same one for today's ranking. Fox orbs take 3 seconds off. Past 7 days and practice mazes too."],
   "games/kemo-spot/": ["Toto's Spot the Difference", "Two pictures drawn by Toto: find what changed color, vanished, grew, shrank or flipped before time runs out. 6 places, 30 pictures."],
