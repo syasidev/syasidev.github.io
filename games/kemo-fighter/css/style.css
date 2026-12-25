@@ -1,0 +1,53 @@
+/* 케모미미 달빛 격투대회: 공용 game.css 위에 더하는 것 */
+.heroes { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin-bottom: 10px; }
+.hero { position: relative; border: 2px solid var(--line); background: var(--panel-2); border-radius: 12px; padding: 4px 0 6px; font-size: 13px; min-width: 0; overflow: hidden; }
+.hero canvas { display: block; margin: 0 auto; }
+.hero b { display: block; }
+.hero i { position: absolute; top: 2px; right: 4px; font-style: normal; font-size: 10px; color: var(--gold); }
+.hero[aria-pressed="true"] { border-color: var(--pink); background: #3a2448; }
+.hero:disabled { opacity: .6; cursor: default; }
+.tip { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+.info { display: grid; grid-template-columns: 130px 1fr 1.5fr; gap: 14px; align-items: center; background: var(--panel-2); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+.info .pic { height: 118px; }
+.info h3 { margin: 0 0 8px; font-size: 19px; }
+.info h3 small { display: block; font-size: 13px; font-weight: 500; color: var(--muted); }
+.bars { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; font-size: 12px; color: var(--muted); }
+.bars em { height: 7px; border-radius: 4px; background: rgba(255,255,255,.1); overflow: hidden; }
+.bars u { display: block; height: 100%; background: var(--pink); border-radius: 4px; }
+.moves { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.moves li { display: grid; grid-template-columns: 76px 1fr; gap: 8px; align-items: start; text-align: left; }
+.moves kbd { text-align: center; font-family: var(--font); font-size: 11.5px; padding: 4px 3px; background: var(--panel-3); color: var(--gold); }
+.moves b { display: block; font-size: 14px; }
+.moves small { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+.title + .moves { margin: 4px 0 14px; }
+.stages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.stages .tab { flex: 1 1 auto; padding: 0 10px; font-size: 13px; }
+.vs h2 { margin: 0 0 8px; font-size: 22px; }
+.pair { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.pair b { display: block; font-size: 17px; }
+.pair strong { font-size: 26px; color: var(--pink); }
+.say { margin: 12px 0 16px; font-size: 15px; line-height: 1.5; }
+.road { display: flex; justify-content: center; gap: 7px; margin-bottom: 10px; }
+.road i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line); }
+.road i.done { background: var(--gold); border-color: var(--gold); }
+.road i.now { border-color: var(--pink); background: var(--pink); }
+@media (max-width: 720px) {
+  .heroes { grid-template-columns: repeat(5, 1fr); }
+  .info { grid-template-columns: 112px 1fr; gap: 10px; padding: 10px; }
+  .info .moves { grid-column: 1 / -1; }
+}
+/* 고르는 창: 시작 버튼은 늘 보이게 */
+.box.wide > .btn.block { position: sticky; bottom: 0; }
+/* 가로로 든 휴대폰: 창을 납작하게 */
+@media (max-height: 480px) {
+  .title #pv { display: none; }
+  .title .lead { margin-bottom: 8px; font-size: 13px; }
+  .title .stats { margin-bottom: 8px; }
+  .title .stats div { padding: 4px; }
+  .title h1 { font-size: 22px; margin-bottom: 4px; }
+  .box.narrow { width: min(560px, 100%); padding: 12px 16px; }
+  .title .btns.col { flex-direction: row; }
+  .title .btns.col > * { flex: 1 1 30%; width: auto; height: 42px; }
+  .vs .pair canvas { zoom: .7; }
+  .say { margin: 6px 0 10px; }
+}
