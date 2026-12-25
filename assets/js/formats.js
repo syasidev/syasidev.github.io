@@ -27,6 +27,7 @@
     strokes: function (v) { return T(v + '타', v + ' strokes', v + '打', v + '杆'); },
     meter: function (v) { return v.toLocaleString() + 'm'; },
     flower: function (v) { return T(v + '종 수집', v + ' flowers', v + '種コレクト', '收集' + v + '种'); },
+    endings: function (v) { return T('결말 ' + v + '개', v + ' endings', '結末' + v + '個', v + '个结局'); },
     friends: function (v) { return T(v + '명 구출', v + ' rescued', v + '人救出', '救出' + v + '人'); },
     found: function (v) { return T(v + '판 성공', v + ' cleared', v + 'ステージ成功', '成功' + v + '关'); }
   };
