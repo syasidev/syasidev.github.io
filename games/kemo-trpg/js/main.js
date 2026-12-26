@@ -3,7 +3,7 @@ import { drawChibi, drawBust } from '../../../assets/kemo/char.js';
 import { show, hide, bind, pauseButton, paint, load, save, loop, label, toast } from '../../../assets/kemo/ui.js';
 import { sfx, beep, noise, isMuted, setMuted } from '../../../assets/kemo/sound.js';
 import { STATS, STAT_ICON, HEROES, HERO_IDS, ITEMS, SHOP, FOES, ARI } from './data.js';
-import { SCENES, ENDINGS } from './story.js';
+import { SCENES, ENDINGS, TALES } from './story.js';
 import * as G from './game.js';
 import { drawBg, drawArt, MAP_SPOTS } from './draw.js';
 import { drawDie } from './dice.js';
@@ -57,7 +57,8 @@ function draw(t) {
     drawDie(x, W * .55, H * .24, 30 * u, 20, 1, 0); if (Math.floor(t * 2) % 7 === 0) label(x, '✨', W * .55 + 30 * u, H * .16, { size: 18 * u });
   } else {
     if (run) run.party.forEach((id, i) => hero(id, W * (.1 + i * .125), g + (i % 2 ? 12 : -2) * u, 86 * u, { happy: SCENES[run.sc].end }));
-    who.forEach((k, i) => { const s = { snail: 74, star: 66, golem: 112, owl: 138, note: 100, book: 118, octo: 128, king: 118, goblin: 88, ghost: 92, witch: 118 }[k] || 98; drawArt(x, k, W * (who.length === 1 ? .73 : .58 + i * (.32 / (who.length - 1 || 1))), g + (i % 2 ? 10 : 0) * u, s * u, t + i, {}); });
+    const huge = (k) => k === 'dragon' || k === 'kraken'; // 큰 친구는 뒤에
+    who.map((k, i) => [k, i]).sort((p, q) => huge(q[0]) - huge(p[0])).forEach(([k, i]) => { const s = { snail: 74, star: 66, golem: 112, owl: 138, note: 100, book: 118, octo: 128, king: 118, goblin: 88, ghost: 92, witch: 118, butler: 104, count: 96, chef: 80, baby: 66, dragon: 165, snowdoll: 74, pedestal: 96, thief: 104, captain: 108, turtle: 120, mermaid: 100, jelly: 74, crab: 76, kraken: 158 }[k] || 98, z = who.length > 1 && s > 150 ? .72 : 1; drawArt(x, k, W * (who.length === 1 ? .73 : .58 + i * ((who.some(huge) ? .25 : .32) / (who.length - 1))), g + (i % 2 ? 10 : 0) * u, s * z * u, t + i, { happy: SCENES[run.sc].glad }); });
   }
   for (const f of fx) { const p = (t - f.t) / f.d; if (p < 0) continue; x.globalAlpha = Math.min(1, (1 - p) * 2.4); label(x, f.s, f.x, f.y - p * 34 * u, { size: (f.z || 20) * u, color: f.c }); x.globalAlpha = 1; }
   fx = fx.filter((f) => t < f.t + f.d);
@@ -127,7 +128,7 @@ function play() {
   if (S.rest && run.rested !== id) { G.heal(run); run.rested = id; }
   saveRun(); party();
   if (S.shop) return shop(S);
-  const ch = G.choices(run), mapc = id === 'map' ? `<p class="hint"><span>모은 음</span> <b>${G.notes(run)} / 3</b></p>` : '';
+  const ch = G.choices(run), T = G.taleOf(run), mapc = id === T.hub ? `<p class="hint"><i>${T.we}</i> <span>${T.wn}</span> <b>${run.w}</b> &nbsp; <i>🔎</i> <span>${T.cn}</span> <b>${G.clues(run).length}</b></p>` : id === 'map' ? `<p class="hint"><span>모은 음</span> <b>${G.notes(run)} / 3</b></p>` : '';
   panel(`${S.ch ? `<div class="chap">${S.ch}</div>` : ''}${S.t.map((s) => `<p class="story">${s}</p>`).join('')}${mapc}<div class="choices">${ch.map(({ c, i }) => `<button class="choice" data-a="c" data-v="${i}"><span class="ct">${c.t}</span>${tag(c)}</button>`).join('')}</div>`,
     { c: (v) => choose(+v) });
 }
@@ -152,7 +153,7 @@ function after({ text, gains }, head = '') {
 // ───────── 판정 ─────────
 function checkUI(i, c) {
   const ck = c.ck, bn = G.bonusOf(run, ck);
-  panel(`<p class="story small">${c.t}</p><div class="chk"><b>${STATS[ck.s]} 판정</b><span class="dc">목표 ${ck.dc} 이상</span>${bn ? `<span class="bn">${ck.b[0] === 'kind' ? '쌓아 온 다정함' : '알아낸 단서'} <b>+${bn}</b></span>` : ''}</div>
+  panel(`<p class="story small">${c.t}</p><div class="chk"><b>${STATS[ck.s]} 판정</b><span class="dc">목표 ${ck.dc} 이상</span>${bn ? `<span class="bn">${ck.b[0] === 'kind' ? '쌓아 온 다정함' : ck.b[0] === 'clues' ? G.taleOf(run).cn : '알아낸 단서'} <b>+${bn}</b></span>` : ''}</div>
     <p class="hint">누가 주사위를 굴릴까요?</p><div class="rollers">${run.party.map((id) => { const m = G.checkMod(run, id, ck); return `<button class="roller" data-a="r" data-v="${id}"><canvas data-bust="${id}" data-size="44"></canvas><b>${HEROES[id].name}</b><span><i>🎲</i> ${m >= 0 ? '+' : ''}${m}</span><em>${pct(G.chance(m, ck.dc))}</em></button>`; }).join('')}</div>
     <button class="btn block" data-a="back">다른 방법을 생각한다</button>`, { r: (id) => rollUI(i, c, id), back: play });
   busts($('panel'));
@@ -264,10 +265,10 @@ function endBattle() {
 function ending(id) {
   const E = ENDINGS[id], S = SCENES[id], first = !meta.ends[id];
   meta.ends[id] = (meta.ends[id] || 0) + 1; if (!run.done) { meta.runs++; run.done = 1; }
-  saveMeta(); const n = Object.keys(meta.ends).length; save(BEST, n);
+  saveMeta(); const n = Object.keys(meta.ends).length, E6 = G.taleOf(run).ends; save(BEST, n);
   const st = { r: run.rolls, c: run.crits }; localStorage.removeItem(RUN); party(); sfx.win();
   panel(`<div class="chap">결말</div><h2 class="endt"><span>${E.e}</span> <span>${E.n}</span></h2>${S.t.map((s) => `<p class="story">${s}</p>`).join('')}
-    ${first ? '<p class="gain">새로운 결말을 찾았어요!</p>' : ''}<div class="stats"><div><b>${n}/6</b><span>찾은 결말</span></div><div><b>${st.r}</b><span>굴린 주사위</span></div><div><b>${st.c}</b><span>나온 20</span></div></div>
+    ${first ? '<p class="gain">새로운 결말을 찾았어요!</p>' : ''}<div class="stats"><div><b>${E6.filter((k) => meta.ends[k]).length}/${E6.length}</b><span>찾은 결말</span></div><div><b>${st.r}</b><span>굴린 주사위</span></div><div><b>${st.c}</b><span>나온 20</span></div></div>
     <button class="btn primary block" data-a="home">책을 덮는다</button><button class="btn block" data-syasi-share data-record="${window.Syasi ? Syasi.t('결말 ' + n + '개', n + ' endings', '結末' + n + '個', n + '个结局') : n}">📤 결과 공유</button>`, { home: title });
 }
 
@@ -280,12 +281,13 @@ function menu() {
   show(`<div class="head"><h2>모험 수첩</h2><button class="x" data-act="x" aria-label="닫기">✕</button></div>
     <div class="sheet">${run.party.map((id) => { const h = HEROES[id]; return `<div class="card"><canvas data-bust="${id}" data-size="48"></canvas><div class="grow"><b>${h.name}</b> <small>${h.job}</small><div class="sts">${['might', 'agi', 'wis', 'cha'].map((s) => `<span><i>${STAT_ICON[s]}</i> <span>${STATS[s]}</span> ${G.stat(run, id, s)}</span>`).join('')}</div>${h.sk.map((s) => `<div class="skl"><b>${s.n}</b> <span>${s.t}</span></div>`).join('')}</div>${!battle && run.items.potion > 0 && run.hp[id] < G.maxHp(run, id) ? `<button class="btn small" data-act="heal" data-id="${id}">🧪</button>` : ''}</div>`; }).join('')}</div>
     <div class="inv">${own.map(([i, n]) => `<span title="${ITEMS[i].t}"><i>${ITEMS[i].e}</i> <b>${ITEMS[i].n}</b> ×${n}</span>`).join('') || '<span>가방이 비었어요</span>'}</div>
+    ${G.clues(run).length ? `<div class="clues"><b>${G.taleOf(run).cn}</b>${G.clues(run).map(([, c]) => `<div>${c[0]}</div>`).join('')}</div>` : ''}
     <div class="btns col"><button class="btn primary block" data-act="x">이야기로 돌아가기</button>${toggles()}<button class="btn block" data-act="help">하는 방법</button><button class="btn block" data-act="home">저장하고 처음 화면으로</button></div>`);
   busts($('screenBox'));
   bind({ x: closeMenu, heal: (b) => { G.usePotion(run, b.dataset.id); sfx.up(); saveRun(); party(); menu(); }, help: () => help(menu), home: title, ...flip(menu) });
 }
 function help(back) {
-  show(`<div class="head"><h2>하는 방법</h2></div><div class="help"><h3>이야기</h3><p>아리가 들려주는 이야기 속에서 할 일을 골라요. 고른 행동과 주사위에 따라 이야기와 결말이 달라져요. 결말은 모두 6개예요.</p>
+  show(`<div class="head"><h2>하는 방법</h2></div><div class="help"><h3>이야기</h3><p>아리가 들려주는 이야기 속에서 할 일을 골라요. 고른 행동과 주사위에 따라 이야기와 결말이 달라져요. 이야기는 세 편이고, 편마다 결말이 6개씩 있어요.</p>
     <h3>판정</h3><p>이십면체 주사위에 능력을 더해 목표 숫자 이상이면 성공이에요. 20은 언제나 성공, 1은 언제나 실패예요. 실패해도 이야기는 계속되고, 별빛 점을 쓰면 다시 굴릴 수 있어요.</p>
     <h3>싸움</h3><p>빠른 순서대로 움직여요. 적이 힘을 모으면 다음에 큰 공격이 오니 방어하거나 기절시키세요. 어떤 적은 싸우는 대신 말을 걸어 마음을 풀 수도 있어요.</p>
     <h3>저장</h3><p>장면마다 저절로 저장돼요. 져도 그 싸움부터 다시 할 수 있어요.</p></div><button class="btn primary block" data-act="ok">알겠어요</button>`);
@@ -296,19 +298,24 @@ function title() {
   run = load(RUN, null); if (run && (!SCENES[run.sc] || run.done)) run = null; party(); document.body.classList.add('title-on');
   const n = Object.keys(meta.ends).length;
   panel(`<div class="title"><div class="series">케모미미</div><h1>주사위 <em>왕국</em></h1><p class="lead">비 오는 저녁, 아리가 이야기책을 펼쳤어요. 동료를 고르고 주사위를 굴려 나만의 모험을 만들어 보세요.</p></div>
-    <div class="btns col">${run ? '<button class="btn primary block" data-a="cont">이어 하기</button>' : ''}<button class="btn ${run ? '' : 'primary '}block" data-a="new">새 모험</button><button class="btn block" data-a="ends">📖 <b>결말 모음</b> <span>${n}/6</span></button><button class="btn block" data-a="help">하는 방법</button></div>`,
-    { cont: play, new: () => { if (run && !confirm('하던 모험이 사라져요. 새로 시작할까요?')) return; pickTeam(); }, ends: endings, help: () => help(hide) });
+    <div class="btns col">${run ? '<button class="btn primary block" data-a="cont">이어 하기</button>' : ''}<button class="btn ${run ? '' : 'primary '}block" data-a="new">새 모험</button><button class="btn block" data-a="ends">📖 <b>결말 모음</b> <span>${n}/${Object.keys(ENDINGS).length}</span></button><button class="btn block" data-a="help">하는 방법</button></div>`,
+    { cont: play, new: () => { if (run && !confirm('하던 모험이 사라져요. 새로 시작할까요?')) return; pickTale(); }, ends: endings, help: () => help(hide) });
 }
 function endings() {
-  show(`<div class="head"><h2>결말 모음</h2><button class="x" data-act="x" aria-label="닫기">✕</button></div><ul class="list">${Object.entries(ENDINGS).map(([id, E]) => `<li><span class="em">${meta.ends[id] ? E.e : '❔'}</span><div class="grow"><b>${meta.ends[id] ? E.n : '아직 못 찾은 결말'}</b><span class="sub">${E.h}</span></div></li>`).join('')}</ul>`);
+  show(`<div class="head"><h2>결말 모음</h2><button class="x" data-act="x" aria-label="닫기">✕</button></div>${Object.values(TALES).map((T) => `<h3 class="tale-h"><span>${T.e}</span> <span>${T.n}</span> <small>${T.ends.filter((k) => meta.ends[k]).length}/${T.ends.length}</small></h3><ul class="list">${T.ends.map((id) => [id, ENDINGS[id]]).map(([id, E]) => `<li><span class="em">${meta.ends[id] ? E.e : '❔'}</span><div class="grow"><b>${meta.ends[id] ? E.n : '아직 못 찾은 결말'}</b><span class="sub">${E.h}</span></div></li>`).join('')}</ul>`).join('')}`);
   bind({ x: hide });
+}
+let tale = 'bell';
+function pickTale() {
+  panel(`<div class="chap">이야기 고르기</div><p class="hint">오늘 밤은 어떤 이야기를 들을까요?</p><div class="choices">${Object.entries(TALES).map(([id, T]) => `<button class="choice tale" data-a="t" data-v="${id}"><span class="em">${T.e}</span><span class="ct"><b>${T.n}</b><small>${T.d}</small></span><span class="tag">${T.ends.filter((k) => meta.ends[k]).length}/${T.ends.length}</span></button>`).join('')}</div><button class="btn block" data-a="back">뒤로</button>`,
+    { t: (id) => { tale = id; pickTeam(); }, back: title });
 }
 function pickTeam() {
   const ready = team.length === 3;
   panel(`<div class="chap">모험가 고르기</div><p class="hint">함께 떠날 친구 세 명을 골라요.</p><div class="heroes">${HERO_IDS.map((id) => { const h = HEROES[id], k = team.indexOf(id); return `<button class="hero" aria-pressed="${k >= 0}" data-a="h" data-v="${id}"><canvas data-bust="${id}" data-size="52"></canvas><b>${h.name}</b><small>${h.job}</small><span class="mini">${['might', 'agi', 'wis', 'cha'].map((s) => `<i>${STAT_ICON[s]}${h.st[s]}</i>`).join('')}</span></button>`; }).join('')}</div>
     <div class="hinfo" id="hinfo">${info(team[team.length - 1])}</div><button class="btn primary block" data-a="go" ${ready ? '' : 'disabled'}>모험을 떠난다</button><button class="btn block" data-a="back">뒤로</button>`, {
     h: (id) => { const k = team.indexOf(id), y = $('panel').scrollTop; if (k >= 0) team.splice(k, 1); else { if (team.length >= 3) team.shift(); team.push(id); } pickTeam(); $('hinfo').innerHTML = info(id); $('panel').scrollTop = y; },
-    go: () => { run = G.newRun(team); saveRun(); play(); }, back: title });
+    go: () => { run = G.newRun(team, tale); saveRun(); play(); }, back: pickTale });
   busts($('panel'));
 }
 const info = (id) => (id ? `<p>${HEROES[id].desc}</p>${HEROES[id].sk.map((s) => `<div class="skl"><b>${s.n}</b> <span>${s.t}</span></div>`).join('')}` : '');

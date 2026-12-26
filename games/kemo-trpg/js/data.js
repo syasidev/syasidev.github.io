@@ -82,10 +82,21 @@ export const FOES = {
   king:   { n: '고블린 왕 뿔뿔이', hp: 83, def: 12, hit: 6, d: [2, 6], art: 'king', size: 1.2, i: 2, big: { n: '금화 던지기', d: [4, 7], every: 4 } },
   armor:  { n: '별지기 갑옷', hp: 34, def: 13, hit: 5, d: [1, 8], art: 'armor', size: 1, i: 0 },
   shade:  { n: '그림자 분신', hp: 26, def: 12, hit: 5, d: [1, 8], art: 'shade', size: .9, i: 2 },
+  mask:   { n: '춤추는 가면', hp: 14, def: 11, hit: 4, d: [1, 6], art: 'mask', size: .6, i: 3 },
+  smoke:  { n: '탄내 연기', hp: 25, def: 10, hit: 5, d: [1, 7], art: 'ink', size: .85, i: 1 },
+  cbat:   { n: '백작의 박쥐', hp: 17, def: 13, hit: 5, d: [1, 6], art: 'bat', size: .6, i: 4 },
+  doll:   { n: '눈뭉치 병정', hp: 21, def: 11, hit: 5, d: [1, 7], art: 'snowdoll', size: .7, i: 1 },
+  thief:  { n: '괴도 달그림자', hp: 86, def: 13, hit: 6, d: [2, 5], art: 'thief', size: 1, i: 4, big: { n: '카드 폭풍', d: [2, 5], every: 4, all: 1 } },
+  dragon: { n: '서리 용', hp: 114, def: 12, hit: 7, d: [2, 5], art: 'dragon', size: 1.5, i: 2, big: { n: '얼음 숨결', d: [3, 5], every: 4, all: 1 } },
+  gpir:   { n: '고블린 해적', hp: 18, def: 10, hit: 4, d: [1, 6], art: 'goblin', size: .8, i: 2 },
+  siren:  { n: '화난 인어', hp: 32, def: 12, hit: 5, d: [1, 8], art: 'mermaid', size: .95, i: 2 },
+  jelly:  { n: '번개 해파리', hp: 20, def: 12, hit: 6, d: [1, 6], art: 'jelly', size: .7, i: 3 },
+  crab:   { n: '집게 병정', hp: 30, def: 14, hit: 5, d: [1, 7], art: 'crab', size: .75, i: 0 },
+  kraken: { n: '성난 크라켄', hp: 112, def: 11, hit: 7, d: [2, 5], art: 'kraken', size: 1.5, i: 1, big: { n: '소용돌이 휩쓸기', d: [3, 5], every: 4, all: 1 } },
   witch:  { n: '밤의 마녀', hp: 130, def: 12, hit: 7, d: [2, 5], art: 'witch', size: 1.15, i: 3, big: { n: '쏟아지는 별똥별', d: [3, 5], every: 4, all: 1 } }
 };
 
-// 싸움: talk(말 걸기: 난이도, 필요한 성공 횟수), pe(말로 풀었을 때 얻는 것)
+// 싸움: talk(말 걸기: 난이도, 필요한 성공 횟수), pe(말로 풀었을 때 얻는 것), e(힘으로 이겼을 때 얻는 것)
 export const FIGHTS = {
   slimes: { foes: ['slime', 'slime', 'bat'], gold: 15, win: '그림자들이 연기처럼 흩어진다.' },
   slime1: { foes: ['slime', 'bat'], gold: 15, win: '그림자들이 연기처럼 흩어진다.' },
@@ -99,5 +110,18 @@ export const FIGHTS = {
   king: { foes: ['king', 'guard'], gold: 40, talk: { dc: 14, need: 3 }, win: '왕관이 데구루루 굴러 발치에 멈춘다.', peace: '왕이 배를 잡고 웃는다. "마음에 들어! 가져가!"', pe: { k: 1 } },
   armors: { foes: ['armor', 'armor'], gold: 15, win: '갑옷이 와르르 무너져 빈 껍데기만 남는다.' },
   shades: { foes: ['shade', 'shade', 'shade'], gold: 15, talk: { dc: 14, need: 2 }, win: '그림자들이 발밑으로 스며들어 돌아온다.', peace: '그림자들이 고개를 끄덕이고 나란히 걷는다.', pe: { k: 1 } },
+  masks: { foes: ['mask', 'mask', 'mask'], gold: 15, win: '가면들이 힘이 빠져 얌전히 벽으로 돌아간다.' },
+  mask1: { foes: ['mask', 'mask'], gold: 15, win: '가면들이 힘이 빠져 얌전히 벽으로 돌아간다.' },
+  smokes: { foes: ['smoke', 'smoke'], gold: 15, win: '창문을 열자 연기가 콜록거리며 빠져나간다.' },
+  cbats: { foes: ['cbat', 'cbat', 'cbat'], gold: 15, talk: { dc: 13, need: 2 }, win: '박쥐들이 백작의 망토 속으로 숨어든다. 빵 부스러기가 떨어졌다. 백작은 빵을 숨기고 있었다!', peace: '"사실은 빵을 조금 챙겼을 뿐이오." 백작이 고개를 숙이고 털어놓는다.', pe: { k: 1, f: ['count'] }, e: { f: ['count'] } },
+  snows: { foes: ['doll', 'doll', 'doll'], gold: 15, win: '병정들이 눈밭에 폭 파묻혀 손만 흔든다.' },
+  thief: { foes: ['thief'], gold: 30, talk: { dc: 13, need: 3 }, win: '"항복, 항복! 늦잠만 안 잤어도 이겼어!" 괴도가 두 손을 든다.', peace: '"너희 마음에 든다. 필요하면 휘파람을 불어!" 괴도가 가면 너머로 윙크한다.', pe: { k: 1, f: ['pal'] } },
+  dragon: { foes: ['dragon'], gold: 0, talk: { dc: 16, need: 4 }, win: '서리 용이 긴 울음을 남기고 눈보라 속으로 물러난다.', peace: '용이 숨을 멈춘다. 딸꾹. 품속의 작은 소리가 드디어 엄마에게 닿았다.', pe: { k: 1 } },
+  pirates: { foes: ['gpir', 'gpir'], gold: 18, win: '해적들이 "두고 보자!"를 외치며 바다로 뛰어든다.' },
+  sirens: { foes: ['siren', 'siren'], gold: 18, talk: { dc: 13, need: 2 }, win: '인어들이 물을 한 번 끼얹고 바닷속으로 사라진다.', peace: '함께 화음을 맞추다 보니 화가 풀렸다. 인어들이 돛수염이 지은 뱃노래를 가르쳐 준다.', pe: { k: 1, f: ['song'] } },
+  jellies: { foes: ['jelly', 'jelly', 'jelly'], gold: 12, win: '해파리들이 깜빡깜빡 불을 끄고 다시 잠든다.' },
+  crabs: { foes: ['crab', 'crab'], gold: 20, win: '"훌륭한 가위였다!" 병정들이 옆걸음으로 물러난다.' },
+  kingsea: { foes: ['king', 'gpir'], gold: 40, talk: { dc: 14, need: 3 }, win: '해적선이 돛을 "쪽박"으로 바꿔 달고 달아난다.', peace: '왕이 한참 웃더니 털어놓는다. "그 괴물, 유령선만 보면 엉엉 운다더라. 가서 달래 주든가!"', pe: { k: 1, f: ['cry'] } },
+  kraken: { foes: ['kraken'], gold: 100, talk: { dc: 16, need: 4 }, win: '크라켄이 구슬프게 울며 어두운 물속으로 가라앉는다.', peace: '크라켄의 다리가 천천히 풀린다. 커다란 눈이 유령 선장을 가만히 바라본다.', pe: { k: 1 } },
   witch: { foes: ['witch'], gold: 0, talk: { dc: 16, need: 4 }, win: '마녀의 모자가 떨어지고, 멈췄던 바람이 불기 시작한다.', peace: '마녀가 지팡이를 내려놓는다. 뺨 위로 별똥별 같은 눈물이 흐른다.', pe: { k: 1 } }
 };
