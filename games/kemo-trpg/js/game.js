@@ -1,6 +1,6 @@
 // 케모미미 주사위 왕국: 규칙 (화면 없음, 노드에서 돌아간다)
 import { HEROES, ITEMS, FOES, FIGHTS } from './data.js';
-import { SCENES } from './story.js';
+import { SCENES, TALES } from './story.js';
 
 export const PARTY = 3, MAX_STAR = 5;
 let rnd = Math.random;
@@ -9,8 +9,9 @@ export const die = (n) => 1 + Math.floor(rnd() * n);
 export function dice([n, d]) { let s = 0; for (let i = 0; i < n; i++) s += die(d); return s; }
 
 // ───────── 모험 한 판 ─────────
-export function newRun(ids) {
-  const run = { v: 1, party: ids.slice(0, PARTY), lvl: 1, st: { might: 0, agi: 0, wis: 0, cha: 0 }, hp: {}, gold: 20, items: { potion: 2 }, star: 2, k: 0, a: 0, f: {}, used: {}, sc: 'pro', back: 'v2', up: 0, fight: null, rolls: 0, crits: 0 };
+export function newRun(ids, tale = 'bell') {
+  const T = TALES[tale];
+  const run = { v: 1, tale, w: T.w || 0, party: ids.slice(0, PARTY), lvl: 1, st: { might: 0, agi: 0, wis: 0, cha: 0 }, hp: {}, gold: 20, items: { potion: 2 }, star: 2, k: 0, a: 0, f: {}, used: {}, sc: T.go, back: T.go, up: 0, fight: null, rolls: 0, crits: 0 };
   heal(run);
   return run;
 }
@@ -19,10 +20,14 @@ export const stat = (run, id, s) => (s === 'luck' ? 0 : HEROES[id].st[s] + run.s
 export function heal(run, n) { for (const id of run.party) run.hp[id] = n == null ? maxHp(run, id) : Math.max(1, Math.min(maxHp(run, id), run.hp[id] + n)); }
 export const notes = (run) => ['n1', 'n2', 'n3'].filter((f) => run.f[f]).length;
 
+export const taleOf = (run) => TALES[run.tale || 'bell']; // 예전 저장에는 tale이 없다
+export const clues = (run) => Object.entries(taleOf(run).clues || {}).filter(([f]) => run.f[f]);
+export const clueN = (run) => clues(run).filter(([, c]) => c[1]).length;
+
 export function meets(run, need) {
   if (!need) return true;
   return (!need.f || !!run.f[need.f]) && (!need.nf || !run.f[need.nf]) && (!need.i || run.items[need.i] > 0) &&
-    (!need.g || run.gold >= need.g) && (!need.k || run.k >= need.k) && (!need.a || run.a >= need.a) && (!need.notes || notes(run) >= need.notes);
+    (!need.g || run.gold >= need.g) && (!need.k || run.k >= need.k) && (!need.a || run.a >= need.a) && (!need.notes || notes(run) >= need.notes) && (!need.cl || clueN(run) >= need.cl);
 }
 // 지금 고를 수 있는 선택지 (번호를 붙여서)
 export function choices(run, id = run.sc) {
@@ -34,6 +39,14 @@ export function road(run) {
   if (n >= 1 && n < 3 && !run.f.c1) { run.f.c1 = 1; return 'c1'; }
   return 'map';
 }
+// '@road'(첫 이야기), '@hub'(시간이 정해진 이야기)를 진짜 장면으로
+function dest(run, go) {
+  if (go === '@road') return road(run);
+  if (go !== '@hub') return go;
+  const T = taleOf(run);
+  if (run.w <= T.w / 2 && !run.f.rest) { run.f.rest = 1; return T.rest; }
+  return run.w > 0 ? T.hub : T.late;
+}
 // 얻고 잃는 것. 화면에 보여 줄 [아이콘, 글] 목록을 돌려준다
 export function give(run, e) {
   const out = [];
@@ -44,6 +57,7 @@ export function give(run, e) {
     if (ITEMS[i].one && run.items[i]) { run.gold += 20; out.push(['🪙', '+20']); continue; }
     run.items[i] = (run.items[i] || 0) + 1; out.push([ITEMS[i].e, ITEMS[i].n]);
   }
+  if (e.w) run.w = Math.max(0, run.w + e.w);
   if (e.use) run.items[e.use]--;
   for (const f of e.f || []) run.f[f] = 1;
   if (e.k) { run.k += e.k; out.push(['💗', '다정함 +1']); }
@@ -59,9 +73,9 @@ export function resolve(run, i, res) {
   const id = run.sc, c = SCENES[id].c[i], o = res == null ? c : c[res];
   if (c.once) run.used[id + i] = 1;
   const gains = give(run, o.e);
-  if (o.go === 'shop') run.back = id;
+  if (SCENES[o.go] && SCENES[o.go].shop) run.back = id;
   if (o.fight) run.fight = { id: o.fight, go: o.go, peace: o.peace || o.go, tries: 0 };
-  else run.sc = o.go === '@road' ? road(run) : o.go;
+  else run.sc = dest(run, o.go);
   return { text: o.r || '', gains };
 }
 export function levelUp(run, s) {
@@ -73,6 +87,7 @@ export function levelUp(run, s) {
 export function bonusOf(run, ck) {
   if (!ck.b) return 0;
   if (ck.b[0] === 'kind') return Math.min(6, run.k);
+  if (ck.b[0] === 'clues') return clueN(run) * ck.b[1];
   return run.f[ck.b[0]] ? ck.b[1] : 0;
 }
 export function checkMod(run, id, ck) { return stat(run, id, ck.s) + bonusOf(run, ck); }
@@ -217,8 +232,8 @@ export function finish(run, b) {
   if (b.over === 'lose') { run.fight.tries++; heal(run); return { text: '', gains: [] }; }
   for (const a of b.allies) run.hp[a.key] = Math.max(a.hp, Math.ceil(a.max * 0.4));
   const pe = b.over === 'peace';
-  const gains = give(run, { ...(pe ? b.F.pe : {}), g: b.F.gold });
-  run.sc = pe ? run.fight.peace : run.fight.go; run.fight = null;
+  const gains = give(run, { ...(pe ? b.F.pe : b.F.e), g: b.F.gold });
+  run.sc = dest(run, pe ? run.fight.peace : run.fight.go); run.fight = null;
   return { text: pe ? b.F.peace : b.F.win, gains };
 }
 export function usePotion(run, id) {

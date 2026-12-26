@@ -1,30 +1,32 @@
 // 케모미미 주사위 왕국: 배경·몬스터·이야기 속 인물 그림 (모두 코드로)
 import { drawChibi, rr } from '../../../assets/kemo/char.js';
 import { ARI, NOAH } from './data.js';
+import { drawBg2, SKY2, ART2 } from './draw2.js';
 const T2 = Math.PI * 2;
-const c = (x, a, b, r, f) => { x.fillStyle = f; x.beginPath(); x.arc(a, b, Math.max(0, r), 0, T2); x.fill(); };
-const e = (x, a, b, rx, ry, f, rot = 0) => { x.fillStyle = f; x.beginPath(); x.ellipse(a, b, rx, ry, rot, 0, T2); x.fill(); };
-const poly = (x, f, ...p) => { x.fillStyle = f; x.beginPath(); for (let i = 0; i < p.length; i += 2) x[i ? 'lineTo' : 'moveTo'](p[i], p[i + 1]); x.closePath(); x.fill(); };
-const box = (x, a, b, w, h, r, f) => { x.fillStyle = f; rr(x, a, b, w, h, r); x.fill(); };
-const hash = (i) => { const s = Math.sin(i * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); };
-function glow(x, a, b, r, col) { const g = x.createRadialGradient(a, b, 0, a, b, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(a - r, b - r, r * 2, r * 2); }
+export const c = (x, a, b, r, f) => { x.fillStyle = f; x.beginPath(); x.arc(a, b, Math.max(0, r), 0, T2); x.fill(); };
+export const e = (x, a, b, rx, ry, f, rot = 0) => { x.fillStyle = f; x.beginPath(); x.ellipse(a, b, rx, ry, rot, 0, T2); x.fill(); };
+export const poly = (x, f, ...p) => { x.fillStyle = f; x.beginPath(); for (let i = 0; i < p.length; i += 2) x[i ? 'lineTo' : 'moveTo'](p[i], p[i + 1]); x.closePath(); x.fill(); };
+export const box = (x, a, b, w, h, r, f) => { x.fillStyle = f; rr(x, a, b, w, h, r); x.fill(); };
+export const hash = (i) => { const s = Math.sin(i * 127.1 + 3.7) * 43758.5453; return s - Math.floor(s); };
+export function glow(x, a, b, r, col) { const g = x.createRadialGradient(a, b, 0, a, b, r); g.addColorStop(0, col); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(a - r, b - r, r * 2, r * 2); }
 export function star(x, a, b, r, f, rot = 0) { x.fillStyle = f; x.beginPath(); for (let i = 0; i < 10; i++) { const q = rot - Math.PI / 2 + i * Math.PI / 5, s = i % 2 ? r * 0.48 : r; x[i ? 'lineTo' : 'moveTo'](a + Math.cos(q) * s, b + Math.sin(q) * s); } x.closePath(); x.fill(); }
 
 const SKY = { village: ['#141033', '#4a3a78'], forest: ['#0e1a2e', '#2c4a52'], nest: ['#0f1430', '#3b4a78'], market: ['#1d0f30', '#6a2f5c'], camp: ['#100c28', '#3a2c62'], tower: ['#0d0b2a', '#46387e'], top: ['#0a0824', '#3a2f7a'], dawn: ['#6a6ac0', '#ffc9a0'], party: ['#1a1040', '#7a3a7a'], library: ['#0b2138', '#1e4a63'], stairs: ['#17122e', '#2f2656'], cafe: ['#3a2438', '#5b3648'], shop: ['#33253f', '#574062'], map: ['#5a4632', '#5a4632'] };
 
-function stars(x, W, H, t, n = 60, h = 0.7) { for (let i = 0; i < n; i++) { x.globalAlpha = 0.3 + 0.7 * Math.abs(Math.sin(t * (0.5 + hash(i)) + i)); c(x, hash(i) * W, hash(i + 99) * H * h, 0.6 + hash(i + 50) * 1.3, '#fff'); } x.globalAlpha = 1; }
-function moon(x, a, b, r) { glow(x, a, b, r * 3.2, 'rgba(255,240,200,.3)'); c(x, a, b, r, '#fff3cf'); c(x, a - r * .3, b - r * .2, r * .16, '#eedcae'); c(x, a + r * .3, b + r * .3, r * .22, '#eedcae'); }
-function hills(x, W, H, y, amp, f, k = 1) { x.fillStyle = f; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 24; i++) x.lineTo(W * i / 24, y + Math.sin(i * 0.7 * k + k * 9) * amp); x.lineTo(W, H); x.fill(); }
-function lantern(x, a, b, s, t, f = '#ffb35a') { const w = Math.sin(t * 1.5 + a) * 2 * s; glow(x, a + w, b, 34 * s, 'rgba(255,190,100,.4)'); e(x, a + w, b, 8 * s, 10 * s, f); e(x, a + w, b, 4 * s, 9 * s, 'rgba(255,255,220,.5)'); box(x, a + w - 4 * s, b - 12 * s, 8 * s, 3 * s, 1, '#6a3a2a'); }
+export function stars(x, W, H, t, n = 60, h = 0.7) { for (let i = 0; i < n; i++) { x.globalAlpha = 0.3 + 0.7 * Math.abs(Math.sin(t * (0.5 + hash(i)) + i)); c(x, hash(i) * W, hash(i + 99) * H * h, 0.6 + hash(i + 50) * 1.3, '#fff'); } x.globalAlpha = 1; }
+export function moon(x, a, b, r) { glow(x, a, b, r * 3.2, 'rgba(255,240,200,.3)'); c(x, a, b, r, '#fff3cf'); c(x, a - r * .3, b - r * .2, r * .16, '#eedcae'); c(x, a + r * .3, b + r * .3, r * .22, '#eedcae'); }
+export function hills(x, W, H, y, amp, f, k = 1) { x.fillStyle = f; x.beginPath(); x.moveTo(0, H); for (let i = 0; i <= 24; i++) x.lineTo(W * i / 24, y + Math.sin(i * 0.7 * k + k * 9) * amp); x.lineTo(W, H); x.fill(); }
+export function lantern(x, a, b, s, t, f = '#ffb35a') { const w = Math.sin(t * 1.5 + a) * 2 * s; glow(x, a + w, b, 34 * s, 'rgba(255,190,100,.4)'); e(x, a + w, b, 8 * s, 10 * s, f); e(x, a + w, b, 4 * s, 9 * s, 'rgba(255,255,220,.5)'); box(x, a + w - 4 * s, b - 12 * s, 8 * s, 3 * s, 1, '#6a3a2a'); }
 function house(x, a, b, s, f, roof, t) { box(x, a - 30 * s, b - 44 * s, 60 * s, 44 * s, 3, f); poly(x, roof, a - 38 * s, b - 42 * s, a, b - 78 * s, a + 38 * s, b - 42 * s); glow(x, a - 12 * s, b - 24 * s, 24 * s, 'rgba(255,200,110,.45)'); box(x, a - 19 * s, b - 32 * s, 14 * s, 14 * s, 2, '#ffd98a'); box(x, a + 6 * s, b - 28 * s, 14 * s, 28 * s, 3, '#4a3040'); }
-function tree(x, a, b, s, f, t) { box(x, a - 5 * s, b - 40 * s, 10 * s, 42 * s, 3, '#3a2c38'); const w = Math.sin(t * .8 + a) * 2 * s; c(x, a + w, b - 62 * s, 26 * s, f); c(x, a - 18 * s + w, b - 46 * s, 19 * s, f); c(x, a + 18 * s + w, b - 46 * s, 19 * s, f); }
+export function tree(x, a, b, s, f, t) { box(x, a - 5 * s, b - 40 * s, 10 * s, 42 * s, 3, '#3a2c38'); const w = Math.sin(t * .8 + a) * 2 * s; c(x, a + w, b - 62 * s, 26 * s, f); c(x, a - 18 * s + w, b - 46 * s, 19 * s, f); c(x, a + 18 * s + w, b - 46 * s, 19 * s, f); }
 function shelf(x, a, b, w, h, n) { box(x, a, b, w, h, 3, '#3b2a3c'); const rows = 4, rh = h / rows; for (let r = 0; r < rows; r++) { x.fillStyle = '#20162a'; x.fillRect(a + 4, b + r * rh + 4, w - 8, rh - 8); let p = a + 5, i = r * 17 + n * 31; while (p < a + w - 10) { const bw = 4 + hash(i) * 5, bh = (rh - 9) * (0.65 + hash(i + 5) * 0.35); x.fillStyle = `hsl(${hash(i + 9) * 360} 38% 52%)`; x.fillRect(p, b + (r + 1) * rh - 4 - bh, bw, bh); p += bw + 1; i++; } } }
 function fire(x, a, b, s, t) { glow(x, a, b - 10 * s, 95 * s, 'rgba(255,150,60,.4)'); x.save(); x.translate(a, b); for (const r of [-.5, .5]) { x.save(); x.rotate(r); box(x, -20 * s, -4 * s, 40 * s, 7 * s, 3, '#6a4630'); x.restore(); } for (const [k, f] of [[1, '#ff7a3a'], [.68, '#ffb347'], [.36, '#fff0a8']]) { const h = 38 * s * k * (1 + Math.sin(t * 9 + k * 5) * .12); x.fillStyle = f; x.beginPath(); x.moveTo(-13 * s * k, 0); x.quadraticCurveTo(-13 * s * k, -h * .55, Math.sin(t * 6) * 3 * s, -h); x.quadraticCurveTo(13 * s * k, -h * .55, 13 * s * k, 0); x.fill(); } x.restore(); }
 
 export function drawBg(x, bg, W, H, t) {
-  const s = H / 260, [a, b] = SKY[bg] || SKY.village, g = x.createLinearGradient(0, 0, 0, H), G = H * 0.8;
+  const s = H / 260, [a, b] = SKY[bg] || SKY2[bg] || SKY.village, g = x.createLinearGradient(0, 0, 0, H), G = H * 0.8;
   g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, W, H);
-  if (bg === 'village') {
+  if (SKY2[bg]) drawBg2(x, bg, W, H, t);
+  else if (bg === 'village') {
     stars(x, W, H, t); moon(x, W * .8, H * .3, 17 * s); hills(x, W, H, H * .62, 9 * s, '#2c2452');
     poly(x, '#4b3d74', W * .55 - 14 * s, H * .6, W * .55 - 10 * s, H * .34, W * .55 + 10 * s, H * .34, W * .55 + 14 * s, H * .6); poly(x, '#8a4a78', W * .55 - 17 * s, H * .35, W * .55, H * .23, W * .55 + 17 * s, H * .35); c(x, W * .55, H * .4, 5 * s, '#ffd27a');
     house(x, W * .16, G, s, '#5a4a7a', '#a04a78', t); house(x, W * .42, G - 6 * s, .85 * s, '#4c4272', '#5a62a8', t); house(x, W * .9, G, 1.05 * s, '#5a4a7a', '#7a4a98', t);
@@ -75,7 +77,7 @@ export function drawBg(x, bg, W, H, t) {
 // 지도 위 장소
 export const MAP_SPOTS = { village: [.16, .72, '🏘️'], n1: [.36, .42, '🌲'], n2: [.55, .7, '📚'], n3: [.72, .46, '🏮'], tower: [.87, .36, '🗼'] };
 
-const eyes = (x, a, b, r, col = '#fff', pu = '#241a3a') => { for (const s of [-1, 1]) { c(x, s * a, b, r, col); c(x, s * a - r * .2, b, r * .5, pu); } };
+export const eyes = (x, a, b, r, col = '#fff', pu = '#241a3a') => { for (const s of [-1, 1]) { c(x, s * a, b, r, col); c(x, s * a - r * .2, b, r * .5, pu); } };
 const hat = (col) => (x, hy) => { e(x, 0, hy - 20, 42, 9, col, -.05); poly(x, col, -24, hy - 22, 8, hy - 76, 25, hy - 22); star(x, 4, hy - 34, 7, '#ffd27a'); };
 // 몬스터·인물. (a, b)=발 위치, S=키 100일 때 1
 const ART = {
@@ -106,5 +108,5 @@ export function drawArt(x, name, a, b, size, t, o = {}) {
   e(x, a, b, size * .32, size * .06, 'rgba(0,0,0,.28)');
   x.translate(a + (o.hurt ? Math.sin(t * 70) * 4 : 0), b); x.scale(size / 100, size / 100);
   if (o.hurt) x.filter = 'brightness(1.8)';
-  ART[name](x, t, o); x.restore();
+  (ART[name] || ART2[name])(x, t, o); x.restore();
 }

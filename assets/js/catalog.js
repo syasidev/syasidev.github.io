@@ -21,8 +21,8 @@ window.CATALOG = {
 
   items: [
     // 게임
-    { href: 'games/kemo-trpg/', name: '케모미미 주사위 왕국', desc: '아리가 이야기꾼이 되어 들려주는 주사위 모험(TRPG). 친구 셋과 해가 뜨지 않는 왕국을 여행하며 선택지를 고르고, 이십면체 주사위로 판정하고, 싸우거나 말로 풀어 결말 6개를 찾는다', emoji: '🎲', color: 'g-violet',
-      group: 'games', keywords: 'TRPG 티알피지 주사위 이야기 선택지 롤플레잉 RPG 모험 판타지 보드게임 케모미미 dice story adventure tabletop roleplay', bestKey: 'kemo_trpg_best', fmt: 'endings', board: false, updated: '2026-12-25' },
+    { href: 'games/kemo-trpg/', name: '케모미미 주사위 왕국', desc: '아리가 이야기꾼이 되어 들려주는 주사위 모험(TRPG). 새벽 종을 되찾는 여행, 서리성의 추리, 유령 선장의 항해까지 이야기 세 편. 선택지를 고르고, 이십면체 주사위로 판정하고, 싸우거나 말로 풀어 결말 18개를 찾는다', emoji: '🎲', color: 'g-violet',
+      group: 'games', keywords: 'TRPG 티알피지 주사위 이야기 선택지 롤플레잉 RPG 모험 판타지 보드게임 케모미미 dice story adventure tabletop roleplay', bestKey: 'kemo_trpg_best', fmt: 'endings', board: false, updated: '2026-12-26' },
     { href: 'games/kemo-fighter/', name: '케모미미 달빛 격투대회', desc: '버튼 네 개로 하는 1대1 격투 게임. 케모미미 친구 열 명이 저마다 다른 기술로 겨룬다. 달맞이 대회에서 우승하고, 연승 도전으로 순위에 올라 보자', emoji: '🥊', color: 'g-rose',
       group: 'games', keywords: '격투 대전 액션 싸움 필살기 콤보 1대1 결투 케모미미 fighting fighter versus arcade combo', bestKey: 'kemo_fighter_best', fmt: 'wins', updated: '2026-12-25' },
     { href: 'games/kemo-island/', name: '케모미미 꿈섬 개척기', desc: '아리의 꿈속 섬에 떨어진 친구들의 샌드박스 개척 어드벤처. 나무를 베고 돌을 캐 도구와 가구를 만들고, 벽과 바닥을 마음대로 지어 마을을 꾸민다. 들판·숲·눈산·사막·화산 다섯 지역과 던전 일곱 곳의 퍼즐과 보스를 넘어 갇힌 친구 여덟 명을 구하고, 꿈의 성에서 아리와 마지막 승부를 겨룬다', emoji: '🏝️', color: 'g-green',
@@ -107,7 +107,7 @@ window.CATALOG = {
 // 영어 이름과 설명 (홈 화면을 영어로 볼 때). 새 항목을 넣으면 여기에도 한 줄
 window.CATALOG_EN = {
   groups: { games: 'Games', tools: 'Tools' },
-  "games/kemo-trpg/": ["Kemomimi Dice Kingdom", "A tabletop-style dice adventure told by Ari. Travel a sunless kingdom with three friends, make choices, roll a twenty-sided die, and fight or talk your way to 6 endings."],
+  "games/kemo-trpg/": ["Kemomimi Dice Kingdom", "A tabletop-style dice adventure told by Ari. Three stories: a quest for the Dawn Bell, a mystery at Frost Castle and a voyage with a ghost captain. Make choices, roll a twenty-sided die, and fight or talk your way to 18 endings."],
   "games/kemo-fighter/": ["Kemomimi Moonlight Tournament", "A one-on-one fighting game with just four buttons. Ten kemomimi friends, each with their own skills and super move. Win the Moon Tournament and climb the rankings in the win-streak challenge."],
   "games/kemo-island/": ["Kemomimi Dream Island", "A sandbox adventure on the island inside Ari's dream. Chop trees and mine rocks to craft tools and furniture, freely build walls and floors to grow a village, and cross five regions — meadow, forest, snow mountain, desert and volcano — and seven dungeons of puzzles and bosses to rescue eight friends, then face Ari in the Dream Castle."],
   "games/kemo-pinball/": ["Kemomimi Pinball Festival", "Catch the ball with the flippers and aim for bumpers, slingshots, targets and the orbit. Sink Ari's hole three times for multiball, and grant your friends' requests for big points."],
