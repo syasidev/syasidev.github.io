@@ -23,7 +23,7 @@ window.CATALOG = {
     // 게임
     { href: 'games/kemo-trpg/', name: '케모미미 주사위 왕국', desc: '아리가 이야기꾼이 되어 들려주는 주사위 모험(TRPG). 친구 셋과 해가 뜨지 않는 왕국을 여행하며 선택지를 고르고, 이십면체 주사위로 판정하고, 싸우거나 말로 풀어 결말 6개를 찾는다', emoji: '🎲', color: 'g-violet',
       group: 'games', keywords: 'TRPG 티알피지 주사위 이야기 선택지 롤플레잉 RPG 모험 판타지 보드게임 케모미미 dice story adventure tabletop roleplay', bestKey: 'kemo_trpg_best', fmt: 'endings', board: false, updated: '2026-12-25' },
-    { href: 'games/kemo-island/', name: '케모미미 꿈섬 개척기', desc: '아리의 꿈속 섬에 떨어진 친구들의 샌드박스 개척 어드벤처. 나무를 베고 돌을 캐 도구와 가구를 만들고, 벽과 바닥을 마음대로 지어 마을을 꾸미고, 던전의 퍼즐과 보스를 넘어 갇힌 친구들을 구해 이사시킨다', emoji: '🏝️', color: 'g-green',
+    { href: 'games/kemo-island/', name: '케모미미 꿈섬 개척기', desc: '아리의 꿈속 섬에 떨어진 친구들의 샌드박스 개척 어드벤처. 나무를 베고 돌을 캐 도구와 가구를 만들고, 벽과 바닥을 마음대로 지어 마을을 꾸민다. 들판·숲·눈산·사막·화산 다섯 지역과 던전 일곱 곳의 퍼즐과 보스를 넘어 갇힌 친구 여덟 명을 구하고, 꿈의 성에서 아리와 마지막 승부를 겨룬다', emoji: '🏝️', color: 'g-green',
       group: 'games', keywords: '섬 개척 샌드박스 건축 제작 크래프트 생존 어드벤처 던전 마을 집짓기 케모미미 island sandbox craft build adventure dungeon', bestKey: 'kemo_island_best', fmt: 'friends', board: false, updated: '2026-12-25' },
     { href: 'games/kemo-pinball/', name: '케모미미 핀볼 축제', desc: '플리퍼로 공을 받아 치고 범퍼·고무줄·표적·궤도를 노리는 핀볼. 아리의 구멍에 세 번 넣으면 멀티볼, 친구들의 부탁을 들어주면 큰 점수', emoji: '🎰', color: 'g-pink',
       group: 'games', keywords: '핀볼 플리퍼 범퍼 멀티볼 잭팟 아케이드 공 케모미미 pinball flipper arcade', bestKey: 'kemo_pinball_best', fmt: 'pts', updated: '2026-12-22' },
@@ -106,7 +106,7 @@ window.CATALOG = {
 window.CATALOG_EN = {
   groups: { games: 'Games', tools: 'Tools' },
   "games/kemo-trpg/": ["Kemomimi Dice Kingdom", "A tabletop-style dice adventure told by Ari. Travel a sunless kingdom with three friends, make choices, roll a twenty-sided die, and fight or talk your way to 6 endings."],
-  "games/kemo-island/": ["Kemomimi Dream Island", "A sandbox adventure on the island inside Ari's dream. Chop trees and mine rocks to craft tools and furniture, freely build walls and floors to grow a village, and beat dungeon puzzles and bosses to rescue trapped friends and move them in."],
+  "games/kemo-island/": ["Kemomimi Dream Island", "A sandbox adventure on the island inside Ari's dream. Chop trees and mine rocks to craft tools and furniture, freely build walls and floors to grow a village, and cross five regions — meadow, forest, snow mountain, desert and volcano — and seven dungeons of puzzles and bosses to rescue eight friends, then face Ari in the Dream Castle."],
   "games/kemo-pinball/": ["Kemomimi Pinball Festival", "Catch the ball with the flippers and aim for bumpers, slingshots, targets and the orbit. Sink Ari's hole three times for multiball, and grant your friends' requests for big points."],
   "games/kemo-maze/": ["Ari's Daily Maze", "A new maze opens every day at midnight (KST), and everyone races the same one for today's ranking. Fox orbs take 3 seconds off. Past 7 days and practice mazes too."],
   "games/kemo-spot/": ["Toto's Spot the Difference", "Two pictures drawn by Toto: find what changed color, vanished, grew, shrank or flipped before time runs out. 6 places, 30 pictures."],
