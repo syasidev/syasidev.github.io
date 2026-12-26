@@ -103,6 +103,7 @@ window.KEMO_TR = {
 "막기": "Guard",
 "점프": "Jump",
 "던지기": "Throw",
+"던지기!": "Throw!",
 "무엇이든 잘하는 권투선수": "A boxer who's good at everything",
 "일단 해 보자냥!": "Let's just try it, meow!",
 "이겼다냥! 끝나고 다 같이 쿠키 먹자!": "I won, meow! Cookies for everyone after!",

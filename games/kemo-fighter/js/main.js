@@ -269,7 +269,7 @@ function foeInput(g) {
 }
 
 // ───────────── 소리와 불꽃 ─────────────
-function pop(text, px, py, col, size = 20) { app.pops.push({ text, x: px, y: py, col, size, t: 0.8 }); }
+function pop(text, px, py, col, size = 20, T = 0.8) { app.pops.push({ text, x: px, y: py, col, size, t: T, T }); }
 function sparks(px, py, col, n, v = 5, o = {}) { for (let i = 0; i < n; i++) { const a = Math.random() * 6.28, k = v * (0.4 + Math.random()); app.fx.push({ k: 'dot', x: px, y: py, vx: Math.cos(a) * k + (o.dx || 0), vy: Math.sin(a) * k - (o.up || 0), t: 14 + Math.random() * 12, T: 26, r: 2 + Math.random() * 3, col, g: 0.25 }); } }
 function dust(px, n = 6) { for (let i = 0; i < n; i++) app.fx.push({ k: 'puff', x: px + (Math.random() - 0.5) * 36, y: -4, vx: (Math.random() - 0.5) * 4, vy: -Math.random() * 1.3, t: 18, T: 18, r: 5 + Math.random() * 6, col: 'rgba(230,220,250,.5)' }); }
 const say = (text, sub, t = 70) => { app.banner = { text, sub, t, T: t }; };
@@ -290,7 +290,11 @@ function handle(g) {
       noise(0.06 + v * 0.12, { freq: 1300 - v * 800, vol: 0.2 + v * 0.18 }); beep(190 - v * 70, 0.08 + v * 0.1, { type: 'square', to: 70, vol: 0.12 + v * 0.1 });
       app.shake = Math.max(app.shake, v * 9); app.views[e.side].flash = 5;
       if (e.n > 1) app.combo[1 - e.side] = { n: e.n, d: g.p[e.side].comboD, t: 70, k: 8 };
-      if (e.ch && e.n === 1) pop('빈틈!', e.x, e.y - 40, '#ffb06a', 18);
+      if (e.grab) { // 던지기는 눈에 잘 띄게 큰 글자로
+        const A = g.p[1 - e.side], V = g.p[e.side];
+        pop('던지기!', (A.x + V.x) / 2, -132 * Math.max(A.hero.sz, V.hero.sz), '#ff9fc0', 34, 1.2);
+        app.fx.push({ k: 'ring', x: e.x, y: e.y, t: 18, T: 18, r: 58, col: '#ff9fc0' });
+      } else if (e.ch && e.n === 1) pop('빈틈!', e.x, e.y - 40, '#ffb06a', 18);
       if (g.dark > 0.3) app.fx.push({ k: 'claw', x: e.x, y: e.y, t: 14, T: 14, a: Math.random() * 3 });
       break;
     }
@@ -334,10 +338,10 @@ function drawWorld(g, now) {
   for (const f of order) drawOne(g, f, now);
   for (const s of g.shots) drawShot(x, s, now);
   for (const p of app.fx) drawFx(p);
-  for (const p of app.pops) { x.globalAlpha = Math.min(1, p.t * 3); label(x, p.text, p.x, p.y - (0.8 - p.t) * 26, { size: p.size, color: p.col, lw: 5 }); }
+  for (const p of app.pops) { x.globalAlpha = Math.min(1, p.t * 3); const age = p.T - p.t, s = p.size * (1 + Math.max(0, 0.12 - age) * 4), py = p.y - age * 26, m = vw / 2 - p.text.length * p.size * 0.5 - (L.gy + (14 + py) * K < 130 ? 80 / K : 6); /* 위쪽 이름과 겹치지 않게 */ label(x, p.text, clamp(p.x, app.cam - m, app.cam + m), py, { size: s, color: p.col, lw: p.size > 24 ? 7 : 5 }); }
   x.globalAlpha = 1;
   // 내 머리 위 표시
-  if (g.phase !== 'over' && a.st !== 'ko') { const y = a.y - 116 * a.hero.sz - 8 + Math.sin(now * 5) * 2; x.fillStyle = '#ff9fc0'; x.beginPath(); x.moveTo(a.x - 7, y - 9); x.lineTo(a.x + 7, y - 9); x.lineTo(a.x, y); x.closePath(); x.fill(); }
+  if (g.phase !== 'over' && a.st !== 'ko' && !app.pops.some((p) => p.size > 30)) { const y = a.y - 116 * a.hero.sz - 8 + Math.sin(now * 5) * 2; x.fillStyle = '#ff9fc0'; x.beginPath(); x.moveTo(a.x - 7, y - 9); x.lineTo(a.x + 7, y - 9); x.lineTo(a.x, y); x.closePath(); x.fill(); }
   x.restore();
 }
 function drawOne(g, f, now) {
