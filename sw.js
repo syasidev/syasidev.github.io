@@ -4,7 +4,7 @@
  * 인터넷이 끊기면 캐시에서 꺼낸다 → 한 번 열어 본 게임은 오프라인에서도 열린다.
  * 다른 사이트(Firebase, 글꼴 CDN)는 건드리지 않는다. 파일 구조를 크게 바꾸면 CACHE 이름의 숫자를 올린다.
  */
-const CACHE = 'kemo-v5';
+const CACHE = 'kemo-v6';
 const CORE = ['./', 'index.html', 'assets/css/base.css', 'assets/js/common.js', 'assets/js/catalog.js', 'assets/js/i18n.js',
   'assets/js/formats.js', 'assets/js/home-button.js', 'assets/favicon.svg', 'manifest.webmanifest', 'offline.html'];
 
