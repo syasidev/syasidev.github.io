@@ -1,0 +1,4307 @@
+{
+"힘": [
+"Might",
+"力",
+"力量"
+],
+"재주": [
+"Agility",
+"身軽さ",
+"敏捷"
+],
+"지혜": [
+"Wisdom",
+"知恵",
+"智慧"
+],
+"매력": [
+"Charm",
+"魅力",
+"魅力"
+],
+"운": [
+"Luck",
+"運",
+"运气"
+],
+"모험가": [
+"Adventurer",
+"冒険者",
+"冒险家"
+],
+"뭐든 고르게 잘하는 리더. 처음 하기 좋아요.": [
+"A leader who's decent at everything. Great for first-timers.",
+"なんでもそつなくこなすリーダー。はじめての人におすすめ。",
+"样样都行的队长，适合新手。"
+],
+"연속 베기": [
+"Double Slash",
+"連続斬り",
+"连续斩"
+],
+"한 적을 두 번 벤다": [
+"Slashes one foe twice",
+"敵1体を2回斬る",
+"连砍一个敌人两次"
+],
+"힘내자냥!": [
+"Go, Meow!",
+"がんばるにゃ！",
+"加油喵！"
+],
+"3턴 동안 모두 명중과 피해 +2": [
+"Everyone gets +2 to hit and damage for 3 turns",
+"3ターン、全員の命中とダメージ+2",
+"3回合内全员命中和伤害+2"
+],
+"봤지? 일단 해 보는 거라냥!": [
+"See? Just give it a try, meow!",
+"ほらね？とりあえずやってみるにゃ！",
+"看吧？先试试看喵！"
+],
+"최고다냥! 한 번 더!": [
+"Amazing, meow! One more time!",
+"最高にゃ！もう一回！",
+"太棒了喵！再来一次！"
+],
+"으앗, 미끄러졌다냥!": [
+"Whoa, I slipped, meow!",
+"うわっ、すべったにゃ！",
+"哇，滑倒了喵！"
+],
+"다 같이 가자냥!": [
+"Let's all go, meow!",
+"みんなで行くにゃ！",
+"大家一起上喵！"
+],
+"장난술사": [
+"Trickster",
+"いたずら術師",
+"恶作剧术士"
+],
+"여우불과 눈속임으로 적을 골탕 먹여요.": [
+"Torments foes with foxfire and trickery.",
+"狐火と目くらましで敵をほんろうします。",
+"用狐火和障眼法捉弄敌人。"
+],
+"여우불": [
+"Foxfire",
+"狐火",
+"狐火"
+],
+"맞은 적이 3턴 동안 불탄다": [
+"The target burns for 3 turns",
+"当たった敵は3ターン燃える",
+"命中的敌人燃烧3回合"
+],
+"눈속임": [
+"Misdirection",
+"目くらまし",
+"障眼法"
+],
+"맞은 적은 한 턴 쉰다": [
+"The target loses a turn",
+"当たった敵は1ターン休み",
+"命中的敌人停一回合"
+],
+"히히, 계획대로야!": [
+"Hehe, just as planned!",
+"ひひ、計画どおり！",
+"嘻嘻，全在计划中！"
+],
+"이건 나도 놀랐어!": [
+"Even I'm surprised!",
+"これは自分でもびっくり！",
+"连我自己都吓一跳！"
+],
+"들켰다? 그럼 다음 장난!": [
+"Busted? Then on to the next prank!",
+"バレた？じゃあ次のいたずら！",
+"被发现了？那就下一个恶作剧！"
+],
+"골탕 먹여 줄 시간이야!": [
+"Time for some mischief!",
+"いたずらの時間だよ！",
+"该捉弄人啦！"
+],
+"달빛 검사": [
+"Moonlight Swordsman",
+"月光の剣士",
+"月光剑士"
+],
+"한 방이 묵직한 검사. 말주변은 없어요.": [
+"A heavy hitter. Not much of a talker.",
+"一撃が重い剣士。口はうまくありません。",
+"一击很重的剑士，不善言辞。"
+],
+"달빛 베기": [
+"Moonlight Slash",
+"月光斬り",
+"月光斩"
+],
+"강하게 한 번 벤다": [
+"One powerful slash",
+"強く一度斬る",
+"强力地砍一刀"
+],
+"반격 자세": [
+"Counter Stance",
+"反撃の構え",
+"反击架势"
+],
+"막고, 맞으면 되받아친다": [
+"Blocks, and strikes back when hit",
+"守りつつ、攻撃されたらやり返す",
+"格挡，被打时反击"
+],
+"…별거 아니야.": [
+"…It's nothing.",
+"…大したことない。",
+"……没什么。"
+],
+"달이 도와줬어.": [
+"The moon helped me.",
+"月が助けてくれた。",
+"是月亮帮了我。"
+],
+"…못 본 걸로 해 줘.": [
+"…Pretend you didn't see that.",
+"…見なかったことにしてくれ。",
+"……就当没看见。"
+],
+"…내가 앞에 설게.": [
+"…I'll stand in front.",
+"…オレが前に立つ。",
+"……我站前面。"
+],
+"방패 기사": [
+"Shield Knight",
+"盾の騎士",
+"盾骑士"
+],
+"튼튼한 몸으로 친구들을 지켜요.": [
+"Protects friends with a sturdy body.",
+"丈夫な体で友だちを守ります。",
+"用结实的身体保护朋友。"
+],
+"꿀밤 망치": [
+"Bonk Hammer",
+"げんこつハンマー",
+"爆栗锤"
+],
+"모두 내 뒤로": [
+"Behind Me, Everyone",
+"みんな後ろへ",
+"都躲我身后"
+],
+"2턴 동안 공격을 대신 받는다": [
+"Takes hits for everyone for 2 turns",
+"2ターン、攻撃を代わりに受ける",
+"2回合内替大家承受攻击"
+],
+"천천히 하니까 되네~": [
+"Slow and steady works~",
+"ゆっくりやればできるね〜",
+"慢慢来就成了~"
+],
+"어라, 힘 조절을 깜빡했네~": [
+"Oops, forgot to hold back~",
+"あれ、力加減を忘れちゃった〜",
+"哎呀，忘记控制力气了~"
+],
+"음~ 졸려서 그래.": [
+"Mmm~ just sleepy.",
+"う〜ん、眠いからだよ。",
+"嗯~只是困了。"
+],
+"다들 내 뒤에 있어~": [
+"Stay behind me, everyone~",
+"みんな、後ろにいてね〜",
+"大家都待在我身后~"
+],
+"치유사": [
+"Healer",
+"癒し手",
+"治疗师"
+],
+"동료를 치료해 오래 버티게 해 줘요.": [
+"Heals friends so the party lasts longer.",
+"仲間を治して長く戦えるようにします。",
+"治疗同伴，让大家撑得更久。"
+],
+"당근 수프": [
+"Carrot Soup",
+"にんじんスープ",
+"胡萝卜汤"
+],
+"한 명을 많이 치료한다": [
+"Heals one ally a lot",
+"1人を大きく回復",
+"大量治疗一人"
+],
+"반창고 비": [
+"Bandage Rain",
+"ばんそうこうの雨",
+"创可贴雨"
+],
+"모두를 치료한다": [
+"Heals everyone",
+"全員を回復",
+"治疗所有人"
+],
+"휴, 다행이다!": [
+"Phew, thank goodness!",
+"ふう、よかった！",
+"呼，太好了！"
+],
+"와아, 나 방금 멋있었어?": [
+"Wow, was I cool just now?",
+"わあ、今のかっこよかった？",
+"哇，我刚才帅不帅？"
+],
+"괜찮아, 안 다쳤으면 됐어!": [
+"It's okay, as long as nobody's hurt!",
+"大丈夫、ケガがなければいいの！",
+"没关系，没受伤就好！"
+],
+"다치면 바로 말해 줘!": [
+"Tell me right away if you're hurt!",
+"ケガしたらすぐ言ってね！",
+"受伤了要马上说哦！"
+],
+"정찰병": [
+"Scout",
+"斥候",
+"侦察兵"
+],
+"빠른 발로 먼저 움직이고 약점을 찾아요.": [
+"Moves first on quick feet and finds weak spots.",
+"速い足で先に動き、弱点を見つけます。",
+"脚步飞快，抢先行动并找出弱点。"
+],
+"전력 질주": [
+"Full Sprint",
+"全力ダッシュ",
+"全力冲刺"
+],
+"거의 빗나가지 않는다": [
+"Almost never misses",
+"ほとんど外れない",
+"几乎不会落空"
+],
+"약점 찾기": [
+"Find Weakness",
+"弱点さがし",
+"寻找弱点"
+],
+"3턴 동안 그 적이 받는 피해 +3": [
+"That foe takes +3 damage for 3 turns",
+"3ターン、その敵が受けるダメージ+3",
+"3回合内该敌人受到的伤害+3"
+],
+"멍! 내가 해냈어!": [
+"Woof! I did it!",
+"ワン！やったよ！",
+"汪！我做到了！"
+],
+"멍멍! 하늘까지 뛰겠어!": [
+"Woof woof! I could jump to the sky!",
+"ワンワン！空まで跳べそう！",
+"汪汪！我能跳到天上去！"
+],
+"깨갱… 다시 하면 안 돼?": [
+"Whimper… can't I try again?",
+"クゥン…もう一回じゃだめ？",
+"呜……不能再来一次吗？"
+],
+"멍! 저기까지 경주야!": [
+"Woof! Race you over there!",
+"ワン！あそこまで競争だ！",
+"汪！比赛跑到那边！"
+],
+"떠돌이 요리사": [
+"Wandering Cook",
+"さすらいの料理人",
+"流浪厨师"
+],
+"간식으로 회복하고 볼주머니로 쏴요.": [
+"Heals with snacks and shoots with cheek pouches.",
+"おやつで回復し、ほっぺ袋で撃ちます。",
+"用点心回复，用颊囊发射。"
+],
+"볼주머니 대포": [
+"Cheek Cannon",
+"ほっぺ袋キャノン",
+"颊囊大炮"
+],
+"모든 적을 공격한다": [
+"Attacks all foes",
+"敵全体を攻撃",
+"攻击所有敌人"
+],
+"간식 나눔": [
+"Snack Share",
+"おやつのおすそわけ",
+"分享点心"
+],
+"한 명을 치료하고 힘을 북돋운다": [
+"Heals one ally and boosts their strength",
+"1人を回復して力づける",
+"治疗一人并为其鼓劲"
+],
+"냠, 식은 죽 먹기!": [
+"Yum, piece of cake!",
+"もぐ、朝めし前！",
+"啊呜，小菜一碟！"
+],
+"잔칫상이다!": [
+"It's a feast!",
+"ごちそうだ！",
+"大餐来啦！"
+],
+"배고파서 그래… 아까 먹었는데도.": [
+"It's because I'm hungry… even though I just ate.",
+"おなかがすいてるせい…さっき食べたのに。",
+"是因为饿了……明明刚吃过。"
+],
+"빨리 끝내고 밥 먹자!": [
+"Let's finish fast and eat!",
+"早く終わらせてごはんにしよう！",
+"快点打完去吃饭！"
+],
+"둔갑술사": [
+"Shapeshifter",
+"化け術師",
+"变身术士"
+],
+"나뭇잎 한 장으로 막고 휘몰아쳐요.": [
+"Blocks and whirls with a single leaf.",
+"葉っぱ一枚で守り、巻き起こします。",
+"用一片叶子防守和卷起旋风。"
+],
+"나뭇잎 회오리": [
+"Leaf Whirlwind",
+"木の葉の渦",
+"树叶旋风"
+],
+"바위 둔갑": [
+"Boulder Form",
+"岩化け",
+"岩石变身"
+],
+"한 명을 단단한 바위로 감싼다": [
+"Wraps one ally in solid rock",
+"1人をかたい岩で包む",
+"用坚硬的岩石包住一人"
+],
+"둔갑 성공! 진짜로!": [
+"Transformation success! For real!",
+"化け術成功！本当に！",
+"变身成功！真的！"
+],
+"할머니, 보고 계세요?": [
+"Grandma, are you watching?",
+"おばあちゃん、見てる？",
+"奶奶，您在看吗？"
+],
+"꼬리가 삐져나왔네…": [
+"My tail popped out…",
+"しっぽが出ちゃった…",
+"尾巴露出来了……"
+],
+"이번엔 진짜 성공할 거야!": [
+"This time I'll really do it!",
+"今度こそ本当に成功させる！",
+"这次一定会成功！"
+],
+"그림자 궁수": [
+"Shadow Archer",
+"影の弓使い",
+"暗影弓手"
+],
+"숨었다가 급소를 노리는 조용한 사냥꾼.": [
+"A quiet hunter who hides and aims for weak points.",
+"隠れて急所をねらう静かな狩人。",
+"躲起来瞄准要害的安静猎手。"
+],
+"급소 노리기": [
+"Vital Shot",
+"急所ねらい",
+"瞄准要害"
+],
+"주사위 16부터 치명타": [
+"Critical hit on a roll of 16 or more",
+"サイコロ16以上で会心の一撃",
+"骰出16以上即为暴击"
+],
+"그림자 숨기": [
+"Shadow Hide",
+"影隠れ",
+"隐入暗影"
+],
+"숨는다. 다음 공격 피해 두 배": [
+"Hides. The next attack deals double damage",
+"隠れる。次の攻撃ダメージ2倍",
+"隐藏，下次攻击伤害翻倍"
+],
+"쉿… 끝났어.": [
+"Shh… it's over.",
+"しっ…終わったよ。",
+"嘘……结束了。"
+],
+"…들렸어? 완벽한 소리.": [
+"…Hear that? A perfect sound.",
+"…聞こえた？完璧な音。",
+"……听到了吗？完美的声音。"
+],
+"누가 킥킥댔어?": [
+"Who giggled?",
+"今クスクス笑ったの、誰？",
+"谁在偷笑？"
+],
+"쉿… 소리로 다 알아.": [
+"Shh… I can tell by sound.",
+"しっ…音で全部わかる。",
+"嘘……听声音就全知道了。"
+],
+"회복 물약": [
+"Healing Potion",
+"回復薬",
+"回复药水"
+],
+"한 명을 14 치료한다": [
+"Heals one ally for 14",
+"1人を14回復",
+"治疗一人14点"
+],
+"반짝 폭탄": [
+"Sparkle Bomb",
+"キラキラ爆弾",
+"闪光炸弹"
+],
+"싸움에서 모든 적에게 피해 (2d6)": [
+"Damages all foes in battle (2d6)",
+"戦闘で敵全体にダメージ (2d6)",
+"战斗中对所有敌人造成伤害 (2d6)"
+],
+"튼튼한 밧줄": [
+"Sturdy Rope",
+"丈夫なロープ",
+"结实的绳子"
+],
+"어떤 길에서는 쓸모가 있다": [
+"Comes in handy on certain paths",
+"ある道では役に立つ",
+"在某些路上会派上用场"
+],
+"방울 부적": [
+"Bell Charm",
+"鈴のお守り",
+"铃铛护符"
+],
+"모두의 방어 +1": [
+"Everyone gets +1 defense",
+"全員の防御+1",
+"全员防御+1"
+],
+"달빛 숫돌": [
+"Moonlight Whetstone",
+"月光の砥石",
+"月光磨刀石"
+],
+"모두의 공격 피해 +1": [
+"Everyone gets +1 attack damage",
+"全員の攻撃ダメージ+1",
+"全员攻击伤害+1"
+],
+"별사탕": [
+"Star Candy",
+"こんぺいとう",
+"星星糖"
+],
+"별아이가 준 선물. 낮처럼 환하게 빛난다": [
+"A gift from the star child. It shines as bright as day",
+"星の子の贈り物。昼のように明るく光る",
+"星孩子送的礼物，像白天一样明亮"
+],
+"그림자 슬라임": [
+"Shadow Slime",
+"影スライム",
+"暗影史莱姆"
+],
+"등불 박쥐": [
+"Lantern Bat",
+"ちょうちんコウモリ",
+"灯笼蝙蝠"
+],
+"가시덩굴": [
+"Thorn Vine",
+"いばらのツル",
+"荆棘藤"
+],
+"이끼 골렘": [
+"Moss Golem",
+"コケゴーレム",
+"苔藓石像"
+],
+"돌주먹": [
+"Stone Fist",
+"石のこぶし",
+"石拳"
+],
+"잠 못 드는 부엉이": [
+"Sleepless Owl",
+"眠れないフクロウ",
+"失眠的猫头鹰"
+],
+"울부짖는 돌풍": [
+"Howling Gale",
+"うなる突風",
+"咆哮狂风"
+],
+"종이 요정": [
+"Paper Sprite",
+"紙の妖精",
+"纸精灵"
+],
+"잉크 유령": [
+"Ink Ghost",
+"インクおばけ",
+"墨水幽灵"
+],
+"잉크 대왕문어": [
+"Great Ink Octopus",
+"インク大ダコ",
+"墨水大章鱼"
+],
+"잉크 폭풍": [
+"Ink Storm",
+"インクの嵐",
+"墨水风暴"
+],
+"고블린 경비": [
+"Goblin Guard",
+"ゴブリン番兵",
+"哥布林守卫"
+],
+"고블린 왕 뿔뿔이": [
+"Goblin King Spikes",
+"ゴブリン王ツノツノ",
+"哥布林王角角"
+],
+"금화 던지기": [
+"Coin Toss",
+"金貨投げ",
+"撒金币"
+],
+"별지기 갑옷": [
+"Star Keeper Armor",
+"星守のよろい",
+"守星盔甲"
+],
+"그림자 분신": [
+"Shadow Double",
+"影の分身",
+"影子分身"
+],
+"밤의 마녀": [
+"Witch of Night",
+"夜の魔女",
+"夜之魔女"
+],
+"쏟아지는 별똥별": [
+"Falling Stars",
+"降りそそぐ流れ星",
+"倾泻的流星"
+],
+"그림자들이 연기처럼 흩어진다.": [
+"The shadows scatter like smoke.",
+"影たちが煙のように散っていく。",
+"影子像烟一样散去。"
+],
+"덩굴이 힘없이 스르르 물러난다.": [
+"The vines slither weakly away.",
+"ツルが力なくスルスルと引いていく。",
+"藤蔓无力地缩了回去。"
+],
+"골렘이 주저앉아 다시 돌무더기가 된다.": [
+"The golem slumps down and becomes a pile of stones again.",
+"ゴーレムは座りこみ、また石の山に戻った。",
+"石像瘫坐下来，又变回了一堆石头。"
+],
+"골렘이 눈물을 닦고 다시 다리가 되어 준다.": [
+"The golem wipes away its tears and becomes a bridge once more.",
+"ゴーレムは涙をふいて、もう一度橋になってくれる。",
+"石像擦干眼泪，重新变成了桥。"
+],
+"부엉이가 휘청거리다 둥지로 풀썩 쓰러진다.": [
+"The owl wobbles and flops down into its nest.",
+"フクロウはふらついて、巣にばたりと倒れこむ。",
+"猫头鹰摇摇晃晃地倒进了窝里。"
+],
+"부엉이가 스르르 눈을 감는다. 드디어 단잠이다.": [
+"The owl's eyes slowly close. Sweet sleep at last.",
+"フクロウがすっと目を閉じる。やっとぐっすり眠れる。",
+"猫头鹰慢慢闭上眼睛，终于能睡个好觉了。"
+],
+"종이 요정들이 책갈피 사이로 도망친다.": [
+"The paper sprites flee between the pages.",
+"紙の妖精たちが本の間へ逃げていく。",
+"纸精灵们逃进了书页之间。"
+],
+"잉크가 바닥으로 흘러 얌전한 얼룩이 된다.": [
+"The ink runs to the floor and becomes a well-behaved stain.",
+"インクは床に流れ、おとなしいシミになった。",
+"墨水流到地上，变成了一块安分的污渍。"
+],
+"문어가 여덟 다리로 한꺼번에 항복한다.": [
+"The octopus surrenders with all eight arms at once.",
+"タコが8本の足をいっせいに上げて降参する。",
+"章鱼八条腕足一起举起来投降了。"
+],
+"문어가 껄껄 웃으며 의자 세 개를 내어 준다.": [
+"The octopus laughs heartily and pulls up three chairs.",
+"タコは大笑いして、椅子を3つ出してくれる。",
+"章鱼哈哈大笑，搬出三把椅子。"
+],
+"경비들이 창을 버리고 줄행랑친다.": [
+"The guards drop their spears and run for it.",
+"番兵たちは槍を捨てて一目散に逃げ出す。",
+"守卫们丢下长枪落荒而逃。"
+],
+"경비들이 머쓱하게 창을 거두고 길을 비킨다.": [
+"The guards sheepishly lower their spears and step aside.",
+"番兵たちは気まずそうに槍をおろし、道をあける。",
+"守卫们不好意思地收起长枪，让开了路。"
+],
+"왕관이 데구루루 굴러 발치에 멈춘다.": [
+"The crown rolls across the floor and stops at your feet.",
+"王冠がころころ転がって、足元で止まる。",
+"王冠骨碌碌滚到脚边停了下来。"
+],
+"왕이 배를 잡고 웃는다. \"마음에 들어! 가져가!\"": [
+"The king doubles over laughing. \"I like you! Take it!\"",
+"王が腹をかかえて笑う。「気に入った！持っていけ！」",
+"国王捧腹大笑：“我喜欢你们！拿去吧！”"
+],
+"갑옷이 와르르 무너져 빈 껍데기만 남는다.": [
+"The armor crumbles, leaving only empty shells.",
+"よろいがガラガラと崩れ、抜け殻だけが残る。",
+"盔甲哗啦散架，只剩空壳。"
+],
+"그림자들이 발밑으로 스며들어 돌아온다.": [
+"The shadows seep back beneath your feet.",
+"影たちが足元にしみこむように戻ってくる。",
+"影子渗回了脚下。"
+],
+"그림자들이 고개를 끄덕이고 나란히 걷는다.": [
+"The shadows nod and walk alongside you.",
+"影たちはうなずき、並んで歩き出す。",
+"影子们点点头，与你们并肩而行。"
+],
+"마녀의 모자가 떨어지고, 멈췄던 바람이 불기 시작한다.": [
+"The witch's hat falls, and the still wind begins to blow.",
+"魔女の帽子が落ち、止まっていた風が吹きはじめる。",
+"魔女的帽子掉落，停住的风又吹了起来。"
+],
+"마녀가 지팡이를 내려놓는다. 뺨 위로 별똥별 같은 눈물이 흐른다.": [
+"The witch lowers her staff. Tears like shooting stars run down her cheeks.",
+"魔女が杖をおろす。頬を流れ星のような涙が伝う。",
+"魔女放下法杖，流星般的泪水滑过脸颊。"
+],
+"다정함 +1": [
+"Kindness +1",
+"やさしさ +1",
+"温柔 +1"
+],
+"아리가 기뻐한다": [
+"Ari is happy",
+"アリがよろこんだ",
+"阿丽很高兴"
+],
+"별빛 점 +1": [
+"Starlight +1",
+"星の光 +1",
+"星光点 +1"
+],
+"모두 회복": [
+"Everyone healed",
+"全員回復",
+"全员回复"
+],
+"반격!": [
+"Counter!",
+"反撃！",
+"反击！"
+],
+"집중이 깨졌다!": [
+"Focus broken!",
+"集中が途切れた！",
+"蓄力被打断了！"
+],
+"모두 체력 {}": [
+"Everyone's HP {}",
+"全員の体力 {}",
+"全员体力 {}"
+],
+"모은 음": [
+"Notes found",
+"集めた音",
+"收集的音符"
+],
+"싸움": [
+"Fight",
+"戦う",
+"战斗"
+],
+"싸움 시작!": [
+"Fight!",
+"戦闘開始！",
+"开始战斗！"
+],
+"계속": [
+"Continue",
+"つづける",
+"继续"
+],
+"{} 판정": [
+"{} check",
+"{}判定",
+"{}判定"
+],
+"목표 {} 이상": [
+"Need {} or more",
+"目標 {} 以上",
+"目标 {} 以上"
+],
+"쌓아 온 다정함": [
+"Your kindness so far",
+"重ねてきたやさしさ",
+"一路积累的温柔"
+],
+"알아낸 단서": [
+"A clue you learned",
+"つかんだ手がかり",
+"掌握的线索"
+],
+"누가 주사위를 굴릴까요?": [
+"Who will roll the die?",
+"誰がサイコロを振る？",
+"由谁来掷骰子？"
+],
+"다른 방법을 생각한다": [
+"Think of another way",
+"別の方法を考える",
+"想别的办法"
+],
+"대성공!": [
+"Critical success!",
+"大成功！",
+"大成功！"
+],
+"대실패…": [
+"Critical failure…",
+"大失敗…",
+"大失败……"
+],
+"실패…": [
+"Failure…",
+"失敗…",
+"失败……"
+],
+"결과를 받아들인다": [
+"Accept the result",
+"結果を受け入れる",
+"接受结果"
+],
+"가지고 있음": [
+"Owned",
+"持っている",
+"已拥有"
+],
+"가게를 나선다": [
+"Leave the shop",
+"店を出る",
+"离开商店"
+],
+"무거운 문, 힘센 적 앞에서": [
+"For heavy doors and mighty foes",
+"重い扉や強い敵の前で",
+"面对沉重的门和强敌时"
+],
+"날쌔게 피하고 숨을 때": [
+"For dodging and hiding",
+"すばやくよけたり隠れたり",
+"灵巧闪避和躲藏时"
+],
+"수수께끼와 마법에": [
+"For riddles and magic",
+"なぞなぞと魔法に",
+"用于谜语和魔法"
+],
+"마음을 움직이는 말에": [
+"For words that move hearts",
+"心を動かす言葉に",
+"用于打动人心的话语"
+],
+"레벨 업!": [
+"Level up!",
+"レベルアップ！",
+"升级！"
+],
+"모험이 모두를 자라게 했다. 이제 레벨 {}. 체력과 공격이 오르고, 다 함께 갈고닦을 능력을 하나 고른다.": [
+"The adventure has made everyone stronger. You are now level {}. HP and attack go up, and you choose one ability to train together.",
+"冒険がみんなを成長させた。これでレベル{}。体力と攻撃が上がり、みんなでみがく能力を1つ選ぶ。",
+"冒险让大家都成长了，现在是{}级。体力和攻击提升，再选一项能力一起锻炼。"
+],
+"치명타!": [
+"Critical!",
+"会心！",
+"暴击！"
+],
+"피해": [
+"damage",
+"ダメージ",
+"伤害"
+],
+"빗나감": [
+"Miss",
+"はずれ",
+"落空"
+],
+"회복": [
+"healed",
+"回復",
+"回复"
+],
+"어질어질해서 쉰다": [
+"is dizzy and skips a turn",
+"目が回って休み",
+"头晕目眩，停一回合"
+],
+"힘을 모으고 있다! 방어하거나 기절시키자": [
+"is gathering power! Guard or stun it",
+"力をためている！防御するか気絶させよう",
+"正在蓄力！快防御或打晕它"
+],
+"말이 통했다": [
+"got through to them",
+"言葉が通じた",
+"话说到心里了"
+],
+"말이 통하지 않는다": [
+"couldn't get through",
+"言葉が通じない",
+"对方听不进去"
+],
+"누구를 노릴까요?": [
+"Who will you target?",
+"誰をねらう？",
+"瞄准谁？"
+],
+"누구에게 쓸까요?": [
+"Who will you use it on?",
+"誰に使う？",
+"对谁使用？"
+],
+"말 걸기": [
+"Talk",
+"話しかける",
+"搭话"
+],
+"차례": [
+"'s turn",
+"の番",
+"的回合"
+],
+"공격": [
+"Attack",
+"攻撃",
+"攻击"
+],
+"방어": [
+"Guard",
+"防御",
+"防御"
+],
+"피해 절반": [
+"Half damage",
+"ダメージ半分",
+"伤害减半"
+],
+"\"어머, 벌써 끝이니? 이야기꾼의 권한으로 시간을 되돌려 줄게. 이번엔 조금만 봐주마.\"": [
+"\"Oh my, over already? By the storyteller's power I'll turn back time. I'll go a little easier on you this time.\"",
+"「あら、もうおしまい？語り手の権限で時間を戻してあげる。今度は少しだけ手加減してあげるわ。」",
+"“哎呀，这就结束了？我以说书人的权力让时间倒流吧。这次就稍微手下留情。”"
+],
+"마음이 통했다!": [
+"You reached their heart!",
+"心が通じた！",
+"心意相通了！"
+],
+"싸움에서 이겼다!": [
+"You won the fight!",
+"戦いに勝った！",
+"战斗胜利！"
+],
+"결말": [
+"Ending",
+"結末",
+"结局"
+],
+"새로운 결말을 찾았어요!": [
+"You found a new ending!",
+"新しい結末を見つけました！",
+"发现了新的结局！"
+],
+"찾은 결말": [
+"Endings found",
+"見つけた結末",
+"发现的结局"
+],
+"굴린 주사위": [
+"Dice rolled",
+"振ったサイコロ",
+"掷骰次数"
+],
+"나온 20": [
+"20s rolled",
+"出た20",
+"掷出的20"
+],
+"책을 덮는다": [
+"Close the book",
+"本を閉じる",
+"合上书"
+],
+"⏩ 빠른 연출 켜짐": [
+"⏩ Fast mode on",
+"⏩ 早送り オン",
+"⏩ 快速演出 开"
+],
+"⏩ 빠른 연출 꺼짐": [
+"⏩ Fast mode off",
+"⏩ 早送り オフ",
+"⏩ 快速演出 关"
+],
+"🔇 효과음 꺼짐": [
+"🔇 Sound effects off",
+"🔇 効果音 オフ",
+"🔇 音效 关"
+],
+"🔊 효과음 켜짐": [
+"🔊 Sound effects on",
+"🔊 効果音 オン",
+"🔊 音效 开"
+],
+"모험 수첩": [
+"Adventure Notes",
+"冒険手帳",
+"冒险手册"
+],
+"가방이 비었어요": [
+"Your bag is empty",
+"かばんは空っぽです",
+"背包是空的"
+],
+"이야기로 돌아가기": [
+"Back to the story",
+"物語に戻る",
+"回到故事"
+],
+"저장하고 처음 화면으로": [
+"Save and go to the title",
+"保存してタイトルへ",
+"保存并返回标题"
+],
+"이야기": [
+"Story",
+"物語",
+"故事"
+],
+"판정": [
+"Checks",
+"判定",
+"判定"
+],
+"이십면체 주사위에 능력을 더해 목표 숫자 이상이면 성공이에요. 20은 언제나 성공, 1은 언제나 실패예요. 실패해도 이야기는 계속되고, 별빛 점을 쓰면 다시 굴릴 수 있어요.": [
+"Roll a twenty-sided die, add your ability, and reach the target number to succeed. A 20 always succeeds and a 1 always fails. The story goes on even if you fail, and you can spend starlight to roll again.",
+"20面サイコロに能力を足して目標以上なら成功です。20は必ず成功、1は必ず失敗。失敗しても物語は続き、星の光を使えば振り直せます。",
+"二十面骰加上能力值，达到目标数字即成功。20必定成功，1必定失败。失败了故事也会继续，还可以用星光点重掷。"
+],
+"빠른 순서대로 움직여요. 적이 힘을 모으면 다음에 큰 공격이 오니 방어하거나 기절시키세요. 어떤 적은 싸우는 대신 말을 걸어 마음을 풀 수도 있어요.": [
+"Faster characters act first. When a foe gathers power, a big attack is coming, so guard or stun it. With some foes you can talk things out instead of fighting.",
+"速い順に動きます。敵が力をためたら次に大きな攻撃が来るので、防御するか気絶させましょう。戦うかわりに話しかけて心を開ける敵もいます。",
+"按速度依次行动。敌人蓄力后会发动强力攻击，请防御或打晕它。有些敌人可以不用战斗，靠搭话化解。"
+],
+"저장": [
+"Saving",
+"セーブ",
+"存档"
+],
+"장면마다 저절로 저장돼요. 져도 그 싸움부터 다시 할 수 있어요.": [
+"The game saves itself at every scene. If you lose, you can retry from that fight.",
+"場面ごとに自動で保存されます。負けてもその戦いからやり直せます。",
+"每个场景都会自动保存。输了也能从那场战斗重来。"
+],
+"주사위": [
+"Dice",
+"サイコロ",
+"骰子"
+],
+"왕국": [
+"Kingdom",
+"王国",
+"王国"
+],
+"비 오는 저녁, 아리가 이야기책을 펼쳤어요. 동료를 고르고 주사위를 굴려 나만의 모험을 만들어 보세요.": [
+"On a rainy evening, Ari opens her storybook. Pick your companions, roll the dice and make an adventure of your own.",
+"雨の夕べ、アリが物語の本を開きました。仲間を選び、サイコロを振って、自分だけの冒険を作りましょう。",
+"下雨的傍晚，阿丽翻开了故事书。挑选同伴，掷出骰子，创造属于你的冒险吧。"
+],
+"새 모험": [
+"New adventure",
+"新しい冒険",
+"新的冒险"
+],
+"결말 모음": [
+"Endings",
+"結末コレクション",
+"结局收藏"
+],
+"하던 모험이 사라져요. 새로 시작할까요?": [
+"Your current adventure will be lost. Start a new one?",
+"今の冒険は消えます。新しく始めますか？",
+"当前的冒险会消失，要重新开始吗？"
+],
+"아직 못 찾은 결말": [
+"Not found yet",
+"まだ見つけていない結末",
+"尚未发现的结局"
+],
+"모험가 고르기": [
+"Choose your adventurers",
+"冒険者を選ぶ",
+"选择冒险者"
+],
+"함께 떠날 친구 세 명을 골라요.": [
+"Pick three friends to travel together.",
+"いっしょに旅立つ友だちを3人選びましょう。",
+"选择三位一同出发的朋友。"
+],
+"모험을 떠난다": [
+"Set out",
+"冒険に出発",
+"踏上冒险"
+],
+"{}턴 뒤": [
+"in {} turns",
+"あと{}ターン",
+"{}回合后"
+],
+"결말 {}개": [
+"{} endings",
+"結末{}個",
+"{}个结局"
+],
+"시작하는 이야기": [
+"The Story Begins",
+"はじまりの物語",
+"故事的开始"
+],
+"비 오는 저녁, 미유의 카페. 손님이 모두 돌아간 탁자 위에 아리가 낡은 지도와 반짝이는 주사위를 늘어놓는다.": [
+"A rainy evening at Miyu's cafe. The guests have all gone, and Ari spreads an old map and sparkling dice across the table.",
+"雨の夕べ、ミユのカフェ。お客がみんな帰ったテーブルの上に、アリが古い地図ときらめくサイコロを並べる。",
+"下雨的傍晚，美柚的咖啡店。客人都离开了，阿丽在桌上铺开旧地图和闪闪发亮的骰子。"
+],
+"\"오늘 밤은 내가 이야기꾼이란다. 너희는 용감한 모험가가 되는 거고.\"": [
+"\"Tonight I am the storyteller. And you are the brave adventurers.\"",
+"「今夜は私が語り手よ。あなたたちは勇敢な冒険者になるの。」",
+"“今晚我来当说书人，你们就是勇敢的冒险者。”"
+],
+"\"재밌겠다! 빨리 시작하자!\"": [
+"\"Sounds fun! Let's start!\"",
+"「楽しそう！早く始めよう！」",
+"“好像很有趣！快开始吧！”"
+],
+"아리의 꼬리 아홉 개가 살랑거린다. \"후훗, 서두르지 말렴. 그럼 첫 장을 펼쳐 볼까?\"": [
+"Ari's nine tails sway. \"Hehe, no need to rush. Shall we open the first page?\"",
+"アリの9本のしっぽがゆらゆら揺れる。「ふふっ、あわてないの。それじゃ、最初のページを開きましょうか？」",
+"阿丽的九条尾巴轻轻摇晃。“呵呵，别着急。那就翻开第一页吧？”"
+],
+"\"이야기꾼은 혼자 심심하지 않아?\"": [
+"\"Isn't it lonely being the storyteller?\"",
+"「語り手って、ひとりで退屈じゃない？」",
+"“说书人一个人不无聊吗？”"
+],
+"아리가 눈을 깜빡인다. \"…심심하긴. 이야기꾼은 원래 혼자 하는 거란다. 자, 시작하자꾸나.\"": [
+"Ari blinks. \"…Lonely? Not at all. A storyteller always works alone. Now then, let us begin.\"",
+"アリがまばたきする。「…退屈なんて。語り手はもともとひとりでするものよ。さあ、始めましょう。」",
+"阿丽眨了眨眼。“……才不无聊呢。说书人本来就是一个人。好了，开始吧。”"
+],
+"\"아리, 또 반칙하려는 거지?\"": [
+"\"Ari, you're going to cheat again, aren't you?\"",
+"「アリ、またズルするつもりでしょ？」",
+"“阿丽，你又想作弊吧？”"
+],
+"\"어머, 주사위는 거짓말을 안 한단다.\" 아리가 주사위 하나를 슬쩍 소매에 숨긴다. 별빛 점이 하나 떨어졌다!": [
+"\"Oh my, dice never lie.\" Ari quietly slips a die into her sleeve. A bit of starlight falls out!",
+"「あら、サイコロはうそをつかないのよ。」アリがサイコロを1つそっと袖に隠す。星の光が1つこぼれ落ちた！",
+"“哎呀，骰子可不会说谎。”阿丽悄悄把一颗骰子藏进袖子。掉出了一个星光点！"
+],
+"1장 · 해가 뜨지 않는 마을": [
+"Chapter 1 · The Village Without Sunrise",
+"第1章・日の昇らない村",
+"第1章 · 没有日出的村庄"
+],
+"초롱마을에는 사흘째 해가 뜨지 않았다. 집집마다 등불을 내걸었지만, 기름이 점점 떨어져 간다.": [
+"The sun has not risen over Lantern Village for three days. Every house has hung out lanterns, but the oil is running low.",
+"ちょうちん村では三日も日が昇っていない。どの家も明かりを吊るしているが、油はどんどん減っていく。",
+"灯笼村已经三天没有日出了。家家户户挂起灯笼，可灯油越来越少。"
+],
+"\"모험가님들! 언덕 위 새벽 종이… 목소리를 잃었어요.\" 느릿 촌장이 천천히, 아주 천천히 말한다.": [
+"\"Adventurers! The Dawn Bell on the hill… has lost its voice.\" Mayor Slow speaks slowly, very slowly.",
+"「冒険者さん！丘の上の夜明けの鐘が…声をなくしたんです。」のろのろ村長がゆっくり、とてもゆっくり話す。",
+"“冒险者们！山丘上的黎明钟……失去了声音。”慢慢村长慢慢地、非常慢地说。"
+],
+"새벽 종에 대해 자세히 묻는다": [
+"Ask more about the Dawn Bell",
+"夜明けの鐘についてくわしく聞く",
+"详细询问黎明钟的事"
+],
+"새벽 종이 울려야 해가 뜬다. 천 년 동안 하루도 빠짐없이 울리던 종이, 사흘 전 갑자기 소리를 잃었다고 한다.": [
+"The sun rises only when the Dawn Bell rings. It rang every day for a thousand years, then suddenly fell silent three days ago.",
+"夜明けの鐘が鳴らないと日は昇らない。千年間一日も欠かさず鳴っていた鐘が、三日前に突然音を失ったという。",
+"黎明钟敲响，太阳才会升起。一千年来天天响起的钟，三天前突然失去了声音。"
+],
+"보수부터 흥정한다": [
+"Haggle over the reward first",
+"まず報酬の交渉をする",
+"先谈报酬"
+],
+"촌장이 등껍질 속을 한참 뒤지더니 묵직한 주머니를 꺼낸다.": [
+"The mayor rummages in his shell for a long while and pulls out a heavy pouch.",
+"村長が殻の中をしばらく探って、ずっしりした袋を取り出す。",
+"村长在壳里翻了好久，掏出一个沉甸甸的钱袋。"
+],
+"촌장이 등껍질 속으로 쏙 들어가 버렸다. 다시 나오는 데 한참 걸렸다.": [
+"The mayor popped right into his shell. It took him a long time to come back out.",
+"村長が殻の中にすっぽり隠れてしまった。出てくるまでずいぶんかかった。",
+"村长一下子缩进了壳里，过了好久才出来。"
+],
+"종에서 도, 미, 솔 세 음이 빠져나갔다고 한다. 누가, 왜 그랬을까?": [
+"Three notes, do, mi and sol, have slipped out of the bell. Who did it, and why?",
+"鐘からド、ミ、ソの3つの音が抜け出したという。誰が、なぜそんなことを？",
+"据说钟里的do、mi、sol三个音不见了。是谁、又为什么这么做呢？"
+],
+"마을을 둘러보며 단서를 모으자.": [
+"Let's look around the village for clues.",
+"村を見て回って手がかりを集めよう。",
+"在村里转转，收集线索吧。"
+],
+"언덕 위 종탑을 조사한다": [
+"Examine the bell tower on the hill",
+"丘の上の鐘楼を調べる",
+"调查山丘上的钟楼"
+],
+"종 안쪽에 작은 별 그림과 \"미안해\"라는 글씨가 새겨져 있다. 훔친 사람도 마음이 편치는 않았던 모양이다. 별빛 점을 얻었다!": [
+"Inside the bell are a little star drawing and the words \"I'm sorry\". Even the thief must have felt bad about it. You gained starlight!",
+"鐘の内側に小さな星の絵と「ごめんね」という字が刻まれている。盗んだ人も心が痛んだようだ。星の光を手に入れた！",
+"钟的内侧刻着小星星和“对不起”的字样。看来偷走的人心里也不好受。获得了星光点！"
+],
+"먼지 때문에 재채기를 하다 종에 머리를 부딪쳤다. 그래도 북쪽으로 이어진 검은 발자국은 찾았다.": [
+"The dust made you sneeze and bump your head on the bell. Still, you found black footprints leading north.",
+"ほこりでくしゃみをして、鐘に頭をぶつけた。それでも北へ続く黒い足あとは見つけた。",
+"灰尘让你打了个喷嚏，头撞到了钟上。不过还是发现了通向北边的黑色脚印。"
+],
+"우물가에서 우는 별아이를 달랜다": [
+"Comfort the star child crying by the well",
+"井戸のそばで泣く星の子をなだめる",
+"安慰在井边哭泣的星孩子"
+],
+"\"하늘에서 놀다가 떨어졌어요. 언니가 요즘 슬퍼 보여서…\" 별아이가 훌쩍이다 웃으며 별사탕을 쥐여 준다.": [
+"\"I fell while playing in the sky. Big sister looks so sad lately…\" The star child sniffles, smiles, and hands you a star candy.",
+"「お空で遊んでたら落ちちゃった。お姉ちゃんが最近悲しそうで…」星の子は鼻をすすって笑い、こんぺいとうを握らせてくれる。",
+"“我在天上玩的时候掉下来了。姐姐最近看起来好伤心……”星孩子抽着鼻子笑了，把星星糖塞到你手里。"
+],
+"별아이가 더 크게 울음을 터뜨렸다. 그래도 곁에 앉아 있어 주니 조금씩 진정한다.": [
+"The star child cries even louder. But as you sit there together, the tears slowly stop.",
+"星の子はもっと大きな声で泣き出した。それでもそばに座っていると、少しずつ落ち着いてくる。",
+"星孩子哭得更大声了。不过陪在身边坐着，慢慢就平静下来了。"
+],
+"잡화점에 들른다": [
+"Visit the general store",
+"雑貨屋に寄る",
+"去杂货店看看"
+],
+"북쪽 길의 소란을 살피러 간다": [
+"Go check the commotion on the north road",
+"北の道の騒ぎを見に行く",
+"去看看北边路上的骚动"
+],
+"북쪽 길에서 등불을 삼킨 그림자 슬라임들이 꿈틀거린다. 그 뒤로 아이들이 갇힌 헛간이 보인다.": [
+"On the north road, shadow slimes that swallowed the lanterns are wriggling about. Behind them is a barn with children trapped inside.",
+"北の道で、明かりを飲みこんだ影スライムたちがうごめいている。その後ろに、子どもたちが閉じこめられた納屋が見える。",
+"北边的路上，吞掉灯笼的暗影史莱姆正在蠕动。后面有一间关着孩子们的谷仓。"
+],
+"정면으로 맞선다": [
+"Face them head-on",
+"正面から立ち向かう",
+"正面迎战"
+],
+"몰래 돌아가 아이들부터 구한다": [
+"Sneak around and rescue the children first",
+"こっそり回りこんで子どもたちを先に助ける",
+"悄悄绕过去先救孩子"
+],
+"그림자보다 조용하게 헛간 뒷문을 열었다. 아이들이 빠져나오자 슬라임들은 심심해졌는지 스르르 사라졌다.": [
+"You opened the back door quieter than a shadow. Once the children were out, the slimes got bored and faded away.",
+"影よりも静かに納屋の裏口を開けた。子どもたちが抜け出すと、スライムたちは退屈したのかスーッと消えた。",
+"你比影子还安静地打开了谷仓后门。孩子们逃出后，史莱姆们大概觉得无聊，慢慢消失了。"
+],
+"바스락! 마른 나뭇가지를 밟았다. 슬라임들이 일제히 돌아본다.": [
+"Snap! You stepped on a dry twig. All the slimes turn to look.",
+"パキッ！枯れ枝を踏んだ。スライムたちがいっせいに振り向く。",
+"咔嚓！踩到了枯枝。史莱姆们齐刷刷地回过头来。"
+],
+"등불을 던져 주의를 돌린다": [
+"Throw a lantern to distract them",
+"明かりを投げて気をそらす",
+"扔出灯笼引开注意"
+],
+"한 마리가 등불을 쫓아 멀리 굴러갔다. 남은 건 둘뿐이다!": [
+"One of them rolled far away after the lantern. Only two left!",
+"1匹が明かりを追って遠くへ転がっていった。残りは2匹だけ！",
+"一只追着灯笼滚远了。只剩两只！"
+],
+"슬라임이 등불을 맛있게 삼키고 더 달라는 듯 다가온다.": [
+"The slime gulps down the lantern and comes closer as if asking for more.",
+"スライムは明かりをおいしそうに飲みこみ、もっとくれとばかりに近づいてくる。",
+"史莱姆美滋滋地吞下灯笼，凑过来好像还想要。"
+],
+"삼켜졌던 등불이 하나둘 다시 켜진다. 아이들이 달려와 허리를 꼭 껴안는다.": [
+"One by one, the swallowed lanterns light up again. The children run over and hug you tight.",
+"飲みこまれていた明かりがひとつ、またひとつとともる。子どもたちが駆け寄ってぎゅっと抱きつく。",
+"被吞掉的灯笼一盏盏重新亮起。孩子们跑过来紧紧抱住你们。"
+],
+"촌장이 지도를 내민다. \"세 음은 숲과 도서관과 시장으로 흩어졌답니다. 전부 모으면… 별의 탑이 열릴 거예요.\"": [
+"The mayor holds out a map. \"The three notes scattered to the forest, the library and the market. Gather them all and… the Tower of Stars will open.\"",
+"村長が地図を差し出す。「3つの音は森と図書館と市場に散らばりました。全部集めれば…星の塔が開くでしょう。」",
+"村长递来地图。“三个音散落在森林、图书馆和集市。全部集齐的话……星之塔就会打开。”"
+],
+"지도를 받아 든다": [
+"Take the map",
+"地図を受け取る",
+"接过地图"
+],
+"\"천천히… 천천히 고르세요.\" 가게 주인도 달팽이다. 촌장의 쌍둥이 동생이라고 한다.": [
+"\"Slowly… choose slowly.\" The shopkeeper is a snail too. The mayor's younger twin, they say.",
+"「ゆっくり…ゆっくり選んでください。」店主もカタツムリだ。村長のふたごの弟だという。",
+"“慢慢……慢慢挑。”店主也是蜗牛，据说是村长的双胞胎弟弟。"
+],
+"2장 · 흩어진 세 음": [
+"Chapter 2 · Three Scattered Notes",
+"第2章・散らばった3つの音",
+"第2章 · 散落的三个音"
+],
+"지도 위에서 음이 떨어진 곳이 은은하게 빛난다. 어디로 갈까?": [
+"Soft lights on the map show where the notes fell. Where will you go?",
+"地図の上で、音が落ちた場所がほのかに光っている。どこへ行こう？",
+"地图上，音符掉落的地方微微发光。要去哪里呢？"
+],
+"🌲 속삭이는 숲으로 간다": [
+"🌲 Go to the Whispering Forest",
+"🌲 ささやきの森へ行く",
+"🌲 前往低语森林"
+],
+"📚 가라앉은 도서관으로 간다": [
+"📚 Go to the Sunken Library",
+"📚 沈んだ図書館へ行く",
+"📚 前往沉没的图书馆"
+],
+"🏮 고블린 야시장으로 간다": [
+"🏮 Go to the Goblin Night Market",
+"🏮 ゴブリン夜市へ行く",
+"🏮 前往哥布林夜市"
+],
+"🐌 초롱마을 잡화점에 들른다": [
+"🐌 Visit the Lantern Village store",
+"🐌 ちょうちん村の雑貨屋に寄る",
+"🐌 去灯笼村的杂货店"
+],
+"🗼 별의 탑으로 향한다": [
+"🗼 Head for the Tower of Stars",
+"🗼 星の塔へ向かう",
+"🗼 前往星之塔"
+],
+"속삭이는 숲. 나무들이 서로 귓속말을 주고받는다. \"쉿, 부엉이님이 잠을 못 주무셔…\"": [
+"The Whispering Forest. The trees murmur to one another. \"Shh, Lord Owl can't sleep…\"",
+"ささやきの森。木々がひそひそ話をしている。「しっ、フクロウさまが眠れないんだって…」",
+"低语森林。树木们互相说着悄悄话。“嘘，猫头鹰大人睡不着……”"
+],
+"나무의 귓속말을 엿듣는다": [
+"Listen in on the whispering trees",
+"木々のひそひそ話に耳をすます",
+"偷听树木的悄悄话"
+],
+"부엉이는 낮에만 잠을 자는데, 낮이 사라져 사흘째 뜬눈이라고 한다. 자장가를 좋아한다는 비밀까지 들었다!": [
+"The owl sleeps only by day, and with no daytime it has been awake for three days. You even heard a secret: it loves lullabies!",
+"フクロウは昼にしか眠れず、昼が消えて三日も起きっぱなしだという。子守歌が好きだという秘密まで聞けた！",
+"猫头鹰只在白天睡觉，白天消失后已经三天没合眼了。还听到了它喜欢摇篮曲的秘密！"
+],
+"나무들이 눈치채고 솔방울을 우수수 던진다.": [
+"The trees notice and shower you with pine cones.",
+"木々が気づいて松ぼっくりをバラバラ投げてくる。",
+"树木们发现了，松果噼里啪啦砸下来。"
+],
+"큰 소리로 길을 묻는다": [
+"Ask for directions in a loud voice",
+"大きな声で道をたずねる",
+"大声问路"
+],
+"숲이 한순간 조용해졌다. 그리고 덩굴이 움직이기 시작했다.": [
+"For a moment the forest fell silent. Then the vines began to move.",
+"森が一瞬しんと静まった。そしてツルが動きはじめた。",
+"森林一瞬间安静了下来。然后藤蔓开始动了。"
+],
+"덤불을 힘으로 헤치고 나아간다": [
+"Push through the bushes by force",
+"茂みを力ずくでかき分けて進む",
+"用力拨开灌木前进"
+],
+"덤불 속에서 오래전 모험가가 잃어버린 돈주머니를 찾았다.": [
+"In the bushes you found a coin purse lost by some adventurer long ago.",
+"茂みの中で、昔の冒険者が落とした財布を見つけた。",
+"在灌木丛里找到了很久以前冒险者丢失的钱袋。"
+],
+"덤불인 줄 알았는데 가시덩굴의 머리카락이었다. 화가 잔뜩 났다.": [
+"You thought it was a bush, but it was the thorn vine's hair. It is very angry.",
+"茂みだと思ったら、いばらのツルの髪の毛だった。かんかんに怒っている。",
+"本以为是灌木，没想到是荆棘藤的头发。它气坏了。"
+],
+"끊어진 돌다리 앞. 다리였던 이끼 골렘이 쪼그려 앉아 울고 있다.": [
+"A broken stone bridge. The moss golem who used to be the bridge sits crouched and crying.",
+"壊れた石橋の前。橋だったコケゴーレムがうずくまって泣いている。",
+"断掉的石桥前，原本是桥的苔藓石像蹲在地上哭泣。"
+],
+"\"나… 다리였는데. 부서져서, 이제 아무도 안 건너 줘.\"": [
+"\"I… was a bridge. I broke, and now nobody crosses me anymore.\"",
+"「ぼく…橋だったのに。壊れちゃって、もう誰も渡ってくれない。」",
+"“我……本来是桥。坏掉以后，再也没有人从我身上走过了。”"
+],
+"흩어진 돌을 모아 고쳐 준다": [
+"Gather the scattered stones and fix it",
+"散らばった石を集めて直してあげる",
+"收集散落的石头修好它"
+],
+"마지막 돌을 끼우자 골렘이 벌떡 일어나 당신들을 번쩍 들어 건너편에 내려 준다.": [
+"With the last stone in place, the golem leaps up, lifts you all and sets you down on the other side.",
+"最後の石をはめると、ゴーレムは飛び起き、みんなをひょいと持ち上げて向こう岸に下ろしてくれる。",
+"嵌上最后一块石头，石像一下站起来，把你们轻轻举起放到了对岸。"
+],
+"돌을 옮기다 발등을 찧었다. 그래도 골렘은 \"처음이야, 고쳐 주려고 한 사람\" 하며 길을 내어 준다.": [
+"You dropped a stone on your foot. Even so, the golem says \"You're the first who ever tried to fix me\" and lets you pass.",
+"石を運んでいて足にぶつけた。それでもゴーレムは「直そうとしてくれた人、はじめて」と道をあけてくれる。",
+"搬石头时砸到了脚。可石像说“第一次有人想修好我”，让开了路。"
+],
+"\"부서져도 넌 멋진 다리야.\"": [
+"\"Even broken, you're a wonderful bridge.\"",
+"「壊れても、きみは素敵な橋だよ。」",
+"“就算坏了，你也是一座很棒的桥。”"
+],
+"골렘이 코를 훌쩍이며 엎드린다. 세상에서 가장 따뜻한 다리였다.": [
+"The golem sniffles and lies down. It was the warmest bridge in the world.",
+"ゴーレムが鼻をすすってうつぶせになる。世界でいちばんあたたかい橋だった。",
+"石像抽抽鼻子趴了下来。那是世界上最温暖的桥。"
+],
+"골렘이 감동해서 더 크게 운다. 눈물이 강이 되어 건너편까지 떠내려갔다.": [
+"The golem is so touched it cries even harder. The tears became a river and carried you to the other side.",
+"ゴーレムは感動してもっと泣く。涙が川になって、向こう岸まで流された。",
+"石像感动得哭得更厉害了。眼泪汇成河，把你们冲到了对岸。"
+],
+"밧줄을 걸어 조용히 건너간다": [
+"Hang the rope and cross quietly",
+"ロープをかけて静かに渡る",
+"挂上绳子悄悄过去"
+],
+"밧줄 다리가 완성됐다. 골렘이 밧줄을 부러운 듯 쳐다본다.": [
+"The rope bridge is done. The golem stares at the rope a little enviously.",
+"ロープの橋が完成した。ゴーレムがうらやましそうにロープを見つめている。",
+"绳桥完成了。石像羡慕地望着绳子。"
+],
+"비키라고 소리친다": [
+"Shout at it to move",
+"どけと叫ぶ",
+"大喊让它让开"
+],
+"골렘의 눈물이 뚝 그쳤다. 그리고 주먹을 쥐었다.": [
+"The golem's tears stopped at once. Then it clenched its fists.",
+"ゴーレムの涙がぴたりと止まった。そしてこぶしを握った。",
+"石像的眼泪戛然而止，然后握紧了拳头。"
+],
+"숲 한가운데, 집채만 한 부엉이가 충혈된 눈으로 내려다본다. 발톱 사이에서 빛나는 음 하나가 파르르 떨린다.": [
+"Deep in the forest, an owl as big as a house glares down with bloodshot eyes. A glowing note trembles between its claws.",
+"森の真ん中で、家ほどもあるフクロウが充血した目で見下ろしている。爪の間で光る音がひとつ、ふるふる震えている。",
+"森林中央，一只房子那么大的猫头鹰用布满血丝的眼睛俯视着你们。爪间有一个发光的音符在颤抖。"
+],
+"\"시끄러워… 모두 시끄러워! 제발 잠 좀 자자!\"": [
+"\"Noisy… you're all so noisy! Please, let me sleep!\"",
+"「うるさい…みんなうるさい！お願いだから寝かせてくれ！」",
+"“好吵……全都好吵！拜托让我睡一会儿！”"
+],
+"자장가를 불러 준다": [
+"Sing a lullaby",
+"子守歌を歌ってあげる",
+"唱摇篮曲"
+],
+"한 소절, 두 소절. 부엉이의 눈꺼풀이 천천히 내려앉는다. 발톱이 스르르 풀렸다.": [
+"One verse, two verses. The owl's eyelids slowly droop. Its claws loosen.",
+"1小節、2小節。フクロウのまぶたがゆっくり下りてくる。爪がするりとほどけた。",
+"一小节，两小节。猫头鹰的眼皮慢慢垂下，爪子松开了。"
+],
+"음이 너무 높았다. 부엉이의 깃털이 곤두선다!": [
+"The note was too high. The owl's feathers stand on end!",
+"音が高すぎた。フクロウの羽が逆立つ！",
+"音太高了。猫头鹰的羽毛竖了起来！"
+],
+"별사탕을 높이 던져 낮처럼 밝힌다": [
+"Throw the star candy up high to make it bright as day",
+"こんぺいとうを高く投げて昼のように照らす",
+"把星星糖高高抛起，照得像白天一样"
+],
+"별사탕이 하늘에서 작은 해처럼 빛난다. \"아… 낮이다.\" 부엉이가 그 자리에서 잠들었다.": [
+"The star candy shines in the sky like a tiny sun. \"Ah… daytime.\" The owl falls asleep on the spot.",
+"こんぺいとうが空で小さな太陽のように輝く。「あ…昼だ。」フクロウはその場で眠りについた。",
+"星星糖在天上像小太阳一样发光。“啊……是白天。”猫头鹰当场睡着了。"
+],
+"음을 낚아채 달아난다": [
+"Snatch the note and run",
+"音をひったくって逃げる",
+"抢走音符逃跑"
+],
+"부엉이가 눈을 비비는 찰나, 음을 쏙 빼냈다. 등 뒤에서 억울한 울음소리가 들린다.": [
+"Just as the owl rubbed its eyes, you slipped the note away. An unhappy hoot follows you.",
+"フクロウが目をこすったすきに、音をさっと抜き取った。背後から悔しそうな鳴き声が聞こえる。",
+"趁猫头鹰揉眼睛的瞬间，你抽走了音符。背后传来委屈的叫声。"
+],
+"손끝이 닿은 순간, 부엉이와 눈이 딱 마주쳤다.": [
+"The moment your fingertips touched it, your eyes met the owl's.",
+"指先が触れた瞬間、フクロウとばっちり目が合った。",
+"指尖碰到的瞬间，正好和猫头鹰四目相对。"
+],
+"무기를 들고 맞선다": [
+"Raise your weapons and fight",
+"武器をかまえて立ち向かう",
+"拿起武器迎战"
+],
+"\"도\" 음이 맑게 울리며 손바닥에 내려앉는다. 숲의 귓속말이 잦아들고, 나무들이 길을 터 준다.": [
+"The note \"do\" rings clear and settles in your palm. The whispers fade, and the trees open a path.",
+"「ド」の音が澄んだ音を響かせ、手のひらに下りてくる。森のひそひそ話がやみ、木々が道をあけてくれる。",
+"“do”音清脆地响起，落在掌心。森林的低语平息了，树木们让出了路。"
+],
+"음을 챙겨 길을 나선다": [
+"Take the note and set off",
+"音を持って旅立つ",
+"带上音符出发"
+],
+"가라앉은 도서관. 호수 밑 둥근 지붕 아래, 젖지 않는 책들이 물고기처럼 떼 지어 날아다닌다.": [
+"The Sunken Library. Under a round roof beneath the lake, books that never get wet fly about in schools like fish.",
+"沈んだ図書館。湖の底の丸い屋根の下、ぬれない本たちが魚のように群れて飛びまわる。",
+"沉没的图书馆。湖底的圆顶之下，不会湿的书像鱼群一样飞来飞去。"
+],
+"책갈피 유령이 안경을 고쳐 쓴다. \"조용히. 그리고 책등을 간지럽히지 마세요.\"": [
+"The bookmark ghost adjusts its glasses. \"Quiet, please. And don't tickle the spines.\"",
+"しおりの幽霊がメガネを直す。「お静かに。それと、背表紙をくすぐらないでください。」",
+"书签幽灵扶了扶眼镜。“请安静。还有，不要挠书脊的痒痒。”"
+],
+"별의 탑에 관한 책을 찾는다": [
+"Look for a book about the Tower of Stars",
+"星の塔についての本を探す",
+"寻找关于星之塔的书"
+],
+"낡은 책 표지 안쪽에 이름이 적혀 있다. \"별지기 노아\". 아주 오래전부터 탑에서 혼자 별을 세던 사람이다.": [
+"A name is written inside the cover of an old book. \"Noah, Keeper of Stars.\" Someone who has counted stars alone in the tower for ages.",
+"古い本の表紙の裏に名前が書かれている。「星守ノア」。ずっと昔から、塔でひとり星を数えてきた人だ。",
+"旧书封面内侧写着一个名字：“守星人诺亚”。很久很久以前就独自在塔上数星星的人。"
+],
+"세 시간 동안 읽은 책은 《오이 절임 백과》였다. 재미는 있었다.": [
+"You spent three hours reading the \"Encyclopedia of Pickles\". It was fun, at least.",
+"3時間読んだ本は『ピクルス大百科』だった。おもしろくはあった。",
+"读了三个小时的书竟是《腌黄瓜百科》。倒是挺有趣的。"
+],
+"유령의 책 정리를 돕는다": [
+"Help the ghost tidy the books",
+"幽霊の本の整理を手伝う",
+"帮幽灵整理书籍"
+],
+"날아다니는 책을 척척 잡아 꽂았다. 유령이 고마워하며 물약과 귀띔을 준다. \"탑의 별지기 이름은 노아랍니다.\"": [
+"You caught the flying books and shelved them neatly. The grateful ghost gives you a potion and a hint. \"The tower's star keeper is called Noah.\"",
+"飛びまわる本をひょいひょいつかまえて棚に戻した。幽霊がお礼に薬と耳よりな話をくれる。「塔の星守の名前はノアですよ。」",
+"你利落地抓住飞舞的书放回书架。幽灵感激地送上药水和一条消息：“塔上守星人的名字叫诺亚。”"
+],
+"책장이 도미노처럼 쓰러졌다. 유령의 안경에 금이 갔다. 마음에도.": [
+"The bookshelves fell like dominoes. The ghost's glasses cracked. So did its heart.",
+"本棚がドミノのように倒れた。幽霊のメガネにひびが入った。心にも。",
+"书架像多米诺骨牌一样倒下。幽灵的眼镜裂了，心也裂了。"
+],
+"금지된 서가로 숨어든다": [
+"Sneak into the forbidden shelves",
+"禁じられた書架に忍びこむ",
+"潜入禁书区"
+],
+"《절대 던지지 마시오》라는 책 속에서 반짝 폭탄 두 개를 찾았다.": [
+"Inside a book titled \"Never Throw This\", you found two sparkle bombs.",
+"『絶対に投げないでください』という本の中から、キラキラ爆弾を2つ見つけた。",
+"在一本叫《绝对不要扔》的书里，找到了两颗闪光炸弹。"
+],
+"금지된 책들이 비명을 지르자, 종이 요정들이 몰려든다!": [
+"The forbidden books scream, and paper sprites come swarming!",
+"禁じられた本が悲鳴をあげ、紙の妖精たちが押し寄せてくる！",
+"禁书发出尖叫，纸精灵们蜂拥而来！"
+],
+"깊은 서가에서 커다란 책이 저절로 펼쳐지며 수수께끼를 낸다.": [
+"Deep in the shelves, a huge book opens by itself and asks a riddle.",
+"奥の書架で大きな本がひとりでに開き、なぞなぞを出す。",
+"书架深处，一本大书自己翻开，出了个谜语。"
+],
+"\"나는 모두가 잠들면 나타나고, 모두가 깨어나면 보이지 않는다. 하지만 낮에도 늘 그 자리에 있지. 나는 누구일까?\"": [
+"\"I appear when all are asleep and can't be seen when all awake. Yet even by day I am always in my place. Who am I?\"",
+"「私はみんなが眠ると現れ、みんなが目を覚ますと見えなくなる。けれど昼もずっと同じ場所にいる。私は誰でしょう？」",
+"“大家睡着时我出现，大家醒来时就看不见我。可白天我也一直在原处。我是谁？”"
+],
+"\"꿈!\"": [
+"\"A dream!\"",
+"「夢！」",
+"“梦！”"
+],
+"\"꿈은 낮에도 꿀 수 있지. 수업 시간이라든가.\" 책에서 잉크가 뚝뚝 흘러나온다.": [
+"\"One can dream by day too. During lessons, for instance.\" Ink drips from the book.",
+"「夢は昼にも見られる。授業中とかね。」本からインクがぽたぽた流れ出す。",
+"“白天也能做梦，比如上课的时候。”墨水从书里滴滴答答流了出来。"
+],
+"\"별!\"": [
+"\"A star!\"",
+"「星！」",
+"“星星！”"
+],
+"\"정답. 보이지 않아도 사라진 게 아니라네. 꼭 기억하게.\" 책장이 문처럼 열린다. 별빛 점을 얻었다!": [
+"\"Correct. Being unseen does not mean being gone. Remember that.\" The shelf opens like a door. You gained starlight!",
+"「正解。見えなくても、消えたわけではない。よく覚えておきなさい。」本棚が扉のように開く。星の光を手に入れた！",
+"“正确。看不见不等于消失了。要牢牢记住。”书架像门一样打开。获得了星光点！"
+],
+"\"달팽이 촌장!\"": [
+"\"The snail mayor!\"",
+"「カタツムリ村長！」",
+"“蜗牛村长！”"
+],
+"책이 잠시 말을 잃었다. 그리고 화를 냈다.": [
+"The book was speechless for a moment. Then it got angry.",
+"本はしばらく言葉を失った。そして怒った。",
+"书一时说不出话来，然后生气了。"
+],
+"가장 깊은 열람실. 잉크 대왕문어가 여덟 다리로 책 여덟 권을 읽고 있다. 찻잔 속에 음 하나가 티백처럼 떠 있다.": [
+"The deepest reading room. The great ink octopus reads eight books with eight arms. A note floats in its teacup like a tea bag.",
+"いちばん奥の閲覧室。インク大ダコが8本の足で8冊の本を読んでいる。ティーカップに音がひとつ、ティーバッグのように浮いている。",
+"最深处的阅览室。墨水大章鱼用八条腕足读着八本书。茶杯里像茶包一样漂着一个音符。"
+],
+"\"방해하지 말게. 이제 막 범인이 밝혀지려는 참이야.\"": [
+"\"Do not disturb me. The culprit is just about to be revealed.\"",
+"「邪魔しないでくれたまえ。今まさに犯人が明かされるところなんだ。」",
+"“别打扰我，凶手马上就要揭晓了。”"
+],
+"범인을 먼저 추리해 맞힌다": [
+"Deduce the culprit first",
+"犯人を先に推理して当てる",
+"抢先推理出凶手"
+],
+"\"범인은 집사로 변장한 쌍둥이 동생이에요.\" 문어가 마지막 장을 넘기고 다리 여덟 개로 박수를 친다.": [
+"\"It was the twin brother disguised as the butler.\" The octopus turns the last page and applauds with all eight arms.",
+"「犯人は執事に変装したふたごの弟です。」タコは最後のページをめくり、8本の足で拍手する。",
+"“凶手是假扮成管家的双胞胎弟弟。”章鱼翻到最后一页，用八条腕足鼓起掌来。"
+],
+"틀렸다. 게다가 진짜 범인을 말해 버렸다. 문어의 얼굴이 새빨개진다.": [
+"Wrong. Worse, you gave away the real culprit. The octopus turns bright red.",
+"はずれ。しかも本当の犯人を言ってしまった。タコの顔が真っ赤になる。",
+"猜错了，还把真凶说了出来。章鱼的脸涨得通红。"
+],
+"우리의 모험 이야기를 들려준다": [
+"Tell the story of our adventure",
+"私たちの冒険の話を聞かせる",
+"讲述我们的冒险故事"
+],
+"문어가 책 여덟 권을 모두 덮었다. \"이게 더 재미있군! 결말이 나오면 꼭 책으로 써 주게.\"": [
+"The octopus closed all eight books. \"Now this is more fun! When you reach the ending, do write it down as a book.\"",
+"タコは8冊の本を全部閉じた。「こっちのほうがおもしろい！結末が出たら、ぜひ本にしてくれ。」",
+"章鱼合上了八本书。“这个更有趣！有了结局一定要写成书。”"
+],
+"이야기가 옆길로 새다가 문어를 졸리게 했다. 문어는 졸리면 난폭해진다.": [
+"The story wandered and made the octopus sleepy. A sleepy octopus is a violent octopus.",
+"話が脱線して、タコを眠くさせてしまった。タコは眠いと暴れる。",
+"故事跑了题，把章鱼讲困了。章鱼一困就会发狂。"
+],
+"찻잔을 슬쩍 바꿔치기한다": [
+"Quietly swap the teacup",
+"ティーカップをこっそりすり替える",
+"悄悄调换茶杯"
+],
+"문어는 빈 찻잔을 후루룩 마시고 고개를 갸웃했다. 다행히 다음 장이 더 궁금했나 보다.": [
+"The octopus sipped from the empty cup and tilted its head. Luckily, the next page was more interesting.",
+"タコは空のカップをすすって首をかしげた。幸い、次のページのほうが気になったらしい。",
+"章鱼喝了一口空杯子，歪了歪头。幸好它更在意下一页。"
+],
+"다리가 여덟 개면 눈치도 여덟 배다. 손목을 붙잡혔다!": [
+"Eight arms, eight times the awareness. It caught your wrist!",
+"足が8本なら勘も8倍だ。手首をつかまれた！",
+"八条腕足，八倍的警觉。手腕被抓住了！"
+],
+"\"미\" 음이 찻잔에서 튀어 올라 손바닥에 내려앉는다. 날아다니던 책들이 천천히 제자리로 돌아간다.": [
+"The note \"mi\" hops out of the teacup and settles in your palm. The flying books slowly return to their places.",
+"「ミ」の音がティーカップから跳ね上がり、手のひらに下りてくる。飛んでいた本がゆっくり元の場所へ戻っていく。",
+"“mi”音从茶杯里跳出来，落在掌心。飞舞的书慢慢回到了原位。"
+],
+"바닥에 떨어진 낡은 일기를 읽는다": [
+"Read the old diary on the floor",
+"床に落ちた古い日記を読む",
+"读掉在地上的旧日记"
+],
+"\"오늘도 별이 사라졌다. 아침은 왜 내 친구들을 데려가는 걸까.\" 글씨 위에 눈물 자국이 남아 있다.": [
+"\"The stars vanished again today. Why does morning take my friends away?\" Tear stains remain on the words.",
+"「今日も星が消えた。朝はどうして私の友だちを連れていくんだろう。」字の上に涙のあとが残っている。",
+"“今天星星又消失了。早晨为什么要带走我的朋友呢。”字迹上留着泪痕。"
+],
+"고블린 야시장. 해가 뜨지 않으니 사흘째 문을 닫지 않는다. 별빛 병조림, 중고 저주, 한 짝뿐인 장화가 산더미다.": [
+"The Goblin Night Market. With no sunrise, it hasn't closed for three days. Jars of starlight, second-hand curses and single boots are piled high.",
+"ゴブリン夜市。日が昇らないので三日も店を閉めていない。星明かりの瓶詰め、中古の呪い、片方だけの長靴が山積みだ。",
+"哥布林夜市。太阳不升起，已经三天没打烊了。星光罐头、二手诅咒、单只的靴子堆积如山。"
+],
+"\"손님! 구멍 난 양말도 비싸게 사 드립니다!\"": [
+"\"Dear customers! We pay good money for socks with holes!\"",
+"「お客さん！穴のあいた靴下も高く買い取りますよ！」",
+"“客人！破洞袜子也高价回收！”"
+],
+"상인들에게 소문을 캔다": [
+"Ask the merchants for rumors",
+"商人たちからうわさを聞き出す",
+"向商人打听消息"
+],
+"\"우리 왕? 내기를 좋아하지. 근데 왕의 주사위는 6만 나온다더라. 나한테 들었다고 하지 마!\"": [
+"\"Our king? He loves a bet. But they say his die only rolls sixes. You didn't hear it from me!\"",
+"「うちの王？賭けが好きだよ。でも王のサイコロは6しか出ないらしい。オレから聞いたって言うなよ！」",
+"“我们的国王？他喜欢打赌。不过听说他的骰子只会掷出6。别说是我讲的！”"
+],
+"\"질문 한 번에 열 냥, 대답은 별도!\" 주머니만 가벼워졌다.": [
+"\"Ten coins per question, answers sold separately!\" Your purse just got lighter.",
+"「質問1回10枚、答えは別料金！」財布だけが軽くなった。",
+"“一个问题十枚金币，回答另算！”只有钱包变轻了。"
+],
+"달아나는 소매치기를 쫓는다": [
+"Chase the fleeing pickpocket",
+"逃げるスリを追いかける",
+"追赶逃跑的扒手"
+],
+"지붕 세 개를 넘어 붙잡았다! 주인을 찾아 주니 사례금이 두둑하다.": [
+"You caught them after three rooftops! The owner thanks you with a generous reward.",
+"屋根を3つ越えてつかまえた！持ち主に返すと、たっぷりお礼をもらった。",
+"翻过三个屋顶抓到了！物归原主，得到了丰厚的谢礼。"
+],
+"붙잡은 줄 알았는데 손에 남은 건 구멍 난 양말뿐이다. 내 돈도 조금 없어졌다.": [
+"You thought you had them, but all that's left in your hand is a sock with holes. Some of your money is gone too.",
+"つかまえたと思ったら、手に残ったのは穴のあいた靴下だけ。自分のお金も少し消えていた。",
+"以为抓住了，手里却只剩一只破袜子。自己的钱也少了一些。"
+],
+"계산이 안 맞아 우는 고블린을 돕는다": [
+"Help a goblin crying over sums that don't add up",
+"計算が合わずに泣くゴブリンを助ける",
+"帮助因算错账而哭的哥布林"
+],
+"7과 1을 헷갈렸을 뿐이었다. 고블린이 눈물을 글썽이며 달빛 숫돌을 선물한다.": [
+"It had only mixed up 7 and 1. With teary eyes, the goblin gives you a moonlight whetstone.",
+"7と1を間違えていただけだった。ゴブリンは涙ぐみながら月光の砥石を贈ってくれる。",
+"原来只是把7和1弄混了。哥布林含着泪送上月光磨刀石。"
+],
+"같이 계산하다 둘 다 울었다. 그래도 친구가 생겼다.": [
+"You did the sums together and both ended up crying. Still, you made a friend.",
+"いっしょに計算して、ふたりとも泣いた。それでも友だちができた。",
+"一起算到最后两个人都哭了。不过交到了朋友。"
+],
+"왕의 천막 앞. 경비 고블린들이 창을 엇갈려 세운다.": [
+"In front of the king's tent, goblin guards cross their spears.",
+"王のテントの前。番兵ゴブリンたちが槍を交差させる。",
+"国王的帐篷前，哥布林守卫交叉起长枪。"
+],
+"\"입장료는 금화 30냥! 아니면 노래 한 곡!\"": [
+"\"Entry is 30 gold! Or one song!\"",
+"「入場料は金貨30枚！または歌を1曲！」",
+"“入场费30金币！或者唱一首歌！”"
+],
+"금화 30냥을 낸다": [
+"Pay 30 gold",
+"金貨30枚を払う",
+"支付30金币"
+],
+"경비가 금화를 하나씩 깨물어 보고는 정중하게 천막을 걷어 준다.": [
+"The guard bites each coin to check it, then politely opens the tent.",
+"番兵は金貨を1枚ずつかじって確かめ、ていねいにテントを開けてくれる。",
+"守卫把金币一枚枚咬过后，恭敬地掀开了帐篷。"
+],
+"노래를 부른다": [
+"Sing a song",
+"歌を歌う",
+"唱歌"
+],
+"지나가던 고블린들이 금화를 던진다. 경비들은 후렴을 따라 부른다.": [
+"Passing goblins toss coins. The guards sing along to the chorus.",
+"通りがかりのゴブリンたちが金貨を投げてくれる。番兵たちはサビをいっしょに歌う。",
+"路过的哥布林纷纷投来金币，守卫们跟着唱副歌。"
+],
+"경비들이 귀를 막고 제발 들어가 달라고 빈다. 어쨌든 통과다. 목이 조금 아프다.": [
+"The guards cover their ears and beg you to go in. You got through, anyway. Your throat hurts a little.",
+"番兵たちは耳をふさぎ、頼むから入ってくれと言う。とにかく通れた。のどが少し痛い。",
+"守卫们捂住耳朵求你们快进去。总之是通过了，嗓子有点疼。"
+],
+"천막 뒤로 숨어든다": [
+"Sneak in behind the tent",
+"テントの裏から忍びこむ",
+"从帐篷后面潜入"
+],
+"천막 뒤 개구멍은 고블린 크기였다. 배에 힘을 주고 겨우 통과했다.": [
+"The hole behind the tent was goblin-sized. You sucked in your belly and just barely squeezed through.",
+"テント裏の抜け穴はゴブリンサイズだった。おなかをひっこめて、なんとか通り抜けた。",
+"帐篷后的小洞是哥布林尺寸的。收紧肚子勉强钻了过去。"
+],
+"엉덩이가 끼었다. 경비들이 뒤에서 헛기침을 한다.": [
+"You got stuck halfway. The guards clear their throats behind you.",
+"おしりがはさまった。後ろで番兵たちがせきばらいをする。",
+"屁股卡住了。守卫们在后面清了清嗓子。"
+],
+"힘으로 밀고 들어간다": [
+"Force your way in",
+"力ずくで押し入る",
+"强行闯入"
+],
+"고블린 왕 뿔뿔이가 금화 더미 위에서 빛나는 음 하나를 저글링하고 있다.": [
+"Goblin King Spikes sits on a heap of gold, juggling a glowing note.",
+"ゴブリン王ツノツノが金貨の山の上で、光る音をお手玉している。",
+"哥布林王角角坐在金币堆上，抛接着一个发光的音符。"
+],
+"\"이거? 반짝이길래 샀지. 갖고 싶으면 주사위로 이겨 봐. 지면 가진 금화의 절반이야!\"": [
+"\"This? It was shiny, so I bought it. If you want it, beat me at dice. Lose, and I take half your gold!\"",
+"「これか？光ってたから買ったんだ。欲しけりゃサイコロで勝ってみろ。負けたら持ってる金貨の半分だ！」",
+"“这个？看它亮晶晶就买了。想要就用骰子赢我。输了就交出一半金币！”"
+],
+"주사위 내기를 받아들인다": [
+"Accept the dice bet",
+"サイコロ勝負を受ける",
+"接受骰子赌局"
+],
+"왕의 턱이 바닥까지 떨어졌다. \"내, 내 특제 주사위가 지다니!\" 왕은 약속대로 음을 건넨다.": [
+"The king's jaw hits the floor. \"M-my special die lost!\" As promised, he hands over the note.",
+"王のあごが床まで落ちた。「お、オレの特製サイコロが負けるなんて！」王は約束どおり音を渡す。",
+"国王的下巴掉到了地上。“我、我的特制骰子居然输了！”国王按约定交出了音符。"
+],
+"\"6! 또 6! 역시 나는 운이 좋다니까!\" 왕이 금화를 쓸어 간다. 뭔가 수상하다.": [
+"\"Six! Another six! I'm so lucky!\" The king sweeps up the gold. Something is fishy.",
+"「6！また6！やっぱりオレはツイてる！」王が金貨をかき集める。何かあやしい。",
+"“6！又是6！我果然运气好！”国王把金币扫走了。总觉得可疑。"
+],
+"속임수 주사위라고 폭로한다": [
+"Expose the loaded die",
+"イカサマサイコロだと暴く",
+"揭穿作弊骰子"
+],
+"주사위를 쪼개자 속에서 납덩이가 나왔다. 구경꾼들의 눈총에 왕이 허둥지둥 음과 입막음 돈을 내민다.": [
+"You split the die and a lump of lead falls out. Under the crowd's glare, the king hastily offers the note and some hush money.",
+"サイコロを割ると中から鉛が出てきた。見物人の冷たい目に、王はあわてて音と口止め料を差し出す。",
+"劈开骰子，里面掉出铅块。在围观者的目光下，国王慌忙递上音符和封口费。"
+],
+"\"증거 있어? 증거 있냐고!\" 증거를 떨어뜨렸다. 왕이 왕홀을 집어 든다.": [
+"\"Got proof? Where's your proof?\" You dropped the proof. The king picks up his scepter.",
+"「証拠はあるのか？証拠は！」証拠を落としてしまった。王が王笏を手に取る。",
+"“有证据吗？证据呢！”证据掉了。国王抄起了权杖。"
+],
+"\"아침이 와야 새 손님도 오죠.\"": [
+"\"New customers only come with the morning.\"",
+"「朝が来れば、新しいお客さんも来ますよ。」",
+"“早晨来了，才会有新客人。”"
+],
+"왕이 손가락을 꼽아 보더니 벌떡 일어난다. \"아침 시장! 점심 시장! 수입이 세 배잖아! 당장 가져가!\"": [
+"The king counts on his fingers and jumps up. \"Morning market! Lunch market! Triple the income! Take it, right now!\"",
+"王は指折り数えて飛び上がる。「朝市！昼市！もうけが3倍じゃないか！今すぐ持っていけ！」",
+"国王掰着手指算了算，猛地站起来。“早市！午市！收入翻三倍！快拿走！”"
+],
+"\"누굴 바보로 아나! 밤 장사가 최고야!\" 왕이 손뼉을 치자 경비가 뛰어든다.": [
+"\"You take me for a fool? Night business is the best!\" The king claps, and a guard rushes in.",
+"「バカにするな！夜の商売がいちばんだ！」王が手をたたくと、番兵が飛びこんでくる。",
+"“当我是傻瓜吗！夜里的生意最好！”国王一拍手，守卫冲了进来。"
+],
+"\"음 세 개를 다 팔면 얼마죠?\"": [
+"\"How much for all three notes?\"",
+"「音を3つとも売ったら、いくら？」",
+"“三个音全卖的话多少钱？”"
+],
+"\"솔\" 음이 통통 튀어 손바닥에 내려앉는다. 야시장의 등불이 박수 치듯 흔들린다.": [
+"The note \"sol\" bounces over and settles in your palm. The market lanterns sway as if clapping.",
+"「ソ」の音がぴょんぴょん跳ねて手のひらに下りてくる。夜市の明かりが拍手するように揺れる。",
+"“sol”音蹦蹦跳跳地落在掌心。夜市的灯笼像鼓掌一样摇晃。"
+],
+"왕의 눈이 금화처럼 동그래진다. \"전부? 나머지는 내 부하들이 찾아오면 되고… 좋아! 성 한 채에 평생 간식까지 얹어 주지!\"": [
+"The king's eyes go round as coins. \"All of them? My men can fetch the rest… Deal! I'll give you a castle and snacks for life!\"",
+"王の目が金貨のように丸くなる。「全部？残りは手下に探させればいいし…よし！城ひとつに一生分のおやつもつけてやる！」",
+"国王的眼睛瞪得像金币一样圆。“全部？剩下的让手下去找就行……好！给你们一座城堡，再加一辈子的点心！”"
+],
+"해는 영영 뜨지 않겠지만, 정말 큰 성이다.": [
+"The sun will never rise again, but it is a really big castle.",
+"日は永遠に昇らないけれど、本当に大きな城だ。",
+"太阳永远不会升起了，但那真的是一座很大的城堡。"
+],
+"농담이었다고 얼버무린다": [
+"Say it was just a joke",
+"冗談だったとごまかす",
+"说是开玩笑的"
+],
+"…정말로 판다": [
+"…Really sell them",
+"…本当に売る",
+"……真的卖掉"
+],
+"길가에 모닥불을 피웠다. 불꽃이 타닥거리는 소리 사이로 아리가 주사위를 손끝에서 굴린다. 모두 기운을 되찾았다.": [
+"You lit a campfire by the road. As it crackles, Ari rolls a die on her fingertips. Everyone is rested again.",
+"道ばたでたき火をおこした。パチパチはぜる音の中、アリが指先でサイコロを転がす。みんな元気を取り戻した。",
+"在路边生起了篝火。噼啪声中，阿丽用指尖转着骰子。大家恢复了精神。"
+],
+"\"잠깐 쉬어 가자꾸나. 이야기꾼도 목은 마르니까.\"": [
+"\"Let's rest a while. Even a storyteller gets thirsty.\"",
+"「少し休みましょう。語り手ものどが渇くのよ。」",
+"“歇一会儿吧。说书人也会口渴的。”"
+],
+"아리에게 코코아를 건넨다": [
+"Offer Ari some cocoa",
+"アリにココアを渡す",
+"递给阿丽一杯可可"
+],
+"아리가 두 손으로 컵을 감싼다. \"…뜨겁잖니. 고맙다는 말은 안 할 거란다.\" 꼬리는 신나게 흔들린다.": [
+"Ari holds the cup in both hands. \"…It's hot. I'm not going to say thank you.\" Her tails wag happily.",
+"アリが両手でカップを包む。「…熱いじゃない。お礼なんて言わないからね。」しっぽはうれしそうに揺れている。",
+"阿丽双手捧着杯子。“……好烫啊。我可不会说谢谢的。”尾巴却摇得很欢。"
+],
+"동료들과 작전을 짠다": [
+"Plan with your companions",
+"仲間たちと作戦を立てる",
+"和同伴们商量作战"
+],
+"머리를 맞대니 좋은 생각이 떠오른다. 별빛 점을 얻었다!": [
+"Putting your heads together sparks a good idea. You gained starlight!",
+"頭を寄せ合うといい考えが浮かんだ。星の光を手に入れた！",
+"集思广益，想到了好主意。获得了星光点！"
+],
+"누워서 별을 센다": [
+"Lie down and count the stars",
+"寝転んで星を数える",
+"躺下数星星"
+],
+"하나, 둘, 셋… 별 하나가 대답하듯 깜빡인다. 어쩐지 누군가도 함께 세고 있는 것 같다.": [
+"One, two, three… a star twinkles as if answering. Somehow it feels like someone else is counting too.",
+"ひとつ、ふたつ、みっつ…星がひとつ、返事をするようにまたたく。なんだか誰かもいっしょに数えている気がする。",
+"一颗、两颗、三颗……有颗星星像回答似的眨了眨。总觉得有人也在一起数。"
+],
+"지평선에 별의 탑이 걸려 있다. 주머니 속 세 음이 낮게 화음을 맞춘다. 모두 기운을 되찾았다.": [
+"The Tower of Stars hangs on the horizon. The three notes hum softly in your pocket. Everyone is rested again.",
+"地平線に星の塔が浮かんでいる。ポケットの中で3つの音が低くハモる。みんな元気を取り戻した。",
+"星之塔悬在地平线上。口袋里的三个音低声合鸣。大家恢复了精神。"
+],
+"아리가 지도를 접다 말고 묻는다. \"있잖니. 마녀를 만나면… 어떻게 할 거니?\"": [
+"Folding the map, Ari stops and asks. \"Say… when you meet the witch, what will you do?\"",
+"アリが地図をたたむ手を止めてたずねる。「ねえ…魔女に会ったら、どうするの？」",
+"阿丽折地图的手停了下来，问道：“我说……见到魔女的话，你们打算怎么办？”"
+],
+"\"먼저 이야기를 들어 볼래.\"": [
+"\"I'd like to hear her story first.\"",
+"「まず話を聞いてみたい。」",
+"“想先听听她的故事。”"
+],
+"\"…그래?\" 아리가 고개를 돌린다. 귀 끝이 조금 빨개졌다.": [
+"\"…Really?\" Ari looks away. The tips of her ears are a little red.",
+"「…そう？」アリが顔をそむける。耳の先が少し赤い。",
+"“……是吗？”阿丽别过头，耳尖有点红。"
+],
+"\"친구가 되어 줄 수도 있지.\"": [
+"\"Maybe we could be her friends.\"",
+"「友だちになってあげてもいいよね。」",
+"“也可以和她做朋友啊。”"
+],
+"아리가 주사위를 떨어뜨렸다. \"바, 바보 같은 소리. …그런 결말은 준비 안 했단다.\"": [
+"Ari drops her die. \"S-such nonsense. …I didn't prepare an ending like that.\"",
+"アリがサイコロを落とした。「ば、ばかなこと言わないの。…そんな結末は用意してないわ。」",
+"阿丽的骰子掉了。“说、说什么傻话。……我可没准备那样的结局。”"
+],
+"\"당연히 쓰러뜨려야지!\"": [
+"\"We'll defeat her, of course!\"",
+"「もちろん倒すに決まってる！」",
+"“当然是打倒她！”"
+],
+"\"그래, 보통은 그렇지.\" 아리가 조용히 웃는다. 각오를 다지며 별빛 점을 얻었다!": [
+"\"Yes, that's how it usually goes.\" Ari smiles quietly. You steel yourself and gain starlight!",
+"「そうね、普通はそうよね。」アリが静かに笑う。覚悟を決めて星の光を手に入れた！",
+"“是啊，一般都是这样。”阿丽静静地笑了。下定决心，获得了星光点！"
+],
+"3장 · 별의 탑": [
+"Chapter 3 · The Tower of Stars",
+"第3章・星の塔",
+"第3章 · 星之塔"
+],
+"별의 탑. 문에는 손잡이 대신 오선지가 새겨져 있다. 모아 온 세 음을 어떻게 울릴까?": [
+"The Tower of Stars. Instead of a handle, a music staff is carved on the door. How will you ring your three notes?",
+"星の塔。扉には取っ手のかわりに五線譜が刻まれている。集めた3つの音をどう鳴らそう？",
+"星之塔。门上没有把手，而是刻着五线谱。收集来的三个音要怎样奏响呢？"
+],
+"도, 미, 솔. 차례대로 올라간다": [
+"Do, mi, sol. Going up in order",
+"ド、ミ、ソ。順番に上がる",
+"do、mi、sol，依次上行"
+],
+"해 뜰 녘 같은 화음이 울리고, 문이 부드럽게 열린다.": [
+"A chord like daybreak rings out, and the door swings gently open.",
+"夜明けのような和音が響き、扉がやさしく開く。",
+"黎明般的和弦响起，门轻轻打开了。"
+],
+"솔, 미, 도. 거꾸로 내려온다": [
+"Sol, mi, do. Going down in reverse",
+"ソ、ミ、ド。逆に下りる",
+"sol、mi、do，反向下行"
+],
+"문이 열리긴 했다. 잠자던 갑옷들도 함께 깨어났다.": [
+"The door did open. But the sleeping armor woke up with it.",
+"扉は開くには開いた。眠っていたよろいたちもいっしょに目を覚ました。",
+"门倒是开了，沉睡的盔甲也一起醒了。"
+],
+"음은 됐고, 문을 힘껏 민다": [
+"Forget the notes, push the door hard",
+"音はいいから、扉を思いきり押す",
+"别管音符了，用力推门"
+],
+"문이 통째로 빠졌다. 탑이 헛기침을 하는 것 같다. 별빛 점을 얻었다!": [
+"The whole door came off. The tower seems to clear its throat. You gained starlight!",
+"扉がまるごと外れた。塔がせきばらいをした気がする。星の光を手に入れた！",
+"整扇门被卸了下来，塔好像清了清嗓子。获得了星光点！"
+],
+"어깨만 아프다. 알고 보니 당기는 문이었다.": [
+"All you got was a sore shoulder. It turns out you had to pull.",
+"肩が痛いだけだった。よく見たら引く扉だった。",
+"只是肩膀疼。原来这是要拉的门。"
+],
+"끝없는 계단. 벽마다 작은 별 그림과 날짜가 빼곡하다. 천 년 치다.": [
+"Endless stairs. The walls are covered with little star drawings and dates. A thousand years' worth.",
+"果てしない階段。壁には小さな星の絵と日付がびっしり。千年分だ。",
+"无尽的楼梯。墙上密密麻麻画着小星星和日期，足足一千年的份。"
+],
+"모퉁이에서 당신들과 똑같이 생긴 그림자가 걸어 나온다.": [
+"Around the corner come shadows that look exactly like you.",
+"曲がり角から、あなたたちとそっくりな影が歩いてくる。",
+"拐角处走来了和你们一模一样的影子。"
+],
+"그림자에 맞선다": [
+"Stand against the shadows",
+"影に立ち向かう",
+"对抗影子"
+],
+"그림자에게 손을 내민다": [
+"Hold out your hand to the shadow",
+"影に手を差しのべる",
+"向影子伸出手"
+],
+"그림자가 머뭇거리다 손을 잡는다. \"여기, 너무 오래 혼자였어.\" 그리고 계단을 비춰 준다.": [
+"The shadow hesitates, then takes your hand. \"I was alone here for so long.\" It lights the stairs for you.",
+"影はためらってから手を取る。「ここに、ずっとひとりだった。」そして階段を照らしてくれる。",
+"影子犹豫了一下，握住了你的手。“在这里，一个人太久了。”然后为你们照亮了楼梯。"
+],
+"그림자가 손을 뿌리친다. \"늦었어.\"": [
+"The shadow shakes off your hand. \"Too late.\"",
+"影が手を振り払う。「遅いよ。」",
+"影子甩开了手。“太迟了。”"
+],
+"벽의 별 그림을 읽으며 지름길을 찾는다": [
+"Read the star drawings to find a shortcut",
+"壁の星の絵を読んで近道を探す",
+"读墙上的星星画，寻找捷径"
+],
+"날짜가 끊긴 곳에 숨은 문이 있었다. 사흘 전, 마지막 그림에는 별이 하나도 없다.": [
+"Where the dates stop, there was a hidden door. In the last drawing, from three days ago, there isn't a single star.",
+"日付が途切れたところに隠し扉があった。三日前の最後の絵には、星がひとつもない。",
+"日期中断的地方有一扇暗门。三天前的最后一幅画里，一颗星星也没有。"
+],
+"별을 따라 걷다 보니 제자리다. 그림자들이 팔짱을 끼고 기다리고 있다.": [
+"You followed the stars and ended up where you started. The shadows are waiting with folded arms.",
+"星をたどって歩いたら元の場所だった。影たちが腕組みして待っている。",
+"跟着星星走，结果回到了原地。影子们抱着胳膊等着你们。"
+],
+"꼭대기 문 앞. 문틈으로 콧노래가 새어 나온다. 조금 틀린, 외로운 노래다.": [
+"The door at the top. Humming drifts out through the gap. A lonely tune, slightly off.",
+"最上階の扉の前。すき間から鼻歌がもれてくる。少し音のずれた、さびしい歌だ。",
+"顶层的门前。门缝里传来哼唱声，是一首有点走调的、孤单的歌。"
+],
+"창밖의 부엉이에게 손을 흔든다": [
+"Wave to the owl outside the window",
+"窓の外のフクロウに手を振る",
+"向窗外的猫头鹰挥手"
+],
+"푹 자고 일어난 부엉이가 날아와 폭신한 날개로 모두를 감싸 준다. 상처가 말끔히 나았다.": [
+"The well-rested owl flies in and wraps everyone in its fluffy wings. All your wounds are healed.",
+"ぐっすり眠ったフクロウが飛んできて、ふかふかの翼でみんなを包んでくれる。傷がすっかり治った。",
+"睡饱的猫头鹰飞来，用蓬松的翅膀裹住大家。伤口全都好了。"
+],
+"문어가 보낸 책 상자를 연다": [
+"Open the book box from the octopus",
+"タコが送ってくれた本の箱を開ける",
+"打开章鱼送来的书箱"
+],
+"\"결말을 기대하겠네.\" 쪽지와 함께 회복 물약 두 병이 들어 있다.": [
+"\"I look forward to the ending.\" Along with the note are two healing potions.",
+"「結末を楽しみにしているよ。」という手紙といっしょに回復薬が2本入っている。",
+"“期待你们的结局。”纸条旁边放着两瓶回复药水。"
+],
+"아리의 얼굴을 바라본다": [
+"Look at Ari's face",
+"アリの顔を見つめる",
+"望向阿丽的脸"
+],
+"이야기를 읽는 아리의 목소리가 조금 떨린다. \"…왜 보니? 이야기에 집중하렴.\" 그래도 싫지 않은 눈치다.": [
+"Ari's voice trembles a little as she reads. \"…Why are you looking? Focus on the story.\" She doesn't seem to mind, though.",
+"物語を読むアリの声が少し震える。「…なぜ見るの？物語に集中しなさい。」でも、いやではなさそうだ。",
+"念着故事的阿丽声音微微颤抖。“……看我做什么？专心听故事。”不过似乎并不讨厌。"
+],
+"숨을 고르고 문을 연다": [
+"Take a breath and open the door",
+"息を整えて扉を開ける",
+"深呼吸，打开门"
+],
+"별이 쏟아질 듯한 방. 밤의 마녀가 커다란 창가에 홀로 서 있다.": [
+"A room where the stars seem ready to pour in. The Witch of Night stands alone by the great window.",
+"星がこぼれ落ちそうな部屋。夜の魔女が大きな窓辺にひとり立っている。",
+"星星仿佛要倾泻而下的房间。夜之魔女独自站在巨大的窗边。"
+],
+"\"아침이 오면 별들은 모두 사라져. 그래서 멈췄어. 내 친구들을 지키려고. 그게 그렇게 나쁜 일이니?\"": [
+"\"When morning comes, the stars all vanish. So I stopped it. To protect my friends. Is that so wrong?\"",
+"「朝が来れば星はみんな消えてしまう。だから止めたの。友だちを守るために。それがそんなに悪いこと？」",
+"“早晨一来，星星就全都消失了。所以我让它停下了，为了保护我的朋友。那有那么坏吗？”"
+],
+"\"노아, 별은 사라지는 게 아니야.\"": [
+"\"Noah, the stars don't disappear.\"",
+"「ノア、星は消えるわけじゃないよ。」",
+"“诺亚，星星并不会消失。”"
+],
+"오랜만에 이름을 들은 마녀가 돌아본다. \"보이지 않아도… 늘 그 자리에?\"": [
+"Hearing her name after so long, the witch turns around. \"Even when I can't see them… they're always there?\"",
+"久しぶりに名前を聞いた魔女が振り向く。「見えなくても…ずっとそこに？」",
+"许久没听到自己名字的魔女回过头来。“就算看不见……也一直在那里？”"
+],
+"\"거짓말! 아무도 돌아오지 않았어!\" 방 안의 별들이 소용돌이친다.": [
+"\"Liar! No one ever came back!\" The stars in the room begin to swirl.",
+"「うそつき！誰も戻ってこなかった！」部屋の星たちが渦を巻く。",
+"“骗人！谁都没有回来！”房间里的星星卷成了旋涡。"
+],
+"마녀의 이야기를 끝까지 듣는다": [
+"Listen to the witch's story to the end",
+"魔女の話を最後まで聞く",
+"听魔女把故事讲完"
+],
+"긴 이야기였다. 말을 마친 마녀의 어깨가 조금 가벼워 보인다.": [
+"It was a long story. When she finishes, the witch's shoulders look a little lighter.",
+"長い話だった。話し終えた魔女の肩が少し軽くなったように見える。",
+"那是个很长的故事。说完之后，魔女的肩膀似乎轻松了一些。"
+],
+"\"다들 그렇게 듣는 척만 하지.\" 방 안의 별들이 소용돌이친다.": [
+"\"Everyone just pretends to listen like that.\" The stars in the room begin to swirl.",
+"「みんなそうやって聞くふりだけするの。」部屋の星たちが渦を巻く。",
+"“大家都只是装作在听。”房间里的星星卷成了旋涡。"
+],
+"맞서 싸워 새벽을 되찾는다": [
+"Fight to win back the dawn",
+"戦って夜明けを取り戻す",
+"战斗，夺回黎明"
+],
+"\"그럼 이 밤을 함께 즐기자.\"": [
+"\"Then let's enjoy this night together.\"",
+"「それじゃ、この夜をいっしょに楽しもう。」",
+"“那就一起享受这个夜晚吧。”"
+],
+"\"내가 남아서 종을 지킬게.\"": [
+"\"I'll stay and look after the bell.\"",
+"「ここに残って鐘を守るよ。」",
+"“我留下来守护钟。”"
+],
+"주사위를 내려놓는다. \"아리, 너도 같이 하자.\"": [
+"Put down the dice. \"Ari, come play with us.\"",
+"サイコロを置く。「アリもいっしょにやろう。」",
+"放下骰子。“阿丽，你也一起玩吧。”"
+],
+"세 음이 종으로 돌아가고, 사흘 만의 종소리가 왕국에 울려 퍼진다. 지평선이 금빛으로 물든다.": [
+"The three notes return to the bell, and it rings across the kingdom for the first time in three days. The horizon turns gold.",
+"3つの音が鐘に戻り、三日ぶりの鐘の音が王国に響きわたる。地平線が金色に染まる。",
+"三个音回到钟里，时隔三天的钟声响彻王国。地平线染成了金色。"
+],
+"마을 사람들이 이름을 외친다. 그런데 자꾸만 탑 쪽을 돌아보게 된다. 창가에 홀로 앉은 마녀가 사라지는 별을 세고 있다.": [
+"The villagers cheer your names. Yet you keep looking back at the tower. Alone at the window, the witch counts the fading stars.",
+"村の人たちが名前を呼ぶ。けれど、つい塔のほうを振り返ってしまう。窓辺にひとり座った魔女が、消えていく星を数えている。",
+"村民们呼喊着你们的名字，可你总忍不住回头望向塔。魔女独自坐在窗边，数着渐渐消失的星星。"
+],
+"\"영웅들의 이야기는 여기서 끝이란다.\" 아리가 책을 덮는다. \"…다른 결말도, 있을지 모르지만.\"": [
+"\"And so ends the tale of the heroes.\" Ari closes the book. \"…Though there may be other endings.\"",
+"「英雄たちの物語はここでおしまい。」アリが本を閉じる。「…別の結末も、あるかもしれないけれど。」",
+"“英雄们的故事到此结束。”阿丽合上了书。“……不过，或许还有别的结局。”"
+],
+"\"보이지 않아도, 낮에도 늘 그 자리에 있어.\" 노아가 직접 종을 울린다. 해가 떠오르고, 별들은 사라지는 대신 살짝 윙크한다.": [
+"\"Even unseen, even by day, they're always there.\" Noah rings the bell herself. The sun rises, and the stars wink instead of vanishing.",
+"「見えなくても、昼でも、ずっとそこにいる。」ノアが自分で鐘を鳴らす。日が昇り、星たちは消えるかわりにそっとウインクする。",
+"“就算看不见，白天也一直在那里。”诺亚亲手敲响了钟。太阳升起，星星们没有消失，而是悄悄眨了眨眼。"
+],
+"그날부터 별의 탑에는 매일 밤 손님이 찾아온다. 노아는 이제 별 대신 찾아온 친구의 수를 센다.": [
+"From that day on, visitors come to the Tower of Stars every night. Noah now counts friends instead of stars.",
+"その日から、星の塔には毎晩お客がやってくる。ノアは今、星のかわりに訪ねてきた友だちの数を数えている。",
+"从那天起，星之塔每晚都有客人来访。诺亚现在不数星星，而是数来访的朋友。"
+],
+"\"…좋은 결말이구나.\" 아리가 책장을 넘기는 척하며 눈가를 훔친다.": [
+"\"…What a lovely ending.\" Ari pretends to turn a page and wipes her eyes.",
+"「…いい結末ね。」アリはページをめくるふりをして目もとをぬぐう。",
+"“……真是个好结局。”阿丽装作翻页，擦了擦眼角。"
+],
+"마녀가 놀란 눈으로 당신의 손을 바라보다 꼭 잡는다. 별빛 아래 성대한 잔치가 열린다.": [
+"The witch stares at your hand in surprise, then holds it tight. A grand party begins under the starlight.",
+"魔女は驚いた目であなたの手を見つめ、ぎゅっと握る。星明かりの下、盛大な宴が始まる。",
+"魔女惊讶地看着你的手，然后紧紧握住。星光之下，盛大的宴会开始了。"
+],
+"고블린들은 야시장을 탑 앞까지 넓혔고, 아이들은 늦잠을 마음껏 잔다. 해바라기만 조금 시무룩하다.": [
+"The goblins extend their market up to the tower, and the children sleep in as long as they like. Only the sunflowers look a bit glum.",
+"ゴブリンたちは夜市を塔の前まで広げ、子どもたちは思うぞんぶん朝寝坊する。ひまわりだけが少ししょんぼりしている。",
+"哥布林们把夜市扩到了塔前，孩子们尽情睡懒觉。只有向日葵有点没精打采。"
+],
+"\"해가 영영 안 뜨는데 다들 행복하다니.\" 아리가 웃음을 터뜨린다. \"너희, 정말 엉뚱하구나.\"": [
+"\"The sun never rises, and yet you're all so happy.\" Ari bursts out laughing. \"You really are a strange bunch.\"",
+"「日が永遠に昇らないのに、みんな幸せだなんて。」アリが笑い出す。「あなたたち、本当におかしな子ね。」",
+"“太阳永远不升起，大家居然还这么幸福。”阿丽笑出声来。“你们可真是古怪。”"
+],
+"\"교대로 하자. 하루는 네가 종을 울리고, 하루는 내가 별을 셀게.\" 노아가 천 년 만에 낮잠을 잔다.": [
+"\"Let's take turns. One day you ring the bell, the next I'll count the stars.\" Noah takes her first nap in a thousand years.",
+"「交代でやろう。一日はきみが鐘を鳴らして、次の日は私が星を数える。」ノアが千年ぶりに昼寝をする。",
+"“轮流来吧。一天你敲钟，一天我数星星。”诺亚睡了一千年来的第一个午觉。"
+],
+"당신은 별의 탑의 새 종지기가 되었다. 동료들은 주말마다 도시락을 들고 계단을 오른다. 조금 투덜거리면서.": [
+"You became the new bell keeper of the Tower of Stars. Your companions climb the stairs every weekend with lunch boxes, grumbling a little.",
+"あなたは星の塔の新しい鐘守になった。仲間たちは毎週末、お弁当を持って階段を上ってくる。少しぶつぶつ言いながら。",
+"你成了星之塔的新守钟人。同伴们每个周末都带着便当爬楼梯上来，嘴里稍微嘟囔几句。"
+],
+"\"혼자가 아닌 탑이라.\" 아리가 중얼거린다. \"그런 이야기도 나쁘지 않네.\"": [
+"\"A tower where no one is alone.\" Ari murmurs. \"That kind of story isn't bad either.\"",
+"「ひとりぼっちじゃない塔、か。」アリがつぶやく。「そういう物語も悪くないわね。」",
+"“不再孤单的塔啊。”阿丽喃喃道。“这样的故事也不坏。”"
+],
+"당신들은 왕국에서 가장 큰 성의 주인이 되었다. 금화로 목욕을 하고, 간식은 하루에 열두 번 나온다.": [
+"You became the owners of the biggest castle in the kingdom. You bathe in gold, and snacks are served twelve times a day.",
+"あなたたちは王国でいちばん大きな城の主になった。金貨のお風呂に入り、おやつは一日12回出てくる。",
+"你们成了王国最大城堡的主人。用金币泡澡，点心一天上十二次。"
+],
+"다만 창문을 아무리 닦아도 바깥은 늘 깜깜하다. 옆 나라에서 등불 장수가 자꾸만 찾아온다.": [
+"But no matter how you polish the windows, it's always pitch dark outside. Lantern sellers from the next kingdom keep calling.",
+"ただ、窓をいくらみがいても外はいつも真っ暗だ。隣の国からちょうちん売りがしょっちゅう訪ねてくる。",
+"只是不管怎么擦窗户，外面永远一片漆黑。邻国卖灯笼的商人总是上门。"
+],
+"아리가 한참 말이 없다. \"…주사위를 던지고 싶어진 이야기꾼은 내가 처음일 거란다.\"": [
+"Ari is silent for a long while. \"…I must be the first storyteller who ever wanted to throw her dice.\"",
+"アリはしばらく黙っている。「…サイコロを投げつけたくなった語り手は、私がはじめてでしょうね。」",
+"阿丽沉默了很久。“……想把骰子摔出去的说书人，我大概是第一个吧。”"
+],
+"빗소리만 들린다. 아리가 이야기책을 든 채 굳어 있다. \"…나는 이야기꾼이란다. 이야기꾼은 원래 혼자…\"": [
+"Only the rain can be heard. Ari freezes, storybook in hand. \"…I'm the storyteller. A storyteller is always alone…\"",
+"雨の音だけが聞こえる。アリは物語の本を持ったまま固まっている。「…私は語り手よ。語り手はもともとひとりで…」",
+"只听得见雨声。阿丽拿着故事书愣住了。“……我是说书人。说书人本来就是一个人……”"
+],
+"\"그럼 이번 이야기는 다 같이 하자.\" 의자 하나를 끌어다 놓고 새 주사위를 건넨다. 아홉 꼬리가 한꺼번에 부풀어 오른다.": [
+"\"Then let's all tell this one together.\" You pull up a chair and hand her a new die. All nine tails puff up at once.",
+"「じゃあ今度の物語はみんなでやろう。」椅子をひとつ引いてきて、新しいサイコロを渡す。9本のしっぽがいっせいにふくらむ。",
+"“那这次的故事就大家一起讲吧。”拉过一把椅子，递上一颗新骰子。九条尾巴一下子全都蓬了起来。"
+],
+"그날 밤 마녀는 모험가들과 함께 카드도 치고, 별도 세고, 새벽 종도 울렸다. 누가 이야기꾼인지는 아무도 신경 쓰지 않았다.": [
+"That night the witch played cards with the adventurers, counted stars and rang the Dawn Bell. Nobody cared who the storyteller was.",
+"その夜、魔女は冒険者たちとカードをし、星を数え、夜明けの鐘も鳴らした。誰が語り手かなんて、誰も気にしなかった。",
+"那天晚上，魔女和冒险者们一起打牌、数星星，还敲响了黎明钟。谁是说书人，已经没有人在意了。"
+],
+"새벽을 되찾은 영웅": [
+"Heroes Who Won Back the Dawn",
+"夜明けを取り戻した英雄",
+"夺回黎明的英雄"
+],
+"밤의 마녀를 힘으로 이긴다": [
+"Defeat the Witch of Night by force",
+"夜の魔女に力で勝つ",
+"用武力战胜夜之魔女"
+],
+"낮에도 빛나는 별": [
+"Stars That Shine by Day",
+"昼も輝く星",
+"白天也闪耀的星星"
+],
+"밤의 마녀의 마음을 말로 돌린다": [
+"Win over the Witch of Night with words",
+"言葉で夜の魔女の心を動かす",
+"用话语打动夜之魔女"
+],
+"끝나지 않는 별밤 잔치": [
+"The Endless Starlit Party",
+"終わらない星夜の宴",
+"永不结束的星夜宴会"
+],
+"밤을 멈춘 마녀의 손을 잡는다": [
+"Take the hand of the witch who stopped the night",
+"夜を止めた魔女の手を取る",
+"握住让夜晚停驻的魔女的手"
+],
+"별의 탑의 새 종지기": [
+"New Keeper of the Tower",
+"星の塔の新しい鐘守",
+"星之塔的新守钟人"
+],
+"다정하게 여행한 뒤 탑에 남는다": [
+"Travel kindly, then stay at the tower",
+"やさしく旅をして、塔に残る",
+"温柔地旅行，然后留在塔里"
+],
+"깜깜한 성의 부자들": [
+"The Rich of the Dark Castle",
+"真っ暗な城のお金持ち",
+"漆黑城堡里的富豪"
+],
+"고블린 왕과 아주 나쁜 거래를 한다": [
+"Make a very bad deal with the goblin king",
+"ゴブリン王ととても悪い取引をする",
+"和哥布林王做一笔很坏的交易"
+],
+"하나 더 놓은 의자": [
+"One More Chair",
+"もうひとつの椅子",
+"多放的一把椅子"
+],
+"이야기꾼과도 친해진다": [
+"Befriend the storyteller too",
+"語り手とも仲良くなる",
+"和说书人也成为朋友"
+],
+"케모미미 주사위 왕국 - 케모미미 프렌즈": [
+"Kemomimi Dice Kingdom - Kemomimi Friends",
+"ケモミミ サイコロ王国 - ケモミミフレンズ",
+"兽耳 骰子王国 - 兽耳朋友"
+],
+"수첩": [
+"Notes",
+"手帳",
+"手册"
+],
+"{} A": [
+"{} A",
+"{} A",
+"{} A"
+],
+"{} B": [
+"{} B",
+"{} B",
+"{} B"
+],
+"{} C": [
+"{} C",
+"{} C",
+"{} C"
+],
+"별빛 점": [
+"Starlight",
+"星の光",
+"星光点"
+],
+"금화": [
+"Gold",
+"金貨",
+"金币"
+],
+"별빛 점으로 다시 굴리기": [
+"Spend starlight to roll again",
+"星の光で振り直す",
+"用星光点重掷"
+],
+"춤추는 가면": [
+"Dancing Mask",
+"踊る仮面",
+"跳舞面具"
+],
+"탄내 연기": [
+"Burnt Smoke",
+"こげくさい煙",
+"焦味浓烟"
+],
+"백작의 박쥐": [
+"Count's Bat",
+"伯爵のコウモリ",
+"伯爵的蝙蝠"
+],
+"눈뭉치 병정": [
+"Snowball Soldier",
+"雪玉の兵隊",
+"雪球士兵"
+],
+"괴도 달그림자": [
+"Phantom Thief Moonshade",
+"怪盗ツキカゲ",
+"怪盗月影"
+],
+"카드 폭풍": [
+"Card Storm",
+"カードの嵐",
+"卡牌风暴"
+],
+"서리 용": [
+"Frost Dragon",
+"霜の竜",
+"霜龙"
+],
+"얼음 숨결": [
+"Ice Breath",
+"氷の息",
+"冰霜吐息"
+],
+"고블린 해적": [
+"Goblin Pirate",
+"ゴブリン海賊",
+"哥布林海盗"
+],
+"화난 인어": [
+"Angry Mermaid",
+"怒った人魚",
+"生气的人鱼"
+],
+"번개 해파리": [
+"Thunder Jellyfish",
+"かみなりクラゲ",
+"闪电水母"
+],
+"집게 병정": [
+"Pincer Soldier",
+"ハサミ兵",
+"蟹钳士兵"
+],
+"성난 크라켄": [
+"Angry Kraken",
+"怒れるクラーケン",
+"愤怒的克拉肯"
+],
+"소용돌이 휩쓸기": [
+"Whirlpool Sweep",
+"大渦なぎ払い",
+"漩涡横扫"
+],
+"가면들이 힘이 빠져 얌전히 벽으로 돌아간다.": [
+"The masks run out of steam and quietly return to the wall.",
+"仮面たちは力が抜けて、おとなしく壁へ戻っていく。",
+"面具们没了力气，乖乖回到墙上。"
+],
+"창문을 열자 연기가 콜록거리며 빠져나간다.": [
+"You open a window, and the smoke drifts out, coughing.",
+"窓を開けると、煙がケホケホしながら出ていく。",
+"打开窗户，浓烟咳嗽着飘了出去。"
+],
+"박쥐들이 백작의 망토 속으로 숨어든다. 빵 부스러기가 떨어졌다. 백작은 빵을 숨기고 있었다!": [
+"The bats hide inside the Count's cape. Bread crumbs fall out. The Count was only hiding bread!",
+"コウモリたちが伯爵のマントに隠れる。パンくずが落ちた。伯爵はパンを隠していたのだ！",
+"蝙蝠们躲进伯爵的斗篷。面包屑掉了出来。原来伯爵藏的是面包！"
+],
+"\"사실은 빵을 조금 챙겼을 뿐이오.\" 백작이 고개를 숙이고 털어놓는다.": [
+"\"The truth is, I only took a little bread.\" The Count bows his head and confesses.",
+"「実は、パンを少しいただいただけなのだ。」伯爵がうつむいて打ち明ける。",
+"“其实，我只是拿了一点面包。”伯爵低下头坦白了。"
+],
+"병정들이 눈밭에 폭 파묻혀 손만 흔든다.": [
+"The soldiers sink into the snow, with only their hands waving.",
+"兵隊たちは雪にすっぽり埋まり、手だけを振っている。",
+"士兵们埋进雪里，只剩下手在挥。"
+],
+"\"항복, 항복! 늦잠만 안 잤어도 이겼어!\" 괴도가 두 손을 든다.": [
+"\"I give up, I give up! I'd have won if I hadn't overslept!\" The thief raises both hands.",
+"「降参、降参！寝坊さえしなければ勝ってたのに！」怪盗が両手をあげる。",
+"“投降，投降！要不是睡过头，我就赢了！”怪盗举起双手。"
+],
+"\"너희 마음에 든다. 필요하면 휘파람을 불어!\" 괴도가 가면 너머로 윙크한다.": [
+"\"I like you. Whistle if you need me!\" The thief winks behind the mask.",
+"「君たち、気に入ったよ。必要なら口笛を吹いて！」怪盗が仮面ごしにウインクする。",
+"“我喜欢你们。需要我就吹口哨！”怪盗在面具后眨了眨眼。"
+],
+"서리 용이 긴 울음을 남기고 눈보라 속으로 물러난다.": [
+"With a long cry, the Frost Dragon withdraws into the blizzard.",
+"霜の竜は長い鳴き声を残し、吹雪の中へ退いていく。",
+"霜龙留下一声长鸣，退入暴风雪中。"
+],
+"용이 숨을 멈춘다. 딸꾹. 품속의 작은 소리가 드디어 엄마에게 닿았다.": [
+"The dragon holds its breath. Hic. The tiny sound in your arms has finally reached its mother.",
+"竜が息を止める。ヒック。腕の中の小さな音が、ついに母に届いた。",
+"龙屏住了呼吸。嗝。怀里小小的声音，终于传到了妈妈耳中。"
+],
+"해적들이 \"두고 보자!\"를 외치며 바다로 뛰어든다.": [
+"\"You'll pay for this!\" the pirates shout, and jump into the sea.",
+"海賊たちは「覚えてろ！」と叫びながら海へ飛びこむ。",
+"海盗们喊着“走着瞧！”跳进了海里。"
+],
+"인어들이 물을 한 번 끼얹고 바닷속으로 사라진다.": [
+"The mermaids splash you once and vanish under the sea.",
+"人魚たちは水をひとかけして、海の中へ消えていく。",
+"人鱼们泼了一次水，消失在海中。"
+],
+"함께 화음을 맞추다 보니 화가 풀렸다. 인어들이 돛수염이 지은 뱃노래를 가르쳐 준다.": [
+"Singing in harmony melts their anger away. The mermaids teach you a sea shanty written by Sailbeard.",
+"一緒にハモっているうちに怒りがとけた。人魚たちが帆ヒゲの作った舟歌を教えてくれる。",
+"一起唱着和声，气就消了。人鱼们教给你们帆胡子写的船歌。"
+],
+"해파리들이 깜빡깜빡 불을 끄고 다시 잠든다.": [
+"The jellyfish blink their lights out and go back to sleep.",
+"クラゲたちはチカチカと明かりを消し、また眠りにつく。",
+"水母们一闪一闪地熄了灯，又睡着了。"
+],
+"\"훌륭한 가위였다!\" 병정들이 옆걸음으로 물러난다.": [
+"\"Splendid scissors!\" The soldiers step back sideways.",
+"「見事なチョキだった！」兵隊たちが横歩きで下がっていく。",
+"“漂亮的剪刀！”士兵们横着走开了。"
+],
+"해적선이 돛을 \"쪽박\"으로 바꿔 달고 달아난다.": [
+"The pirate ship swaps its sail for one that says \"BROKE\" and flees.",
+"海賊船は帆を「大損」に張り替えて逃げていく。",
+"海盗船把帆换成写着“血亏”的，逃走了。"
+],
+"왕이 한참 웃더니 털어놓는다. \"그 괴물, 유령선만 보면 엉엉 운다더라. 가서 달래 주든가!\"": [
+"After a good laugh, the king tells you, \"That monster bawls whenever it sees the ghost ship. Go cheer it up or something!\"",
+"王がひとしきり笑ってから打ち明ける。「あの怪物、幽霊船を見るとワンワン泣くらしいぞ。行ってなぐさめてやれ！」",
+"国王笑了好久，说出实情：“那怪物一看到幽灵船就哇哇大哭。你们去哄哄它吧！”"
+],
+"크라켄이 구슬프게 울며 어두운 물속으로 가라앉는다.": [
+"With a mournful cry, the kraken sinks into the dark water.",
+"クラーケンは悲しげに鳴きながら、暗い水の中へ沈んでいく。",
+"克拉肯悲伤地叫着，沉入黑暗的水中。"
+],
+"크라켄의 다리가 천천히 풀린다. 커다란 눈이 유령 선장을 가만히 바라본다.": [
+"The kraken's arms slowly loosen. Its great eyes gaze quietly at the ghost captain.",
+"クラーケンの足がゆっくりほどける。大きな目が幽霊船長をじっと見つめる。",
+"克拉肯的触腕慢慢松开，大大的眼睛静静望着幽灵船长。"
+],
+"아리가 들려주는 이야기 속에서 할 일을 골라요. 고른 행동과 주사위에 따라 이야기와 결말이 달라져요. 이야기는 세 편이고, 편마다 결말이 6개씩 있어요.": [
+"Choose what to do in the stories Ari tells. The story and its ending change with your choices and the dice. There are three stories with 6 endings each.",
+"アリが語る物語の中で、することを選びます。選んだ行動とサイコロで物語と結末が変わります。物語は3編あり、それぞれ結末が6つあります。",
+"在阿丽讲述的故事里选择要做的事。故事和结局会随你的选择和骰子而改变。一共有三篇故事，每篇6个结局。"
+],
+"이야기 고르기": [
+"Choose a story",
+"物語を選ぶ",
+"选择故事"
+],
+"오늘 밤은 어떤 이야기를 들을까요?": [
+"Which story shall we hear tonight?",
+"今夜はどの物語を聞きましょうか？",
+"今晚听哪个故事呢？"
+],
+"새벽 종의 세 음": [
+"Three Notes of the Dawn Bell",
+"夜明けの鐘の三つの音",
+"黎明钟的三个音"
+],
+"해가 뜨지 않는 왕국을 여행하며 종소리를 되찾는 모험": [
+"Travel a sunless kingdom and bring back the sound of its bell",
+"日の昇らない王国を旅して、鐘の音を取り戻す冒険",
+"在太阳不升起的王国旅行，找回钟声的冒险"
+],
+"서리성 무도회의 도둑": [
+"The Thief of the Frost Castle Ball",
+"霜の城の舞踏会の泥棒",
+"霜之城舞会的小偷"
+],
+"자정까지 네 시간. 단서를 모아 사라진 보석의 비밀을 푸는 추리": [
+"Four hours until midnight. Gather clues and solve the mystery of the vanished jewel",
+"真夜中まで4時間。手がかりを集め、消えた宝石の謎を解く推理",
+"距离午夜四小时。收集线索，解开宝石消失之谜的推理"
+],
+"자정까지 남은 시간": [
+"Hours until midnight",
+"真夜中までの残り時間",
+"距离午夜的时间"
+],
+"모은 단서": [
+"Clues found",
+"集めた手がかり",
+"收集的线索"
+],
+"얇고 둥근 푸른 조각": [
+"A thin, curved blue shard",
+"薄くて丸い青いかけら",
+"又薄又弯的蓝色碎片"
+],
+"받침대에서 시작된 작은 발자국": [
+"Tiny footprints that begin at the pedestal",
+"台座から始まる小さな足あと",
+"从台座开始的小脚印"
+],
+"보석 안쪽에서 난 톡 소리": [
+"A tapping sound from inside the jewel",
+"宝石の内側から聞こえたコツンという音",
+"宝石里面传来的“嗒”一声"
+],
+"사라진 정어리와 작은 잇자국": [
+"Missing sardines and tiny bite marks",
+"消えたイワシと小さな歯形",
+"消失的沙丁鱼和小牙印"
+],
+"따뜻하고 두근거리는 보석": [
+"A jewel that is warm and beats like a heart",
+"あたたかく、ドキドキする宝石",
+"温暖又会怦怦跳的宝石"
+],
+"날개 달린 푸른 꼬리": [
+"A blue tail on something with wings",
+"羽のある青いしっぽ",
+"长着翅膀的蓝尾巴"
+],
+"백작은 빵을 숨겼을 뿐이다": [
+"The Count was only hiding bread",
+"伯爵はパンを隠していただけ",
+"伯爵只是藏了面包"
+],
+"요리장은 부엌을 떠나지 않았다": [
+"The chef never left the kitchen",
+"料理長は台所を離れていない",
+"主厨没有离开过厨房"
+],
+"괴도는 늦게 도착했다": [
+"The phantom thief arrived late",
+"怪盗は遅刻していた",
+"怪盗迟到了"
+],
+"유령 선장의 마지막 보물": [
+"The Ghost Captain's Last Treasure",
+"幽霊船長の最後の宝物",
+"幽灵船长的最后宝藏"
+],
+"물이 떨어지기 전에 섬을 돌며 선장의 잊어버린 기억을 찾는 항해": [
+"Sail from island to island before the water runs out, searching for the captain's lost memories",
+"水がなくなる前に島をめぐり、船長の忘れた記憶を探す航海",
+"在水耗尽前巡游各岛，寻找船长遗忘的记忆的航海"
+],
+"남은 물": [
+"Water left (days)",
+"残りの水",
+"剩余的水"
+],
+"찾은 기억": [
+"Memories found",
+"見つけた記憶",
+"找到的记忆"
+],
+"날마다 생선 한 통을 들고 소용돌이로": [
+"Off to the whirlpool every day with a barrel of fish",
+"毎日、魚をひと樽持って大渦へ",
+"每天带着一桶鱼去漩涡"
+],
+"돛대만 한 \"착한 아이\" 목걸이": [
+"A \"Good Boy\" collar as big around as a mast",
+"帆柱ほどもある「いい子」の首輪",
+"桅杆那么粗的“乖孩子”项圈"
+],
+"여덟 발로 따라오는 친구의 노래": [
+"A song about a friend who follows on eight legs",
+"八本足でついてくる友だちの歌",
+"关于用八只脚跟来的朋友的歌"
+],
+"반갑다고 배를 껴안는 꼬물이": [
+"Wiggles, who hugs ships to say hello",
+"うれしいと船を抱きしめるモゾモゾ",
+"一高兴就抱住船的扭扭"
+],
+"모자 위의 아기 크라켄": [
+"A baby kraken on a hat",
+"帽子の上の赤ちゃんクラーケン",
+"帽子上的小克拉肯"
+],
+"한 번에 바위를 여덟 개 내는 친구": [
+"A friend who throws eight rocks at once",
+"一度にグーを8つ出す友だち",
+"一次能出八个石头的朋友"
+],
+"유령선만 보면 우는 괴물": [
+"A monster that cries whenever it sees the ghost ship",
+"幽霊船を見ると泣く怪物",
+"一看到幽灵船就哭的怪物"
+],
+"창밖의 비가 어느새 눈으로 바뀌었다. 아리가 표지까지 하얗게 언 책을 꺼내 후, 입김을 분다.": [
+"The rain outside has turned to snow. Ari brings out a book frozen white to its cover and blows a warm breath on it.",
+"窓の外の雨はいつのまにか雪に変わっていた。アリが表紙まで白く凍った本を取り出し、ふうっと息を吹きかける。",
+"窗外的雨不知何时变成了雪。阿丽拿出一本连封面都冻白的书，呼地吹了口气。"
+],
+"\"오늘은 수수께끼란다. 범인을 맞히는 이야기지. 틀려도 나는 모른다?\"": [
+"\"Tonight is a mystery. You must name the culprit. And don't blame me if you get it wrong.\"",
+"「今日は謎解きよ。犯人を当てる物語なの。まちがえても知らないわよ？」",
+"“今天是个谜题哦，猜犯人的故事。猜错了我可不管。”"
+],
+"\"범인은 이 안에 있어!\"": [
+"\"The culprit is in this very room!\"",
+"「犯人はこの中にいる！」",
+"“犯人就在我们之中！”"
+],
+"\"아직 아무 일도 안 일어났단다.\" 아리가 웃다가 책갈피를 떨어뜨린다.": [
+"\"Nothing has happened yet.\" Ari laughs and drops the bookmark.",
+"「まだ何も起きていないわよ。」アリが笑ってしおりを落とす。",
+"“还什么都没发生呢。”阿丽笑得把书签都弄掉了。"
+],
+"\"아리는 답을 알지? 힌트 하나만!\"": [
+"\"You know the answer, right, Ari? Just one hint!\"",
+"「アリは答えを知ってるんでしょ？ヒントを一つだけ！」",
+"“阿丽知道答案吧？就给一个提示嘛！”"
+],
+"\"어림없지.\" 말은 그렇게 해 놓고 별빛 점 하나를 슬쩍 밀어 준다.": [
+"\"Not a chance.\" Yet Ari quietly slides a point of starlight your way.",
+"「だめよ。」そう言いながら、星の光を一つそっと押してくれる。",
+"“想得美。”嘴上这么说，却悄悄推来一个星光点。"
+],
+"\"따뜻한 차부터 마시고 하자.\"": [
+"\"Let's have some hot tea first.\"",
+"「まずはあたたかいお茶を飲もうよ。」",
+"“先喝杯热茶再开始吧。”"
+],
+"아리의 찻잔에도 차를 따라 준다. \"…이야기꾼까지 챙기는 손님은 드문데.\" 꼬리가 살랑거린다.": [
+"You pour tea for Ari, too. \"…Few guests think of the storyteller.\" Nine tails sway.",
+"アリのカップにもお茶を注ぐ。「…語り手まで気づかうお客なんて、珍しいわね。」しっぽがゆらゆら揺れる。",
+"也给阿丽的杯子倒上茶。“……会照顾讲故事的人，这样的客人可不多。”尾巴轻轻摇着。"
+],
+"1장 · 눈보라 속의 초대장": [
+"Chapter 1 · An Invitation in the Blizzard",
+"第1章・吹雪の中の招待状",
+"第1章 · 暴风雪中的请柬"
+],
+"눈보라를 뚫고 서리성에 도착했다. 오늘 밤은 백 년에 한 번 열리는 겨울 무도회다.": [
+"You push through the blizzard and reach Frost Castle. Tonight is the Winter Ball, held once every hundred years.",
+"吹雪を抜けて霜の城に着いた。今夜は百年に一度の冬の舞踏会だ。",
+"穿过暴风雪，来到霜之城。今晚是百年一度的冬日舞会。"
+],
+"눈사람 집사가 정중히 모자를 벗는다. 머리까지 같이 벗겨졌다. \"초대장을 보여 주시겠습니까?\"": [
+"The snowman butler politely removes his hat. His head comes off with it. \"May I see your invitation?\"",
+"雪だるまの執事がていねいに帽子を取る。頭まで一緒に取れた。「招待状を拝見できますか？」",
+"雪人管家恭敬地摘下帽子，连头也一起摘了下来。“能让我看看请柬吗？”"
+],
+"떨어진 머리를 주워 올려 준다": [
+"Pick up his head and put it back",
+"落ちた頭を拾ってのせてあげる",
+"捡起掉下的头帮忙放回去"
+],
+"당근 코의 각도까지 완벽하다. 집사가 감동해서 눈 끝이 조금 녹았다. 별빛 점을 얻었다!": [
+"Even the carrot nose is at the perfect angle. The butler is so moved that his eyes melt a little. You gained starlight!",
+"ニンジンの鼻の角度まで完璧だ。執事は感動して目元が少しとけた。星の光を手に入れた！",
+"连胡萝卜鼻子的角度都完美。管家感动得眼角融化了一点。获得了星光点！"
+],
+"앞뒤가 바뀌었다. 집사는 \"뒤가 잘 보여서 좋군요\" 하며 뒷걸음으로 길을 안내한다.": [
+"You put it on backwards. \"How nice, I can see behind me,\" says the butler, and leads the way walking in reverse.",
+"前後が逆になった。執事は「後ろがよく見えていいですね」と言って、後ろ歩きで案内してくれる。",
+"前后装反了。管家说着“能看清后面真不错”，倒着走给你们带路。"
+],
+"성을 둘러싼 눈밭을 먼저 살핀다": [
+"Check the snow around the castle first",
+"まず城のまわりの雪を調べる",
+"先查看城堡周围的雪地"
+],
+"발자국은 모두 성으로 들어온 것뿐이다. 나간 발자국은 하나도 없다. 기억해 두자. 별빛 점을 얻었다!": [
+"Every footprint leads into the castle. Not one leads out. Worth remembering. You gained starlight!",
+"足あとはどれも城に入ったものばかり。出た足あとは一つもない。覚えておこう。星の光を手に入れた！",
+"脚印全都是走进城堡的，没有一个是出来的。记住这点吧。获得了星光点！"
+],
+"눈더미에 허리까지 빠졌다. 집사가 삽으로 파내 주었다.": [
+"You sink waist-deep into a snowdrift. The butler digs you out with a shovel.",
+"雪の山に腰まで埋まった。執事がシャベルで掘り出してくれた。",
+"陷进雪堆，雪没到了腰。管家用铲子把你们挖了出来。"
+],
+"초대장을 내밀고 들어간다": [
+"Present the invitation and go in",
+"招待状を見せて入る",
+"递上请柬走进去"
+],
+"초대장을 받아 든 집사가 허리를 깊이 숙인다. 이번에는 모자를 꼭 잡고 있다.": [
+"The butler takes the invitation and bows deeply. This time he holds his hat tight.",
+"招待状を受け取った執事が深くおじぎをする。今度は帽子をしっかり押さえている。",
+"管家接过请柬，深深鞠躬。这次紧紧按住了帽子。"
+],
+"샹들리에 아래, 눈꽃 여왕이 푸른 보석 \"겨울의 심장\"을 선보이려는 순간 모든 불이 꺼졌다.": [
+"Beneath the chandelier, just as the Snowflake Queen is about to unveil the blue jewel \"Heart of Winter\", every light goes out.",
+"シャンデリアの下、雪の花の女王が青い宝石「冬の心臓」を披露しようとした瞬間、明かりがすべて消えた。",
+"枝形吊灯下，雪花女王正要展示蓝宝石“冬之心”的瞬间，所有的灯都灭了。"
+],
+"다시 불이 켜지자 받침대는 텅 비어 있다. 놀란 무도회 가면들이 벽에서 떨어져 나와 날뛰기 시작한다!": [
+"When the lights return, the pedestal is empty. The startled ballroom masks tear off the wall and run wild!",
+"明かりが戻ると、台座は空っぽ。驚いた舞踏会の仮面たちが壁から離れて暴れだす！",
+"灯再亮起时，台座已空空如也。受惊的舞会面具从墙上脱落，开始横冲直撞！"
+],
+"날뛰는 가면들에 맞선다": [
+"Face the rampaging masks",
+"暴れる仮面に立ち向かう",
+"迎战乱窜的面具"
+],
+"몸을 던져 여왕을 지킨다": [
+"Throw yourself in front of the queen",
+"身を投げ出して女王を守る",
+"挺身保护女王"
+],
+"날아온 가면 하나를 번쩍 붙잡아 벽에 도로 걸었다. 여왕이 숨을 돌린다.": [
+"You snatch a flying mask out of the air and hang it back up. The queen catches her breath.",
+"飛んできた仮面を一つがっしりつかみ、壁にかけ直した。女王がほっと息をつく。",
+"一把抓住飞来的一个面具，挂回墙上。女王松了口气。"
+],
+"여왕의 긴 드레스 자락을 밟고 함께 미끄러졌다. 가면들이 깔깔 웃으며 몰려온다.": [
+"You step on the queen's long gown and slide down together. The masks cackle and swarm in.",
+"女王の長いドレスのすそを踏んで、一緒にすべった。仮面たちがケラケラ笑いながら押し寄せる。",
+"踩到女王长长的裙摆，一起滑倒了。面具们咯咯笑着涌来。"
+],
+"\"모두 박자에 맞춰 춤춰요!\"": [
+"\"Everyone, dance to the beat!\"",
+"「みんな、リズムに合わせて踊って！」",
+"“大家跟着节拍跳舞！”"
+],
+"악단이 다시 연주를 시작했다. 가면들은 한 곡을 신나게 추고 나서 얌전히 벽으로 돌아갔다. 별빛 점을 얻었다!": [
+"The band strikes up again. The masks happily dance one number, then go quietly back to the wall. You gained starlight!",
+"楽団がまた演奏を始めた。仮面たちは一曲楽しく踊ると、おとなしく壁へ戻った。星の光を手に入れた！",
+"乐队重新奏起音乐。面具们开心地跳了一曲，乖乖回到墙上。获得了星光点！"
+],
+"박자가 반 박자 빨랐다. 가면들은 그런 걸 아주 싫어한다.": [
+"You were half a beat fast. Masks absolutely hate that.",
+"半拍早かった。仮面はそういうのが大嫌いだ。",
+"快了半拍。面具最讨厌这种事了。"
+],
+"\"성문은 모두 잠갔습니다. 하지만 자정 종이 울리면 문이 열리고, 손님들은 돌아가야 해요.\"": [
+"\"I have locked every gate. But when the midnight bell rings, they will open and the guests must go home.\"",
+"「城門はすべて閉めました。でも真夜中の鐘が鳴れば門は開き、お客さまは帰らなければなりません。」",
+"“城门已经全部锁上。但午夜钟声一响，门就会打开，客人们必须回去。”"
+],
+"여왕이 두 손을 모은다. \"그 전에 겨울의 심장을 찾아 주세요.\" 자정까지는 네 시간. 한 곳을 살피면 한 시간이 지난다.": [
+"The queen clasps her hands. \"Please find the Heart of Winter before then.\" Four hours until midnight. Each place you search takes one hour.",
+"女王が両手を組む。「その前に冬の心臓を見つけてください。」真夜中まで4時間。一か所調べると1時間が過ぎる。",
+"女王双手合十。“请在那之前找到冬之心。”距离午夜还有四小时，每调查一处就过去一小时。"
+],
+"수사를 시작한다": [
+"Begin the investigation",
+"捜査を始める",
+"开始调查"
+],
+"무도회장은 소문으로 웅성거린다. 전부 살펴볼 시간은 없다. 어디로 갈까?": [
+"The ballroom buzzes with rumors. There isn't time to search everywhere. Where to?",
+"舞踏会場はうわさでざわめいている。全部を調べる時間はない。どこへ行こう？",
+"舞厅里流言四起。没有时间查遍所有地方。去哪里呢？"
+],
+"🕯️ 텅 빈 받침대를 조사한다": [
+"🕯️ Examine the empty pedestal",
+"🕯️ 空っぽの台座を調べる",
+"🕯️ 调查空荡荡的台座"
+],
+"🍰 연기가 나는 부엌으로 간다": [
+"🍰 Go to the smoky kitchen",
+"🍰 煙の出ている台所へ行く",
+"🍰 去冒烟的厨房"
+],
+"🦇 박쥐 백작의 방을 두드린다": [
+"🦇 Knock on the Bat Count's door",
+"🦇 コウモリ伯爵の部屋をノックする",
+"🦇 敲蝙蝠伯爵的房门"
+],
+"📚 얼어붙은 서재를 뒤진다": [
+"📚 Search the frozen library",
+"📚 凍りついた書斎を探す",
+"📚 翻找冰封的书房"
+],
+"🌹 얼음 정원을 둘러본다": [
+"🌹 Look around the ice garden",
+"🌹 氷の庭園を見て回る",
+"🌹 逛一逛冰之庭园"
+],
+"🌙 지붕 위의 그림자를 쫓는다": [
+"🌙 Chase the shadow on the roof",
+"🌙 屋根の上の影を追う",
+"🌙 追踪屋顶上的影子"
+],
+"🧤 집사의 보관소에 들른다": [
+"🧤 Visit the butler's storeroom",
+"🧤 執事の保管庫に寄る",
+"🧤 去管家的保管室"
+],
+"🛎️ 수사를 마치고 모두를 불러 모은다": [
+"🛎️ End the investigation and gather everyone",
+"🛎️ 捜査を終えてみんなを集める",
+"🛎️ 结束调查，召集所有人"
+],
+"\"백 년 동안 손님들이 두고 가신 물건입니다. 보관료만 내시면 드리지요.\" 집사가 장부를 펼친다. 시간은 흐르지 않는다.": [
+"\"These are things guests have left behind over the past hundred years. Pay the storage fee and they are yours.\" The butler opens his ledger. No time passes here.",
+"「百年のあいだにお客さまが忘れていった品です。保管料をいただければ差し上げます。」執事が帳簿を開く。ここでは時間は過ぎない。",
+"“这些是百年来客人们落下的东西。付了保管费就给您。”管家翻开账本。在这里时间不会流逝。"
+],
+"받침대 위에는 벨벳 방석뿐이다. 이상하게도, 방석이 아직 따뜻하다.": [
+"There's nothing on the pedestal but a velvet cushion. Strangely, the cushion is still warm.",
+"台座の上にはベルベットのクッションだけ。不思議なことに、まだあたたかい。",
+"台座上只有一个天鹅绒垫子。奇怪的是，垫子还是温的。"
+],
+"방석 틈을 샅샅이 살핀다": [
+"Comb through the folds of the cushion",
+"クッションのすき間をくまなく調べる",
+"仔细检查垫子的缝隙"
+],
+"푸른 조각 하나를 찾았다. 보석치고는 너무 얇고, 안쪽이 둥글고 매끈하다.": [
+"You find a blue shard. For a jewel, it's far too thin, and the inside is round and smooth.",
+"青いかけらを一つ見つけた。宝石にしては薄すぎるし、内側が丸くてなめらかだ。",
+"找到一块蓝色碎片。作为宝石来说太薄了，内侧又圆又滑。"
+],
+"에취! 재채기 한 번에 먼지도 단서도 모두 날아갔다.": [
+"Achoo! One sneeze blows away the dust and the clues.",
+"ハクション！くしゃみ一つで、ほこりも手がかりも全部飛んでいった。",
+"阿嚏！一个喷嚏把灰尘和线索全吹跑了。"
+],
+"받침대 밑으로 기어 들어간다": [
+"Crawl under the pedestal",
+"台座の下にもぐりこむ",
+"钻到台座底下"
+],
+"동전만 한 발자국이 얼어 있다. 발가락은 세 개. 그런데 들어온 자국은 없고, 받침대에서 나간 자국뿐이다.": [
+"Coin-sized footprints are frozen to the floor, three toes each. But none lead in. They only lead away from the pedestal.",
+"コインほどの足あとが凍っている。指は3本。でも来たあとはなく、台座から出ていったあとだけだ。",
+"硬币大小的脚印冻在地上，有三个脚趾。可是没有走来的痕迹，只有从台座离开的。"
+],
+"쿵! 받침대에 머리를 박았다. 별이 보인다. 이런 별은 도움이 안 된다.": [
+"Thud! You hit your head on the pedestal and see stars. Not the helpful kind.",
+"ゴツン！台座に頭をぶつけた。星が見える。こういう星は役に立たない。",
+"咚！头撞到了台座。眼冒金星，可惜这种星星没用。"
+],
+"곁에서 경비를 서던 병정에게 묻는다": [
+"Ask the soldier who stood guard",
+"そばで見張っていた兵隊に聞く",
+"询问在旁边站岗的士兵"
+],
+"\"불이 꺼지기 직전에 톡, 하는 소리가 났습니다. 바깥이 아니라… 보석 안쪽에서요.\"": [
+"\"Just before the lights went out, I heard a tap. Not from outside… from inside the jewel.\"",
+"「明かりが消える直前、コツンと音がしました。外からではなく…宝石の内側からです。」",
+"“灯灭之前，我听到‘嗒’的一声。不是从外面……是从宝石里面。”"
+],
+"\"근무 중에는 말할 수 없습니다.\" 병정은 정말로 한마디도 하지 않았다.": [
+"\"I cannot speak on duty.\" And the soldier truly doesn't say another word.",
+"「勤務中は話せません。」兵隊は本当に一言も話さなかった。",
+"“执勤时不能说话。”士兵真的一句话也没说。"
+],
+"펭귄 요리장이 커다란 냄비 뚜껑을 온몸으로 누르고 있다. 틈새로 검은 연기가 샌다.": [
+"The penguin chef is holding down a huge pot lid with their whole body. Black smoke seeps through the gap.",
+"ペンギンの料理長が大きな鍋のふたを全身で押さえている。すき間から黒い煙がもれている。",
+"企鹅主厨正用整个身体压着一个大锅盖，缝隙里冒出黑烟。"
+],
+"\"아, 아무것도 안 숨겼네! 절대로!\"": [
+"\"I'm n-not hiding anything! Absolutely not!\"",
+"「な、何も隠しておらん！絶対に！」",
+"“什、什么都没藏！绝对没有！”"
+],
+"차분히 달래며 사정을 묻는다": [
+"Gently calm the chef and ask what happened",
+"落ち着かせて事情を聞く",
+"耐心安抚，问问情况"
+],
+"뚜껑 밑에는 새까맣게 탄 케이크가 있었다. \"불을 끄느라 부엌을 한 발짝도 못 나갔네. 여왕님께는 비밀로 해 주게…\"": [
+"Under the lid is a cake burnt to a crisp. \"I was putting out the fire and never took one step out of the kitchen. Please don't tell the queen…\"",
+"ふたの下には真っ黒にこげたケーキがあった。「火を消すのに必死で、台所から一歩も出られなかったのだ。女王さまには内緒に…」",
+"锅盖下是一个烤得焦黑的蛋糕。“我忙着灭火，一步也没离开过厨房。请对女王保密……”"
+],
+"요리장이 국자를 휘두르며 모두를 부엌 밖으로 몰아냈다.": [
+"Swinging a ladle, the chef drives everyone out of the kitchen.",
+"料理長がおたまを振り回し、みんなを台所から追い出した。",
+"主厨挥着汤勺，把大家全赶出了厨房。"
+],
+"냄비 뚜껑을 확 열어젖힌다": [
+"Throw the lid wide open",
+"鍋のふたをバッと開ける",
+"一把掀开锅盖"
+],
+"새까맣게 탄 케이크다! 요리장은 이걸 숨기고 있었을 뿐이다. 그런데 연기가 뭉게뭉게 뭉치더니 눈을 떴다.": [
+"A cake burnt to a crisp! That was all the chef was hiding. But the smoke billows together… and opens its eyes.",
+"真っ黒にこげたケーキだ！料理長が隠していたのはこれだけだった。ところが煙がもくもく集まって、目を開けた。",
+"是烤得焦黑的蛋糕！主厨藏的不过是这个。可是浓烟聚成一团，睁开了眼睛。"
+],
+"찬장에서 없어진 재료를 찾는다": [
+"Look for missing ingredients in the pantry",
+"戸棚からなくなった材料を探す",
+"查看橱柜里少了什么食材"
+],
+"냉동 정어리만 열두 마리가 사라졌다. 찬장 문에는 작은 잇자국과 서리가 남아 있다. 남은 정어리를 조금 챙겼다.": [
+"Only the frozen sardines are missing, twelve of them. There are tiny bite marks and frost on the pantry door. You pocket a few that are left.",
+"冷凍イワシだけが12匹消えている。戸棚の扉には小さな歯形と霜が残っている。残ったイワシを少しもらっておいた。",
+"只有冷冻沙丁鱼少了十二条。橱柜门上留着小牙印和霜。顺便带走了几条剩下的沙丁鱼。"
+],
+"재료를 세다가 배만 고파졌다. 요리장이 딱한 눈으로 수프 한 병을 건넨다.": [
+"Counting ingredients only made you hungry. With a look of pity, the chef hands you a bottle of soup.",
+"材料を数えているうちにお腹がすいただけだった。料理長が気の毒そうにスープを一本くれる。",
+"数着食材，肚子倒是饿了。主厨同情地递来一瓶汤。"
+],
+"박쥐 백작이 옷장 앞을 막아선다. 망토 속이 수상할 만큼 불룩하다.": [
+"The Bat Count blocks the wardrobe. His cape bulges very suspiciously.",
+"コウモリ伯爵がクローゼットの前に立ちふさがる。マントの中があやしいほどふくらんでいる。",
+"蝙蝠伯爵挡在衣柜前。斗篷里鼓鼓囊囊，十分可疑。"
+],
+"\"신사의 망토 속을 묻는 것은 큰 실례요.\"": [
+"\"To ask what is inside a gentleman's cape is terribly rude.\"",
+"「紳士のマントの中をたずねるのは、たいへん失礼ですぞ。」",
+"“打听绅士的斗篷里有什么，可是非常失礼的。”"
+],
+"\"부스러기가 떨어졌는데요, 백작님.\"": [
+"\"You dropped some crumbs, Count.\"",
+"「パンくずが落ちましたよ、伯爵。」",
+"“您掉面包屑了，伯爵。”"
+],
+"망토에서 저녁 빵이 우르르 쏟아졌다. \"우리 성 아이들에게 주려고…\" 불이 꺼졌을 때 그는 빵 바구니 앞에 있었다.": [
+"Dinner rolls tumble out of the cape. \"They're for the children at my castle…\" When the lights went out, he was at the bread basket.",
+"マントから夕食のパンがどさどさ落ちた。「うちの城の子どもたちにと思って…」明かりが消えたとき、伯爵はパンかごの前にいた。",
+"斗篷里哗啦啦掉出晚餐面包。“是想带给我们城堡的孩子们……”灯灭时，伯爵正站在面包篮前。"
+],
+"백작의 귀가 새빨개진다. \"무, 무례하오!\" 화난 박쥐들이 날아오른다.": [
+"The Count's ears turn bright red. \"H-how rude!\" Angry bats take to the air.",
+"伯爵の耳が真っ赤になる。「ぶ、無礼な！」怒ったコウモリたちが飛び立つ。",
+"伯爵的耳朵涨得通红。“太、太无礼了！”生气的蝙蝠们飞了起来。"
+],
+"망토 자락을 슬쩍 들춰 본다": [
+"Take a quick peek under the cape",
+"マントのすそをそっとめくってみる",
+"偷偷掀开斗篷一角"
+],
+"안주머니마다 저녁 빵이 가득하다. 보석은 없다. 백작은 배고픈 아이들 이름이 적힌 쪽지를 들고 있었다.": [
+"Every inside pocket is stuffed with dinner rolls. No jewel. The Count is holding a note with the names of hungry children.",
+"内ポケットはどれも夕食のパンでいっぱい。宝石はない。伯爵はお腹をすかせた子どもたちの名前が書かれたメモを持っていた。",
+"每个内袋都塞满了晚餐面包，没有宝石。伯爵手里拿着一张写着饿肚子孩子名字的纸条。"
+],
+"백작과 눈이 마주쳤다. 박쥐들과도 눈이 마주쳤다. 아주 많은 눈이다.": [
+"You lock eyes with the Count. And with the bats. That's a great many eyes.",
+"伯爵と目が合った。コウモリたちとも目が合った。とてもたくさんの目だ。",
+"和伯爵对上了眼。也和蝙蝠们对上了眼。好多好多眼睛。"
+],
+"아무 말 없이 내 빵을 하나 건넨다": [
+"Say nothing and offer your own bread",
+"何も言わずに自分のパンを一つ渡す",
+"什么也不说，递上自己的一个面包"
+],
+"백작이 오래도록 빵을 바라보다 모자를 벗는다. \"이 은혜는 잊지 않겠소.\" 무엇을 숨겼는지는 끝내 말하지 않았다.": [
+"The Count stares at the bread for a long time, then takes off his hat. \"I shall not forget this kindness.\" He never does say what he was hiding.",
+"伯爵は長いあいだパンを見つめ、帽子を取る。「このご恩は忘れません。」何を隠していたかは、最後まで話さなかった。",
+"伯爵久久望着面包，摘下了帽子。“这份恩情我不会忘记。”至于藏了什么，他始终没有说。"
+],
+"책장마다 고드름이 매달렸다. 가라앉은 도서관에서 휴가 온 책갈피 유령이 꾸벅꾸벅 졸고 있다.": [
+"Icicles hang from every shelf. The bookmark ghost, here on holiday from the Sunken Library, is dozing off.",
+"本棚ごとにつららが下がっている。沈んだ図書館から休暇で来たしおりの幽霊が、こくりこくりと居眠りしている。",
+"每个书架都挂着冰柱。从沉没图书馆来度假的书签幽灵正打着瞌睡。"
+],
+"\"겨울의 심장이라면… 백 년 전 일기가 어딘가에… 쿨.\"": [
+"\"The Heart of Winter… a diary from a hundred years ago… is somewhere… zzz.\"",
+"「冬の心臓なら…百年前の日記がどこかに…ぐう。」",
+"“冬之心的话……百年前的日记在某个地方……呼。”"
+],
+"백 년 전 일기를 직접 찾는다": [
+"Search for the hundred-year-old diary yourself",
+"百年前の日記を自分で探す",
+"亲自寻找百年前的日记"
+],
+"\"북쪽 산에서 푸른 보석을 주웠다. 따뜻하고, 가끔 두근거린다.\" 보석이 두근거린다고?": [
+"\"I found a blue jewel on the northern mountain. It is warm, and sometimes it goes thump-thump.\" A jewel that goes thump-thump?",
+"「北の山で青い宝石を拾った。あたたかくて、ときどきドキドキする。」宝石がドキドキする？",
+"“在北边的山上捡到一颗蓝宝石。它很温暖，偶尔会怦怦跳。”宝石会怦怦跳？"
+],
+"꽁꽁 언 책에 손가락이 달라붙었다. 떼어 내는 데 한 시간이 다 갔다.": [
+"Your fingers stick to a frozen book. Peeling them off takes the whole hour.",
+"カチカチに凍った本に指がくっついた。はがすのに1時間まるまるかかった。",
+"手指粘在了冻硬的书上。光是扯下来就花了整整一小时。"
+],
+"유령을 살살 깨워 함께 찾는다": [
+"Gently wake the ghost and search together",
+"幽霊をそっと起こして一緒に探す",
+"轻轻叫醒幽灵一起找"
+],
+"유령이 눈을 비비며 일기를 뽑아 준다. \"따뜻하고, 가끔 두근거린다\"라는 줄에 책갈피가 꽂혀 있다.": [
+"Rubbing its eyes, the ghost pulls out the diary. A bookmark sits at the line, \"It is warm, and sometimes it goes thump-thump.\"",
+"幽霊が目をこすりながら日記を抜き出してくれる。「あたたかくて、ときどきドキドキする」という行にしおりがはさまっている。",
+"幽灵揉着眼睛抽出日记。书签夹在“它很温暖，偶尔会怦怦跳”那一行。"
+],
+"유령이 잠꼬대를 하며 책을 던졌다. 놀란 종이 요정들이 튀어나온다!": [
+"The ghost talks in its sleep and throws a book. Startled paper sprites leap out!",
+"幽霊が寝言を言いながら本を投げた。驚いた紙の妖精たちが飛び出してくる！",
+"幽灵说着梦话扔出一本书。受惊的纸精灵们跳了出来！"
+],
+"책장 꼭대기의 반짝이는 상자를 노린다": [
+"Go for the shiny box on top of the shelf",
+"本棚のてっぺんの光る箱をねらう",
+"去拿书架顶上闪亮的盒子"
+],
+"먼지 쌓인 저금통이었다. \"잊어버린 사람 것\"이라고 적혀 있다.": [
+"It's a dusty piggy bank. The label says, \"Belongs to whoever forgot it.\"",
+"ほこりをかぶった貯金箱だった。「忘れた人のもの」と書いてある。",
+"是个落满灰尘的存钱罐。上面写着“属于忘了它的人”。"
+],
+"사다리가 얼음처럼 미끄러웠다. 얼음 사다리였다.": [
+"The ladder was as slippery as ice. It was an ice ladder.",
+"はしごが氷のようにすべった。氷のはしごだった。",
+"梯子滑得像冰一样。原来就是冰梯子。"
+],
+"얼음 정원. 장미도 분수도 모두 얼음이다. 눈뭉치 병정들이 무언가를 졸졸 쫓아다니고 있다.": [
+"The ice garden. Roses, fountain, everything is ice. Snowball soldiers are trailing after something.",
+"氷の庭園。バラも噴水もすべて氷だ。雪玉の兵隊たちが何かをぞろぞろ追いかけている。",
+"冰之庭园。玫瑰和喷泉全是冰做的。雪球士兵们正跟在什么东西后面跑。"
+],
+"병정들을 밀어내고 발자국을 살핀다": [
+"Push past the soldiers to check the tracks",
+"兵隊たちを押しのけて足あとを調べる",
+"推开士兵们查看脚印"
+],
+"눈 위에 발가락 세 개짜리 작은 발자국과 꼬리 끌린 자국이 있다! 방해받은 병정들이 단단히 화가 났다.": [
+"There are small three-toed prints and the drag marks of a tail in the snow! The interrupted soldiers are furious.",
+"雪の上に、指が3本の小さな足あととしっぽを引きずったあとがある！じゃまされた兵隊たちはカンカンだ。",
+"雪地上有三个脚趾的小脚印和拖尾巴的痕迹！被打扰的士兵们气坏了。"
+],
+"분수 뒤에 숨어 지켜본다": [
+"Hide behind the fountain and watch",
+"噴水の後ろに隠れて見守る",
+"躲在喷泉后面观察"
+],
+"푸른 꼬리 하나가 분수 너머로 쏙 사라졌다. 강아지보다 작고, 등에 날개가 달려 있었다.": [
+"A blue tail slips out of sight past the fountain. It was smaller than a puppy, with wings on its back.",
+"青いしっぽが噴水の向こうへすっと消えた。子犬より小さく、背中に羽が生えていた。",
+"一条蓝尾巴嗖地消失在喷泉后。比小狗还小，背上长着翅膀。"
+],
+"하필 병정이 숨는 자리였다. 자리를 두고 다툼이 벌어졌다.": [
+"It turns out to be a soldier's hiding spot. A quarrel breaks out over it.",
+"よりによって兵隊の隠れ場所だった。場所をめぐってけんかになった。",
+"偏偏是士兵的藏身处。为了抢位置吵了起来。"
+],
+"함께 눈사람을 만들자고 한다": [
+"Invite them to build a snowman together",
+"一緒に雪だるまを作ろうと誘う",
+"邀请他们一起堆雪人"
+],
+"병정들이 태어나서 처음 받아 본 초대라며 펄쩍 뛴다. 헤어질 때 방울 부적을 쥐여 주었다.": [
+"The soldiers jump for joy. It's the first invitation of their lives. As you part, they press a bell charm into your hand.",
+"兵隊たちは生まれて初めて誘われたと飛びはねる。別れぎわに鈴のお守りを握らせてくれた。",
+"士兵们高兴得跳起来，说这是有生以来第一次收到邀请。临别时塞给你们一个铃铛护符。"
+],
+"눈사람 만들기가 눈싸움이 되었다. 졌다.": [
+"The snowman turned into a snowball fight. You lost.",
+"雪だるま作りが雪合戦になった。負けた。",
+"堆雪人变成了打雪仗。输了。"
+],
+"지붕 위에서 은빛 가면을 쓴 괴도 달그림자가 발을 동동 구른다.": [
+"On the roof, Phantom Thief Moonshade, in a silver mask, is stamping both feet.",
+"屋根の上で、銀の仮面をつけた怪盗ツキカゲがじだんだを踏んでいる。",
+"屋顶上，戴着银面具的怪盗月影正急得直跺脚。"
+],
+"\"늦잠을 자서 예고한 시간에 늦었어! 훔치러 왔는데 벌써 도둑맞았다니, 이게 말이 돼?\"": [
+"\"I overslept and missed the time I'd announced! I came to steal it, and it's already stolen! How is that fair?\"",
+"「寝坊して予告の時間に遅れた！盗みに来たのに、もう盗まれてるなんて、そんなのあり？」",
+"“我睡过头，错过了预告的时间！来偷东西却已经被偷了，这像话吗？”"
+],
+"늦었다는 말이 사실인지 확인한다": [
+"Check whether the thief really was late",
+"遅れたという話が本当か確かめる",
+"确认迟到的话是不是真的"
+],
+"망토에 쌓인 눈의 두께를 재 보니 정말이다. 괴도는 불이 꺼지고 한참 뒤에야 도착했다.": [
+"You measure the snow on the cape, and it's true. The thief arrived long after the lights went out.",
+"マントに積もった雪の厚さを測ると、本当だった。怪盗は明かりが消えてずいぶんたってから着いたのだ。",
+"量了量斗篷上积雪的厚度，是真的。怪盗在灯灭很久之后才到。"
+],
+"\"명탐정은 아니구나?\" 괴도가 윙크한다. 나중에 보니 주머니가 가벼워졌다.": [
+"\"Not much of a detective, are you?\" The thief winks. Later, you notice your purse is lighter.",
+"「名探偵じゃないみたいだね？」怪盗がウインクする。あとで見ると、財布が軽くなっていた。",
+"“看来不是名侦探啊？”怪盗眨眨眼。后来发现钱包变轻了。"
+],
+"\"같이 찾을래? 괴도와 탐정이 한 팀.\"": [
+"\"Want to search together? A thief and a detective, one team.\"",
+"「一緒に探す？怪盗と探偵でワンチーム。」",
+"“要一起找吗？怪盗和侦探组成一队。”"
+],
+"\"재밌겠는걸! 필요할 때 휘파람을 불어.\" 괴도가 손을 꼭 잡는다. 물론 늦잠은 진짜였다.": [
+"\"Sounds fun! Whistle when you need me.\" The thief squeezes your hand. And yes, the oversleeping was real.",
+"「面白そう！必要なときは口笛を吹いて。」怪盗がぎゅっと手を握る。もちろん、寝坊は本当だった。",
+"“好像很有趣！需要我时就吹口哨。”怪盗紧紧握住你的手。当然，睡过头是真的。"
+],
+"\"괴도는 혼자 일하는 법이야.\" 멋지게 돌아서다 눈에 미끄러졌다. 못 본 척해 주었다.": [
+"\"A phantom thief works alone.\" Turning away in style, the thief slips on the snow. You pretend not to see.",
+"「怪盗は一人で働くものさ。」かっこよく背を向けて、雪ですべった。見なかったことにした。",
+"“怪盗都是单独行动的。”帅气转身时在雪上滑了一跤。大家装作没看见。"
+],
+"일단 붙잡고 본다": [
+"Catch the thief first, ask later",
+"とりあえず捕まえる",
+"先抓住再说"
+],
+"\"잡을 수 있으면 잡아 봐!\" 괴도의 외투 안에서 잠옷 자락이 삐져나온다. 늦잠을 잤다는 말은 정말인 모양이다.": [
+"\"Catch me if you can!\" Pajamas are poking out from under the thief's coat. The oversleeping story seems to be true.",
+"「捕まえられるものなら捕まえてみな！」怪盗のコートの中からパジャマのすそがのぞく。寝坊したという話は本当らしい。",
+"“有本事就来抓我！”怪盗的外套里露出了睡衣一角。看来睡过头是真的。"
+],
+"아리가 책을 엎어 놓고 찻주전자를 기울인다. \"머리를 쓰면 단것이 필요하단다.\" 모두 기운을 되찾았다.": [
+"Ari lays the book face down and tilts the teapot. \"Thinking calls for something sweet.\" Everyone feels refreshed.",
+"アリが本を伏せて、ティーポットを傾ける。「頭を使うと甘いものが必要なのよ。」みんな元気を取り戻した。",
+"阿丽把书倒扣，端起茶壶。“动脑筋就需要吃点甜的。”大家都恢复了精神。"
+],
+"\"그래, 누가 범인 같니?\"": [
+"\"So, who do you think did it?\"",
+"「それで、誰が犯人だと思う？」",
+"“那么，你们觉得谁是犯人？”"
+],
+"\"사실은 아리가 범인 아니야?\"": [
+"\"Isn't it actually you, Ari?\"",
+"「実はアリが犯人じゃない？」",
+"“其实犯人是阿丽吧？”"
+],
+"\"이, 이야기꾼을 의심하다니!\" 아리가 차를 쏟을 뻔했다. 어쩐지 즐거워 보인다.": [
+"\"H-how dare you suspect the storyteller!\" Ari nearly spills the tea, yet somehow looks delighted.",
+"「か、語り手を疑うなんて！」アリがお茶をこぼしそうになる。なんだか楽しそうだ。",
+"“居、居然怀疑讲故事的人！”阿丽差点把茶打翻，不知为何看起来很开心。"
+],
+"케이크 위의 딸기를 아리에게 준다": [
+"Give Ari the strawberry from your cake",
+"ケーキのいちごをアリにあげる",
+"把蛋糕上的草莓给阿丽"
+],
+"\"…뇌물은 안 통한단다.\" 딸기는 이미 사라졌다. 꼬리 아홉 개가 모두 흔들린다.": [
+"\"…I don't take bribes.\" The strawberry is already gone. All nine tails are wagging.",
+"「…わいろは通じないわよ。」いちごはもう消えている。九本のしっぽが全部揺れている。",
+"“……贿赂对我没用哦。”草莓已经不见了。九条尾巴全都在摇。"
+],
+"모은 단서를 차근차근 정리한다": [
+"Sort through the clues one by one",
+"集めた手がかりを一つずつ整理する",
+"把线索一条条整理好"
+],
+"종이에 하나씩 적어 보니 어렴풋이 그림이 보인다. 별빛 점을 얻었다!": [
+"Written out on paper, a faint picture begins to form. You gained starlight!",
+"紙に一つずつ書いてみると、うっすら絵が見えてきた。星の光を手に入れた！",
+"一条条写在纸上，隐约看出了轮廓。获得了星光点！"
+],
+"3장 · 자정의 종": [
+"Chapter 3 · The Midnight Bell",
+"第3章・真夜中の鐘",
+"第3章 · 午夜钟声"
+],
+"댕, 댕. 자정 종이 울리고 모두가 무도회장에 모였다.": [
+"Dong, dong. The midnight bell rings, and everyone gathers in the ballroom.",
+"ゴーン、ゴーン。真夜中の鐘が鳴り、みんなが舞踏会場に集まった。",
+"当，当。午夜钟声响起，所有人都聚到了舞厅。"
+],
+"\"범인을 알아냈나요?\" 여왕이 묻는다. 수십 개의 눈이 이쪽을 향한다.": [
+"\"Have you found the culprit?\" asks the queen. Dozens of eyes turn your way.",
+"「犯人はわかりましたか？」女王がたずねる。何十もの目がこちらを向く。",
+"“找出犯人了吗？”女王问。几十双眼睛望向这边。"
+],
+"\"도둑은 없습니다. 알이 깨어난 거예요.\"": [
+"\"There is no thief. The egg has hatched.\"",
+"「泥棒はいません。卵がかえったんです。」",
+"“没有小偷。是蛋孵化了。”"
+],
+"무도회장이 조용해진다. 그 조용함 속에서, 케이크 탁자 밑의 딸꾹질 소리가 또렷하게 들렸다. 별빛 점을 얻었다!": [
+"The ballroom falls silent. And in that silence, a hiccup rings out clearly from under the cake table. You gained starlight!",
+"舞踏会場が静まりかえる。その静けさの中、ケーキのテーブルの下からしゃっくりがはっきり聞こえた。星の光を手に入れた！",
+"舞厅安静下来。寂静之中，蛋糕桌下传来清晰的打嗝声。获得了星光点！"
+],
+"\"범인은 박쥐 백작입니다!\"": [
+"\"The culprit is the Bat Count!\"",
+"「犯人はコウモリ伯爵です！」",
+"“犯人是蝙蝠伯爵！”"
+],
+"백작의 망토에서 빵이 우르르 쏟아진다. 모두 \"역시!\"를 외치지만, 보석은 어디에도 없다.": [
+"Bread pours out of the Count's cape. \"I knew it!\" everyone cries, but the jewel is nowhere to be found.",
+"伯爵のマントからパンがどさどさこぼれる。みんなは「やっぱり！」と叫ぶが、宝石はどこにもない。",
+"伯爵的斗篷里哗啦啦掉出面包。大家都喊“果然！”，可是哪里都没有宝石。"
+],
+"\"범인은 펭귄 요리장입니다!\"": [
+"\"The culprit is the penguin chef!\"",
+"「犯人はペンギンの料理長です！」",
+"“犯人是企鹅主厨！”"
+],
+"요리장이 울면서 새까만 케이크를 내민다. 모두 그걸 보석이라고 믿기로 했다. 조금 무리였다.": [
+"In tears, the chef holds out the pitch-black cake. Everyone agrees to believe it's the jewel. It's a bit of a stretch.",
+"料理長が泣きながら真っ黒なケーキを差し出す。みんなそれを宝石だと信じることにした。少し無理があった。",
+"主厨哭着端出黑漆漆的蛋糕。大家决定相信那就是宝石。有点勉强。"
+],
+"\"범인은 눈사람 집사입니다!\"": [
+"\"The culprit is the snowman butler!\"",
+"「犯人は雪だるまの執事です！」",
+"“犯人是雪人管家！”"
+],
+"\"제 몸을 뒤져 보시지요.\" 정말로 뒤졌더니 집사는 눈 더미가 되어 버렸다. 보석은 없었다. 다시 만드는 데 한참 걸렸다.": [
+"\"Search me, if you wish.\" You do, and the butler is reduced to a pile of snow. No jewel. Rebuilding him takes quite a while.",
+"「どうぞお調べください。」本当に調べたら、執事は雪の山になってしまった。宝石はなかった。作り直すのにずいぶんかかった。",
+"“请搜我的身吧。”真的一搜，管家就成了一堆雪。没有宝石。重新堆好花了很久。"
+],
+"\"범인은 괴도 달그림자입니다!\"": [
+"\"The culprit is Phantom Thief Moonshade!\"",
+"「犯人は怪盗ツキカゲです！」",
+"“犯人是怪盗月影！”"
+],
+"천장에서 괴도가 뛰어내린다. \"억울해! 이번엔 진짜 안 훔쳤다고!\" 아무도 믿지 않는다.": [
+"The thief drops from the ceiling. \"No fair! I really didn't steal it this time!\" Nobody believes it.",
+"天井から怪盗が飛び降りる。「ぬれぎぬだ！今回は本当に盗んでないってば！」誰も信じない。",
+"怪盗从天花板跳下。“冤枉啊！这次我真的没偷！”没人相信。"
+],
+"\"아직 모르겠어요. 잠깐만 조용히…\"": [
+"\"I don't know yet. Quiet for a moment, please…\"",
+"「まだわかりません。少しだけ静かに…」",
+"“还不知道。请安静一下……”"
+],
+"딸꾹. 케이크 탁자 밑에서 작은 소리가 났다. 다들 자기는 아니라며 고개를 젓는다.": [
+"Hic. A small sound came from under the cake table. Everyone shakes their head. It wasn't them.",
+"ヒック。ケーキのテーブルの下から小さな音がした。みんな自分ではないと首を振る。",
+"嗝。蛋糕桌下传来小小的声音。大家都摇头说不是自己。"
+],
+"백작이 빵을 씹는 소리밖에 들리지 않는다. 이제 누군가를 지목해야 한다.": [
+"All you can hear is the Count chewing bread. Now you have to name someone.",
+"伯爵がパンをかむ音しか聞こえない。もう誰かを指名しなければならない。",
+"只听见伯爵嚼面包的声音。现在必须指出一个人了。"
+],
+"주사위를 내려놓는다. \"범인은 이야기꾼, 아리야.\"": [
+"Put down the dice. \"The culprit is the storyteller. It's you, Ari.\"",
+"サイコロを置く。「犯人は語り手、アリだ。」",
+"放下骰子。“犯人就是讲故事的人，阿丽。”"
+],
+"탁자보를 걷자 푸른 아기 용이 정어리를 문 채 딸꾹, 얼음 방울을 뱉는다. 머리에는 알껍데기를 모자처럼 쓰고 있다.": [
+"You lift the tablecloth. A blue baby dragon with a sardine in its mouth goes hic and spits out an ice bubble. It's wearing its eggshell like a hat.",
+"テーブルクロスをめくると、青い赤ちゃん竜がイワシをくわえたままヒックと氷の泡を吐く。頭には卵の殻を帽子のようにかぶっている。",
+"掀开桌布，一只蓝色小龙宝宝叼着沙丁鱼，嗝的一声吐出冰泡泡，头上像戴帽子一样顶着蛋壳。"
+],
+"그때 성 전체가 흔들린다. 창밖에서 거대한 그림자가 눈보라를 몰고 내려온다.": [
+"Then the whole castle shakes. Outside the window, a gigantic shadow comes down with the blizzard.",
+"そのとき城全体が揺れた。窓の外から巨大な影が吹雪をまとって降りてくる。",
+"这时整座城堡摇晃起来。窗外，巨大的影子卷着暴风雪降下。"
+],
+"아기 용에게 손을 내밀어 본다": [
+"Hold out a hand to the baby dragon",
+"赤ちゃん竜に手を差し出してみる",
+"向小龙宝宝伸出手"
+],
+"킁킁. 아기 용이 냄새를 맡더니 손바닥에 턱을 괸다. 차갑고, 말랑하다.": [
+"Sniff, sniff. The baby dragon checks your scent, then rests its chin in your palm. It's cold and squishy.",
+"くんくん。赤ちゃん竜がにおいをかぐと、手のひらにあごをのせた。冷たくて、ぷにぷにだ。",
+"嗅嗅。小龙闻了闻，把下巴搁在手心上。凉凉的，软软的。"
+],
+"앙. 물렸다. 이가 아직 두 개뿐이라 다행이다.": [
+"Chomp. It bit you. Good thing it only has two teeth.",
+"かぷ。かまれた。歯がまだ2本だけでよかった。",
+"啊呜。被咬了。幸好只有两颗牙。"
+],
+"휘파람을 불어 괴도를 부른다": [
+"Whistle for the phantom thief",
+"口笛を吹いて怪盗を呼ぶ",
+"吹口哨叫来怪盗"
+],
+"아기 용을 안고 지붕으로 올라간다": [
+"Carry the baby dragon up to the roof",
+"赤ちゃん竜を抱いて屋根に上がる",
+"抱着小龙宝宝上屋顶"
+],
+"\"보석이 아니라 아기 용이라고? 이건 내 인생 최고의 보물인걸!\" 괴도의 눈이 가면 너머로 반짝인다.": [
+"\"Not a jewel but a baby dragon? This is the greatest treasure of my life!\" The thief's eyes sparkle behind the mask.",
+"「宝石じゃなくて赤ちゃん竜？これは人生最高のお宝だ！」怪盗の目が仮面ごしに輝く。",
+"“不是宝石而是小龙？这是我这辈子最棒的宝物！”怪盗的眼睛在面具后闪闪发光。"
+],
+"\"지금 불을 끄면 아무도 몰라. 셋을 셀게. 하나, 둘…\"": [
+"\"Put out the lights now and no one will know. On three. One, two…\"",
+"「今明かりを消せば誰にもばれない。3つ数えるよ。1、2…」",
+"“现在关灯就没人知道。我数三下。一，二……”"
+],
+"고개를 젓고 지붕으로 올라간다": [
+"Shake your head and go up to the roof",
+"首を振って屋根に上がる",
+"摇摇头，走上屋顶"
+],
+"\"쳇, 알았어. 대신 다음엔 꼭 같이 놀아 주기야.\" 괴도가 회복 물약 한 병을 던져 준다.": [
+"\"Tch, fine. But promise you'll play with me next time.\" The thief tosses you a healing potion.",
+"「ちぇっ、わかったよ。その代わり、次は絶対一緒に遊んでよ。」怪盗が回復薬を一本投げてくれる。",
+"“切，知道啦。不过下次一定要一起玩哦。”怪盗扔来一瓶恢复药水。"
+],
+"…셋! 불을 끈다": [
+"…Three! Put out the lights",
+"…3！明かりを消す",
+"……三！关灯"
+],
+"백 년 동안 잃어버린 알을 찾아 헤맨 서리 용이 성탑을 움켜쥔다. 눈에서 고드름이 뚝뚝 떨어진다.": [
+"For a hundred years the Frost Dragon has searched for its lost egg. Now it grips the castle tower, icicles dripping from its eyes.",
+"百年のあいだ、失った卵を探し続けた霜の竜が城の塔をつかむ。目からつららがぽたぽた落ちる。",
+"霜龙百年来一直寻找丢失的蛋，此刻它紧抓着城堡的塔楼，眼中滴落冰柱。"
+],
+"\"내 아이를… 돌려줘!\"": [
+"\"Give me back… my child!\"",
+"「わが子を…返して！」",
+"“把我的孩子……还给我！”"
+],
+"\"아기는 무사해요. 여기 있어요!\"": [
+"\"Your baby is safe. Right here!\"",
+"「赤ちゃんは無事です。ここにいます！」",
+"“宝宝平安无事。就在这里！”"
+],
+"바람이 멎었다. 품속의 아기 용이 고개를 내밀고 딸꾹, 인사한다.": [
+"The wind stops. The baby dragon peeks out of your arms and says hello. Hic.",
+"風がやんだ。腕の中の赤ちゃん竜が顔を出し、ヒックとあいさつする。",
+"风停了。怀里的小龙探出头，嗝的一声打了个招呼。"
+],
+"눈보라가 목소리를 삼켜 버렸다. 용이 얼음 숨을 들이마신다!": [
+"The blizzard swallows your voice. The dragon draws in an icy breath!",
+"吹雪が声をのみこんでしまった。竜が氷の息を吸いこむ！",
+"暴风雪吞没了声音。龙深吸一口寒冰之气！"
+],
+"챙겨 둔 정어리를 높이 던진다": [
+"Toss the sardines you saved high into the air",
+"取っておいたイワシを高く投げる",
+"把留着的沙丁鱼高高抛起"
+],
+"용이 저도 모르게 덥석 받아먹는다. 백 년 동안 끼니도 거르고 찾아다녔던 것이다. 그제야 아기 용의 딸꾹질 소리가 들렸다.": [
+"The dragon snaps them up without thinking. It had been searching for a hundred years without a proper meal. Only then does it hear the baby's hiccups.",
+"竜が思わずぱくりと食べる。百年間、食事も忘れて探し回っていたのだ。そのときようやく、赤ちゃん竜のしゃっくりが聞こえた。",
+"龙不由自主地一口接住。百年来它连饭都顾不上吃，一直在寻找。这时它才听见小龙的打嗝声。"
+],
+"무기를 들고 성을 지킨다": [
+"Take up arms and defend the castle",
+"武器を取って城を守る",
+"拿起武器守护城堡"
+],
+"서리 용이 커다란 날개로 아기를 감싼다. 딸꾹질이 뚝 그쳤다.": [
+"The Frost Dragon folds the baby in its great wings. The hiccups stop at once.",
+"霜の竜が大きな翼で赤ちゃんを包む。しゃっくりがぴたりと止まった。",
+"霜龙用巨大的翅膀裹住宝宝。打嗝一下子停了。"
+],
+"여왕이 맨발로 눈밭을 걸어온다. \"보석인 줄만 알았어요. 백 년이나… 미안해요.\" 모두가 당신들을 바라본다.": [
+"The queen walks barefoot across the snow. \"I thought it was only a jewel. For a hundred years… I'm so sorry.\" Everyone looks to you.",
+"女王がはだしで雪の上を歩いてくる。「宝石だとばかり思っていました。百年も…ごめんなさい。」みんながあなたたちを見つめる。",
+"女王赤脚走过雪地。“我一直以为是宝石。整整一百年……对不起。”大家都望着你们。"
+],
+"\"둘을 하늘로 돌려보내 주자.\"": [
+"\"Let's send them home to the sky.\"",
+"「二人を空へ帰してあげよう。」",
+"“送它们回天空吧。”"
+],
+"\"무도회, 아직 안 끝났죠?\"": [
+"\"The ball isn't over yet, is it?\"",
+"「舞踏会、まだ終わってませんよね？」",
+"“舞会还没结束吧？”"
+],
+"다음 날 신문 첫 장에 \"명탐정, 범인을 잡다!\"가 실렸다. 그다음 날 신문에는 \"범인, 범인이 아니었다\"가 실렸다.": [
+"The next day's front page read, \"Great Detective Catches Culprit!\" The day after that it read, \"Culprit Was Not the Culprit.\"",
+"翌日の新聞の一面に「名探偵、犯人を捕まえる！」と載った。その次の日の新聞には「犯人、犯人ではなかった」と載った。",
+"第二天报纸头版登着“名侦探抓住犯人！”再过一天的报纸登着“犯人并不是犯人”。"
+],
+"겨울의 심장은 끝내 찾지 못했다. 다만 그날부터 서리성 부엌에서는 매일 정어리가 한 마리씩 사라진다고 한다.": [
+"The Heart of Winter was never found. But they say that ever since, one sardine disappears from the castle kitchen every day.",
+"冬の心臓はとうとう見つからなかった。ただその日から、霜の城の台所では毎日イワシが一匹ずつ消えるという。",
+"冬之心终究没有找到。只是从那天起，据说霜之城的厨房每天都会少一条沙丁鱼。"
+],
+"\"어머, 정말 그 사람으로 하겠니?\" 아리가 책장 뒤에서 킥킥 웃는다. \"답은 다음에 다시 찾아보렴.\"": [
+"\"Goodness, are you sure that's your answer?\" Ari giggles behind the book. \"Do come back and look for the truth.\"",
+"「あら、本当にその人でいいの？」アリが本の陰でくすくす笑う。「答えはまた今度探してごらんなさい。」",
+"“哎呀，真的要选那个人吗？”阿丽在书后咯咯笑。“答案下次再来找吧。”"
+],
+"불이 다시 켜졌을 때 무도회장에는 카드 한 장뿐이었다. \"보물은 잘 받아 갑니다. 정어리도요.\"": [
+"When the lights came back on, there was only a card in the ballroom. \"Thank you for the treasure. And the sardines.\"",
+"明かりが戻ったとき、舞踏会場にはカードが一枚あるだけだった。「お宝はいただきました。イワシも。」",
+"灯再亮起时，舞厅里只剩一张卡片：“宝物我收下了。沙丁鱼也是。”"
+],
+"아기 용을 안고 지붕으로 달아난 괴도단은 엄마 용과 딱 마주쳤다. 한참 혼난 뒤에, 모두 용의 등에 올라탔다. 그날부터 매일이 하늘 소풍이다.": [
+"Fleeing to the roof with the baby dragon, the gang ran straight into its mother. After a very long scolding, everyone climbed onto the dragon's back. Every day since has been a picnic in the sky.",
+"赤ちゃん竜を抱いて屋根へ逃げた怪盗団は、お母さん竜とばったり出くわした。たっぷり叱られたあと、みんなで竜の背中に乗った。その日から毎日が空のピクニックだ。",
+"抱着小龙逃上屋顶的怪盗团，迎面撞上了龙妈妈。被训了好久之后，大家都爬上了龙背。从那天起，每天都是天空野餐。"
+],
+"\"나쁜 짓을 하고도 참 즐거워 보이는구나.\" 아리가 부러운 듯 턱을 괸다.": [
+"\"You did a bad thing, and yet you look so happy.\" Ari rests chin in hand, a little envious.",
+"「悪いことをしたのに、ずいぶん楽しそうね。」アリがうらやましそうにほおづえをつく。",
+"“做了坏事，看起来还挺开心嘛。”阿丽羡慕地托着下巴。"
+],
+"서리 용은 부러진 고드름을 남기고 북쪽 산으로 물러났다. 사람들이 용을 물리친 영웅의 이름을 외친다.": [
+"The Frost Dragon left broken icicles behind and withdrew to the northern mountain. The people cheer the names of the heroes who drove it away.",
+"霜の竜は折れたつららを残して北の山へ退いた。人々が竜を追い払った英雄の名を呼ぶ。",
+"霜龙留下折断的冰柱，退回了北边的山。人们高呼着击退巨龙的英雄之名。"
+],
+"여왕은 아기 용을 정성껏 돌보았다. 그런데 눈이 오는 밤이면 아기 용은 창가에 앉아 북쪽 산만 바라본다.": [
+"The queen raised the baby dragon with loving care. But on snowy nights, it sits at the window and gazes at the northern mountain.",
+"女王は赤ちゃん竜を大切に育てた。けれど雪の降る夜、赤ちゃん竜は窓辺に座って北の山ばかり見つめている。",
+"女王悉心照顾小龙。可是每逢下雪的夜晚，小龙总坐在窗边，望着北边的山。"
+],
+"\"이긴 이야기인데 말이지.\" 아리가 천천히 책을 덮는다. \"왜 다들 창밖을 보고 있을까.\"": [
+"\"You won, after all.\" Ari slowly closes the book. \"So why is everyone looking out the window?\"",
+"「勝った物語なのにね。」アリがゆっくり本を閉じる。「どうしてみんな窓の外を見ているのかしら。」",
+"“明明是胜利的故事呢。”阿丽慢慢合上书。“为什么大家都望着窗外呢。”"
+],
+"백 년 만에 눈보라가 걷혔다. 엄마 용의 등에 올라탄 아기 용이 알껍데기 모자를 흔든다. 딸꾹, 얼음 방울이 무지개가 되었다.": [
+"For the first time in a hundred years, the blizzard lifted. Riding on its mother's back, the baby dragon waves its eggshell hat. Hic! The ice bubble became a rainbow.",
+"百年ぶりに吹雪が晴れた。お母さん竜の背中で、赤ちゃん竜が卵の殻の帽子を振る。ヒック、氷の泡が虹になった。",
+"百年来暴风雪第一次散去。小龙骑在妈妈背上挥着蛋壳帽。嗝，冰泡泡变成了彩虹。"
+],
+"빈 받침대에는 새 이름표가 붙었다. \"겨울의 심장: 집에 갔음.\" 여왕은 그 앞에서 자주 웃는다.": [
+"The empty pedestal has a new label. \"Heart of Winter: gone home.\" The queen often stands before it, smiling.",
+"空の台座には新しい名札がついた。「冬の心臓：おうちに帰りました。」女王はその前でよくほほえんでいる。",
+"空台座上换了新名牌：“冬之心：已回家。”女王常常在它面前微笑。"
+],
+"\"제자리로 돌아가는 이야기는 언제 읽어도 좋구나.\" 아리가 목도리를 고쳐 맨다.": [
+"\"A story about going home is lovely no matter how many times you read it.\" Ari straightens a scarf.",
+"「あるべき場所へ帰る物語は、いつ読んでもいいものね。」アリがマフラーを直す。",
+"“回到归处的故事，什么时候读都很好呢。”阿丽整了整围巾。"
+],
+"서리 용은 지붕을 살짝 들어 올리고 고개를 들이밀었다. 아기 용은 케이크 위에서, 여왕은 집사와, 백작은 빵과 함께 춤을 춘다.": [
+"The Frost Dragon gently lifts the roof and pokes its head in. The baby dances on the cake, the queen with the butler, and the Count with his bread.",
+"霜の竜が屋根をそっと持ち上げて顔を入れた。赤ちゃん竜はケーキの上で、女王は執事と、伯爵はパンと踊る。",
+"霜龙轻轻掀起屋顶，把头探了进来。小龙在蛋糕上，女王和管家，伯爵和面包，一起跳起舞。"
+],
+"탄 케이크도 용의 숨결로 식히니 훌륭한 얼음 케이크가 되었다. 요리장은 처음부터 계획한 일이라고 우긴다.": [
+"Cooled by dragon breath, even the burnt cake became a splendid ice cake. The chef insists that was the plan all along.",
+"こげたケーキも竜の息で冷やすと、立派なアイスケーキになった。料理長は最初から計画していたと言い張る。",
+"烤焦的蛋糕被龙息一冷，也成了出色的冰淇淋蛋糕。主厨坚称一开始就是这么计划的。"
+],
+"다음 무도회는 백 년 뒤가 아니라 내년이다. \"초대장은 내가 쓰마.\" 아리가 벌써 펜을 들었다.": [
+"The next ball won't be in a hundred years, but next year. \"I'll write the invitations.\" Ari already has a pen in hand.",
+"次の舞踏会は百年後ではなく来年だ。「招待状は私が書くわ。」アリはもうペンを手にしている。",
+"下一场舞会不是百年后，而是明年。“请柬由我来写。”阿丽已经拿起了笔。"
+],
+"\"나? 나는 이야기꾼이란다. 이야기꾼이 어떻게 범인이…\" 말하던 아리의 소매에서 푸른 구슬이 또르르 굴러 나온다.": [
+"\"Me? I'm the storyteller. How could the storyteller be the culp…\" As Ari speaks, a blue orb rolls out of one sleeve.",
+"「私？私は語り手よ。語り手が犯人だなんて…」そう話すアリの袖から、青い玉がころころ転がり出た。",
+"“我？我是讲故事的人呀。讲故事的人怎么会是犯人……”说着，阿丽的袖子里骨碌碌滚出一颗蓝珠子。"
+],
+"\"…너희가 너무 빨리 맞히면, 이야기가 일찍 끝나잖니.\" 아리의 귀가 천천히 접힌다.": [
+"\"…If you guessed too quickly, the story would end too soon.\" Ari's ears slowly fold down.",
+"「…あなたたちが早く当てすぎたら、物語が早く終わってしまうでしょう。」アリの耳がゆっくり伏せられる。",
+"“……要是你们太快猜中，故事不就早早结束了嘛。”阿丽的耳朵慢慢耷拉下来。"
+],
+"\"그럼 끝나도 안 가면 되지.\" 누군가 찻잔을 다시 채우고, 누군가 두 번째 책을 꺼내 온다. 벌은 하나, 다음 이야기는 다 같이 짓기.": [
+"\"Then we just won't leave when it ends.\" Someone refills the teacups, and someone fetches a second book. The sentence is simple: write the next story together.",
+"「じゃあ、終わっても帰らなければいい。」誰かがお茶を注ぎ足し、誰かが二冊目の本を持ってくる。罰は一つ、次の物語はみんなで作ること。",
+"“那结束了也不走不就好了。”有人重新斟满茶，有人拿来第二本书。惩罚只有一个：下一个故事大家一起编。"
+],
+"집으로 돌아간 겨울의 심장": [
+"The Heart of Winter Goes Home",
+"おうちに帰った冬の心臓",
+"回家的冬之心"
+],
+"진실을 밝히고 둘을 하늘로 보내 준다": [
+"Reveal the truth and send them both to the sky",
+"真実を明かし、二人を空へ帰す",
+"揭开真相，送它们回到天空"
+],
+"용과 함께 추는 춤": [
+"Dancing with Dragons",
+"竜と踊る夜",
+"与龙共舞"
+],
+"진실을 밝히고 무도회를 마저 연다": [
+"Reveal the truth and carry on with the ball",
+"真実を明かし、舞踏会の続きをする",
+"揭开真相，继续舞会"
+],
+"용을 물리친 영웅": [
+"The Heroes Who Drove Off a Dragon",
+"竜を追い払った英雄",
+"击退巨龙的英雄"
+],
+"서리 용을 힘으로 이긴다": [
+"Defeat the Frost Dragon by force",
+"霜の竜に力で勝つ",
+"用武力战胜霜龙"
+],
+"괴도의 새 동료": [
+"The Thief's New Crew",
+"怪盗の新しい仲間",
+"怪盗的新伙伴"
+],
+"괴도와 친해진 뒤 마지막에 불을 끈다": [
+"Befriend the thief, then put out the lights at the end",
+"怪盗と仲良くなり、最後に明かりを消す",
+"和怪盗成为朋友，最后关掉灯"
+],
+"엉뚱한 명탐정": [
+"The Wrong-Way Detective",
+"見当ちがいの名探偵",
+"离谱的名侦探"
+],
+"죄 없는 사람을 범인으로 지목한다": [
+"Accuse someone innocent",
+"罪のない人を犯人だと指名する",
+"把无辜的人指认为犯人"
+],
+"범인은 이야기꾼": [
+"The Storyteller Did It",
+"犯人は語り手",
+"犯人是讲故事的人"
+],
+"뜻밖의 용의자를 의심할 만큼 친해진다": [
+"Get close enough to suspect the unlikeliest suspect",
+"意外な容疑者を疑えるほど仲良くなる",
+"亲近到能怀疑意想不到的嫌疑人"
+],
+"열린 창으로 짭조름한 바람이 들어온다. 아리가 유리병 속의 낡은 해도를 탁자 위로 굴린다.": [
+"A salty breeze drifts in through the open window. Ari rolls an old sea chart in a glass bottle across the table.",
+"開いた窓から潮の香りの風が入ってくる。アリがガラス瓶に入った古い海図をテーブルに転がす。",
+"咸咸的海风从敞开的窗吹进来。阿丽把装着旧海图的玻璃瓶滚过桌面。"
+],
+"\"오늘은 바다로 가 보자꾸나. 멀미하는 아이는 없겠지?\"": [
+"\"Tonight, let us go to sea. Nobody gets seasick, I hope?\"",
+"「今日は海へ行きましょう。船酔いする子はいないわよね？」",
+"“今天去海上吧。没有会晕船的孩子吧？”"
+],
+"\"아리 선장님, 명령을 내려 주세요!\"": [
+"\"Captain Ari, your orders, please!\"",
+"「アリ船長、ご命令を！」",
+"“阿丽船长，请下命令！”"
+],
+"\"서, 선장이라니. 나는 이야기꾼이란다.\" 말과 달리 꼬리 아홉 개가 돛처럼 활짝 펼쳐진다.": [
+"\"C-captain? I'm the storyteller.\" But nine tails spread wide like sails.",
+"「せ、船長だなんて。私は語り手よ。」言葉とは裏腹に、九本のしっぽが帆のようにぱっと広がる。",
+"“船、船长什么的，我是讲故事的人。”话虽如此，九条尾巴像船帆一样张开了。"
+],
+"\"아리도 바다를 본 적 있어?\"": [
+"\"Have you ever seen the sea, Ari?\"",
+"「アリも海を見たことある？」",
+"“阿丽也看过海吗？”"
+],
+"\"아주 오래전에, 혼자서.\" 아리가 병을 귀에 대 본다. \"…오늘은 파도 소리가 조금 다르구나.\"": [
+"\"A very long time ago. Alone.\" Ari holds the bottle to one ear. \"…The waves sound a little different today.\"",
+"「ずっと昔に、一人でね。」アリが瓶を耳に当てる。「…今日は波の音が少し違うわね。」",
+"“很久很久以前，一个人。”阿丽把瓶子贴在耳边。“……今天的海浪声有点不一样呢。”"
+],
+"해도를 거꾸로 뒤집어 본다": [
+"Flip the chart upside down",
+"海図をひっくり返してみる",
+"把海图翻过来看看"
+],
+"뒷면에 희미한 별자리가 그려져 있다. \"어머, 그걸 벌써 찾았니?\" 별빛 점을 얻었다!": [
+"A faint constellation is drawn on the back. \"Goodness, you've found that already?\" You gained starlight!",
+"裏にうっすらと星座が描かれている。「あら、もう見つけたの？」星の光を手に入れた！",
+"背面隐约画着星座。“哎呀，已经发现了？”获得了星光点！"
+],
+"1장 · 항구의 유령": [
+"Chapter 1 · The Ghost in the Harbor",
+"第1章・港の幽霊",
+"第1章 · 港口的幽灵"
+],
+"파도마을의 밤 부두. 반쯤 투명한 배 한 척이 소리도 없이 들어온다.": [
+"Night on the docks of Wave Village. A half-transparent ship glides in without a sound.",
+"波村の夜の埠頭。半分透きとおった船が一隻、音もなく入ってくる。",
+"海浪村的夜晚码头。一艘半透明的船无声地驶来。"
+],
+"\"삼백 년 전에 보물을 묻었지. 그런데… 무엇을 묻었는지 잊어버렸다네.\" 유령 선장 돛수염이 모자를 눌러쓴다.": [
+"\"Three hundred years ago, I buried a treasure. But… I've forgotten what it was.\" The ghost captain, Sailbeard, tugs down his hat.",
+"「三百年前に宝を埋めたのだ。ところが…何を埋めたのか忘れてしまってな。」幽霊船長の帆ヒゲが帽子を深くかぶる。",
+"“三百年前，我埋下了宝藏。可是……忘了埋的是什么。”幽灵船长帆胡子压低了帽子。"
+],
+"\"같이 찾아 드릴게요.\"": [
+"\"We'll help you look.\"",
+"「一緒に探しますよ。」",
+"“我们帮您一起找。”"
+],
+"선장이 악수를 청했지만 손이 쑥 통과했다. 서로 조금 머쓱하게 웃었다.": [
+"The captain offers a handshake, but his hand passes right through. You both laugh a little awkwardly.",
+"船長が握手を求めたが、手がすっとすり抜けた。お互い少し照れくさく笑った。",
+"船长伸出手来握手，手却直接穿了过去。彼此尴尬地笑了笑。"
+],
+"선금부터 흥정한다": [
+"Negotiate an advance first",
+"まず前金を交渉する",
+"先谈预付款"
+],
+"선장이 유령 주머니를 뒤집자 진짜 금화가 떨어진다. \"삼백 년 전 돈인데, 괜찮겠나?\" 괜찮았다.": [
+"The captain turns out his ghostly purse and real gold falls out. \"It's three hundred years old. Will that do?\" It will.",
+"船長が幽霊の財布をひっくり返すと、本物の金貨が落ちた。「三百年前の金だが、いいかね？」よかった。",
+"船长倒了倒幽灵钱袋，掉出了真金币。“是三百年前的钱，可以吗？”可以。"
+],
+"\"내 지갑이 어디 있는지도 잊어버렸다네.\" 할 말이 없었다.": [
+"\"I've also forgotten where my purse is.\" There is nothing to say to that.",
+"「財布がどこにあるかも忘れてしまってな。」返す言葉がなかった。",
+"“我连钱包在哪儿都忘了。”无言以对。"
+],
+"유령선이 튼튼한지 두드려 본다": [
+"Knock on the ghost ship to see if it's sturdy",
+"幽霊船が丈夫かたたいてみる",
+"敲敲看幽灵船结不结实"
+],
+"헐거운 널빤지를 단단히 박아 넣자, 틈에서 반짝 폭탄 하나가 굴러 나왔다.": [
+"You hammer a loose plank into place, and a sparkle bomb rolls out of the gap.",
+"ゆるんだ板をしっかり打ちこむと、すき間からキラキラ爆弾が一つ転がり出た。",
+"把松动的木板钉牢，缝隙里滚出了一颗闪光炸弹。"
+],
+"주먹이 배를 통과했다. 그대로 바다에 풍덩.": [
+"Your fist goes straight through the hull. The rest of you follows. Splash.",
+"こぶしが船をすり抜けた。そのまま海へドボン。",
+"拳头穿过了船身，整个人扑通掉进海里。"
+],
+"배에 오르려는데 고블린 해적단이 부두를 막아선다. 안대를 양쪽 눈에 다 하고 있다.": [
+"As you go to board, goblin pirates block the dock. They're wearing eyepatches on both eyes.",
+"船に乗ろうとすると、ゴブリン海賊団が埠頭をふさぐ。眼帯を両目につけている。",
+"正要上船，哥布林海盗团堵住了码头。他们两只眼睛都戴着眼罩。"
+],
+"\"그 해도는 우리 왕… 아니, 우리 선장님 거다! 내놔라!\"": [
+"\"That chart belongs to our king… er, our captain! Hand it over!\"",
+"「その海図はうちの王…いや、うちの船長のものだ！よこせ！」",
+"“那张海图是我们国王……不，我们船长的！交出来！”"
+],
+"부두 위에서 맞선다": [
+"Stand and fight on the dock",
+"埠頭で立ち向かう",
+"在码头上迎战"
+],
+"술통을 굴려 길을 연다": [
+"Roll a barrel to clear the way",
+"樽を転がして道を開ける",
+"滚酒桶开路"
+],
+"데굴데굴, 스트라이크! 해적들이 볼링 핀처럼 바다로 떨어진다.": [
+"Rumble, rumble, strike! The pirates tumble into the sea like bowling pins.",
+"ゴロゴロ、ストライク！海賊たちがボウリングのピンのように海へ落ちる。",
+"咕噜咕噜，全中！海盗们像保龄球瓶一样掉进海里。"
+],
+"술통이 되돌아왔다. 부두가 살짝 기울어 있었다.": [
+"The barrel rolls back. The dock was on a slight slope.",
+"樽が戻ってきた。埠頭が少し傾いていた。",
+"酒桶滚了回来。码头原来有点斜。"
+],
+"메뉴판을 해도라고 속여 넘긴다": [
+"Pass off a menu as the sea chart",
+"メニューを海図だと言って渡す",
+"拿菜单冒充海图"
+],
+"\"좋아! 보물은 생선구이 정식 옆에 있군!\" 해적들이 신나게 달려간다. 별빛 점을 얻었다!": [
+"\"Great! The treasure is right next to the grilled fish set!\" The pirates run off in high spirits. You gained starlight!",
+"「よし！宝は焼き魚定食の隣だな！」海賊たちが大喜びで走っていく。星の光を手に入れた！",
+"“好！宝藏就在烤鱼套餐旁边！”海盗们兴冲冲地跑了。获得了星光点！"
+],
+"\"우리도 생선구이 정식쯤은 읽을 줄 알아!\" 안대를 벗은 해적들이 화를 낸다.": [
+"\"Even we can read 'grilled fish set'!\" The pirates take off their eyepatches, furious.",
+"「焼き魚定食くらい、おれたちだって読めるぞ！」眼帯を外した海賊たちが怒りだす。",
+"“烤鱼套餐我们还是认得的！”海盗们摘下眼罩，发火了。"
+],
+"돛이 별바람을 머금고 부풀어 오른다. 돛대 네 개 중 세 개는 부러졌다가 이어 붙인 자국이 있다.": [
+"The sails swell with starlit wind. Of the four masts, three show signs of having been snapped and mended.",
+"帆が星の風をはらんでふくらむ。四本の帆柱のうち三本に、折れてつぎ足した跡がある。",
+"船帆鼓满了星风。四根桅杆中有三根留着折断后接好的痕迹。"
+],
+"\"기억이 떨어진 곳들이 해도에 빛나고 있네. 하지만 물은 나흘 치뿐이야. 한 곳에 들르면 하루가 지난다네.\"": [
+"\"The places where my memories fell are glowing on the chart. But we've only four days of water. Each stop costs a day.\"",
+"「記憶の落ちた場所が海図に光っておる。だが水は四日分しかない。一か所寄ると一日が過ぎるのだ。」",
+"“记忆掉落的地方在海图上发光。但水只够四天。每去一处就过去一天。”"
+],
+"닻을 올린다": [
+"Raise the anchor",
+"錨を上げる",
+"起锚"
+],
+"2장 · 잊어버린 기억을 찾아서": [
+"Chapter 2 · In Search of Lost Memories",
+"第2章・忘れた記憶を探して",
+"第2章 · 寻找遗忘的记忆"
+],
+"해도 위에서 기억이 떨어진 곳이 반짝인다. 물이 떨어지기 전에 모두 들를 수는 없다. 어디로 갈까?": [
+"The places where memories fell twinkle on the chart. You can't visit them all before the water runs out. Where to?",
+"海図の上で、記憶の落ちた場所がきらめく。水がなくなる前に全部は回れない。どこへ行こう？",
+"海图上，记忆掉落的地方闪闪发光。在水耗尽之前无法全部去到。去哪里呢？"
+],
+"🐢 해도에 없는 섬에 내린다": [
+"🐢 Land on an uncharted island",
+"🐢 海図にない島に降りる",
+"🐢 登上海图上没有的岛"
+],
+"🎶 노랫소리가 들리는 암초로 간다": [
+"🎶 Head for the singing reef",
+"🎶 歌声の聞こえる岩礁へ行く",
+"🎶 去传来歌声的礁石"
+],
+"⚓ 가라앉은 난파선으로 잠수한다": [
+"⚓ Dive to the sunken wreck",
+"⚓ 沈んだ難破船へもぐる",
+"⚓ 潜入沉没的船骸"
+],
+"🦀 집게 왕국의 모래성을 찾는다": [
+"🦀 Find the sandcastle of the Pincer Kingdom",
+"🦀 ハサミ王国の砂の城を訪ねる",
+"🦀 寻访蟹钳王国的沙堡"
+],
+"🏴 쫓아오는 고블린 배를 기다린다": [
+"🏴 Wait for the goblin ship on your tail",
+"🏴 追ってくるゴブリンの船を待つ",
+"🏴 等待追来的哥布林船"
+],
+"🐌 떠다니는 잡화점에 들른다": [
+"🐌 Visit the floating store",
+"🐌 ただよう雑貨屋に寄る",
+"🐌 去漂浮的杂货店"
+],
+"🌀 곧장 세상 끝으로 향한다": [
+"🌀 Sail straight for the end of the world",
+"🌀 まっすぐ世界の果てへ向かう",
+"🌀 直奔世界尽头"
+],
+"\"초롱마을 잡화점, 바다 지점입니다…\" 촌장의 사촌이라고 한다. 다행히 이 가게에 들러도 하루가 지나지는 않는다.": [
+"\"Lantern Village General Store, sea branch…\" The shopkeeper is apparently the mayor's cousin. Luckily, stopping here doesn't cost a day.",
+"「ちょうちん村雑貨屋、海支店でございます…」村長のいとこだという。幸い、この店に寄っても一日は過ぎない。",
+"“灯笼村杂货店，海上分店……”据说是村长的表亲。还好，来这家店不会过去一天。"
+],
+"야자수 사이를 걷는데 땅이 하품을 한다. 섬이 아니라 거대한 거북이의 등이었다.": [
+"You're walking among palm trees when the ground yawns. It isn't an island. It's the back of a giant turtle.",
+"ヤシの木の間を歩いていると、地面があくびをする。島ではなく、巨大なカメの背中だった。",
+"走在椰子树间，地面打了个哈欠。这不是岛，而是巨龟的背。"
+],
+"\"돛수염이라… 아, 그 바쁜 녀석. 삼백 년쯤 전에 봤지. 엊그제구먼.\"": [
+"\"Sailbeard… ah, that busy fellow. Saw him three hundred years ago or so. Just the other day.\"",
+"「帆ヒゲ…ああ、あの忙しいやつか。三百年ほど前に見たな。ついこの間だ。」",
+"“帆胡子啊……哦，那个大忙人。三百年前见过。就是前两天嘛。”"
+],
+"선장이 왜 바빴는지 묻는다": [
+"Ask why the captain was so busy",
+"船長がなぜ忙しかったのか聞く",
+"问船长为什么那么忙"
+],
+"\"날마다 생선 한 통을 들고 소용돌이로 갔지. 누가 배고파한다면서. 하루도 안 빠지고.\"": [
+"\"Every day he took a barrel of fish to the whirlpool. Said someone was hungry. Never missed a day.\"",
+"「毎日、魚をひと樽持って大渦へ行っとった。誰かが腹をすかせとると言ってな。一日も欠かさずに。」",
+"“他每天提着一桶鱼去漩涡，说有谁饿着肚子。一天也没落下。”"
+],
+"대답을 기다리는 사이 거북이가 다시 잠들었다. 한 문장에 반나절이 걸렸다.": [
+"While you wait for an answer, the turtle dozes off again. One sentence took half a day.",
+"答えを待つうちに、カメはまた眠ってしまった。一文に半日かかった。",
+"等着回答的时候，乌龟又睡着了。一句话花了半天。"
+],
+"등껍질의 따개비를 떼어 준다": [
+"Scrape the barnacles off its shell",
+"甲羅のフジツボを取ってあげる",
+"帮忙清理龟壳上的藤壶"
+],
+"\"어이구, 시원하다.\" 따개비 밑에서 커다란 방울 목걸이가 나왔다. 둘레가 돛대만 한데, 선장의 글씨로 \"착한 아이\"라고 적혀 있다.": [
+"\"Ahh, that's better.\" Under the barnacles is a huge bell collar, as big around as a mast. In the captain's handwriting, it says \"Good Boy\".",
+"「ああ、すっきりした。」フジツボの下から大きな鈴の首輪が出てきた。帆柱ほどの太さで、船長の字で「いい子」と書かれている。",
+"“哎哟，真舒服。”藤壶下露出一个巨大的铃铛项圈，粗得能套住桅杆，上面是船长的字迹：“乖孩子”。"
+],
+"간지럼을 탄 거북이가 몸을 뒤집었다. 섬 전체가 풍덩.": [
+"Ticklish, the turtle rolls over. The entire island goes splash.",
+"くすぐったがったカメがひっくり返った。島まるごとドボン。",
+"乌龟怕痒，翻了个身。整座岛扑通一声。"
+],
+"야자수 꼭대기를 노린다": [
+"Go for the top of the palm tree",
+"ヤシの木のてっぺんをねらう",
+"爬上椰子树顶"
+],
+"달콤한 야자 물약과 오래전 누가 숨긴 금화를 찾았다.": [
+"You find a sweet coconut potion and some gold that someone hid long ago.",
+"甘いヤシの薬と、昔誰かが隠した金貨を見つけた。",
+"找到了香甜的椰子药水和很久以前有人藏的金币。"
+],
+"야자열매가 먼저 내려왔다. 머리로.": [
+"A coconut came down first. Onto your head.",
+"ヤシの実が先に降りてきた。頭の上に。",
+"椰子先下来了。砸在头上。"
+],
+"달빛 암초에서 인어 합창단이 연습 중이다. 소프라노가 감기에 걸려 분위기가 험악하다.": [
+"The mermaid choir is rehearsing on a moonlit reef. The soprano has a cold, and everyone is in a foul mood.",
+"月明かりの岩礁で人魚の合唱団が練習中だ。ソプラノが風邪をひいて、雰囲気が険悪だ。",
+"月光礁石上，人鱼合唱团正在排练。女高音感冒了，气氛十分紧张。"
+],
+"\"대신 불러 줄 게 아니면 저리 가!\"": [
+"\"Unless you're here to fill in, go away!\"",
+"「代わりに歌ってくれるんじゃないなら、あっちへ行って！」",
+"“不是来替唱的就走开！”"
+],
+"소프라노 자리를 대신 맡는다": [
+"Fill in for the soprano",
+"ソプラノの代役を引き受ける",
+"代替女高音"
+],
+"박수가 쏟아진다! 답례로 돛수염이 지었다는 뱃노래를 배웠다. \"꼬물꼬물, 여덟 발로 따라오렴. 보물 같은 내 친구.\"": [
+"The applause is thunderous! In thanks, they teach you a shanty written by Sailbeard. \"Wiggle, wiggle, follow me on your eight legs, my friend, my treasure.\"",
+"拍手喝采！お礼に、帆ヒゲが作ったという舟歌を教わった。「モゾモゾ、八本足でついておいで。宝物のような、わたしの友だち。」",
+"掌声雷动！作为答谢，学到了据说是帆胡子写的船歌。“扭啊扭，用八只脚跟我来。我宝贝般的朋友。”"
+],
+"삑사리가 암초에 메아리친다. 여러 번. 인어들의 비늘이 곤두섰다.": [
+"Your voice cracks and echoes across the reef. Again and again. The mermaids' scales bristle.",
+"裏返った声が岩礁にこだまする。何度も。人魚たちのうろこが逆立った。",
+"破音在礁石间回荡，一遍又一遍。人鱼们的鳞片都竖了起来。"
+],
+"감기에 회복 물약을 건넨다": [
+"Offer a healing potion for the cold",
+"風邪に回復薬を渡す",
+"递上恢复药水治感冒"
+],
+"소프라노의 목소리가 돌아왔다! 답례로 돛수염이 지었다는 뱃노래를 배웠다. \"꼬물꼬물, 여덟 발로 따라오렴. 보물 같은 내 친구.\"": [
+"The soprano's voice is back! In thanks, they teach you a shanty written by Sailbeard. \"Wiggle, wiggle, follow me on your eight legs, my friend, my treasure.\"",
+"ソプラノの声が戻った！お礼に、帆ヒゲが作ったという舟歌を教わった。「モゾモゾ、八本足でついておいで。宝物のような、わたしの友だち。」",
+"女高音的嗓子恢复了！作为答谢，学到了据说是帆胡子写的船歌。“扭啊扭，用八只脚跟我来。我宝贝般的朋友。”"
+],
+"귀를 막고 떠내려온 상자만 건진다": [
+"Plug your ears and just fish out the drifting box",
+"耳をふさいで、流れてきた箱だけ拾う",
+"捂住耳朵，只捞漂来的箱子"
+],
+"상자 속에는 관객들이 던진 금화가 가득했다. 합창단은 꽤 인기가 있었나 보다.": [
+"The box is full of gold tossed by the audience. The choir must be quite popular.",
+"箱の中は観客が投げた金貨でいっぱいだった。合唱団はなかなか人気があったらしい。",
+"箱子里装满了观众抛的金币。看来合唱团挺受欢迎。"
+],
+"귀를 막아서 \"그거 우리 모금함이야!\"를 못 들었다.": [
+"With your ears plugged, you didn't hear \"That's our donation box!\"",
+"耳をふさいでいたので「それ、うちの募金箱よ！」が聞こえなかった。",
+"因为捂着耳朵，没听见“那是我们的募捐箱！”"
+],
+"바다 밑 난파선의 선장실. 해파리들이 등불처럼 떠다닌다. 선장의 첫 번째 배라고 한다.": [
+"The captain's cabin of a wreck on the sea floor. Jellyfish drift about like lanterns. This was the captain's very first ship.",
+"海の底の難破船の船長室。クラゲが明かりのようにただよっている。船長の最初の船だという。",
+"海底沉船的船长室。水母像灯笼一样漂浮。据说这是船长的第一艘船。"
+],
+"벽에는 낡은 액자가 걸려 있고, 책상 위에는 번진 항해 일지가 펼쳐져 있다.": [
+"An old picture frame hangs on the wall, and a smudged logbook lies open on the desk.",
+"壁には古い額縁がかかり、机の上にはにじんだ航海日誌が開かれている。",
+"墙上挂着旧相框，桌上摊开着字迹模糊的航海日志。"
+],
+"번진 항해 일지를 읽는다": [
+"Read the smudged logbook",
+"にじんだ航海日誌を読む",
+"阅读模糊的航海日志"
+],
+"\"꼬물이가 반갑다고 또 배를 껴안았다. 돛대가 세 개째다. 이제 너무 커서 함께 다닐 수가 없다.\"": [
+"\"Wiggles hugged the ship again to say hello. That's the third mast. Too big to sail with me now.\"",
+"「モゾモゾがうれしがってまた船を抱きしめた。帆柱はこれで三本目だ。もう大きくなりすぎて、一緒に旅ができない。」",
+"“扭扭一高兴又抱住了船。桅杆这是第三根了。它长得太大，已经没法一起航行了。”"
+],
+"집중하다 숨 쉬는 걸 깜빡했다. 허둥지둥 물 위로 올라왔다.": [
+"You concentrated so hard that you forgot to breathe. You scramble back to the surface.",
+"集中しすぎて息をするのを忘れた。あわてて水の上へ上がった。",
+"太专注忘了呼吸，手忙脚乱地浮上水面。"
+],
+"액자의 이끼를 살살 닦는다": [
+"Gently wipe the moss off the frame",
+"額縁のコケをそっとふく",
+"轻轻擦去相框上的青苔"
+],
+"젊은 선장의 모자 위에 손바닥만 한 아기 크라켄이 앉아 있다. 둘 다 활짝 웃고 있다.": [
+"A palm-sized baby kraken sits on the young captain's hat. Both are beaming.",
+"若い船長の帽子の上に、手のひらほどの赤ちゃんクラーケンが座っている。どちらも満面の笑みだ。",
+"年轻船长的帽子上坐着巴掌大的小克拉肯。两个都笑得很灿烂。"
+],
+"이끼인 줄 알았는데 해파리의 이불이었다.": [
+"What looked like moss was a jellyfish's blanket.",
+"コケだと思ったら、クラゲの布団だった。",
+"以为是青苔，原来是水母的被子。"
+],
+"잠긴 금고를 힘껏 연다": [
+"Force open the locked safe",
+"鍵のかかった金庫を力いっぱい開ける",
+"用力打开上锁的保险箱"
+],
+"금화가 조금, 그리고 자고 있던 해파리가 잔뜩 들어 있었다.": [
+"Inside are a little gold and a lot of sleeping jellyfish.",
+"金貨が少しと、眠っていたクラゲがどっさり入っていた。",
+"里面有一点金币，还有一大堆正在睡觉的水母。"
+],
+"집게 왕국의 모래성. 병정들이 집게를 치켜들고 길을 막는다.": [
+"The sandcastle of the Pincer Kingdom. Soldiers raise their claws and block the way.",
+"ハサミ王国の砂の城。兵隊たちがハサミを振り上げて道をふさぐ。",
+"蟹钳王国的沙堡。士兵们举起钳子拦住去路。"
+],
+"\"가위바위보로 이기면 뭐든 하나 알려 주지! 참고로 우리는 가위만 낸다!\"": [
+"\"Beat us at rock-paper-scissors and we'll tell you one thing! By the way, we only ever play scissors!\"",
+"「じゃんけんに勝ったら、何でも一つ教えてやろう！ちなみに、われらはチョキしか出さん！」",
+"“猜拳赢了就告诉你们一件事！顺便说一句，我们只出剪刀！”"
+],
+"바위를 낸다": [
+"Play rock",
+"グーを出す",
+"出石头"
+],
+"이겼다. \"돛수염도 늘 바위를 냈지. 옆에 있던 커다란 친구는 한 번에 여덟 개씩 냈고.\" 병정들은 삼백 년째 지고 있다고 한다.": [
+"You win. \"Sailbeard always played rock, too. And that huge friend of his played eight at a time.\" The soldiers say they've been losing for three hundred years.",
+"勝った。「帆ヒゲもいつもグーだった。隣にいた大きな友だちは、一度に8つも出していたな。」兵隊たちは三百年間負け続けているという。",
+"赢了。“帆胡子也总是出石头。他旁边那个大块头朋友，一次能出八个。”据说士兵们三百年来一直在输。"
+],
+"가위를 낸다": [
+"Play scissors",
+"チョキを出す",
+"出剪刀"
+],
+"비겼다. 집게 왕국에서는 비기면 결투다.": [
+"A draw. In the Pincer Kingdom, a draw means a duel.",
+"あいこだ。ハサミ王国では、あいこは決闘を意味する。",
+"平局。在蟹钳王国，平局就要决斗。"
+],
+"보를 낸다": [
+"Play paper",
+"パーを出す",
+"出布"
+],
+"졌다. 병정들이 서로 얼싸안고 엉엉 운다. 삼백 년 만의 첫 승리였다. 기념으로 달빛 숫돌을 받았다.": [
+"You lose. The soldiers hug one another and sob. It's their first win in three hundred years. They give you a moonlight whetstone to remember it by.",
+"負けた。兵隊たちが抱き合ってワンワン泣く。三百年ぶりの初勝利だった。記念に月光の砥石をもらった。",
+"输了。士兵们抱在一起放声大哭。这是三百年来的第一场胜利。作为纪念，收到了月光磨刀石。"
+],
+"고블린 왕 뿔뿔이의 해적선이 뱃전을 바짝 붙여 온다. 돛에 \"대박\"이라고 적혀 있다.": [
+"Goblin King Spikes brings his pirate ship right alongside. The sail says \"JACKPOT\".",
+"ゴブリン王ツノツノの海賊船がぴったり横につけてくる。帆には「大当たり」と書いてある。",
+"哥布林王角角的海盗船紧贴过来，船帆上写着“发大财”。"
+],
+"\"유령의 보물이라면 금화가 산더미겠지! 해도를 나한테 넘겨. 해적단 부선장 자리를 주지!\"": [
+"\"A ghost's treasure must be mountains of gold! Hand me the chart, and I'll make you first mate of my pirates!\"",
+"「幽霊の宝なら金貨の山に違いない！海図をよこせ。海賊団の副船長にしてやるぞ！」",
+"“幽灵的宝藏肯定是金山！把海图给我，让你们当海盗团的副船长！”"
+],
+"왕이 들은 소문을 캐낸다": [
+"Dig for the rumors the king has heard",
+"王が聞いたうわさを聞き出す",
+"打探国王听到的传闻"
+],
+"\"소용돌이 밑에 괴물이 산대. 근데 이상하지? 다른 배는 다 부수면서, 멀리 유령선만 보이면 엉엉 운다더라.\"": [
+"\"They say a monster lives under the whirlpool. Funny thing, though. It smashes every ship but bawls whenever it spots the ghost ship from afar.\"",
+"「大渦の下に怪物がいるんだと。でも変だろ？ほかの船は全部壊すのに、遠くに幽霊船が見えるだけでワンワン泣くらしい。」",
+"“听说漩涡底下住着怪物。可是很怪吧？别的船都砸，远远看到幽灵船却哇哇大哭。”"
+],
+"소문 하나에 금화 열두 냥. 내용은 \"바다는 짜다\"였다.": [
+"Twelve gold for one rumor. It was \"The sea is salty.\"",
+"うわさ一つに金貨12枚。内容は「海はしょっぱい」だった。",
+"一条传闻十二枚金币，内容是“海水是咸的”。"
+],
+"밧줄을 타고 넘어가 한판 붙는다": [
+"Swing over on a rope and have it out",
+"ロープで乗り移って一戦交える",
+"荡绳子过去打一架"
+],
+"돛을 활짝 펴고 따돌린다": [
+"Spread every sail and lose them",
+"帆をいっぱいに張って振り切る",
+"张满船帆甩掉他们"
+],
+"파도를 두 번 꺾어 넘자 해적선이 제자리에서 빙빙 돈다. 떨어뜨린 짐에서 쓸 만한 걸 건졌다.": [
+"You cut across two waves, and the pirate ship is left spinning in circles. You salvage something useful from what it dropped.",
+"波を二度かわすと、海賊船はその場でぐるぐる回る。落とした荷物から使えそうなものを拾った。",
+"连续转过两道浪，海盗船在原地打转。从它掉落的货物里捞到了有用的东西。"
+],
+"돛줄이 발에 감겼다. 왕이 부하들과 함께 건너온다.": [
+"A line wraps around your foot. The king comes aboard with his crew.",
+"帆の綱が足にからまった。王が手下と一緒に乗りこんでくる。",
+"帆绳缠住了脚。国王带着手下跳了过来。"
+],
+"…정말로 해도를 넘긴다": [
+"…Actually hand over the chart",
+"…本当に海図を渡す",
+"……真的交出海图"
+],
+"바람이 잠든 밤, 모두 갑판에 누웠다. 어느새 이야기 속으로 들어온 아리가 뱃전에 걸터앉아 있다. 모두 기운을 되찾았다.": [
+"The wind sleeps, and everyone lies on deck. Ari, who has slipped into the story at some point, is perched on the rail. Everyone feels refreshed.",
+"風の眠る夜、みんなで甲板に寝転んだ。いつのまにか物語の中に入ってきたアリが船べりに腰かけている。みんな元気を取り戻した。",
+"无风的夜晚，大家躺在甲板上。不知何时走进故事里的阿丽坐在船舷上。大家都恢复了精神。"
+],
+"\"누군가를 삼백 년이나 기다릴 수 있을까?\"": [
+"\"Could you wait three hundred years for someone?\"",
+"「誰かを三百年も待てると思う？」",
+"“能等一个人等上三百年吗？”"
+],
+"\"친구라면 기다릴 거야.\"": [
+"\"I'd wait for a friend.\"",
+"「友だちなら待つよ。」",
+"“如果是朋友，会等的。”"
+],
+"아리가 한참 동안 별을 올려다본다. \"…기다리는 쪽은 많이 심심할 텐데. 꼭 가 줘야겠구나.\"": [
+"Ari looks up at the stars for a long while. \"…The one waiting must be terribly bored. We simply have to go.\"",
+"アリが長いあいだ星を見上げる。「…待つほうはとても退屈でしょうね。ぜひ行ってあげないと。」",
+"阿丽久久仰望星空。“……等的那一方一定很无聊。一定要去才行呢。”"
+],
+"\"아리, 배 한번 몰아 볼래?\"": [
+"\"Ari, want to try steering?\"",
+"「アリ、船を操縦してみる？」",
+"“阿丽，要不要试试开船？”"
+],
+"키를 쥔 아리의 눈이 반짝인다. 배가 같은 자리를 세 바퀴 돌았다. \"바, 방금은 연습이란다.\"": [
+"Ari's eyes light up at the helm. The ship goes around in three circles. \"Th-that was just practice.\"",
+"舵を握ったアリの目が輝く。船は同じ場所を三周した。「い、今のは練習よ。」",
+"握住船舵的阿丽眼睛发亮。船在原地转了三圈。“刚、刚才是练习。”"
+],
+"선장과 함께 돛을 꿰맨다": [
+"Mend the sails with the captain",
+"船長と一緒に帆をつくろう",
+"和船长一起缝补船帆"
+],
+"\"누가 자꾸 돛대를 부러뜨렸는데… 화는 안 났던 것 같네.\" 선장이 갸웃한다. 별빛 점을 얻었다!": [
+"\"Someone kept breaking my masts… yet I don't think I was ever angry.\" The captain tilts his head. You gained starlight!",
+"「誰かが何度も帆柱を折ったのだが…腹は立たなかった気がするな。」船長が首をかしげる。星の光を手に入れた！",
+"“有谁老是弄断桅杆……可我好像并不生气。”船长歪了歪头。获得了星光点！"
+],
+"3장 · 세상 끝의 소용돌이": [
+"Chapter 3 · The Whirlpool at the End of the World",
+"第3章・世界の果ての大渦",
+"第3章 · 世界尽头的漩涡"
+],
+"바다 한가운데가 거대한 그릇처럼 파여 있다. 해도의 X 표시는 바로 저 소용돌이 밑바닥이다.": [
+"The middle of the sea is hollowed out like a giant bowl. The X on the chart marks the very bottom of that whirlpool.",
+"海の真ん中が巨大な器のようにくぼんでいる。海図の×印は、まさにあの大渦の底だ。",
+"大海中央像巨碗一样凹陷。海图上的X标记，就在那漩涡的底部。"
+],
+"물통은 가벼워졌고, 하늘에서는 번개가 친다.": [
+"The water barrels are light, and lightning splits the sky.",
+"水樽は軽くなり、空では稲妻が光る。",
+"水桶变轻了，天空电闪雷鸣。"
+],
+"선장의 뱃노래를 부르며 들어간다": [
+"Enter singing the captain's shanty",
+"船長の舟歌を歌いながら入る",
+"唱着船长的船歌驶入"
+],
+"꼬물꼬물, 여덟 발로 따라오렴. 소용돌이가 노래에 맞춰 천천히 돌기 시작한다. 별빛 점을 얻었다!": [
+"Wiggle, wiggle, follow me on your eight legs. The whirlpool begins to slow in time with the song. You gained starlight!",
+"モゾモゾ、八本足でついておいで。大渦が歌に合わせてゆっくり回りだす。星の光を手に入れた！",
+"扭啊扭，用八只脚跟我来。漩涡随着歌声慢慢旋转。获得了星光点！"
+],
+"키를 꽉 잡고 물살을 탄다": [
+"Grip the helm and ride the current",
+"舵をしっかり握って流れに乗る",
+"紧握船舵，顺着水流"
+],
+"팔이 빠질 것 같았지만 배는 물살을 타고 미끄러지듯 내려갔다. 별빛 점을 얻었다!": [
+"Your arms nearly come off, but the ship glides down with the current. You gained starlight!",
+"腕が抜けそうだったが、船は流れに乗ってすべるように下りていった。星の光を手に入れた！",
+"胳膊都快脱臼了，但船顺着水流滑了下去。获得了星光点！"
+],
+"배가 팽이처럼 돌았다. 유령 선장마저 멀미를 했다.": [
+"The ship spins like a top. Even the ghost captain gets seasick.",
+"船がコマのように回った。幽霊船長まで船酔いした。",
+"船像陀螺一样旋转。连幽灵船长都晕船了。"
+],
+"물길의 빈틈을 계산한다": [
+"Calculate the gaps in the current",
+"水の流れのすき間を計算する",
+"计算水流的空隙"
+],
+"하나, 둘, 지금! 배가 물의 계단을 톡톡 밟듯 내려간다. 별빛 점을 얻었다!": [
+"One, two, now! The ship descends as if tapping down a staircase of water. You gained starlight!",
+"1、2、今だ！船が水の階段をトントンと踏むように下りていく。星の光を手に入れた！",
+"一，二，就是现在！船像轻踏水的台阶般下行。获得了星光点！"
+],
+"하나, 둘, 셋에 갔어야 했다. 온몸이 흠뻑 젖고 여기저기 멍이 들었다.": [
+"One, two… you should have gone on three. You're soaked through and bruised all over.",
+"1、2、3で行くべきだった。全身ずぶぬれで、あちこちにあざができた。",
+"一，二，应该数到三再走的。全身湿透，到处是淤青。"
+],
+"너무 위험하다. 뱃머리를 돌린다": [
+"It's too dangerous. Turn the ship around",
+"危険すぎる。船首を返す",
+"太危险了。调转船头"
+],
+"소용돌이 밑바닥. 산더미 같은 금화 위에 집채만 한 크라켄이 웅크리고 있다. 다가오는 것은 무엇이든 부숴 버릴 기세다.": [
+"The bottom of the whirlpool. On a mountain of gold crouches a kraken the size of a house, ready to crush anything that comes near.",
+"大渦の底。山のような金貨の上に、家ほどもあるクラーケンがうずくまっている。近づくものは何でも壊しそうな勢いだ。",
+"漩涡底部。堆成山的金币上蜷缩着房子般大的克拉肯，气势汹汹，仿佛要砸碎一切靠近的东西。"
+],
+"선장이 모자를 움켜쥔다. \"저 눈… 어디서 봤더라. 왜 이렇게 가슴이 아프지?\"": [
+"The captain clutches his hat. \"Those eyes… where have I seen them? Why does my heart ache so?\"",
+"船長が帽子を握りしめる。「あの目…どこで見たのだったか。なぜこんなに胸が痛むのだ？」",
+"船长攥紧了帽子。“那双眼睛……在哪里见过。为什么心这么痛？”"
+],
+"\"선장님의 보물은 금화가 아니에요. 꼬물이예요!\"": [
+"\"Captain, your treasure isn't gold. It's Wiggles!\"",
+"「船長の宝物は金貨じゃありません。モゾモゾです！」",
+"“船长，您的宝藏不是金币，是扭扭！”"
+],
+"모은 기억을 하나하나 들려주자 선장의 눈에 빛이 돌아온다. 크라켄이 들었던 다리를 천천히 내린다.": [
+"You tell him the memories one by one, and light returns to the captain's eyes. The kraken slowly lowers its raised arms.",
+"集めた記憶を一つずつ聞かせると、船長の目に光が戻る。クラーケンが振り上げた足をゆっくり下ろす。",
+"把收集的记忆一一讲给他听，船长的眼里恢复了光彩。克拉肯慢慢放下举起的触腕。"
+],
+"물소리에 말이 묻혔다. 너무 오래 기다린 크라켄은 이제 아무도 믿지 않는다.": [
+"The roar of the water buries your words. After waiting so long, the kraken no longer trusts anyone.",
+"水の音に言葉がかき消された。長く待ちすぎたクラーケンは、もう誰も信じない。",
+"话语被水声淹没。等了太久的克拉肯已经不相信任何人了。"
+],
+"무기를 내려놓고 천천히 다가간다": [
+"Lay down your weapons and approach slowly",
+"武器を下ろしてゆっくり近づく",
+"放下武器慢慢靠近"
+],
+"커다란 다리 끝이 조심스레 손바닥에 닿는다. 떨고 있다. 그 모습을 본 선장이 숨을 삼킨다.": [
+"The tip of a great arm carefully touches your palm. It's trembling. Seeing this, the captain catches his breath.",
+"大きな足の先が、おそるおそる手のひらに触れる。震えている。それを見た船長が息をのむ。",
+"巨大的触腕尖小心地碰到手心。它在发抖。看到这一幕，船长屏住了呼吸。"
+],
+"크라켄이 화들짝 놀라 물살을 일으킨다. 겁을 먹은 건 저쪽도 마찬가지였다.": [
+"Startled, the kraken churns up the water. It was just as frightened as you were.",
+"クラーケンがびっくりして水流を起こす。おびえているのは向こうも同じだった。",
+"克拉肯吓了一跳，掀起水流。害怕的不只是你们。"
+],
+"크라켄과 싸워 보물을 차지한다": [
+"Fight the kraken for the treasure",
+"クラーケンと戦って宝を手に入れる",
+"与克拉肯战斗，夺取宝藏"
+],
+"주사위를 내려놓는다. \"아리 선장, 키를 부탁해.\"": [
+"Put down the dice. \"Captain Ari, take the helm.\"",
+"サイコロを置く。「アリ船長、舵を頼む。」",
+"放下骰子。“阿丽船长，船舵交给你了。”"
+],
+"\"…꼬물아.\" 선장이 이름을 부르자 크라켄이 여덟 다리로 유령선을 와락 껴안는다. 돛대가 네 개째 부러졌다.": [
+"\"…Wiggles.\" At the sound of its name, the kraken throws all eight arms around the ghost ship. There goes the fourth mast.",
+"「…モゾモゾ。」船長が名前を呼ぶと、クラーケンが八本の足で幽霊船をぎゅっと抱きしめる。帆柱は四本目が折れた。",
+"“……扭扭。”船长唤出名字，克拉肯用八只触腕一把抱住幽灵船。第四根桅杆也断了。"
+],
+"\"다시 데리러 오겠다고 약속했는데, 내가 너무 늦었구나.\" 삼백 년 동안 지킨 것은 금화가 아니라 그 약속이었다.": [
+"\"I promised I'd come back for you. I'm so very late.\" What it guarded for three hundred years was not gold but that promise.",
+"「また迎えに来ると約束したのに、すっかり遅くなってしまったな。」三百年守っていたのは金貨ではなく、その約束だった。",
+"“说好会再来接你的，我来得太晚了。”三百年来守护的不是金币，而是那个约定。"
+],
+"둘만의 시간을 주고 조용히 물러난다": [
+"Quietly step away and give them time together",
+"二人の時間をあげて、静かに下がる",
+"悄悄退开，让他们独处"
+],
+"\"저희도 이 배에 태워 주세요!\"": [
+"\"Please let us join your crew, too!\"",
+"「私たちもこの船に乗せてください！」",
+"“也让我们上这艘船吧！”"
+],
+"금화를 가득 실은 배가 항구로 돌아왔다. 평생 놀고먹어도 남을 만큼이다. 마을은 사흘 동안 잔치를 벌였다.": [
+"A ship full of gold returned to harbor, enough to live in luxury forever. The village feasted for three days.",
+"金貨をいっぱいに積んだ船が港に帰ってきた。一生遊んで暮らしても余るほどだ。村は三日間お祭り騒ぎだった。",
+"满载金币的船回到了港口，多得一辈子也花不完。村里庆祝了三天三夜。"
+],
+"유령 선장은 금화를 한 닢도 가져가지 않았다. \"이게 아니었던 것 같네.\" 그는 오늘도 투명한 배를 타고 바다를 헤맨다.": [
+"The ghost captain didn't take a single coin. \"I don't think this was it.\" He still wanders the sea in his transparent ship.",
+"幽霊船長は金貨を一枚も受け取らなかった。「これではなかった気がするのだ。」船長は今日も透明な船で海をさまよっている。",
+"幽灵船长一枚金币也没拿。“好像不是这个。”他今天依然乘着透明的船在海上徘徊。"
+],
+"\"부자가 된 걸 축하한단다.\" 아리가 금화 한 닢을 튕겨 본다. \"그런데 저 울음소리는, 언제쯤 그칠까.\"": [
+"\"Congratulations on your riches.\" Ari flips a gold coin. \"But I wonder when that crying will ever stop.\"",
+"「お金持ちになっておめでとう。」アリが金貨を一枚はじく。「でもあの泣き声は、いつになったらやむのかしら。」",
+"“恭喜你们发财。”阿丽弹起一枚金币。“可是那哭声，什么时候才会停呢。”"
+],
+"아침 바다 위로 유령선과 크라켄이 나란히 헤엄친다. 선장의 모습은 어제보다 훨씬 또렷하다. 이제 잊은 것이 없기 때문이다.": [
+"On the morning sea, the ghost ship and the kraken swim side by side. The captain looks far clearer than yesterday, for now he has forgotten nothing.",
+"朝の海を、幽霊船とクラーケンが並んで泳ぐ。船長の姿は昨日よりずっとはっきりしている。もう忘れたことがないからだ。",
+"清晨的海面上，幽灵船和克拉肯并肩而行。船长的身影比昨天清晰得多，因为他已经没有遗忘的事了。"
+],
+"파도마을 사람들은 가끔 부두에서 생선 한 통을 바다에 띄운다. 다음 날이면 빈 통에 예쁜 조개껍데기가 담겨 돌아온다.": [
+"Now and then, the people of Wave Village float a barrel of fish out from the dock. By the next day, the empty barrel comes back full of pretty seashells.",
+"波村の人たちは、ときどき埠頭から魚をひと樽海に浮かべる。次の日には、空の樽にきれいな貝がらが入って戻ってくる。",
+"海浪村的人们偶尔会在码头放一桶鱼到海里。第二天，空桶就会装着漂亮的贝壳漂回来。"
+],
+"\"늦더라도 가 주는 게 좋구나.\" 아리가 해도를 유리병에 도로 넣는다.": [
+"\"Better late than never.\" Ari slips the chart back into its bottle.",
+"「遅くなっても、行ってあげるのがいいわね。」アリが海図をガラス瓶に戻す。",
+"“就算晚了，还是去一趟的好。”阿丽把海图放回玻璃瓶。"
+],
+"\"유령선 선원의 규칙은 하나. 꼬물이의 밥은 꼭 챙길 것!\" 모두 손을 모아 외친다. 선장의 손만 쑥 통과했다.": [
+"\"The ghost crew has one rule. Never forget to feed Wiggles!\" Everyone stacks hands and shouts. Only the captain's hand slips right through.",
+"「幽霊船の決まりは一つ。モゾモゾのごはんを忘れないこと！」みんなで手を重ねて叫ぶ。船長の手だけがすっとすり抜けた。",
+"“幽灵船船员只有一条规矩：绝对不能忘了喂扭扭！”大家叠起手一起喊。只有船长的手穿了过去。"
+],
+"크라켄이 끄는 배는 세상에서 제일 빠르다. 여덟 다리로 노를 젓고, 아홉 번째 박자에는 다 함께 노래한다.": [
+"A ship pulled by a kraken is the fastest in the world. It rows with eight arms, and on the ninth beat everyone sings.",
+"クラーケンが引く船は世界一速い。八本の足でこぎ、九つ目の拍子でみんなが歌う。",
+"克拉肯拉的船是世界上最快的。八只触腕划桨，第九拍大家一起唱歌。"
+],
+"\"다음 항구는 어디니?\" 아리가 묻는다. 책의 마지막 장 뒤로, 빈 종이가 아직 많이 남아 있다.": [
+"\"Where's the next port?\" asks Ari. After the book's last page, there is still plenty of blank paper.",
+"「次の港はどこ？」アリがたずねる。本の最後のページの後ろには、白い紙がまだたくさん残っている。",
+"“下一个港口是哪里？”阿丽问。书的最后一页后面，还有许多空白的纸。"
+],
+"뱃머리를 돌렸지만 물이 떨어져 이름 없는 섬에 닿았다. 야자열매는 달고, 모래는 따뜻하고, 할 일은 하나도 없다.": [
+"You turned back, but the water ran out, and you washed up on a nameless island. The coconuts are sweet, the sand is warm, and there's nothing at all to do.",
+"船首を返したものの水がなくなり、名もない島に着いた。ヤシの実は甘く、砂はあたたかく、することは何もない。",
+"虽然调转了船头，水却耗尽了，漂到一座无名岛。椰子香甜，沙滩温暖，什么事都不用做。"
+],
+"사흘째 되던 날 구조선이 왔다. 모두 야자수 뒤에 숨었다. 그 뒤로 구조선은 일곱 번을 더 왔다 갔다.": [
+"On the third day, a rescue ship came. Everyone hid behind the palm trees. It came back seven more times.",
+"三日目に救助船が来た。みんなヤシの木の後ろに隠れた。その後、救助船は七回も来ては帰っていった。",
+"第三天来了救援船。大家都躲到了椰子树后。之后救援船又来了七次。"
+],
+"\"모험을 떠나서 휴가를 찾다니.\" 아리가 책에 모래시계를 올려놓는다. \"그것도 재주란다.\"": [
+"\"You set out for adventure and found a vacation.\" Ari stands an hourglass on the book. \"That takes talent, too.\"",
+"「冒険に出て休暇を見つけるなんてね。」アリが本の上に砂時計を置く。「それも才能よ。」",
+"“出门冒险却找到了假期。”阿丽把沙漏放在书上。“这也是一种本事呢。”"
+],
+"\"고블린 해적단의 새 부선장님께 만세!\" 첫 임무는 갑판 닦기였다. 두 번째 임무도 갑판 닦기였다.": [
+"\"Hurrah for the new first mates of the goblin pirates!\" Your first job was swabbing the deck. So was your second.",
+"「ゴブリン海賊団の新しい副船長、万歳！」最初の任務は甲板みがきだった。二つ目の任務も甲板みがきだった。",
+"“哥布林海盗团的新副船长万岁！”第一个任务是擦甲板。第二个任务还是擦甲板。"
+],
+"왕은 해도를 거꾸로 들고 삼 년째 보물을 찾고 있다. 유령 선장은 부두에서 아직도 도와줄 사람을 기다린다.": [
+"The king has been hunting for treasure for three years with the chart upside down. On the dock, the ghost captain still waits for someone to help him.",
+"王は海図を逆さまに持って、もう三年も宝を探している。幽霊船長は埠頭で、今も助けてくれる人を待っている。",
+"国王倒拿着海图，找了三年宝藏。幽灵船长仍在码头等着愿意帮忙的人。"
+],
+"\"고블린 급식은 맛있니?\" 아리가 묻는다. 분하지만 맛있다.": [
+"\"Is the goblin food any good?\" asks Ari. Annoyingly, it is.",
+"「ゴブリンの給食はおいしい？」アリがたずねる。くやしいけれど、おいしい。",
+"“哥布林的伙食好吃吗？”阿丽问。虽然不甘心，但是好吃。"
+],
+"\"내가? 이야기꾼이 이야기 속에서 키를 잡다니, 그런 규칙은…\" 아리가 선장 모자를 쓴다. 귀 때문에 조금 비뚤어졌다.": [
+"\"Me? A storyteller taking the helm inside the story? There's no such rule…\" Ari puts on the captain's hat. It sits a little crooked over those ears.",
+"「私が？語り手が物語の中で舵を握るなんて、そんな決まりは…」アリが船長の帽子をかぶる。耳のせいで少し傾いている。",
+"“我？讲故事的人在故事里掌舵，哪有这种规矩……”阿丽戴上船长帽。因为耳朵，帽子有点歪。"
+],
+"아리 선장의 첫 명령은 \"모두 노래할 것\"이었다. 아홉 꼬리가 박자를 맞추자 크라켄도 다리 여덟 개로 따라 춘다. 합치면 열일곱 박자다.": [
+"Captain Ari's first order was \"Everybody sing.\" As nine tails keep time, the kraken dances along on eight legs. That makes seventeen beats.",
+"アリ船長の最初の命令は「全員歌うこと」だった。九本のしっぽが拍子を取ると、クラーケンも八本の足で踊りだす。合わせて十七拍子だ。",
+"阿丽船长的第一道命令是“大家唱歌”。九条尾巴打起拍子，克拉肯也用八只脚跟着跳舞。加起来是十七拍。"
+],
+"\"다음 항해에도 나를 태워 주겠니?\" 대답 대신 모두가 모자를 고쳐 씌워 주었다.": [
+"\"Will you take me along on the next voyage, too?\" Instead of answering, everyone straightens Ari's hat.",
+"「次の航海にも、私を乗せてくれる？」返事の代わりに、みんなで帽子をかぶせ直してあげた。",
+"“下次航海也会带上我吗？”大家没有回答，而是替阿丽把帽子戴正了。"
+],
+"삼백 년 만의 마중": [
+"Three Hundred Years Late",
+"三百年ぶりのお迎え",
+"迟到三百年的迎接"
+],
+"선장에게 진짜 보물을 찾아 준다": [
+"Find the captain's true treasure",
+"船長に本当の宝物を見つけてあげる",
+"为船长找到真正的宝藏"
+],
+"유령선의 새 선원들": [
+"The Ghost Ship's New Crew",
+"幽霊船の新しい船員たち",
+"幽灵船的新船员"
+],
+"다정하게 항해한 뒤 배에 남는다": [
+"Sail kindly, then stay aboard",
+"やさしく航海したあと、船に残る",
+"温柔地航行，然后留在船上"
+],
+"금화를 가득 실은 배": [
+"A Ship Full of Gold",
+"金貨をいっぱい積んだ船",
+"满载金币的船"
+],
+"크라켄을 힘으로 이긴다": [
+"Defeat the kraken by force",
+"クラーケンに力で勝つ",
+"用武力战胜克拉肯"
+],
+"끝나지 않는 휴가": [
+"The Endless Vacation",
+"終わらない休暇",
+"没有尽头的假期"
+],
+"세상 끝에서 뱃머리를 돌린다": [
+"Turn back at the end of the world",
+"世界の果てで船首を返す",
+"在世界尽头调转船头"
+],
+"갑판 닦는 부선장": [
+"Deck-Swabbing First Mates",
+"甲板みがきの副船長",
+"擦甲板的副船长"
+],
+"고블린 왕에게 해도를 넘긴다": [
+"Hand the chart to the Goblin King",
+"ゴブリン王に海図を渡す",
+"把海图交给哥布林王"
+],
+"아리 선장의 첫 항해": [
+"Captain Ari's Maiden Voyage",
+"アリ船長の初航海",
+"阿丽船长的首航"
+],
+"이야기꾼에게 키를 맡길 만큼 친해진다": [
+"Get close enough to trust the storyteller with the helm",
+"語り手に舵を任せられるほど仲良くなる",
+"亲近到能把船舵交给讲故事的人"
+],
+"2장 · 서리성 수사": [
+"Chapter 2 · The Frost Castle Investigation",
+"第2章・霜の城の捜査",
+"第2章 · 霜之城调查"
+]
+}
