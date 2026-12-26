@@ -3,15 +3,15 @@ import { HERO } from './data.js';
 
 export const HALF = 450, MAX_SEP = 620, GRAV = 0.62, FPS = 60;
 export const GAUGE = 100, JUST = 7; // 딱 막기: 맞기 직전 7프레임 안에 막기 시작
-export const NONE = Object.freeze({ x: 0, up: false, down: false, a: false, b: false, s: false, u: false });
+export const NONE = Object.freeze({ x: 0, up: false, down: false, g: false, a: false, b: false, s: false, u: false });
 
 function rng(x) { let t = x >>> 0; return () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r ^= r + Math.imul(r ^ (r >>> 7), 61 | r); return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; }
 
 function fighter(id, side) {
   const h = HERO[id];
   return { id, hero: h, side, x: 0, y: 0, vx: 0, vy: 0, face: side ? -1 : 1, st: 'idle', f: 0, key: null, mv: null, seq: 0, used: new Set(),
-    hp: h.hp, max: h.hp, red: h.hp, gauge: 0, cd: { s1: 0, s2: 0 }, inv: 0, stun: 0, conn: 0, buf: null, combo: 0, comboD: 0, jug: 0,
-    guardF: 0, tap: { x: 0, t: 0, last: 0 }, airUsed: false, dash: 0, wins: 0, held: null, stats: { hit: 0, max: 0, just: 0, dealt: 0 } };
+    hp: h.hp, max: h.hp, red: h.hp, gauge: 0, cd: { s1: 0, s2: 0, s3: 0 }, inv: 0, stun: 0, conn: 0, buf: null, combo: 0, comboD: 0, jug: 0,
+    guardF: 99, bk: false, cr: false, tap: { x: 0, t: 0, last: 0 }, airUsed: false, dash: 0, wins: 0, held: null, stats: { hit: 0, max: 0, just: 0, dealt: 0 } };
 }
 
 // o: { a, b, stage, rounds(먼저 이겨야 하는 수), time(초, 0이면 없음), hp: [비율, 비율], dmg: [배율, 배율], gauge: [n, n], training, seed }
@@ -25,8 +25,8 @@ export function newMatch(o) {
 function startRound(g, first) {
   g.round++; g.phase = 'intro'; g.pt = 0; g.time = g.o.time * FPS; g.shots = []; g.slow = 0; g.stop = 0; g.freeze = 0; g.dark = 0; g.last = null;
   g.p.forEach((f, i) => {
-    Object.assign(f, { x: i ? 110 : -110, y: 0, vx: 0, vy: 0, face: i ? -1 : 1, st: 'idle', f: 0, key: null, mv: null, inv: 0, stun: 0, conn: 0, buf: null, combo: 0, comboD: 0, jug: 0, held: null, airUsed: false, dash: 0, guardF: 0 });
-    f.cd.s1 = f.cd.s2 = 0;
+    Object.assign(f, { x: i ? 110 : -110, y: 0, vx: 0, vy: 0, face: i ? -1 : 1, st: 'idle', f: 0, key: null, mv: null, inv: 0, stun: 0, conn: 0, buf: null, combo: 0, comboD: 0, jug: 0, held: null, airUsed: false, dash: 0, guardF: 99, bk: false, cr: false });
+    f.cd.s1 = f.cd.s2 = f.cd.s3 = 0;
     if (!first) f.hp = f.max;
     f.red = f.hp;
   });
@@ -34,7 +34,9 @@ function startRound(g, first) {
 }
 const other = (g, f) => g.p[1 - f.side];
 const win = (r, f) => r && f >= r[0] && f <= r[1];
-export const canAct = (f) => f.st === 'idle' || f.st === 'walk' || f.st === 'guard';
+export const canAct = (f) => f.st === 'idle' || f.st === 'walk' || f.st === 'guard' || f.st === 'crouch';
+// 막는 중: 뒤로 걷거나(앉아서 뒤를 눌러도) 막기 버튼을 누르는 동안
+export const guarding = (f) => f.st === 'blocked' || (canAct(f) && f.bk);
 export const grounded = (f) => f.y >= 0;
 export const firstHit = (m) => m.hits.length ? m.hits[0].a : (m.ev && m.ev[0] ? m.ev[0].f : 0);
 
@@ -43,7 +45,7 @@ function startMove(g, f, key, keepFace) {
   const op = other(g, f), mv = f.hero.moves[key];
   if (!keepFace && grounded(f)) f.face = op.x >= f.x ? 1 : -1;
   set(f, 'move'); f.key = key; f.mv = mv; f.used.clear(); f.conn = 0; f.seq++; f.buf = null;
-  if (key === 's1' || key === 's2') { f.cd[key] = mv.cd; }
+  if (key in f.cd) { f.cd[key] = mv.cd; }
   if (key === 'u') { f.gauge = 0; g.freeze = 42; g.ev.push({ t: 'super', side: f.side, n: mv.n }); }
   if (mv.air) f.airUsed = true;
   g.ev.push({ t: 'move', side: f.side, key });
@@ -53,19 +55,24 @@ function startMove(g, f, key, keepFace) {
 function pickMove(g, f, op, b) {
   if (b.k === 'u') return f.gauge >= GAUGE ? 'u' : null;
   if (b.k === 's') {
-    const key = b.dir && b.dir === (op.x >= f.x ? 1 : -1) ? 's2' : 's1';
+    const key = b.down ? 's3' : b.dir && b.dir === (op.x >= f.x ? 1 : -1) ? 's2' : 's1';
     return f.cd[key] <= 0 ? key : null;
   }
-  if (b.k === 'b') return (op.st === 'guard' || op.st === 'blocked') && grounded(op) && Math.abs(op.x - f.x) < 66 ? 'th' : 'h';
-  return 'l1';
+  if (b.k === 'b' && b.down) return 'ch';
+  if (b.k === 'b') return guarding(op) && grounded(op) && Math.abs(op.x - f.x) < 66 ? 'th' : 'h';
+  return b.down ? 'cl' : 'l1';
 }
-const CHAIN = { l1: 'l2', l2: 'l3' };
+const CHAIN = { l1: 'l2', l2: 'l3', cl: 'cl2' };
 
 function control(g, f, inp) {
   const op = other(g, f);
   const dirTo = op.x >= f.x ? 1 : -1;
   // 버튼은 잠깐 기억해 둔다 (조금 일찍 눌러도 나감)
-  for (const k of ['u', 's', 'b', 'a']) if (inp[k]) { f.buf = { k, t: 10, dir: inp.x }; break; }
+  for (const k of ['u', 's', 'b', 'a']) if (inp[k]) { f.buf = { k, t: 10, dir: inp.x, down: inp.down }; break; }
+  // 막기: 뒤를 누르고 있는 시간을 센다 (방금 눌렀으면 딱 막기). 상대가 넘어가서 저절로 뒤가 된 것은 빼고
+  const bk = !!inp.g || (!!inp.x && inp.x === -dirTo);
+  f.guardF = !bk ? 99 : f.bk ? f.guardF + 1 : inp.g || inp.x !== f.tap.last ? 0 : 99;
+  f.bk = bk;
   // 같은 방향 두 번 톡톡 = 대시
   let dash = 0;
   if (inp.x !== f.tap.last) {
@@ -98,7 +105,8 @@ function control(g, f, inp) {
   if (!canAct(f)) return;
   f.face = dirTo;
   if (f.buf) { const k = pickMove(g, f, op, f.buf); if (k) { startMove(g, f, k); return; } }
-  if (inp.down) { if (f.st !== 'guard') { set(f, 'guard'); f.guardF = 0; } f.vx *= 0.6; return; }
+  if (inp.down) { if (f.st !== 'crouch') set(f, 'crouch'); f.vx *= 0.6; return; }
+  if (inp.g) { if (f.st !== 'guard') set(f, 'guard'); f.vx *= 0.6; return; }
   if (inp.up) { set(f, 'air'); f.vy = -f.hero.jump; f.vx = inp.x * f.hero.spd * 1.15; f.y = -0.01; f.airUsed = false; g.ev.push({ t: 'jump', side: f.side }); return; }
   if (dash) { set(f, 'dash'); f.dash = dash; f.vx = dash * (dash === dirTo ? 8.6 : 7.4) * (0.7 + f.hero.spd / 11); if (dash !== dirTo) f.inv = Math.max(f.inv, 7); g.ev.push({ t: 'dash', side: f.side }); return; }
   if (inp.x) { if (f.st !== 'walk') set(f, 'walk'); f.vx = inp.x * f.hero.spd * (inp.x === dirTo ? 1 : 0.8); }
@@ -129,9 +137,10 @@ function moveEvents(g, f, m) {
   }
 }
 
+const crouched = (f) => f.st === 'crouch' || (f.st === 'blocked' && f.cr) || (f.st === 'move' && f.mv.crouch);
 export function hurtbox(f) {
   const z = f.hero.sz, low = f.st === 'move' && win(f.mv.low, f.f);
-  return { x0: f.x - 20 * z, x1: f.x + 20 * z, y0: f.y - (low ? 34 : f.st === 'guard' ? 84 : 92) * z, y1: f.y };
+  return { x0: f.x - 20 * z, x1: f.x + 20 * z, y0: f.y - (low ? 34 : crouched(f) ? 58 : 92) * z, y1: f.y };
 }
 function hitbox(f, h) {
   const z = f.hero.sz;
@@ -155,11 +164,11 @@ function strike(g, att, op, h, o = {}) {
     return 'counter';
   }
   // 막기
-  if (!h.grab && !h.sure && (op.st === 'guard' || op.st === 'blocked')) {
-    const just = op.st === 'guard' && op.guardF <= JUST;
+  if (!h.grab && !h.sure && guarding(op)) {
+    const just = op.st !== 'blocked' && op.guardF <= JUST;
     const chip = just ? 0 : (o.special ? 0.14 : 0) * h.d * att.hero.pow * g.o.dmg[att.side];
     op.hp = Math.max(1, op.hp - chip); op.red = Math.min(op.red, op.hp + chip);
-    op.st = 'blocked'; op.f = 0; op.stun = just ? 4 : Math.round(h.st * 0.55); op.vx = dir * (just ? 1.5 : Math.min(5, 1.6 + h.kx * 0.3));
+    op.cr = crouched(op); op.st = 'blocked'; op.f = 0; op.stun = just ? 4 : Math.round(h.st * 0.55); op.vx = dir * (just ? 1.5 : Math.min(5, 1.6 + h.kx * 0.3));
     if (just) { op.gauge = Math.min(GAUGE, op.gauge + 10); op.stats.just++; if (!o.shot && grounded(att)) { set(att, 'stagger'); att.stun = 26; att.vx = -dir * 4; } }
     else { att.gauge = Math.min(GAUGE, att.gauge + h.d * 0.5); if (!o.shot) att.vx -= dir * 1.2; }
     g.stop = Math.max(g.stop, just ? 9 : 4);
@@ -240,7 +249,7 @@ function shots(g) {
     if (touchable(op) && op.st !== 'held' && over(box, hurtbox(op))) {
       const dir = sp.track != null || sp.tall ? (op.x >= f.x ? 1 : -1) : (s.vx >= 0 ? 1 : -1);
       const r = strike(g, f, op, sp, { shot: true, special: true, sup: sp.sup, dir, x: (s.x + op.x) / 2, y: sp.tall || sp.ground ? op.y - 40 : s.y });
-      if (r) { s.hits--; s.wait = sp.gap || 8; if (s.hits <= 0) s.life = 0; }
+      if (r) { s.hits--; s.wait = sp.gap || 8; if (s.hits <= 0) { if (sp.tall) s.wait = 999; else s.life = 0; } } // 솟아오른 것은 맞힌 뒤에도 잠깐 남아 보인다
     }
   }
   // 날아가는 것끼리 부딪히면 서로 사라짐 (필살기는 안 사라짐)
@@ -304,15 +313,14 @@ function push(g) {
 
 function advance(g, f) {
   f.f++;
-  for (const k of ['s1', 's2']) if (f.cd[k] > 0) f.cd[k]--;
+  for (const k in f.cd) if (f.cd[k] > 0) f.cd[k]--;
   if (f.inv > 0 && f.inv < 900) f.inv--;
   if (f.buf && --f.buf.t <= 0) f.buf = null;
   switch (f.st) {
-    case 'guard': f.guardF++; break;
     case 'dash': if (f.f >= 14) { set(f, 'idle'); f.vx *= 0.5; } break;
     case 'hurt': case 'blocked': case 'stagger': case 'land':
-      if (--f.stun <= 0) { const was = f.st; set(f, was === 'blocked' ? 'guard' : 'idle'); f.guardF = 99; } break;
-    case 'down': if (f.f >= 24) { set(f, 'up'); f.inv = 22; } break;
+      if (--f.stun <= 0) set(f, f.st === 'blocked' && f.cr ? 'crouch' : 'idle'); break;
+    case 'down': if (f.f >= 24) set(f, 'up'); break; // 눕고 일어나는 동안만 안 맞는다 (일어난 뒤 무적은 없음)
     case 'up': if (f.f >= 12) set(f, 'idle'); break;
     case 'move': {
       moveEvents(g, f, f.mv);
@@ -370,5 +378,5 @@ export function step(g, i0 = NONE, i1 = NONE) {
   }
 }
 function bufferOnly(g, i0, i1) {
-  [i0, i1].forEach((inp, i) => { const f = g.p[i]; if (g.phase === 'fight') for (const k of ['u', 's', 'b', 'a']) if (inp[k]) { f.buf = { k, t: 10, dir: inp.x }; break; } });
+  [i0, i1].forEach((inp, i) => { const f = g.p[i]; if (g.phase === 'fight') for (const k of ['u', 's', 'b', 'a']) if (inp[k]) { f.buf = { k, t: 10, dir: inp.x, down: inp.down }; break; } });
 }

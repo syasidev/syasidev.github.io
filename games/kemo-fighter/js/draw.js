@@ -12,6 +12,8 @@ const ln = (x, pts, w, col) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap
 const BASE = { r: 0, bx: 0, by: 0, hx: 3, hy: 0, f: [27, -52], b: [13, -46], lf: [12, 0], lb: [-13, 0], sq: 1, wa: -0.9, fl: 1 };
 const P = (o) => ({ ...BASE, ...o });
 const AIR = P({ r: -0.05, f: [26, -66], b: [-20, -62], lf: [12, -12], lb: [-12, -6] });
+const CR = P({ r: 0.1, by: 15, sq: 0.84, hy: 13, hx: 5, f: [28, -44], b: [16, -38], lf: [18, 0], lb: [-20, 0], wa: -0.5 });
+const C2 = (o) => ({ ...CR, ...o });
 // 공격 자세: [힘 모으기, 때리기, (때린 뒤)]
 const A = {
   jab: [P({ r: -0.08, f: [10, -54], b: [16, -48] }), P({ r: 0.12, bx: 5, f: [62, -58], b: [8, -48], lf: [20, 0], wa: 0.05 })],
@@ -47,6 +49,16 @@ const A = {
   slide: [P({ by: 14, sq: 0.9 }), P({ r: -1.1, by: 16, lf: [50, -14], lb: [30, -6], f: [-6, -60], b: [-22, -40] })],
   night: [P({ r: 0.3, by: 6 }), P({ r: 0.35, bx: 8, f: [58, -64], b: [44, -40], lf: [26, 0], lb: [-26, -4] })],
   tails: [P({ by: 8, sq: 0.94, f: [14, -40], b: [8, -40] }), P({ r: 0.1, f: [40, -80], b: [-36, -80], lf: [18, 0], lb: [-18, 0] })],
+  cjab: [CR, C2({ r: 0.2, bx: 5, f: [60, -34], wa: 0.2 })],
+  ckick: [CR, C2({ r: -0.16, lf: [62, -8], f: [10, -44], b: [-16, -34], wa: 0.3 })],
+  csweep: [C2({ r: 0.24, f: [6, -30], lf: [4, 0], wa: -2.2 }), C2({ r: -0.34, bx: 2, lf: [78, -3], lb: [-14, 0], f: [-6, -40], b: [-30, -20], wa: 0.35 })],
+  cspin: [C2({ r: 0.2 }), C2({ r: -0.2, lf: [70, -4], lb: [-16, 0], f: [16, -50], b: [-30, -46] })],
+  cplace: [CR, C2({ r: 0.34, bx: 6, f: [48, -12], b: [34, -14] })],
+  cscratch: [C2({ f: [-10, -50] }), C2({ r: 0.4, bx: 10, f: [62, -18], b: [44, -30], lf: [28, 0], lb: [-28, 0] })],
+  upslash: [C2({ r: 0.3, f: [-8, -22], b: [-2, -26], wa: 2.5 }), P({ r: -0.2, bx: 4, f: [36, -112], b: [22, -84], lf: [20, 0], lb: [-18, 0], wa: -1.1 })],
+  belly: [P({ r: 0.14, by: 8, sq: 0.92, f: [-6, -40], b: [-16, -40] }), P({ r: -0.36, bx: 20, f: [-16, -78], b: [-28, -70], lf: [18, 0], lb: [-14, 0] })],
+  dig: [C2({ r: 0.5, f: [40, -10], b: [30, -8] }), P({ ...AIR, r: -0.15, f: [28, -112], b: [-24, -108] })],
+  pot: [C2({}), CR],
   vanish: [P({ by: 8, sq: 0.94, f: [16, -70], b: [10, -66] }), P({ r: -0.25, lf: [62, -48], f: [0, -62], b: [-20, -56] })]
 };
 
@@ -57,9 +69,10 @@ function targetPose(f, tick) {
     case 'lose': return P({ r: 0.1, by: 14, sq: 0.9, hy: 6, f: [20, -24], b: [-14, -24], lf: [16, 0], lb: [-18, 0] });
   }
   switch (f.st) {
-    case 'walk': { const s = Math.sin(t * 0.3) * 13; return P({ r: 0.04 * Math.sign(f.vx * f.face), by: -Math.abs(Math.cos(t * 0.3)) * 2, lf: [s + 2, -Math.max(0, Math.cos(t * 0.3)) * 7], lb: [-s - 2, -Math.max(0, -Math.cos(t * 0.3)) * 7] }); }
+    case 'walk': { const s = Math.sin(t * 0.3) * 13; return P({ ...(f.bk ? { f: [30, -76], b: [24, -58], hx: -1 } : {}), r: f.bk ? -0.07 : 0.04, by: -Math.abs(Math.cos(t * 0.3)) * 2, lf: [s + 2, -Math.max(0, Math.cos(t * 0.3)) * 7], lb: [-s - 2, -Math.max(0, -Math.cos(t * 0.3)) * 7] }); }
     case 'dash': return P({ r: f.dash === f.face ? 0.32 : -0.22, by: 4, f: [22, -48], b: [-18, -46], lf: [24, -4], lb: [-28, -2] });
-    case 'guard': case 'blocked': return P({ r: f.st === 'blocked' ? -0.2 : -0.06, by: 8, sq: 0.94, hx: -2, hy: 3, f: [30, -76], b: [24, -58], lf: [14, 0], lb: [-18, 0], wa: -1.5 });
+    case 'crouch': return f.bk ? C2({ r: 0, f: [32, -62], b: [26, -46] }) : CR;
+    case 'guard': case 'blocked': if (f.st === 'blocked' && f.cr) return C2({ r: -0.12, f: [32, -62], b: [26, -46] }); return P({ r: f.st === 'blocked' ? -0.2 : -0.06, by: 8, sq: 0.94, hx: -2, hy: 3, f: [30, -76], b: [24, -58], lf: [14, 0], lb: [-18, 0], wa: -1.5 });
     case 'air': return f.vy < 0 ? AIR : P({ ...AIR, f: [24, -84], b: [-24, -84], lf: [10, -4], lb: [-10, -10] });
     case 'land': return P({ by: 12, sq: 0.88 });
     case 'hurt': case 'held': return P({ r: -0.34, bx: -5, hx: -6, f: [22, -36], b: [-22, -70], lf: [14, 0], lb: [-14, 0] });
@@ -75,9 +88,10 @@ function targetPose(f, tick) {
         if (f.f >= end - 7 && f.f < end) return A.strong[0]; if (f.f >= end) return f.f < end + 12 ? A[m.pose === 'night' ? 'strong' : 'upper'][1] : BASE;
         if (f.f < 5) return w; const k = Math.floor(f.f / 3) % 2; return P({ ...s, f: k ? [66, -62] : [14, -52], b: k ? [8, -48] : [62, -48] });
       }
+      if (m.pose === 'cspin' && f.f >= h0 - 2 && f.f <= h1 + 3) return Math.floor((f.f - h0 + 2) / 6) % 2 ? C2({ r: 0.2, lf: [16, 0], lb: [-72, -4], f: [34, -46], b: [-14, -50] }) : s;
       if (f.f < h0 - 2) return w;
       if (f.f <= h1 + 5) return s;
-      return f.y < 0 ? AIR : BASE;
+      return f.y < 0 ? AIR : m.crouch ? CR : BASE;
     }
   }
   const br = Math.sin(t * 0.075) * 1.6;
@@ -101,6 +115,8 @@ export function drawFighter(x, H, p, px, py, scale, face, o = {}) {
   x.translate(px, py); x.scale(scale * face * H.sz, scale * H.sz);
   if (o.form === 'stone') { stone(x, t); x.restore(); return; }
   if (o.form === 'bell') { bellShape(x); x.restore(); return; }
+  if (o.form === 'pot') { potShape(x, t); x.restore(); return; }
+  if (o.form === 'mound') { mound(x, t); x.restore(); return; }
   if (o.form === 'wheel') wheelBack(x, t);
   x.translate(p.bx, p.by);
   if (o.spin) { x.translate(0, -52); x.rotate(o.spin); x.translate(0, 52); }
@@ -240,6 +256,18 @@ function stone(x, t) {
   x.strokeStyle = '#5f5c70'; x.lineWidth = 2.6; x.lineCap = 'round'; for (const ex of [-7, 13]) { x.beginPath(); x.arc(ex, -80, 5, 0.3, Math.PI - 0.3); x.stroke(); } x.beginPath(); x.arc(3, -72, 4, 0.2, Math.PI - 0.2); x.stroke();
   x.fillStyle = '#e8435a'; x.beginPath(); x.moveTo(-20, -60); x.quadraticCurveTo(0, -48, 20, -60); x.lineTo(12, -38); x.quadraticCurveTo(0, -32, -12, -38); x.closePath(); x.fill();
 }
+function potShape(x, t) {
+  // 찻주전자가 된 포코 (꼬리와 귀는 못 숨김)
+  el(x, -44, -20, 20, 10, 0.5, '#b08a68'); el(x, -57, -27, 6, 8, 0.5, '#6a523c');
+  x.strokeStyle = '#3f3a4e'; x.lineWidth = 7; x.lineCap = 'round'; x.beginPath(); x.arc(0, -62, 30, Math.PI * 1.08, Math.PI * 1.92); x.stroke();
+  ln(x, [[30, -30], [46, -40], [52, -56]], 13, '#5c566e');
+  for (const q of [-20, 20]) el(x, q, -5, 7, 6, 0, '#8a6a4e');
+  el(x, 0, -34, 40, 30, 0, '#5c566e'); el(x, -12, -46, 14, 7, -0.4, 'rgba(255,255,255,.2)'); el(x, 0, -61, 21, 6, 0, '#7a7490'); c(x, 0, -69, 5, '#ffd27a');
+  for (const q of [-15, 15]) { c(x, q, -68, 8, '#b08a68'); c(x, q, -68, 4, '#4a3426'); }
+  for (const q of [2, 20]) { x.strokeStyle = '#fff'; x.lineWidth = 2.6; x.beginPath(); x.arc(q, -36, 5, Math.PI * 1.1, Math.PI * 1.9); x.stroke(); }
+  leafShape(x, -2, -80 + Math.sin(t * 20) * 2, 11, 0.3);
+}
+function mound(x, t) { for (const [q, r] of [[-16, 12], [14, 13], [0, 18]]) { x.fillStyle = q ? '#7a5638' : '#93683f'; x.beginPath(); x.arc(q, 2, r + Math.sin(t * 40 + q) * 1.5, Math.PI, 0); x.fill(); } }
 function bellShape(x) {
   const g = x.createLinearGradient(-60, 0, 60, 0); g.addColorStop(0, '#7a5a2a'); g.addColorStop(0.35, '#f0c868'); g.addColorStop(0.6, '#c8963e'); g.addColorStop(1, '#6a4a22');
   x.fillStyle = g; x.beginPath(); x.moveTo(-60, 0); x.quadraticCurveTo(-52, -30, -48, -80); x.quadraticCurveTo(-42, -126, 0, -128); x.quadraticCurveTo(42, -126, 48, -80); x.quadraticCurveTo(52, -30, 60, 0); x.closePath(); x.fill();
@@ -258,6 +286,8 @@ export function formOf(f) {
   const p = f.mv.pose;
   if (p === 'stone') return f.f >= 14 && f.f < 48 ? 'stone' : null;
   if (p === 'bell') return f.f >= 22 && f.f < 80 ? 'bell' : null;
+  if (p === 'pot') return f.f >= 6 && f.f < 46 ? 'pot' : null;
+  if (p === 'dig') return f.f >= 7 && f.f < 27 ? 'mound' : null;
   if (p === 'wheel') return f.f >= 5 && f.f < 38 ? 'wheel' : null;
   return null;
 }
@@ -285,6 +315,9 @@ export function drawShot(x, s, t) {
     case 'seed': x.rotate(Math.atan2(s.vy, s.vx)); el(x, 0, 0, 10, 5.5, 0, '#2c2430'); ln(x, [[-7, -1.5], [6, -1.5]], 1.5, '#f3efff'); ln(x, [[-6, 1.8], [5, 1.8]], 1.5, '#f3efff'); break;
     case 'leaf': leafShape(x, 0, 0, s.r * 1.25, t * 22); break;
     case 'food': x.rotate(Math.sin(t * 6 + s.id) * 0.5); x.font = '30px sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#fff'; x.fillText(FOODS[s.s.v % FOODS.length], 0, 0); break;
+    case 'ember': x.translate(0, -s.r * 0.7); flame(x, s.r * (0.85 + Math.sin(t * 9 + s.id) * 0.08), t + s.id, s.side ? ['#8f6bff', '#c9b0ff', '#fff'] : ['#ff7a3c', '#ffc65c', '#fff6d8'], Math.PI / 2); break;
+    case 'acorn': x.translate(0, -s.r); x.rotate(s.ang * 1.4); el(x, 0, 3, s.r * 0.86, s.r, 0, '#c98a4a'); el(x, -4, 4, 3, 7, 0.2, 'rgba(255,255,255,.35)'); x.fillStyle = '#7a5230'; x.beginPath(); x.ellipse(0, -3, s.r, s.r * 0.72, 0, Math.PI, 0); x.closePath(); x.fill(); ln(x, [[0, -s.r * 0.9], [2, -s.r * 1.3]], 4, '#5a3a22'); break;
+    case 'sprout': { const h = Math.min(1, (s.age - s.s.delay) / 4) * 96; x.fillStyle = '#ff8a3c'; x.beginPath(); x.moveTo(-21, 0); x.quadraticCurveTo(-22, -h * 0.55, 0, -h); x.quadraticCurveTo(22, -h * 0.55, 21, 0); x.closePath(); x.fill(); for (const [q, w] of [[0.25, 13], [0.48, 10], [0.68, 6]]) ln(x, [[-w, -h * q], [-w + 10, -h * q - 2]], 2.4, '#c85f1c'); for (const a of [-1, 0, 1]) ln(x, [[a * 12, 0], [a * 24, -11 + Math.abs(a) * 4]], 5, '#5ab86a'); break; }
     case 'pillar': { const h = 150 * Math.min(1, (s.age - 14) / 5); for (const [w, col] of [[34, 'rgba(224,88,138,.55)'], [24, '#ff8fc0'], [12, '#fff0f8']]) { x.fillStyle = col; x.beginPath(); x.moveTo(-w, 0); for (let i = 0; i <= 6; i++) x.lineTo(-w * (1 - i / 7) + Math.sin(t * 24 + i * 1.7) * 4, -h * i / 6 * (w > 30 ? 1.06 : 1)); for (let i = 6; i >= 0; i--) x.lineTo(w * (1 - i / 7) + Math.sin(t * 24 + i * 1.7 + 1) * 4, -h * i / 6 * (w > 30 ? 1.06 : 1)); x.closePath(); x.fill(); } break; }
   }
   x.restore();
@@ -307,6 +340,10 @@ export function drawSwing(x, f, t) {
     case 'strong': case 'slash': arc(6, -50, blade ? 98 : 72, -1.9, 0.75, blade ? 26 : 18); break;
     case 'kick': arc(0, -30, 74, -0.9, 0.35, 14); break;
     case 'upper': arc(10, -70, 62, 0.7, -1.7 + TAU * 0, 16); break;
+    case 'csweep': case 'ckick': case 'cscratch': arc(0, -6, 80, -0.55, 0.12, 12); break;
+    case 'cspin': x.scale(1, 0.24); arc(0, -40, 74, 0, TAU * 0.999, 22); break;
+    case 'upslash': { const e = 0.9 - 1.9 * k; x.fillStyle = col; x.beginPath(); x.arc(4, -56, 98, -1.7, e); x.arc(4, -56, 72, e, -1.7, true); x.closePath(); x.fill(); break; }
+    case 'belly': x.fillStyle = col; for (const a of [-0.5, 0, 0.5]) { x.save(); x.translate(34, -46); x.rotate(a); x.fillRect(14 + k * 26, -2.5, 20 * (1 - k), 5); x.restore(); } break;
     case 'dive': arc(0, -40, 66, -1.5, 1, 16); break;
     case 'airkick': case 'airkick2': arc(0, -34, 60, -0.5, 0.8, 12); break;
     case 'tails': arc(0, -48, 98, 0, TAU * 0.999, 22); break;

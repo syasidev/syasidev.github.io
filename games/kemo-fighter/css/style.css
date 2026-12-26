@@ -48,6 +48,8 @@
   .box.narrow { width: min(560px, 100%); padding: 12px 16px; }
   .title .btns.col { flex-direction: row; }
   .title .btns.col > * { flex: 1 1 30%; width: auto; height: 42px; }
+  .title .btns.col > .btns.two { display: contents; }
+  .title .btns.col > .btns.two > * { flex: 1 1 30%; width: auto; height: 42px; }
   .vs .pair canvas { zoom: .7; }
   .say { margin: 6px 0 10px; }
 }
