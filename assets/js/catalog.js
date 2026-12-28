@@ -21,6 +21,8 @@ window.CATALOG = {
 
   items: [
     // 게임
+    { href: 'games/kemo-escape/', name: '케모미미 방 탈출', desc: '아리의 수수께끼 저택에 갇혔다! 방 열 개를 구석구석 눌러 물건과 쪽지를 찾고, 자물쇠와 장치 서른아홉 개를 풀어 빠져나간다. 숨은 여우 구슬 아홉 개를 모으면 비밀의 방이 열린다', emoji: '🗝️', color: 'g-violet',
+      group: 'games', keywords: '방탈출 방 탈출 퍼즐 추리 수수께끼 단서 자물쇠 이야기 저택 케모미미 escape room puzzle mystery riddle clue', bestKey: 'kemo_escape_best', fmt: 'stars', board: false, updated: '2026-12-28' },
     { href: 'games/kemo-trpg/', name: '케모미미 주사위 왕국', desc: '아리가 이야기꾼이 되어 들려주는 주사위 모험(TRPG). 새벽 종을 되찾는 여행, 서리성의 추리, 유령 선장의 항해까지 이야기 세 편. 선택지를 고르고, 이십면체 주사위로 판정하고, 싸우거나 말로 풀어 결말 18개를 찾는다', emoji: '🎲', color: 'g-violet',
       group: 'games', keywords: 'TRPG 티알피지 주사위 이야기 선택지 롤플레잉 RPG 모험 판타지 보드게임 케모미미 dice story adventure tabletop roleplay', bestKey: 'kemo_trpg_best', fmt: 'endings', board: false, updated: '2026-12-26' },
     { href: 'games/kemo-fighter/', name: '케모미미 달빛 격투대회', desc: '버튼 네 개로 하는 1대1 격투 게임. 케모미미 친구 열 명이 저마다 다른 기술로 겨룬다. 달맞이 대회에서 우승하고, 연승 도전으로 순위에 올라 보자', emoji: '🥊', color: 'g-rose',
@@ -109,6 +111,7 @@ window.CATALOG = {
 // 영어 이름과 설명 (홈 화면을 영어로 볼 때). 새 항목을 넣으면 여기에도 한 줄
 window.CATALOG_EN = {
   groups: { games: 'Games', tools: 'Tools' },
+  "games/kemo-escape/": ["Kemomimi Escape Rooms", "Trapped in Ari's Riddle Manor! Tap every corner of ten rooms for items and notes, and solve 39 locks and devices to get out. Collect nine hidden fox orbs to open a secret room."],
   "games/kemo-trpg/": ["Kemomimi Dice Kingdom", "A tabletop-style dice adventure told by Ari. Three stories: a quest for the Dawn Bell, a mystery at Frost Castle and a voyage with a ghost captain. Make choices, roll a twenty-sided die, and fight or talk your way to 18 endings."],
   "games/kemo-fighter/": ["Kemomimi Moonlight Tournament", "A one-on-one fighting game with just four buttons. Ten kemomimi friends, each with their own skills and super move. Win the Moon Tournament and climb the rankings in the win-streak challenge."],
   "games/kemo-tactics/": ["Kemomimi Star Knights", "The night the black moon ate the valley's dreams, a band of apprentice knights rises. A grid-based tactical RPG with a weapon triangle, support talks, promotions, villages and treasure chests — 16 main chapters plus 4 side stories, a classic mode where fallen friends are gone for good, and turn rewind."],

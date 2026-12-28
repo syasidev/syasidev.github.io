@@ -1,0 +1,3712 @@
+{
+ "여기에는 쓸 수 없는 것 같다.": [
+  "It doesn't seem to work here.",
+  "ここでは使えないみたいだ。",
+  "好像不能用在这里。"
+ ],
+ "열 명이 모두 웃고 있는 사진! 언제 찍었을까? 모두의 사진을 찾았다.": [
+  "A photo of all ten friends smiling! When was it taken? You found the photo of everyone.",
+  "10人みんなが笑っている写真! いつ撮ったんだろう? みんなの写真を見つけた。",
+  "十个人都在笑的照片!是什么时候拍的呢?找到了大家的合照。"
+ ],
+ "여우 구슬을 찾았다! 따뜻하고, 조금 외로운 빛이 난다.": [
+  "You found a fox orb! It glows warm, and a little lonely.",
+  "キツネの玉を見つけた! あたたかくて、少しさびしい光だ。",
+  "找到了狐狸宝珠!光芒很温暖,又有一点孤单。"
+ ],
+ "특별한 건 보이지 않는다.": [
+  "Nothing special here.",
+  "特に変わったものはない。",
+  "没什么特别的。"
+ ],
+ "아무것도 없다.": [
+  "There's nothing here.",
+  "何もない。",
+  "什么都没有。"
+ ],
+ "다른 곳을 살펴보자.": [
+  "Let's look somewhere else.",
+  "ほかの場所を調べよう。",
+  "看看别的地方吧。"
+ ],
+ "여기는 그냥 벽과 바닥이다.": [
+  "Just plain wall and floor.",
+  "ただの壁と床だ。",
+  "这里只是墙和地板。"
+ ],
+ "틀린 것 같다. 처음부터 다시.": [
+  "That doesn't seem right. Start over.",
+  "違うみたいだ。最初からやり直そう。",
+  "好像不对。从头再来。"
+ ],
+ "큰 것은 작은 것 위에 올릴 수 없다.": [
+  "A big one can't go on top of a small one.",
+  "大きいものは小さいものの上に置けない。",
+  "大的不能放在小的上面。"
+ ],
+ "쪽지는 수첩에서 다시 볼 수 있어요.": [
+  "You can read notes again in your notebook.",
+  "メモは手帳でまた読めます。",
+  "纸条可以在手册里再看。"
+ ],
+ "아직 찾은 쪽지가 없어요.": [
+  "No notes found yet.",
+  "まだ見つけたメモはありません。",
+  "还没有找到纸条。"
+ ],
+ "🔇 효과음 꺼짐": [
+  "🔇 Sound effects off",
+  "🔇 効果音オフ",
+  "🔇 音效已关"
+ ],
+ "🔊 효과음 켜짐": [
+  "🔊 Sound effects on",
+  "🔊 効果音オン",
+  "🔊 音效已开"
+ ],
+ "수첩": [
+  "Notebook",
+  "手帳",
+  "手册"
+ ],
+ "방 처음부터": [
+  "Restart room",
+  "部屋を最初から",
+  "重新开始房间"
+ ],
+ "방 고르기": [
+  "Choose a room",
+  "部屋を選ぶ",
+  "选择房间"
+ ],
+ "이 방을 처음부터 다시 할까요?": [
+  "Restart this room from the beginning?",
+  "この部屋を最初からやり直しますか?",
+  "要从头开始这个房间吗?"
+ ],
+ "다 풀었어! 이제 나가기만 하면 돼.": [
+  "You solved everything! Now just walk out.",
+  "全部解けたよ! あとは出るだけだよ。",
+  "全部解开啦!现在只要出去就行了。"
+ ],
+ "정답까지 알려 줘": [
+  "Tell me the answer",
+  "答えまで教えて",
+  "直接告诉我答案"
+ ],
+ "이 방에서 본 힌트 {}개 · {}개까지는 별을 받아요": [
+  "Hints seen in this room: {} · up to {} still earns a star",
+  "この部屋で見たヒント{}個 · {}個までは星がもらえます",
+  "本房间已看提示{}个 · {}个以内可得星星"
+ ],
+ "시작": [
+  "Start",
+  "スタート",
+  "开始"
+ ],
+ "깜깜하다. 희미하게 빛나는 것부터 눌러 보자.": [
+  "It's pitch dark. Try tapping whatever glows faintly.",
+  "真っ暗だ。ぼんやり光っているものから押してみよう。",
+  "一片漆黑。先点点看微微发光的东西吧。"
+ ],
+ "수상한 곳을 눌러 살펴보자.": [
+  "Tap anything suspicious to take a look.",
+  "あやしいところを押して調べよう。",
+  "点一点可疑的地方,仔细看看吧。"
+ ],
+ "문을 나선다": [
+  "Go through the door",
+  "ドアを出る",
+  "走出门"
+ ],
+ "방 탈출 성공": [
+  "You escaped!",
+  "脱出成功",
+  "逃脱成功"
+ ],
+ "이야기 보기": [
+  "Read the story",
+  "お話を見る",
+  "看故事"
+ ],
+ "다음 방으로": [
+  "Next room",
+  "次の部屋へ",
+  "下一个房间"
+ ],
+ "✅ 방을 탈출했다": [
+  "✅ Escaped the room",
+  "✅ 部屋から脱出した",
+  "✅ 逃出了房间"
+ ],
+ "{} 힌트 {}개 이하": [
+  "{0} {1} hints or fewer",
+  "{0} ヒント{1}個以下",
+  "{0} 提示不超过{1}个"
+ ],
+ "{} {} 찾기": [
+  "{0} Find: {1}",
+  "{0} {1}を見つける",
+  "{0} 找到{1}"
+ ],
+ "걸린 시간": [
+  "Time",
+  "かかった時間",
+  "用时"
+ ],
+ "본 힌트": [
+  "Hints",
+  "見たヒント",
+  "已看提示"
+ ],
+ "여우 구슬": [
+  "Fox orb",
+  "キツネの玉",
+  "狐狸宝珠"
+ ],
+ "결말": [
+  "Ending",
+  "エンディング",
+  "结局"
+ ],
+ "불 켜진 방으로 간다": [
+  "Go to the lit room",
+  "明かりのついた部屋へ",
+  "前往亮着灯的房间"
+ ],
+ "살펴보기": [
+  "Looking around",
+  "調べる",
+  "查看"
+ ],
+ "방 안의 물건을 누르면 살펴보거나 주울 수 있어요. ◀︎ ▶︎로 다른 벽을 봐요. 컴퓨터에서는 화살표 키도 돼요.": [
+  "Tap things in the room to look at them or pick them up. Use ◀︎ ▶︎ to face another wall. On a computer, the arrow keys work too.",
+  "部屋の中のものを押すと、調べたり拾ったりできます。◀︎ ▶︎で別の壁を見ます。パソコンでは矢印キーも使えます。",
+  "点击房间里的物品可以查看或捡起。用 ◀︎ ▶︎ 看别的墙。在电脑上也可以用方向键。"
+ ],
+ "물건 쓰기": [
+  "Using items",
+  "アイテムを使う",
+  "使用物品"
+ ],
+ "아래 가방에서 물건을 고른 다음, 방에서 쓸 곳을 눌러요. 고른 물건을 다른 물건에 누르면 합쳐지기도 하고, 같은 물건을 한 번 더 누르면 자세히 봐요.": [
+  "Pick an item in your bag below, then tap where you want to use it. Tapping another item may combine the two, and tapping the same item again looks at it closely.",
+  "下のかばんでアイテムを選び、部屋の使いたい場所を押します。別のアイテムを押すと合体することもあり、同じアイテムをもう一度押すと詳しく見られます。",
+  "在下方背包里选好物品,再点房间里要用的地方。点另一件物品有时能合在一起,再点一次同一件物品可以仔细查看。"
+ ],
+ "단서": [
+  "Clues",
+  "手がかり",
+  "线索"
+ ],
+ "찾은 쪽지는 오른쪽 위 수첩에 모여요. 방 풍경 속에도 단서가 있으니 잘 세어 보세요.": [
+  "Notes you find are kept in the notebook at the top right. The rooms themselves hold clues too, so count carefully.",
+  "見つけたメモは右上の手帳にたまります。部屋の景色にも手がかりがあるので、よく数えてみてください。",
+  "找到的纸条会收在右上角的手册里。房间的景物中也藏着线索,要仔细数一数。"
+ ],
+ "별 세 개": [
+  "Three stars",
+  "星3つ",
+  "三颗星"
+ ],
+ "방 탈출, 힌트 {}개 이하, 숨은 여우 구슬 찾기. 구슬 아홉 개를 모두 모으면 비밀의 방이 열려요.": [
+  "Escape the room, use {} hints or fewer, and find the hidden fox orb. Collect all nine orbs to open a secret room.",
+  "部屋から脱出、ヒント{}個以下、隠れたキツネの玉を見つける。玉を9個すべて集めると秘密の部屋が開きます。",
+  "逃出房间、提示不超过{}个、找到隐藏的狐狸宝珠。集齐九颗宝珠就会打开秘密房间。"
+ ],
+ "저장": [
+  "Saving",
+  "セーブ",
+  "存档"
+ ],
+ "누를 때마다 저장돼서, 나갔다 와도 하던 곳부터 이어져요.": [
+  "The game saves with every tap, so you can leave and pick up where you left off.",
+  "押すたびにセーブされるので、いつでも続きから遊べます。",
+  "每次点击都会保存,离开后也能接着玩。"
+ ],
+ "⭐ {}/30 · 🔮 여우 구슬 {}/9": [
+  "⭐ {}/30 · 🔮 Fox orbs {}/9",
+  "⭐ {}/30 · 🔮 キツネの玉 {}/9",
+  "⭐ {}/30 · 🔮 狐狸宝珠 {}/9"
+ ],
+ "하는 중": [
+  "In progress",
+  "プレイ中",
+  "进行中"
+ ],
+ "도전!": [
+  "Try it!",
+  "挑戦!",
+  "挑战!"
+ ],
+ "구슬 아홉 개": [
+  "Nine orbs",
+  "玉が9個",
+  "九颗宝珠"
+ ],
+ "하던 방의 진행이 사라져요. 새 방을 시작할까요?": [
+  "Your progress in the current room will be lost. Start a new room?",
+  "プレイ中の部屋の進み具合が消えます。新しい部屋を始めますか?",
+  "正在玩的房间进度会消失。要开始新房间吗?"
+ ],
+ "방 탈출": [
+  "Escape Rooms",
+  "脱出ゲーム",
+  "密室逃脱"
+ ],
+ "아리의 수수께끼 저택에 갇혔다! 구석구석 눌러 단서를 찾고, 장치를 풀어 방을 빠져나가자.": [
+  "You're trapped in Ari's Riddle Manor! Tap every corner for clues, solve the devices, and escape each room.",
+  "アリのなぞなぞ屋敷に閉じこめられた! すみずみまで押して手がかりを探し、しかけを解いて部屋から抜け出そう。",
+  "被困在阿丽的谜题宅邸里了!点遍每个角落寻找线索,解开机关,逃出房间吧。"
+ ],
+ "저택에 들어가기": [
+  "Enter the manor",
+  "屋敷に入る",
+  "进入宅邸"
+ ],
+ "현관 홀": [
+  "Entrance Hall",
+  "玄関ホール",
+  "玄关大厅"
+ ],
+ "아리가 수수께끼 저택에 초대했어! 그런데 들어오자마자 문이 찰칵 잠겼지 뭐야. 멍!": [
+  "Ari invited us to the Riddle Manor! But the door went click and locked the moment we came in. Woof!",
+  "アリがなぞなぞ屋敷に招待してくれたの! なのに入ったとたん、ドアがガチャッて閉まっちゃった。ワン!",
+  "阿丽邀请我们来谜题宅邸!可是一进来门就咔嚓锁上了。汪!"
+ ],
+ "후훗, 어서 와. 열 개의 방을 모두 빠져나가면 놓아줄게. 구석구석 눌러 보렴.": [
+  "Heehee, welcome. Get through all ten rooms and I'll let you go. Do tap in every corner.",
+  "ふふっ、いらっしゃい。10の部屋を全部抜け出せたら帰してあげる。すみずみまで押してごらん。",
+  "呵呵,欢迎。逃出全部十个房间,我就放你们走。每个角落都点点看吧。"
+ ],
+ "열렸다! 앞으로 나도 같이 다닐게. 막히면 언제든 나한테 물어봐!": [
+  "It's open! I'll come along from now on. If you get stuck, ask me anytime!",
+  "開いた! これからはわたしもいっしょに行くね。困ったらいつでも聞いて!",
+  "开了!从现在起我也一起走。卡住了随时问我!"
+ ],
+ "우산": [
+  "Umbrella",
+  "かさ",
+  "雨伞"
+ ],
+ "손잡이가 갈고리처럼 굽었다. 높은 것을 걸어 당기기 좋겠다.": [
+  "The handle curves like a hook. Good for pulling down something high.",
+  "持ち手がフックみたいに曲がっている。高いものを引っかけて下ろすのによさそうだ。",
+  "伞柄弯得像钩子,正好能把高处的东西钩下来。"
+ ],
+ "태엽 열쇠": [
+  "Winding key",
+  "ぜんまいの鍵",
+  "发条钥匙"
+ ],
+ "시계 밥을 주는 나비 모양 열쇠.": [
+  "A butterfly-shaped key for winding clocks.",
+  "時計を巻く、ちょうの形の鍵。",
+  "给钟上发条用的蝴蝶形钥匙。"
+ ],
+ "현관 열쇠": [
+  "Front door key",
+  "玄関の鍵",
+  "大门钥匙"
+ ],
+ "묵직한 놋쇠 열쇠. 여우 얼굴이 새겨져 있다.": [
+  "A heavy brass key engraved with a fox face.",
+  "ずっしりした真ちゅうの鍵。キツネの顔が彫ってある。",
+  "沉甸甸的黄铜钥匙,刻着狐狸脸。"
+ ],
+ "초대장": [
+  "Invitation",
+  "招待状",
+  "邀请函"
+ ],
+ "수수께끼 저택에 온 걸 환영해! 파티는 3시 30분에 시작한단다. 시계가 멈췄다고? 그럼 네가 맞추면 되지. — 아리": [
+  "Welcome to the Riddle Manor! The party starts at 3:30. The clock has stopped, you say? Then set it yourself. — Ari",
+  "なぞなぞ屋敷へようこそ! パーティーは3時30分に始まるよ。時計が止まってる? なら、あなたが合わせればいいの。— アリ",
+  "欢迎来到谜题宅邸!派对3点30分开始。钟停了?那你来调好就行啦。— 阿丽"
+ ],
+ "시계 속 카드": [
+  "Card in the clock",
+  "時計の中のカード",
+  "钟里的卡片"
+ ],
+ "옷걸이에 걸린 것을 순서대로 세어 보렴.": [
+  "Count what hangs on the rack, in this order.",
+  "コート掛けにかかっているものを順番に数えてごらん。",
+  "按顺序数一数衣架上挂着的东西吧。"
+ ],
+ "시계를 몇 시에 맞출까?": [
+  "What time should the clock show?",
+  "時計を何時に合わせよう?",
+  "要把钟调到几点?"
+ ],
+ "댕, 댕, 댕! 시계추 아래 작은 문이 열렸다.": [
+  "Dong, dong, dong! A little door under the pendulum opened.",
+  "ボーン、ボーン、ボーン! 振り子の下の小さな扉が開いた。",
+  "当、当、当!钟摆下面的小门打开了。"
+ ],
+ "숫자 세 자리 자물쇠": [
+  "A three-digit lock",
+  "3けたの数字の錠前",
+  "三位数字锁"
+ ],
+ "신발장이 열렸다! 신발 속에 현관 열쇠가 들어 있다.": [
+  "The shoe cabinet opened! The front door key was inside a shoe.",
+  "げた箱が開いた! 靴の中に玄関の鍵が入っていた。",
+  "鞋柜打开了!鞋子里放着大门钥匙。"
+ ],
+ "그 열쇠, 큰 문에 맞을 것 같아! 아래쪽 가방에서 고른 다음 문을 눌러 봐.": [
+  "That key looks right for the big door! Pick it in the bag below, then tap the door.",
+  "その鍵、大きなドアに合いそう! 下のかばんで選んでからドアを押してみて。",
+  "那把钥匙好像能开大门!先在下面的背包里选中它,再点门。"
+ ],
+ "시계 속에 카드가 있어. 옷걸이랑 상관있는 것 같은데?": [
+  "There was a card in the clock. It seems to be about the coat rack.",
+  "時計の中にカードがあったね。コート掛けと関係ありそうじゃない?",
+  "钟里有张卡片。好像和衣架有关?"
+ ],
+ "태엽 열쇠다! 멈춘 시계에 꽂아 보자.": [
+  "A winding key! Let's put it in the stopped clock.",
+  "ぜんまいの鍵だ! 止まった時計に差してみよう。",
+  "是发条钥匙!插到停了的钟上试试吧。"
+ ],
+ "킁킁… 바구니에서 쇠 냄새가 나. 근데 너무 높아!": [
+  "Sniff sniff… I smell metal in that basket. But it's too high!",
+  "くんくん… かごから鉄のにおいがするよ。でも高すぎる!",
+  "嗅嗅……篮子里有金属的味道。可是太高了!"
+ ],
+ "커다란 문이다. 여우 모양 열쇠 구멍이 있다.": [
+  "A big door with a fox-shaped keyhole.",
+  "大きなドアだ。キツネの形の鍵穴がある。",
+  "一扇大门,上面有狐狸形的锁孔。"
+ ],
+ "철컥! 현관문이 열렸다.": [
+  "Clunk! The front door opened.",
+  "ガチャン! 玄関のドアが開いた。",
+  "咔嚓!大门打开了。"
+ ],
+ "튼튼한 우산을 하나 빌렸다.": [
+  "You borrowed a sturdy umbrella.",
+  "丈夫なかさを1本借りた。",
+  "借走了一把结实的雨伞。"
+ ],
+ "낡은 우산은 살이 부러졌다.": [
+  "The old umbrella has broken ribs.",
+  "古いかさは骨が折れている。",
+  "旧伞的伞骨断了。"
+ ],
+ "따뜻한 불빛이 난다. 먼지 하나 없이 닦여 있다.": [
+  "A warm light. There isn't a speck of dust on it.",
+  "あたたかい明かり。ほこり一つなくみがかれている。",
+  "温暖的灯光,擦得一尘不染。"
+ ],
+ "언덕 위의 저택 그림. 창문 하나에 작은 여우 그림자가 비친다.": [
+  "A painting of the manor on the hill. A small fox shadow shows in one window.",
+  "丘の上の屋敷の絵。窓の一つに小さなキツネの影が見える。",
+  "山丘上宅邸的画。有扇窗映着小小的狐狸影子。"
+ ],
+ "선반 위 바구니에 손이 안 닿는다. 긴 것이 있으면 좋겠는데.": [
+  "You can't reach the basket on the shelf. Something long would help.",
+  "棚の上のかごに手が届かない。長いものがあればいいのに。",
+  "够不到架子上的篮子。要是有长一点的东西就好了。"
+ ],
+ "우산 손잡이로 바구니를 끌어내렸다. 태엽 열쇠가 굴러 나왔다!": [
+  "You hooked the basket down with the umbrella. A winding key rolled out!",
+  "かさの持ち手でかごを引き下ろした。ぜんまいの鍵が転がり出た!",
+  "用伞柄把篮子钩了下来。滚出了一把发条钥匙!"
+ ],
+ "빈 바구니다.": [
+  "An empty basket.",
+  "空のかごだ。",
+  "空篮子。"
+ ],
+ "장화와 운동화. 모두 짝이 맞는다.": [
+  "Boots and sneakers. Every pair matches.",
+  "長靴と運動靴。みんな左右そろっている。",
+  "靴子和运动鞋,全都成双成对。"
+ ],
+ "슬리퍼가 가지런히 들어 있다.": [
+  "Slippers are lined up neatly inside.",
+  "スリッパがきちんと並んでいる。",
+  "拖鞋摆得整整齐齐。"
+ ],
+ "모자가 세 개 걸려 있다.": [
+  "Three hats are hanging here.",
+  "帽子が3つかかっている。",
+  "挂着三顶帽子。"
+ ],
+ "알록달록한 목도리가 네 개.": [
+  "Four colorful scarves.",
+  "色とりどりのマフラーが4本。",
+  "四条五颜六色的围巾。"
+ ],
+ "외투가 두 벌. 주머니에는 사탕 껍질뿐이다.": [
+  "Two coats. Only candy wrappers in the pockets.",
+  "コートが2着。ポケットにはあめの包み紙だけだ。",
+  "两件外套。口袋里只有糖纸。"
+ ],
+ "키 큰 시계가 멈춰 있다. 옆구리에 작은 태엽 구멍이 있다.": [
+  "The tall clock has stopped. There's a small winding hole in its side.",
+  "背の高い時計が止まっている。横に小さなぜんまいの穴がある。",
+  "高高的钟停着。侧面有个小小的发条孔。"
+ ],
+ "끼릭끼릭… 태엽을 감자 시계추가 움직인다. 이제 바늘도 돌릴 수 있겠다.": [
+  "Crick, crick… Once wound, the pendulum swings. Now the hands can be moved.",
+  "ギリギリ… ぜんまいを巻くと振り子が動き出した。これで針も回せそうだ。",
+  "吱嘎吱嘎……上好发条,钟摆动了起来。现在指针也能转了。"
+ ],
+ "시계추 아래 작은 문이 있다. 시계와 이어져 있는 것 같다.": [
+  "A little door under the pendulum. It seems connected to the clock.",
+  "振り子の下に小さな扉がある。時計とつながっているようだ。",
+  "钟摆下面有扇小门,好像和钟连在一起。"
+ ],
+ "시계가 3시 30분에 맞춰 똑딱거린다.": [
+  "The clock ticks away from 3:30.",
+  "時計は3時30分に合わせてチクタク動いている。",
+  "钟调到了3点30分,滴答滴答地走着。"
+ ],
+ "양탄자 끝을 들추자 무언가 반짝인다!": [
+  "You lift the corner of the rug and something sparkles!",
+  "じゅうたんの端をめくると、何かがきらりと光った!",
+  "掀起地毯一角,有东西在闪闪发光!"
+ ],
+ "서랍에는 먼지와 단추 하나.": [
+  "Dust and a single button in the drawer.",
+  "引き出しにはほこりとボタンが1つ。",
+  "抽屉里只有灰尘和一颗纽扣。"
+ ],
+ "밖은 벌써 별이 총총하다. 창문은 꿈쩍도 하지 않는다.": [
+  "The stars are already out. The window won't budge.",
+  "外はもう満天の星だ。窓はびくともしない。",
+  "外面已经满天繁星。窗户纹丝不动。"
+ ],
+ "현관 왼쪽에 길쭉한 게 꽂혀 있어.": [
+  "Something long is standing to the left of the front door.",
+  "玄関のドアの左に細長いものが差してあるよ。",
+  "大门左边插着细长的东西。"
+ ],
+ "우산꽂이에서 우산을 집어 와.": [
+  "Take the umbrella from the umbrella stand.",
+  "かさ立てからかさを取ってきて。",
+  "从伞架上拿走雨伞。"
+ ],
+ "높은 선반 위 바구니를 끌어내릴 방법이 있을까?": [
+  "Is there a way to pull down the basket on the high shelf?",
+  "高い棚のかごを下ろす方法はないかな?",
+  "有没有办法把高架上的篮子弄下来?"
+ ],
+ "우산을 고르고 선반 위 바구니를 눌러 봐.": [
+  "Pick the umbrella and tap the basket on the shelf.",
+  "かさを選んで、棚の上のかごを押してみて。",
+  "选中雨伞,点架子上的篮子。"
+ ],
+ "바구니에서 나온 열쇠는 무언가를 감는 열쇠야.": [
+  "The key from the basket is for winding something.",
+  "かごから出た鍵は、何かを巻く鍵だよ。",
+  "篮子里的钥匙是用来上发条的。"
+ ],
+ "태엽 열쇠를 고르고 키 큰 시계를 눌러 봐.": [
+  "Pick the winding key and tap the tall clock.",
+  "ぜんまいの鍵を選んで、背の高い時計を押してみて。",
+  "选中发条钥匙,点高高的钟。"
+ ],
+ "파티가 몇 시에 시작한다고 했지? 현관 탁자를 봐.": [
+  "What time does the party start? Look at the table by the door.",
+  "パーティーは何時に始まるんだっけ? 玄関のテーブルを見て。",
+  "派对几点开始来着?看看玄关的桌子。"
+ ],
+ "시계를 3시 30분으로 맞춰.": [
+  "Set the clock to 3:30.",
+  "時計を3時30分に合わせて。",
+  "把钟调到3点30分。"
+ ],
+ "시계 속 카드의 순서대로 옷걸이에 걸린 것을 세어 봐.": [
+  "Count what hangs on the rack, in the order on the card from the clock.",
+  "時計の中のカードの順に、コート掛けのものを数えてみて。",
+  "按钟里卡片的顺序,数数衣架上的东西。"
+ ],
+ "모자 3, 목도리 4, 외투 2. 신발장 번호는 342야.": [
+  "3 hats, 4 scarves, 2 coats. The shoe cabinet code is 342.",
+  "帽子3、マフラー4、コート2。げた箱の番号は342だよ。",
+  "帽子3、围巾4、外套2。鞋柜密码是342。"
+ ],
+ "큰 문의 열쇠 구멍이 기다려!": [
+  "The keyhole of the big door is waiting!",
+  "大きなドアの鍵穴が待ってるよ!",
+  "大门的锁孔在等着呢!"
+ ],
+ "현관 열쇠를 고르고 큰 문을 눌러 봐.": [
+  "Pick the front door key and tap the big door.",
+  "玄関の鍵を選んで、大きなドアを押してみて。",
+  "选中大门钥匙,点大门。"
+ ],
+ "아리의 방": [
+  "Ari's Room",
+  "アリの部屋",
+  "阿丽的房间"
+ ],
+ "모두의 사진": [
+  "Photo of everyone",
+  "みんなの写真",
+  "大家的合照"
+ ],
+ "아홉 구슬이 모이니까 없던 문이 나타났어! 여긴… 아리의 방?": [
+  "The nine orbs came together and a new door appeared! Is this… Ari's room?",
+  "9つの玉がそろったら、なかったはずのドアが出てきた! ここは… アリの部屋?",
+  "九颗宝珠聚齐,出现了原本没有的门!这里是……阿丽的房间?"
+ ],
+ "아리가 커튼 뒤에 숨어 있는 것 같아. 왜 안 나오지?": [
+  "I think Ari is hiding behind the curtain. Why won't Ari come out?",
+  "アリがカーテンの後ろに隠れているみたい。どうして出てこないんだろう?",
+  "阿丽好像躲在窗帘后面。为什么不出来呢?"
+ ],
+ "…어떻게 알았어? 오늘이 내 생일인 거. 아무한테도 말 안 했는데.": [
+  "…How did you know? That today is my birthday. I never told anyone.",
+  "…どうしてわかったの? 今日がわたしの誕生日だって。誰にも言ってないのに。",
+  "……你们怎么知道的?今天是我的生日。我明明谁都没说。"
+ ],
+ "생일 초": [
+  "Birthday candles",
+  "誕生日のろうそく",
+  "生日蜡烛"
+ ],
+ "통통한 분홍 초 한 상자.": [
+  "A box of plump pink candles.",
+  "ふっくらしたピンクのろうそくが1箱。",
+  "一盒胖乎乎的粉色蜡烛。"
+ ],
+ "여우불 성냥": [
+  "Foxfire match",
+  "きつね火のマッチ",
+  "狐火火柴"
+ ],
+ "분홍빛 불이 붙는 성냥.": [
+  "A match that burns with a pink flame.",
+  "ピンクの火がつくマッチ。",
+  "会点出粉色火焰的火柴。"
+ ],
+ "일기장 띠지": [
+  "Diary band",
+  "日記の帯",
+  "日记本腰封"
+ ],
+ "나를 찾아온 길을 기억하니? 처음 네 방의 주인을 순서대로.": [
+  "Do you remember the way you came to me? The owners of your first four rooms, in order.",
+  "わたしのところまで来た道を覚えてる? はじめの4つの部屋の主を順番に。",
+  "还记得来找我的路吗?最初四个房间的主人,按顺序排好。"
+ ],
+ "아리의 일기": [
+  "Ari's diary",
+  "アリの日記",
+  "阿丽的日记"
+ ],
+ "내일이면 천 살이 된다. 초대장을 쓰다가 다 찢어 버렸다. 생일이라고 하면 부담스러워할 것 같아서. 대신 수수께끼 저택을 지었다. 끝까지 와 주는 친구가 있을까?": [
+  "Tomorrow I turn a thousand. I wrote invitations and tore them all up, afraid a birthday would feel like a burden. I built a riddle manor instead. Will any friend come all the way to the end?",
+  "明日で千歳になる。招待状を書いては全部破いてしまった。誕生日だと言ったら気をつかわせそうで。かわりになぞなぞ屋敷を建てた。最後まで来てくれる友だちはいるかな?",
+  "明天我就一千岁了。写了邀请函又全都撕掉,怕说是生日会让大家有负担。所以盖了这座谜题宅邸。会有朋友一直走到最后吗?"
+ ],
+ "초 상자의 글": [
+  "Writing on the candle box",
+  "ろうそくの箱の文字",
+  "蜡烛盒上的字"
+ ],
+ "구미호 전용. 초 하나에 백 살.": [
+  "For nine-tailed foxes only. One candle per hundred years.",
+  "九尾のキツネ専用。ろうそく1本で百歳。",
+  "九尾狐专用。一根蜡烛代表一百岁。"
+ ],
+ "오르골 악보": [
+  "Music box score",
+  "オルゴールの楽譜",
+  "八音盒乐谱"
+ ],
+ "어디서 많이 들어 본 노래인데…": [
+  "I've heard this song somewhere before…",
+  "どこかでよく聞いた歌だけど…",
+  "好像在哪里常听到的歌……"
+ ],
+ "네 친구의 얼굴 자물쇠": [
+  "A lock with four friends' faces",
+  "4人の友だちの顔の錠前",
+  "四位朋友的脸锁"
+ ],
+ "일기장이 열렸다. 아리의 글씨가 빼곡하다.": [
+  "The diary opened. Ari's handwriting fills the pages.",
+  "日記が開いた。アリの字がびっしり並んでいる。",
+  "日记本打开了,写满了阿丽的字。"
+ ],
+ "누르면 이웃 칸도 바뀐다. 여우불을 모두 켜라": [
+  "Each tap flips its neighbors too. Light every foxfire",
+  "押すと隣のマスも変わる。きつね火を全部つけよう",
+  "点一格,相邻的格子也会变。点亮所有狐火"
+ ],
+ "여우불이 모두 켜지자 석상의 꼬리 아홉 개가 활짝 펴지고, 성냥이 나왔다.": [
+  "With every foxfire lit, the statue's nine tails fanned out and a match appeared.",
+  "きつね火が全部つくと、石像の9本のしっぽがぱっと広がり、マッチが出てきた。",
+  "狐火全部点亮后,石像的九条尾巴展开,露出了火柴。"
+ ],
+ "오르골 건반을 악보대로 누른다": [
+  "Play the music box keys from the score",
+  "オルゴールの鍵盤を楽譜どおりに押す",
+  "按乐谱弹八音盒的琴键"
+ ],
+ "생일 축하 노래다! 오르골이 열리고 초 상자가 나왔다.": [
+  "It's the birthday song! The music box opened and a box of candles came out.",
+  "誕生日の歌だ! オルゴールが開いて、ろうそくの箱が出てきた。",
+  "是生日歌!八音盒打开了,里面有一盒蜡烛。"
+ ],
+ "케이크에 초를 몇 개 꽂을까?": [
+  "How many candles go on the cake?",
+  "ケーキにろうそくを何本立てよう?",
+  "蛋糕上要插几根蜡烛?"
+ ],
+ "초 열 개를 둥글게 꽂았다. 이제 불만 붙이면 된다.": [
+  "Ten candles stand in a circle. Now they just need a flame.",
+  "ろうそくを10本、丸く立てた。あとは火をつけるだけだ。",
+  "十根蜡烛插成了一圈。只差点火了。"
+ ],
+ "커튼이 살랑살랑 움직여! 불러 보자.": [
+  "The curtain is swaying! Let's call out.",
+  "カーテンがゆらゆら動いてる! 呼んでみよう。",
+  "窗帘在轻轻晃!叫叫看吧。"
+ ],
+ "생일이었구나… 우리가 깜짝 놀라게 해 주자! 케이크에 초를 켜는 거야.": [
+  "So it's a birthday… Let's surprise Ari! We'll light candles on the cake.",
+  "誕生日だったんだ… びっくりさせちゃおう! ケーキのろうそくに火をつけるの。",
+  "原来是生日啊……我们给阿丽一个惊喜吧!点上蛋糕的蜡烛。"
+ ],
+ "아리의 일기장이 잠겨 있어. 우리가 지나온 길이 답이래.": [
+  "Ari's diary is locked. It says the answer is the way we came.",
+  "アリの日記に鍵がかかってる。わたしたちが通ってきた道が答えだって。",
+  "阿丽的日记锁着。说答案就是我们走过的路。"
+ ],
+ "꼬리 아홉 개가 활짝 펴진 구미호 석상. 어쩐지 웃는 얼굴이다.": [
+  "A nine-tailed fox statue, all its tails fanned out. Somehow it seems to smile.",
+  "9本のしっぽを広げた九尾のキツネの石像。なんだか笑っているみたいだ。",
+  "九条尾巴全部展开的九尾狐石像,看起来像在笑。"
+ ],
+ "나비가 귀를 쫑긋 세운다. \"커튼 뒤에서 숨소리가 들려.\"": [
+  "Nabi's ears perk up. \"I hear breathing behind the curtain.\"",
+  "ナビが耳をぴんと立てる。「カーテンの後ろから息の音がする。」",
+  "纳比竖起耳朵。“窗帘后面有呼吸声。”"
+ ],
+ "빈 액자 뒤에 사진이 끼워져 있다!": [
+  "A photo is tucked behind the empty frame!",
+  "空の額の裏に写真がはさまっている!",
+  "空相框后面夹着一张照片!"
+ ],
+ "친구들의 사진이 하나하나 액자에 들어 있다. 아리의 사진만 없다.": [
+  "Each friend's photo has its own frame. Only Ari's is missing.",
+  "友だちの写真が一枚ずつ額に入っている。アリの写真だけがない。",
+  "朋友们的照片都装在相框里,唯独没有阿丽的。"
+ ],
+ "서랍에 찢어진 초대장 조각이 가득하다.": [
+  "The drawer is full of torn invitations.",
+  "引き出しに破れた招待状の切れ端がいっぱいだ。",
+  "抽屉里塞满了撕碎的邀请函。"
+ ],
+ "\"생일 축하해, 아리!\" 커튼이 천천히 열렸다.": [
+  "\"Happy birthday, Ari!\" The curtain slowly opened.",
+  "「お誕生日おめでとう、アリ!」 カーテンがゆっくり開いた。",
+  "“生日快乐,阿丽!”窗帘慢慢拉开了。"
+ ],
+ "커튼 밑으로 하얀 꼬리 끝이 보인다. 부끄러워서 못 나오는 모양이다. 나올 만한 일을 준비해 주자.": [
+  "A white tail tip shows under the curtain. Too shy to come out, it seems. Let's prepare a good reason.",
+  "カーテンの下から白いしっぽの先が見える。恥ずかしくて出てこられないようだ。出てきたくなることを用意しよう。",
+  "窗帘下露出白色的尾巴尖。好像害羞得不敢出来。准备点让阿丽想出来的事吧。"
+ ],
+ "색색의 깃발이 든 상자. 파티를 준비하다 만 것 같다.": [
+  "A box of colorful flags. Someone stopped halfway through getting ready for a party.",
+  "色とりどりの旗が入った箱。パーティーの準備の途中みたいだ。",
+  "装着彩旗的箱子。像是派对准备到一半。"
+ ],
+ "커다란 케이크. 초가 하나도 꽂혀 있지 않다.": [
+  "A big cake without a single candle.",
+  "大きなケーキ。ろうそくが1本も立っていない。",
+  "大大的蛋糕,一根蜡烛也没插。"
+ ],
+ "초 상자를 열었다. 몇 개를 꽂아야 할까?": [
+  "You opened the candle box. How many should go on?",
+  "ろうそくの箱を開けた。何本立てればいいだろう?",
+  "打开了蜡烛盒。该插几根呢?"
+ ],
+ "초 열 개가 불을 기다린다.": [
+  "Ten candles wait for a flame.",
+  "10本のろうそくが火を待っている。",
+  "十根蜡烛等着点火。"
+ ],
+ "분홍빛 여우불이 하나씩 켜졌다. 깃발도 저절로 걸렸다!": [
+  "Pink foxfire lit up one candle after another. The flags hung themselves up too!",
+  "ピンクのきつね火が一つずつともった。旗もひとりでに飾られた!",
+  "粉色的狐火一根根亮起,彩旗也自己挂了起来!"
+ ],
+ "초 열 개가 반짝인다. 이제 주인공만 있으면 된다.": [
+  "Ten candles sparkle. Now we only need the guest of honor.",
+  "10本のろうそくがきらめく。あとは主役だけだ。",
+  "十根蜡烛闪闪发光。只差主角了。"
+ ],
+ "우리가 처음 지나온 방 네 개의 주인을 떠올려 봐.": [
+  "Think of the owners of the first four rooms we passed.",
+  "はじめに通った4つの部屋の主を思い出して。",
+  "想想我们最先走过的四个房间的主人。"
+ ],
+ "🐶 콩이, 🐱 미유, 🐰 토토, 🐺 루 순서야.": [
+  "🐶 Kongi, 🐱 Miyu, 🐰 Toto, 🐺 Ru, in that order.",
+  "🐶 コンイ、🐱 ミユ、🐰 トト、🐺 ルーの順だよ。",
+  "顺序是 🐶 小豆、🐱 美柚、🐰 托托、🐺 露。"
+ ],
+ "석상의 여우불을 모두 켜 봐. 누르면 이웃도 함께 바뀌어.": [
+  "Light every foxfire on the statue. A tap changes the neighbors too.",
+  "石像のきつね火を全部つけてみて。押すと隣もいっしょに変わるよ。",
+  "把石像的狐火全点亮。点一下,旁边的也会跟着变。"
+ ],
+ "왼쪽 위부터 번호를 1~16으로 매기면 1, 2, 5, 8, 16번을 한 번씩 눌러.": [
+  "Number the cells 1–16 from the top left, then tap 1, 2, 5, 8 and 16 once each.",
+  "左上から1~16の番号をつけて、1、2、5、8、16番を1回ずつ押して。",
+  "从左上角起编号1~16,把1、2、5、8、16号各点一次。"
+ ],
+ "악보의 맨 앞 동그라미가 1번 건반이야. 높이를 세어 봐.": [
+  "The first dot on the staff picture is key 1. Count how high each note is.",
+  "楽譜のいちばん前の丸が1番の鍵盤だよ。高さを数えてみて。",
+  "乐谱最前面的圆点是1号键。数数每个音的高度。"
+ ],
+ "5 5 6 5 8 7 순서로 눌러. 생일 축하 노래야!": [
+  "Press 5 5 6 5 8 7. It's the birthday song!",
+  "5 5 6 5 8 7の順に押して。誕生日の歌だよ!",
+  "按 5 5 6 5 8 7 的顺序。是生日歌!"
+ ],
+ "초를 케이크에 쓰고, 아리의 나이를 생각해 봐. 오르골 속에 쪽지도 있어.": [
+  "Use the candles on the cake and think about Ari's age. There's a note in the music box too.",
+  "ろうそくをケーキに使って、アリの年を考えてみて。オルゴールの中にメモもあるよ。",
+  "把蜡烛用在蛋糕上,想想阿丽的年龄。八音盒里也有纸条。"
+ ],
+ "천 살이고 초 하나에 백 살이니까 10개야.": [
+  "A thousand years at a hundred per candle makes 10.",
+  "千歳で、1本が百歳だから10本だよ。",
+  "一千岁,一根代表一百岁,所以是10根。"
+ ],
+ "초에 불을 붙일 것이 필요해.": [
+  "You need something to light the candles.",
+  "ろうそくに火をつけるものがいるね。",
+  "需要能点蜡烛的东西。"
+ ],
+ "여우불 성냥을 케이크에 써.": [
+  "Use the foxfire match on the cake.",
+  "きつね火のマッチをケーキに使って。",
+  "把狐火火柴用在蛋糕上。"
+ ],
+ "이제 아리를 부르자!": [
+  "Now let's call Ari!",
+  "さあ、アリを呼ぼう!",
+  "现在叫阿丽出来吧!"
+ ],
+ "커튼을 눌러.": [
+  "Tap the curtain.",
+  "カーテンを押して。",
+  "点窗帘。"
+ ],
+ "카페 주방": [
+  "Café Kitchen",
+  "カフェの厨房",
+  "咖啡馆厨房"
+ ],
+ "냐아? 여긴 내 카페 주방이랑 똑같잖아! 아리가 몰래 따라 지었나 봐.": [
+  "Meow? This is just like my café kitchen! Did Ari secretly copy it?",
+  "にゃ? ここ、わたしのカフェの厨房とそっくりじゃない! アリがこっそりまねしたのかな。",
+  "喵?这里和我的咖啡馆厨房一模一样!阿丽偷偷照着盖的吧。"
+ ],
+ "문에 케이크 모양 자물쇠가 달렸어. 케이크를 구우면 되는 걸까?": [
+  "There's a cake-shaped lock on the door. Maybe we need to bake a cake?",
+  "ドアにケーキの形の錠前がついてるよ。ケーキを焼けばいいのかな?",
+  "门上有蛋糕形的锁。烤个蛋糕就行了吗?"
+ ],
+ "케이크 속에 열쇠라니, 하마터면 삼킬 뻔했다냥!": [
+  "A key inside a cake! I nearly swallowed it, meow!",
+  "ケーキの中に鍵だなんて、うっかり飲みこむところだったにゃ!",
+  "蛋糕里居然有钥匙,差点吞下去了喵!"
+ ],
+ "밀가루": [
+  "Flour",
+  "小麦粉",
+  "面粉"
+ ],
+ "곱게 빻은 밀가루.": [
+  "Finely milled flour.",
+  "細かくひいた小麦粉。",
+  "磨得细细的面粉。"
+ ],
+ "달걀": [
+  "Egg",
+  "卵",
+  "鸡蛋"
+ ],
+ "신선한 달걀.": [
+  "A fresh egg.",
+  "新鮮な卵。",
+  "新鲜的鸡蛋。"
+ ],
+ "차가운 우유.": [
+  "Cold milk.",
+  "冷たいミルク。",
+  "冰凉的牛奶。"
+ ],
+ "케이크 반죽": [
+  "Cake batter",
+  "ケーキの生地",
+  "蛋糕糊"
+ ],
+ "걸쭉한 반죽. 오븐에 구우면 된다.": [
+  "Thick batter. Bake it in the oven.",
+  "とろりとした生地。オーブンで焼けばいい。",
+  "浓稠的面糊,放进烤箱烤就行。"
+ ],
+ "오븐 손잡이": [
+  "Oven knob",
+  "オーブンのつまみ",
+  "烤箱旋钮"
+ ],
+ "다이얼 손잡이. 어딘가에서 빠진 것 같다.": [
+  "A dial knob. It must have come off something.",
+  "ダイヤルのつまみ。どこかから外れたようだ。",
+  "旋钮。好像是从哪里掉下来的。"
+ ],
+ "케이크 칼": [
+  "Cake knife",
+  "ケーキナイフ",
+  "蛋糕刀"
+ ],
+ "케이크를 자르는 칼. 날이 둥글어 안전하다.": [
+  "A knife for cakes. Its blunt edge is safe.",
+  "ケーキを切るナイフ。刃が丸くて安全だ。",
+  "切蛋糕的刀,刀刃圆钝很安全。"
+ ],
+ "구운 케이크": [
+  "Baked cake",
+  "焼けたケーキ",
+  "烤好的蛋糕"
+ ],
+ "묵직하다. 속에 단단한 게 들어 있다. 자를 것이 필요하다.": [
+  "It's heavy. Something hard is inside. You need something to cut it.",
+  "ずっしりしている。中に固いものが入っている。切るものが必要だ。",
+  "沉甸甸的,里面有硬硬的东西。需要能切开它的工具。"
+ ],
+ "포크 열쇠": [
+  "Fork key",
+  "フォークの鍵",
+  "叉子钥匙"
+ ],
+ "포크처럼 생긴 열쇠.": [
+  "A key shaped like a fork.",
+  "フォークみたいな形の鍵。",
+  "长得像叉子的钥匙。"
+ ],
+ "케이크를 자르자 포크 모양 열쇠가 나왔다! 케이크는 맛있게 나눠 먹었다.": [
+  "You cut the cake and found a fork-shaped key! Everyone shared the cake.",
+  "ケーキを切ると、フォークの形の鍵が出てきた! ケーキはみんなでおいしく食べた。",
+  "切开蛋糕,出现了叉子形的钥匙!蛋糕大家一起美美地吃了。"
+ ],
+ "오늘의 파르페": [
+  "Today's parfait",
+  "今日のパフェ",
+  "今日芭菲"
+ ],
+ "아래에서 위로 차곡차곡 쌓을 것!": [
+  "Stack it from the bottom up!",
+  "下から上へ順番に重ねること!",
+  "要从下往上一层层叠!"
+ ],
+ "찢어진 요리법 (위)": [
+  "Torn recipe (top)",
+  "破れたレシピ (上)",
+  "撕破的食谱(上)"
+ ],
+ "케이크 굽기. 1. 밀가루, 달걀, 우유를 그릇에 섞는다. 2. 오븐 온도는 170도.": [
+  "Baking a cake. 1. Mix flour, egg and milk in the bowl. 2. Set the oven to 170 degrees.",
+  "ケーキの焼き方。1. 小麦粉、卵、ミルクをボウルで混ぜる。2. オーブンの温度は170度。",
+  "烤蛋糕。1. 把面粉、鸡蛋、牛奶在碗里拌匀。2. 烤箱温度170度。"
+ ],
+ "찢어진 요리법 (아래)": [
+  "Torn recipe (bottom)",
+  "破れたレシピ (下)",
+  "撕破的食谱(下)"
+ ],
+ "3. 온도 다음에는 굽는 시간. 딱 25분!": [
+  "3. After the temperature, the time. Exactly 25 minutes!",
+  "3. 温度の次は焼く時間。ぴったり25分!",
+  "3. 温度之后是时间。正好25分钟!"
+ ],
+ "선반 쪽지": [
+  "Shelf note",
+  "棚のメモ",
+  "架子上的纸条"
+ ],
+ "컵은 키 순서로! 왼쪽이 제일 작고, 오른쪽으로 갈수록 커지게. — 미유": [
+  "Cups go by height! The smallest on the left, bigger to the right. — Miyu",
+  "カップは背の順に! いちばん左が小さくて、右に行くほど大きく。— ミユ",
+  "杯子按高矮排!最左边最小,越往右越大。— 美柚"
+ ],
+ "과일 자물쇠": [
+  "A fruit lock",
+  "くだものの錠前",
+  "水果锁"
+ ],
+ "냉장고가 열렸다. 시원하다!": [
+  "The fridge opened. Nice and cool!",
+  "冷蔵庫が開いた。すずしい!",
+  "冰箱打开了。真凉快!"
+ ],
+ "컵을 두 개 골라 자리를 바꾼다": [
+  "Pick two cups to swap them",
+  "カップを2つ選んで入れかえる",
+  "选两个杯子交换位置"
+ ],
+ "찰칵! 선반 뒤가 열리며 오븐 손잡이가 떨어졌다.": [
+  "Click! The back of the shelf opened and an oven knob fell out.",
+  "カチャッ! 棚の後ろが開いて、オーブンのつまみが落ちてきた。",
+  "咔嚓!架子后面打开,掉出了烤箱旋钮。"
+ ],
+ "온도와 시간을 맞춘다": [
+  "Set the temperature and time",
+  "温度と時間を合わせる",
+  "设定温度和时间"
+ ],
+ "땡! 케이크가 폭신하게 구워졌다. 그런데 묘하게 무겁다.": [
+  "Ding! The cake baked up fluffy. It's strangely heavy, though.",
+  "チーン! ケーキがふんわり焼けた。でも妙に重い。",
+  "叮!蛋糕烤得松松软软。不过莫名地重。"
+ ],
+ "그 포크, 문에 딱 맞을 것 같다냥!": [
+  "That fork looks just right for the door, meow!",
+  "そのフォーク、ドアにぴったり合いそうにゃ!",
+  "那把叉子好像正好能开门喵!"
+ ],
+ "케이크를 자르려면 칼이 있어야지. 가방에서 하나를 고르고 다른 걸 누르면 합쳐져!": [
+  "You need a knife to cut a cake. Pick one item in the bag, then tap the other to combine them!",
+  "ケーキを切るならナイフがいるよね。かばんで1つ選んで別のを押すと合体するよ!",
+  "切蛋糕当然要有刀。在背包里选一件,再点另一件就能合起来!"
+ ],
+ "반죽 완성! 이제 오븐이다냥. 요리법은 두 조각 다 찾았어?": [
+  "The batter's ready! Next, the oven, meow. Did you find both halves of the recipe?",
+  "生地の完成! 次はオーブンにゃ。レシピは2枚とも見つけた?",
+  "面糊做好了!接下来是烤箱喵。食谱两半都找到了吗?"
+ ],
+ "달걀이랑 우유, 그리고 밀가루. 그릇에 다 넣어 줘!": [
+  "Egg, milk and flour. Put them all in the bowl!",
+  "卵とミルク、それに小麦粉。全部ボウルに入れて!",
+  "鸡蛋、牛奶,还有面粉。全放进碗里!"
+ ],
+ "냉장고 자물쇠 순서? 오늘의 파르페를 어디 적어 뒀는데…": [
+  "The order for the fridge lock? I wrote today's parfait down somewhere…",
+  "冷蔵庫の錠前の順番? 今日のパフェをどこかに書いておいたんだけど…",
+  "冰箱锁的顺序?今日芭菲我记在哪里了来着……"
+ ],
+ "오늘의 메뉴. 커피, 컵케이크, 쿠키. 파르페는 따로 적어 두었다고 한다.": [
+  "Today's menu: coffee, cupcakes, cookies. The parfait is written down somewhere else.",
+  "今日のメニュー。コーヒー、カップケーキ、クッキー。パフェは別に書いてあるそうだ。",
+  "今日菜单:咖啡、纸杯蛋糕、曲奇。芭菲写在别的地方。"
+ ],
+ "슥슥 저어서 케이크 반죽을 만들었다.": [
+  "You stirred it all into cake batter.",
+  "ぐるぐる混ぜてケーキの生地を作った。",
+  "搅一搅,做成了蛋糕糊。"
+ ],
+ "밀가루를 폭 쏟아부었다.": [
+  "You poured in the flour with a poof.",
+  "小麦粉をぽふっと入れた。",
+  "扑地倒进了面粉。"
+ ],
+ "톡! 달걀을 깨 넣었다.": [
+  "Crack! You added the egg.",
+  "ぱかっ! 卵を割り入れた。",
+  "啪!打进了鸡蛋。"
+ ],
+ "우유를 쪼르르 부었다.": [
+  "You poured in the milk.",
+  "ミルクをとくとく注いだ。",
+  "哗啦啦倒进了牛奶。"
+ ],
+ "커다란 그릇이다. 케이크 재료를 넣고 섞으면 되겠다.": [
+  "A big bowl. Good for mixing cake ingredients.",
+  "大きなボウルだ。ケーキの材料を入れて混ぜればよさそうだ。",
+  "一个大碗。放入蛋糕材料搅拌就行。"
+ ],
+ "그릇은 깨끗이 비었다.": [
+  "The bowl is empty and clean.",
+  "ボウルはきれいに空っぽだ。",
+  "碗已经空空的了。"
+ ],
+ "오븐 손잡이가 하나 빠져 있다. 이래서는 온도를 맞출 수 없다.": [
+  "One oven knob is missing. You can't set the temperature like this.",
+  "オーブンのつまみが1つない。これでは温度を合わせられない。",
+  "烤箱少了一个旋钮,这样没法调温度。"
+ ],
+ "손잡이가 딱 맞는다.": [
+  "The knob fits perfectly.",
+  "つまみがぴったりはまった。",
+  "旋钮正好装上。"
+ ],
+ "빈 오븐이다. 구울 것을 넣어야 한다.": [
+  "An empty oven. Put in something to bake.",
+  "空のオーブンだ。焼くものを入れよう。",
+  "空烤箱。得放进要烤的东西。"
+ ],
+ "반죽을 오븐에 넣었다.": [
+  "You put the batter in the oven.",
+  "生地をオーブンに入れた。",
+  "把面糊放进了烤箱。"
+ ],
+ "반죽은 넣었는데, 빠진 손잡이부터 찾아야겠다.": [
+  "The batter is in, but first you need the missing knob.",
+  "生地は入れたが、まずなくなったつまみを見つけなければ。",
+  "面糊放好了,不过得先找到缺少的旋钮。"
+ ],
+ "오븐이 따끈따끈하다.": [
+  "The oven is toasty warm.",
+  "オーブンがほかほかだ。",
+  "烤箱热乎乎的。"
+ ],
+ "찻주전자에서 재스민 향이 난다.": [
+  "The teapot smells of jasmine.",
+  "ティーポットからジャスミンの香りがする。",
+  "茶壶飘着茉莉花香。"
+ ],
+ "냄비와 거품기뿐이다.": [
+  "Just pots and a whisk.",
+  "なべと泡立て器だけだ。",
+  "只有锅和打蛋器。"
+ ],
+ "달걀을 하나 꺼냈다.": [
+  "You took an egg.",
+  "卵を1つ取り出した。",
+  "拿出了一个鸡蛋。"
+ ],
+ "우유를 꺼냈다.": [
+  "You took the milk.",
+  "ミルクを取り出した。",
+  "拿出了牛奶。"
+ ],
+ "치즈와 채소, 푸딩이 있다. 푸딩에는 이름표가 붙어 있다. \"미유 거!\"": [
+  "Cheese, greens and a pudding. The pudding has a label: \"Miyu's!\"",
+  "チーズと野菜、プリンがある。プリンには名札が。「ミユの!」",
+  "有奶酪、蔬菜和布丁。布丁上贴着名签:“美柚的!”"
+ ],
+ "컵이 키 순서대로 섰다. 뿌듯하다.": [
+  "The cups stand in order of height. Satisfying.",
+  "カップが背の順に並んだ。すっきり。",
+  "杯子按高矮排好了。真满足。"
+ ],
+ "밀가루 봉지를 챙겼다.": [
+  "You took the bag of flour.",
+  "小麦粉の袋を手に入れた。",
+  "拿走了一袋面粉。"
+ ],
+ "고양이 과자통의 귀를 당기자 뚜껑이 열리고 무언가 떠올랐다!": [
+  "You pulled the ear of the cat cookie jar. The lid opened and something floated up!",
+  "ネコのお菓子入れの耳を引っぱると、ふたが開いて何かが浮かび上がった!",
+  "拉了拉猫咪饼干罐的耳朵,盖子打开,有东西飘了起来!"
+ ],
+ "과자통은 텅 비었다. 누가 다 먹은 걸까?": [
+  "The cookie jar is empty. Who ate them all?",
+  "お菓子入れは空っぽだ。誰が全部食べたのだろう?",
+  "饼干罐空空的。是谁全吃光了?"
+ ],
+ "접시가 반듯하게 쌓여 있다.": [
+  "Plates are stacked neatly.",
+  "お皿がきちんと重ねてある。",
+  "盘子叠得整整齐齐。"
+ ],
+ "케이크 그림이 붙은 문. 열쇠 구멍이 포크처럼 세 갈래다.": [
+  "A door with a cake on it. The keyhole has three prongs, like a fork.",
+  "ケーキの絵がついたドア。鍵穴がフォークみたいに三つまただ。",
+  "贴着蛋糕图案的门。锁孔像叉子一样有三个齿。"
+ ],
+ "포크 열쇠가 쏙 들어갔다. 달콤한 바람과 함께 문이 열렸다!": [
+  "The fork key slid right in. The door opened with a sweet breeze!",
+  "フォークの鍵がすっと入った。甘い風とともにドアが開いた!",
+  "叉子钥匙正好插进去。伴着甜甜的风,门打开了!"
+ ],
+ "케이크 칼을 챙겼다.": [
+  "You took the cake knife.",
+  "ケーキナイフを手に入れた。",
+  "拿走了蛋糕刀。"
+ ],
+ "수도꼭지에서 물이 똑똑 떨어진다.": [
+  "Water drips from the tap.",
+  "蛇口から水がぽたぽた落ちている。",
+  "水龙头滴答滴答地漏水。"
+ ],
+ "반질반질하게 닦은 프라이팬.": [
+  "A frying pan polished to a shine.",
+  "ぴかぴかにみがいたフライパン。",
+  "擦得锃亮的平底锅。"
+ ],
+ "수프를 뜨는 숟가락.": [
+  "A spoon for soup.",
+  "スープをすくうスプーン。",
+  "舀汤的勺子。"
+ ],
+ "세제와 수세미가 들어 있다.": [
+  "Dish soap and a sponge inside.",
+  "洗剤とスポンジが入っている。",
+  "里面有洗洁精和海绵。"
+ ],
+ "걸려 있는 앞치마 주머니를 두 번 뒤져 봐. 쪽지가 두 장이야.": [
+  "Check the pocket of the hanging apron twice. There are two notes.",
+  "かかっているエプロンのポケットを2回調べて。メモが2枚あるよ。",
+  "把挂着的围裙口袋翻两次。有两张纸条。"
+ ],
+ "파르페를 아래에서 위로 읽으면 포도, 바나나, 딸기. 냉장고 자물쇠를 그 순서로 맞춰.": [
+  "Read the parfait from the bottom up: grape, banana, strawberry. Set the fridge lock in that order.",
+  "パフェを下から読むと、ブドウ、バナナ、イチゴ。冷蔵庫の錠前をその順に合わせて。",
+  "芭菲从下往上是葡萄、香蕉、草莓。冰箱锁按这个顺序对好。"
+ ],
+ "케이크에는 밀가루, 달걀, 우유가 필요해. 그릇에 넣어 봐.": [
+  "A cake needs flour, egg and milk. Put them in the bowl.",
+  "ケーキには小麦粉、卵、ミルクがいるよ。ボウルに入れてみて。",
+  "蛋糕需要面粉、鸡蛋和牛奶。放进碗里吧。"
+ ],
+ "선반 아래 밀가루와 냉장고의 달걀, 우유를 하나씩 골라 그릇에 넣고, 그릇을 한 번 더 눌러.": [
+  "Put the flour from under the shelf and the egg and milk from the fridge into the bowl one by one, then tap the bowl again.",
+  "棚の下の小麦粉と冷蔵庫の卵、ミルクを1つずつ選んでボウルに入れ、ボウルをもう一度押して。",
+  "把架子下的面粉、冰箱里的鸡蛋和牛奶逐个放进碗里,再点一次碗。"
+ ],
+ "선반 위 컵들의 줄이 엉망이야. 쪽지를 읽어 봐.": [
+  "The cups on the shelf are out of order. Read the note.",
+  "棚のカップの並びがめちゃくちゃだよ。メモを読んでみて。",
+  "架子上的杯子排得乱七八糟。看看纸条。"
+ ],
+ "왼쪽부터 햄스터, 토끼, 고양이, 곰 컵 순서로 놓아.": [
+  "From the left: hamster, rabbit, cat, bear.",
+  "左からハムスター、ウサギ、ネコ、クマのカップの順に置いて。",
+  "从左起依次放仓鼠、兔子、猫、熊的杯子。"
+ ],
+ "반죽을 넣고 빠진 손잡이도 끼워야 해. 요리법은 앞치마와 냉장고에 한 조각씩 있어.": [
+  "Put in the batter and attach the missing knob. The recipe is in two pieces, one in the apron and one in the fridge.",
+  "生地を入れて、なくなったつまみもつけなきゃ。レシピはエプロンと冷蔵庫に1枚ずつあるよ。",
+  "要放进面糊,还要装上缺少的旋钮。食谱在围裙和冰箱里各有一半。"
+ ],
+ "손잡이와 반죽을 오븐에 쓰고 170과 25를 맞춰.": [
+  "Use the knob and batter on the oven, then set 170 and 25.",
+  "つまみと生地をオーブンに使って、170と25に合わせて。",
+  "把旋钮和面糊用在烤箱上,设为170和25。"
+ ],
+ "무거운 케이크 속이 궁금해. 자를 것을 찾아봐.": [
+  "What's in that heavy cake? Find something to cut it.",
+  "重たいケーキの中身が気になるね。切るものを探してみて。",
+  "真想知道沉沉的蛋糕里有什么。找找能切的东西。"
+ ],
+ "개수대 옆의 칼을 챙기고, 가방에서 칼을 고른 다음 케이크를 눌러.": [
+  "Take the knife by the sink, pick it in your bag, then tap the cake.",
+  "流しの横のナイフを取って、かばんでナイフを選んでからケーキを押して。",
+  "拿走水槽旁的刀,在背包里选中刀,再点蛋糕。"
+ ],
+ "포크처럼 생긴 열쇠 구멍을 봤어.": [
+  "I saw a keyhole shaped like a fork.",
+  "フォークみたいな鍵穴を見たよ。",
+  "我见过像叉子的锁孔。"
+ ],
+ "포크 열쇠를 고르고 케이크 문을 눌러 봐.": [
+  "Pick the fork key and tap the cake door.",
+  "フォークの鍵を選んで、ケーキのドアを押してみて。",
+  "选中叉子钥匙,点蛋糕门。"
+ ],
+ "온실": [
+  "Greenhouse",
+  "温室",
+  "温室"
+ ],
+ "어서 와! 이 온실, 꽃들이 다 시들시들해. 물부터 줘야 하는데 수도가 막혔어.": [
+  "Welcome! All the flowers in this greenhouse are wilting. They need water, but the pipes are blocked.",
+  "いらっしゃい! この温室、お花がみんなしおれちゃってるの。お水をあげたいのに水道がつまってて。",
+  "欢迎!这温室里的花全都蔫了。得先浇水,可是水管堵住了。"
+ ],
+ "나가는 문은 덩굴이 꽁꽁 감았네. 자를 게 있어야겠어.": [
+  "The way out is wrapped tight in vines. We need something to cut them.",
+  "出口のドアはつるでぐるぐる巻きだね。切るものがいりそう。",
+  "出去的门被藤蔓缠得死死的。得有能剪的东西。"
+ ],
+ "꽃들이 다시 웃네. 고마워! 다친 데는 없지?": [
+  "The flowers are smiling again. Thank you! You're not hurt, are you?",
+  "お花がまた笑ってる。ありがとう! けがはない?",
+  "花儿又笑了。谢谢!没受伤吧?"
+ ],
+ "수도 손잡이": [
+  "Tap handle",
+  "水道のハンドル",
+  "水管把手"
+ ],
+ "빨간 밸브 손잡이.": [
+  "A red valve handle.",
+  "赤いバルブのハンドル。",
+  "红色的阀门把手。"
+ ],
+ "빈 물뿌리개": [
+  "Empty watering can",
+  "空のじょうろ",
+  "空水壶"
+ ],
+ "비어 있다. 물을 받아야 한다.": [
+  "It's empty. It needs water.",
+  "空っぽだ。水をくまなくては。",
+  "空的。得去接水。"
+ ],
+ "가득 찬 물뿌리개": [
+  "Full watering can",
+  "水の入ったじょうろ",
+  "装满的水壶"
+ ],
+ "물이 찰랑찰랑하다.": [
+  "Water sloshes inside.",
+  "水がたぷたぷだ。",
+  "水满得直晃。"
+ ],
+ "꽃 비료": [
+  "Flower food",
+  "花の肥料",
+  "花肥"
+ ],
+ "한 숟갈이면 쑥쑥 자란다고 적혀 있다.": [
+  "\"One spoonful and up they shoot,\" it says.",
+  "ひとさじでぐんぐん育つと書いてある。",
+  "上面写着:一勺就能猛长。"
+ ],
+ "원예 가위": [
+  "Garden shears",
+  "園芸ばさみ",
+  "园艺剪刀"
+ ],
+ "굵은 덩굴도 자를 수 있다.": [
+  "They can cut even thick vines.",
+  "太いつるも切れる。",
+  "粗藤蔓也能剪断。"
+ ],
+ "온실 팻말": [
+  "Greenhouse sign",
+  "温室の立て札",
+  "温室的牌子"
+ ],
+ "이 문은 온실 친구들을 셀 줄 아는 사람에게만 열린다.": [
+  "This door opens only for those who can count our greenhouse friends.",
+  "このドアは、温室の仲間を数えられる人にだけ開く。",
+  "这扇门只为会数温室小伙伴的人打开。"
+ ],
+ "꽃밭 쪽지": [
+  "Flower bed note",
+  "花だんのメモ",
+  "花坛纸条"
+ ],
+ "디딤돌을 한 번씩만 밟고 모두 지나가 줘. 꽃이 아프지 않게! — 토토": [
+  "Please cross every stepping stone just once. Don't hurt the flowers! — Toto",
+  "踏み石を1回ずつだけ踏んで、全部通ってね。お花が痛くないように! — トト",
+  "每块踏脚石只踩一次,全部走完。别弄疼花儿哦!— 托托"
+ ],
+ "파이프를 돌려 물길을 잇는다": [
+  "Turn the pipes to connect the water",
+  "パイプを回して水の道をつなぐ",
+  "转动水管,接通水路"
+ ],
+ "콸콸콸! 수도꼭지에서 물이 나온다.": [
+  "Whoosh! Water flows from the tap.",
+  "ドドドッ! 蛇口から水が出てきた。",
+  "哗哗哗!水龙头出水了。"
+ ],
+ "디딤돌을 한 번씩만 밟고 모두 지나간다": [
+  "Cross every stepping stone just once",
+  "踏み石を1回ずつだけ踏んで全部通る",
+  "每块踏脚石只踩一次,全部走完"
+ ],
+ "꽃밭을 다 돌자 화분 뒤에 있던 비료 병이 보였다.": [
+  "After crossing the whole bed, you spot a bottle of flower food behind a pot.",
+  "花だんを全部回ると、鉢の後ろに肥料のびんが見えた。",
+  "走完整个花坛,看见花盆后面有瓶花肥。"
+ ],
+ "화분을 순서대로 누른다": [
+  "Tap the flowerpots in order",
+  "植木鉢を順番に押す",
+  "按顺序点花盆"
+ ],
+ "화분 선반이 스르륵 열리고 원예 가위가 나왔다.": [
+  "The flowerpot shelf slid open, and out came garden shears.",
+  "植木鉢の棚がするすると開いて、園芸ばさみが出てきた。",
+  "花盆架缓缓打开,出现了园艺剪刀。"
+ ],
+ "온실 친구들은 몇 마리?": [
+  "How many greenhouse friends are there?",
+  "温室の仲間は何匹?",
+  "温室小伙伴有几只?"
+ ],
+ "딸깍! 온실 문이 활짝 열렸다.": [
+  "Click! The greenhouse door swung wide open.",
+  "カチッ! 温室のドアが大きく開いた。",
+  "咔嗒!温室的门敞开了。"
+ ],
+ "새싹이 쑥쑥 자라더니 무지개 꽃을 피웠다!": [
+  "The sprout shot up and bloomed into a rainbow flower!",
+  "芽がぐんぐん伸びて、虹色の花を咲かせた!",
+  "嫩芽噌噌长大,开出了彩虹花!"
+ ],
+ "그 가위라면 덩굴을 자를 수 있겠다. 손 조심해!": [
+  "Those shears can cut the vines. Mind your fingers!",
+  "そのはさみなら、つるを切れそう。手に気をつけてね!",
+  "用那把剪刀能剪断藤蔓。小心手哦!"
+ ],
+ "우와, 무지개 꽃이 피었어! 꽃잎을 위에서부터 시계 방향으로 읽어 봐.": [
+  "Wow, a rainbow flower! Read the petals clockwise from the top.",
+  "わあ、虹色の花が咲いた! 花びらを上から時計回りに読んでみて。",
+  "哇,彩虹花开了!从最上面顺时针读花瓣吧。"
+ ],
+ "이제 물이 나와! 새싹한테 물이랑 비료를 둘 다 줘야 해.": [
+  "Now we have water! The sprout needs both water and flower food.",
+  "お水が出るようになったね! 芽にはお水と肥料、両方あげないと。",
+  "有水了!嫩芽需要水和花肥两样。"
+ ],
+ "수도 손잡이가 빠졌는데, 화분 밑에 굴러 들어갔을지도 몰라.": [
+  "The tap handle came off. Maybe it rolled under a pot.",
+  "水道のハンドルが取れちゃったの。植木鉢の下に転がったのかも。",
+  "水管把手掉了,也许滚到花盆下面去了。"
+ ],
+ "꽃밭이 반짝거린다.": [
+  "The flower bed glitters.",
+  "花だんがきらきらしている。",
+  "花坛闪闪发亮。"
+ ],
+ "물뿌리개를 들었다. 비어 있다.": [
+  "You picked up the watering can. It's empty.",
+  "じょうろを持った。空っぽだ。",
+  "拿起了水壶。是空的。"
+ ],
+ "흙더미를 두드리자 두더지가 고개를 내밀었다. \"누구야?\"": [
+  "You patted the mound and a mole popped up. \"Who's there?\"",
+  "土の山をたたくと、モグラが顔を出した。「だれだい?」",
+  "敲了敲土堆,鼹鼠探出头来。“谁呀?”"
+ ],
+ "\"이거 네 거야? 굴에 굴러왔어.\" 두더지가 구슬을 내밀었다.": [
+  "\"Is this yours? It rolled into my tunnel.\" The mole held out an orb.",
+  "「これ、きみの? 巣に転がってきたんだ。」 モグラが玉を差し出した。",
+  "“这是你的吗?滚进我洞里了。”鼹鼠递来一颗宝珠。"
+ ],
+ "두더지가 기분 좋게 졸고 있다.": [
+  "The mole is dozing happily.",
+  "モグラが気持ちよさそうにうとうとしている。",
+  "鼹鼠舒服地打着盹。"
+ ],
+ "나비가 팔랑팔랑. 이쪽에 한 마리.": [
+  "A fluttering butterfly. There's one here.",
+  "ちょうがひらひら。こっちに1匹。",
+  "蝴蝶翩翩飞。这边有一只。"
+ ],
+ "달팽이가 느릿느릿 기어간다.": [
+  "A snail crawls along slowly.",
+  "カタツムリがのろのろ進んでいる。",
+  "蜗牛慢吞吞地爬着。"
+ ],
+ "무당벌레가 붙어 있다.": [
+  "A ladybug is sitting here.",
+  "テントウムシがとまっている。",
+  "停着一只瓢虫。"
+ ],
+ "유리창 너머로 달빛이 스며든다.": [
+  "Moonlight seeps in through the glass.",
+  "ガラスの向こうから月明かりがさしこむ。",
+  "月光透过玻璃洒进来。"
+ ],
+ "꽃들이 살랑살랑 흔들린다.": [
+  "The flowers sway gently.",
+  "花がゆらゆら揺れている。",
+  "花儿轻轻摇曳。"
+ ],
+ "새싹이 물을 꿀꺽꿀꺽 마셨다. 아직 힘이 조금 모자란 것 같다.": [
+  "The sprout gulped down the water. It still seems to need a little more strength.",
+  "芽がごくごく水を飲んだ。まだ少し力が足りないようだ。",
+  "嫩芽咕嘟咕嘟喝了水。好像还差一点力气。"
+ ],
+ "비료를 솔솔 뿌렸다.": [
+  "You sprinkled the flower food.",
+  "肥料をぱらぱらまいた。",
+  "撒上了花肥。"
+ ],
+ "물뿌리개가 비어 있다.": [
+  "The watering can is empty.",
+  "じょうろが空っぽだ。",
+  "水壶是空的。"
+ ],
+ "시들시들한 새싹. 물과 영양이 필요해 보인다.": [
+  "A wilting sprout. It looks like it needs water and food.",
+  "しおれた芽。水と栄養がいるようだ。",
+  "蔫蔫的嫩芽,看来需要水和营养。"
+ ],
+ "큰 화분이다. 흙이 촉촉하다.": [
+  "A big pot. The soil is moist.",
+  "大きな鉢だ。土がしっとりしている。",
+  "大花盆,泥土湿润。"
+ ],
+ "빨간 수도 손잡이를 주웠다!": [
+  "You picked up the red tap handle!",
+  "赤い水道のハンドルを拾った!",
+  "捡到了红色的水管把手!"
+ ],
+ "화분을 밀자 밑에서 빨간 것이 굴러 나왔다.": [
+  "You pushed the pot and something red rolled out.",
+  "鉢を押すと、下から赤いものが転がり出た。",
+  "推开花盆,下面滚出了红色的东西。"
+ ],
+ "잎이 넓적한 화분.": [
+  "A pot with broad leaves.",
+  "葉っぱの広い鉢植え。",
+  "叶子宽宽的盆栽。"
+ ],
+ "이 화분 밑에는 아무것도 없다.": [
+  "Nothing under this pot.",
+  "この鉢の下には何もない。",
+  "这个花盆下面什么也没有。"
+ ],
+ "굵은 덩굴이 문을 칭칭 감고 있다. 맨손으로는 어림없다.": [
+  "Thick vines wrap around the door. Bare hands won't do.",
+  "太いつるがドアにぐるぐる巻きついている。素手では無理だ。",
+  "粗藤蔓紧紧缠着门,徒手可不行。"
+ ],
+ "싹둑싹둑! 덩굴을 모두 잘라 냈다.": [
+  "Snip, snip! You cut away all the vines.",
+  "チョキチョキ! つるを全部切り落とした。",
+  "咔嚓咔嚓!把藤蔓全剪掉了。"
+ ],
+ "물길 상자다. 손잡이가 빠져 있어 열 수 없다.": [
+  "The water box. Its handle is missing, so it won't open.",
+  "水道の箱だ。ハンドルがなくて開けられない。",
+  "水路箱。没有把手,打不开。"
+ ],
+ "손잡이를 끼우자 상자가 열렸다. 파이프가 뒤죽박죽이다.": [
+  "With the handle on, the box opened. The pipes are all jumbled.",
+  "ハンドルをはめると箱が開いた。パイプがごちゃごちゃだ。",
+  "装上把手,箱子打开了。水管乱七八糟的。"
+ ],
+ "물길이 잘 이어졌다.": [
+  "The water runs smoothly.",
+  "水の道がきちんとつながった。",
+  "水路接得好好的。"
+ ],
+ "물이 시원하게 쏟아진다. 담을 것이 있으면 좋겠다.": [
+  "Water gushes out. Something to hold it would be nice.",
+  "水が勢いよく出ている。くむものがあるといいのに。",
+  "水哗哗地流。要是有东西接就好了。"
+ ],
+ "물뿌리개를 가득 채웠다.": [
+  "You filled the watering can.",
+  "じょうろに水をいっぱい入れた。",
+  "把水壶装满了。"
+ ],
+ "수도꼭지를 돌려도 물이 안 나온다.": [
+  "You turn the tap, but no water comes out.",
+  "蛇口をひねっても水が出ない。",
+  "拧开水龙头也没有水。"
+ ],
+ "물이 졸졸 흐른다.": [
+  "Water trickles along.",
+  "水がちょろちょろ流れている。",
+  "水潺潺地流着。"
+ ],
+ "달팽이가 문 옆에서 쉬고 있다.": [
+  "A snail is resting by the door.",
+  "カタツムリがドアの横で休んでいる。",
+  "蜗牛在门边休息。"
+ ],
+ "꽃잎마다 색과 무늬가 다르다. 가운데에 시계 방향 화살표가 있다.": [
+  "Each petal has its own color and mark. An arrow in the center points clockwise.",
+  "花びらごとに色と模様が違う。真ん中に時計回りの矢印がある。",
+  "每片花瓣的颜色和图案都不同。中间有个顺时针箭头。"
+ ],
+ "벽의 물길 상자는 손잡이가 빠졌어. 화분 밑을 살펴봐.": [
+  "The water box on the wall lost its handle. Look under the pots.",
+  "壁の水道の箱はハンドルが取れてるよ。植木鉢の下を調べて。",
+  "墙上水路箱的把手掉了。看看花盆下面。"
+ ],
+ "화분 선반 쪽 왼쪽 아래의 큰 화분을 누르면 손잡이가 굴러 나와.": [
+  "On the flowerpot shelf side, tap the big pot at the bottom left. The handle rolls out.",
+  "植木鉢の棚のある壁で、左下の大きな鉢を押すとハンドルが転がり出るよ。",
+  "在花盆架那面墙,点左下的大花盆,把手就会滚出来。"
+ ],
+ "빨간 손잡이를 물길 상자에 끼우고 파이프를 이어 봐.": [
+  "Fit the red handle on the water box and connect the pipes.",
+  "赤いハンドルを水道の箱にはめて、パイプをつないでみて。",
+  "把红把手装到水路箱上,接好水管。"
+ ],
+ "물이 들어오는 왼쪽부터 한 칸씩 돌려서, 물이 찬 색이 오른쪽 아래까지 이어지게 해.": [
+  "Start from the left where water enters and turn one tile at a time until the filled color reaches the bottom right.",
+  "水が入ってくる左から1マスずつ回して、水の色が右下までつながるようにして。",
+  "从进水的左边开始一格格转,让有水的颜色一直通到右下角。"
+ ],
+ "꽃밭의 디딤돌을 한 번씩만 밟고 다 지나가야 해.": [
+  "Cross every stepping stone in the flower bed just once.",
+  "花だんの踏み石を1回ずつだけ踏んで、全部通らなきゃ。",
+  "花坛的踏脚石每块只能踩一次,全都要走到。"
+ ],
+ "왼쪽 아래에서 시작해. 막다른 곳이 생기지 않게 구석부터 채우면 돼.": [
+  "You start at the bottom left. Fill the corners first so you don't hit a dead end.",
+  "左下からスタートだよ。行き止まりができないように、すみから埋めていけばいいよ。",
+  "从左下角出发。先走角落,免得走进死路。"
+ ],
+ "새싹에는 물과 비료가 둘 다 필요해.": [
+  "The sprout needs both water and flower food.",
+  "芽にはお水と肥料の両方がいるよ。",
+  "嫩芽需要水和花肥两样。"
+ ],
+ "물뿌리개로 물을 받아 새싹에 주고, 비료도 새싹에 줘.": [
+  "Fill the watering can, water the sprout, and give it the flower food too.",
+  "じょうろに水をくんで芽にあげて、肥料もあげて。",
+  "用水壶接水浇嫩芽,再给它花肥。"
+ ],
+ "활짝 핀 꽃의 꽃잎 색을 시계 방향으로 읽어 봐.": [
+  "Read the open flower's petal colors clockwise.",
+  "咲いた花の花びらの色を時計回りに読んでみて。",
+  "顺时针读开花的花瓣颜色。"
+ ],
+ "화분을 빨강 ●, 노랑 ★, 파랑 ◆, 빨강 ●, 하양 ✿ 순서로 눌러.": [
+  "Tap the pots: red ●, yellow ★, blue ◆, red ●, white ✿.",
+  "植木鉢を赤 ●、黄 ★、青 ◆、赤 ●、白 ✿の順に押して。",
+  "按红 ●、黄 ★、蓝 ◆、红 ●、白 ✿ 的顺序点花盆。"
+ ],
+ "덩굴을 자를 도구가 생겼어.": [
+  "You've got a tool for cutting vines.",
+  "つるを切る道具が手に入ったね。",
+  "有剪藤蔓的工具了。"
+ ],
+ "원예 가위를 고르고 덩굴을 눌러.": [
+  "Pick the garden shears and tap the vines.",
+  "園芸ばさみを選んで、つるを押して。",
+  "选中园艺剪刀,点藤蔓。"
+ ],
+ "온실 전체를 돌면서 무당벌레, 나비, 달팽이를 세어 봐.": [
+  "Go around the greenhouse and count the ladybugs, butterflies and snails.",
+  "温室をぐるっと回って、テントウムシ、ちょう、カタツムリを数えてみて。",
+  "绕温室一圈,数数瓢虫、蝴蝶和蜗牛。"
+ ],
+ "무당벌레 4, 나비 2, 달팽이 3. 번호는 423이야.": [
+  "4 ladybugs, 2 butterflies, 3 snails. The code is 423.",
+  "テントウムシ4、ちょう2、カタツムリ3。番号は423だよ。",
+  "瓢虫4、蝴蝶2、蜗牛3。密码是423。"
+ ],
+ "달빛 도서관": [
+  "Moonlit Library",
+  "月明かりの図書館",
+  "月光图书馆"
+ ],
+ "…조용히. 여긴 도서관이다.": [
+  "…Quiet. This is a library.",
+  "…静かに。ここは図書館だ。",
+  "……安静。这里是图书馆。"
+ ],
+ "(소곤소곤) 문이 하나도 없어. 어디로 나가지?": [
+  "(whispering) There isn't a single door. How do we get out?",
+  "(ひそひそ) ドアが1つもないよ。どこから出るの?",
+  "(小声)一扇门都没有。从哪儿出去呀?"
+ ],
+ "책장 뒤에서 바람 소리가 난다.": [
+  "I hear wind behind the bookcase.",
+  "本棚の後ろから風の音がする。",
+  "书柜后面有风声。"
+ ],
+ "책장이 문이었군. …이 책, 마저 읽고 싶었는데.": [
+  "So the bookcase was the door. …I wanted to finish this book.",
+  "本棚がドアだったのか。…この本、最後まで読みたかったんだが。",
+  "原来书柜就是门。……这本书,我还想看完呢。"
+ ],
+ "성냥": [
+  "Match",
+  "マッチ",
+  "火柴"
+ ],
+ "딱 한 개비 남은 성냥.": [
+  "The very last match.",
+  "たった1本残ったマッチ。",
+  "仅剩的一根火柴。"
+ ],
+ "하얀 종이": [
+  "White paper",
+  "白い紙",
+  "白纸"
+ ],
+ "아무것도 적혀 있지 않다. 레몬 냄새가 난다.": [
+  "Nothing is written on it. It smells of lemon.",
+  "何も書かれていない。レモンのにおいがする。",
+  "什么都没写,有柠檬的味道。"
+ ],
+ "은빛 책": [
+  "Silver book",
+  "銀色の本",
+  "银色的书"
+ ],
+ "\"늑대와 달\". 책등이 은빛으로 빛난다.": [
+  "\"The Wolf and the Moon\". Its spine shines silver.",
+  "『オオカミと月』。背表紙が銀色に光っている。",
+  "《狼与月亮》。书脊闪着银光。"
+ ],
+ "달의 일기": [
+  "Moon diary",
+  "月の日記",
+  "月亮日记"
+ ],
+ "달이 차오를수록 수도 커진다.": [
+  "The fuller the moon, the larger the number.",
+  "月が満ちるほど、数も大きくなる。",
+  "月亮越圆,数字越大。"
+ ],
+ "지구본 여행기": [
+  "The globe's travels",
+  "地球儀の旅行記",
+  "地球仪游记"
+ ],
+ "동쪽으로 두 걸음, 서쪽으로 한 걸음. 다시 동쪽으로 한 걸음, 서쪽으로 두 걸음. 그곳에 비밀을 숨겼다.": [
+  "Two steps east, one step west. One more step east, then two steps west. There I hid the secret.",
+  "東へ2歩、西へ1歩。また東へ1歩、西へ2歩。そこに秘密を隠した。",
+  "向东两步,向西一步。再向东一步,向西两步。秘密就藏在那里。"
+ ],
+ "떠오른 글씨": [
+  "Letters that appeared",
+  "浮かび上がった文字",
+  "浮现的字迹"
+ ],
+ "불에 쬐자 레몬즙 글씨가 갈색으로 떠올랐다. 책을 이 순서로 꽂으라는 뜻 같다.": [
+  "Held to the fire, the lemon-juice writing turned brown. It seems to say: shelve the books in this order.",
+  "火にかざすと、レモン汁の文字が茶色く浮かび上がった。この順に本を並べろという意味のようだ。",
+  "用火一烤,柠檬汁写的字变成了棕色。似乎是说按这个顺序摆书。"
+ ],
+ "숫자 네 자리 서랍": [
+  "A four-digit drawer",
+  "4けたの数字の引き出し",
+  "四位数字的抽屉"
+ ],
+ "서랍이 열렸다. 성냥이 한 개비 들어 있다.": [
+  "The drawer opened. There's a single match inside.",
+  "引き出しが開いた。マッチが1本入っている。",
+  "抽屉打开了。里面有一根火柴。"
+ ],
+ "지구본을 한 걸음씩 돌린다": [
+  "Turn the globe one step at a time",
+  "地球儀を1歩ずつ回す",
+  "一步一步转动地球仪"
+ ],
+ "지구본이 반으로 갈라지며 하얀 종이가 나왔다.": [
+  "The globe split in half and revealed a white paper.",
+  "地球儀が半分に割れて、白い紙が出てきた。",
+  "地球仪分成两半,露出一张白纸。"
+ ],
+ "책을 두 권 골라 자리를 바꾼다": [
+  "Pick two books to swap them",
+  "本を2冊選んで入れかえる",
+  "选两本书交换位置"
+ ],
+ "덜컹. 책장 한가운데에 책 한 권이 들어갈 빈틈이 생겼다.": [
+  "Clunk. A gap just wide enough for one book opened in the middle of the shelf.",
+  "ガタン。本棚の真ん中に、本が1冊入るすき間ができた。",
+  "哐当。书架正中出现了正好能放一本书的空隙。"
+ ],
+ "빈칸으로 조각을 밀어 그림을 완성한다": [
+  "Slide the tiles into the empty spot to finish the picture",
+  "空いたマスにピースをすべらせて絵を完成させる",
+  "把碎片滑进空格,拼好图画"
+ ],
+ "초상화가 앞으로 열리고, 그 뒤에 은빛 책이 숨어 있었다.": [
+  "The painting swung open. Behind it was a silver book.",
+  "絵が手前に開いて、後ろに銀色の本が隠れていた。",
+  "画向前打开,后面藏着一本银色的书。"
+ ],
+ "늑대와 달… 내가 제일 좋아하는 책이다. 책장에 꽂아 줘.": [
+  "The Wolf and the Moon… My favorite book. Put it on the shelf for me.",
+  "オオカミと月… おれのいちばん好きな本だ。本棚に差してくれ。",
+  "《狼与月亮》……我最喜欢的书。帮我放回书柜吧。"
+ ],
+ "책장에 빈틈이 하나 있군. 책이 한 권 모자라다.": [
+  "There's a gap in the bookcase. One book is missing.",
+  "本棚にすき間が1つあるな。本が1冊足りない。",
+  "书柜里有个空隙。少了一本书。"
+ ],
+ "그 종이, 레몬 냄새가 난다. 불에 쬐어 봐.": [
+  "That paper smells of lemon. Hold it to a fire.",
+  "その紙、レモンのにおいがする。火にかざしてみろ。",
+  "那张纸有柠檬味。用火烤烤看。"
+ ],
+ "아무것도 안 적힌 종이? 글자는 있다. 안 보일 뿐이지.": [
+  "A blank paper? The words are there. You just can't see them.",
+  "何も書いてない紙? 文字はある。見えないだけだ。",
+  "空白的纸?字是有的,只是看不见。"
+ ],
+ "창문의 달을 봐라. 일기에 달 이야기가 있었다.": [
+  "Look at the moons in the window. The diary spoke of the moon.",
+  "窓の月を見ろ。日記に月の話があった。",
+  "看窗上的月亮。日记里提到过月亮。"
+ ],
+ "색색의 책 사이에 딱 한 권만큼 빈틈이 있다.": [
+  "There's a gap just one book wide among the colored books.",
+  "色とりどりの本の間に、ちょうど1冊分のすき間がある。",
+  "彩色的书之间,有正好一本书宽的空隙。"
+ ],
+ "은빛 책을 꽂자 책장이 드르륵 옆으로 밀려났다. 비밀 통로다!": [
+  "You slid in the silver book and the bookcase rumbled aside. A secret passage!",
+  "銀色の本を差すと、本棚がゴゴゴと横に動いた。秘密の通路だ!",
+  "插入银色的书,书柜轰隆隆移开了。是秘密通道!"
+ ],
+ "두꺼운 책이 빽빽하다. 둘째 칸의 다섯 권만 색이 선명하다.": [
+  "Packed with thick books. Only the five on the second shelf are brightly colored.",
+  "厚い本がぎっしりだ。2段目の5冊だけ色があざやかだ。",
+  "塞满了厚厚的书。只有第二层的五本颜色鲜艳。"
+ ],
+ "푸른 갓을 씌운 등.": [
+  "A lamp with a blue shade.",
+  "青いかさのランプ。",
+  "蓝色灯罩的灯。"
+ ],
+ "사다리 위에는 먼지뿐이다.": [
+  "Nothing but dust up the ladder.",
+  "はしごの上にはほこりだけだ。",
+  "梯子上面只有灰尘。"
+ ],
+ "등을 껐다. 앗, 어둠 속에서 무언가 빛난다.": [
+  "You turned off the lamp. Oh, something glows in the dark.",
+  "明かりを消した。あっ、暗闇で何かが光っている。",
+  "关掉了灯。咦,黑暗中有东西在发光。"
+ ],
+ "등을 다시 켰다.": [
+  "You turned the lamp back on.",
+  "明かりをまたつけた。",
+  "又把灯打开了。"
+ ],
+ "지구본이 반으로 갈라져 있다.": [
+  "The globe is split in half.",
+  "地球儀が半分に割れている。",
+  "地球仪分成了两半。"
+ ],
+ "빈 서랍이다.": [
+  "An empty drawer.",
+  "空の引き出しだ。",
+  "空抽屉。"
+ ],
+ "깃펜과 잉크가 들어 있다.": [
+  "A quill and ink inside.",
+  "羽ペンとインクが入っている。",
+  "里面有羽毛笔和墨水。"
+ ],
+ "반납할 책이 쌓여 있다. 기한이 백 년 지났다.": [
+  "A stack of returns. They're a hundred years overdue.",
+  "返却する本が積んである。期限が百年過ぎている。",
+  "堆着待还的书,逾期一百年了。"
+ ],
+ "오래된 지도. 저택이 있는 자리에 여우 도장이 찍혀 있다.": [
+  "An old map. A fox stamp marks the manor.",
+  "古い地図。屋敷のある場所にキツネの印が押してある。",
+  "古老的地图。宅邸的位置盖着狐狸印章。"
+ ],
+ "어두운 벽 구석. 불빛 때문에 잘 안 보인다.": [
+  "A dark corner of the wall. The light makes it hard to see.",
+  "暗い壁のすみ。明かりのせいでよく見えない。",
+  "昏暗的墙角。灯光太亮,看不清楚。"
+ ],
+ "그림 뒤의 빈 금고.": [
+  "An empty safe behind the painting.",
+  "絵の後ろの空の金庫。",
+  "画后面的空保险箱。"
+ ],
+ "장작이 놓인 벽난로. 불씨가 없다.": [
+  "A fireplace with logs. There's no spark.",
+  "まきの置かれた暖炉。火種がない。",
+  "放着柴火的壁炉。没有火种。"
+ ],
+ "화르륵! 벽난로에 불이 붙었다. 따뜻하다.": [
+  "Whoosh! The fireplace is lit. It's warm.",
+  "ボウッ! 暖炉に火がついた。あたたかい。",
+  "呼!壁炉点着了。真暖和。"
+ ],
+ "불이 타닥타닥 타오른다. 종이를 쬐면 바삭해질 것 같다.": [
+  "The fire crackles. Paper held here would get crisp.",
+  "火がぱちぱち燃えている。紙をかざすとぱりっとしそうだ。",
+  "火噼啪燃烧着。纸烤一烤会变脆吧。"
+ ],
+ "불이 타닥타닥 타오른다.": [
+  "The fire crackles.",
+  "火がぱちぱち燃えている。",
+  "火噼啪燃烧着。"
+ ],
+ "달이 그려진 색유리 창. 위에서 아래로 화살표가 그어져 있다.": [
+  "A stained-glass window of moons, with an arrow from top to bottom.",
+  "月が描かれたステンドグラス。上から下へ矢印が引かれている。",
+  "画着月亮的彩色玻璃窗,箭头从上指到下。"
+ ],
+ "푹신한 의자. 늑대 털이 조금 붙어 있다.": [
+  "A cushy chair with a little wolf fur on it.",
+  "ふかふかのいす。オオカミの毛が少しついている。",
+  "软软的椅子,沾着几根狼毛。"
+ ],
+ "책상 위 일기에 달 모양마다 숫자가 있어. 색유리 창에도 달이 있지?": [
+  "The diary on the desk gives each moon a number. There are moons in the stained glass too, right?",
+  "机の日記に、月の形ごとの数字があるよ。ステンドグラスにも月があるよね?",
+  "桌上的日记里,每种月亮都有数字。彩色玻璃窗上也有月亮吧?"
+ ],
+ "창문의 달을 위에서부터 읽으면 2, 3, 1, 2야.": [
+  "Read the window's moons from the top: 2, 3, 1, 2.",
+  "窓の月を上から読むと、2、3、1、2だよ。",
+  "从上往下读窗上的月亮:2、3、1、2。"
+ ],
+ "성냥이 생겼으니 벽난로를 켜 보자.": [
+  "You have a match, so let's light the fireplace.",
+  "マッチが手に入ったから、暖炉に火をつけよう。",
+  "有火柴了,点上壁炉吧。"
+ ],
+ "성냥을 고르고 벽난로를 눌러.": [
+  "Pick the match and tap the fireplace.",
+  "マッチを選んで、暖炉を押して。",
+  "选中火柴,点壁炉。"
+ ],
+ "책장 옆 탁자에 지구본 이야기가 있어. 동쪽은 오른쪽이야.": [
+  "There's a story about the globe on the table by the bookcase. East is right.",
+  "本棚の横のテーブルに地球儀の話があるよ。東は右だよ。",
+  "书柜旁的桌上有地球仪的故事。东是右边。"
+ ],
+ "지구본을 ▶︎ ▶︎ ◀︎ ▶︎ ◀︎ ◀︎ 순서로 돌려.": [
+  "Turn the globe ▶︎ ▶︎ ◀︎ ▶︎ ◀︎ ◀︎.",
+  "地球儀を ▶︎ ▶︎ ◀︎ ▶︎ ◀︎ ◀︎ の順に回して。",
+  "按 ▶︎ ▶︎ ◀︎ ▶︎ ◀︎ ◀︎ 的顺序转地球仪。"
+ ],
+ "하얀 종이에서 레몬 냄새가 나지? 레몬즙 글씨는 열에 약해.": [
+  "The white paper smells of lemon, right? Lemon-juice ink reacts to heat.",
+  "白い紙からレモンのにおいがするでしょ? レモン汁の文字は熱に弱いの。",
+  "白纸有柠檬味吧?柠檬汁写的字怕热。"
+ ],
+ "하얀 종이를 고르고 불붙은 벽난로를 눌러.": [
+  "Pick the white paper and tap the burning fireplace.",
+  "白い紙を選んで、火のついた暖炉を押して。",
+  "选中白纸,点烧着的壁炉。"
+ ],
+ "떠오른 글씨대로 책장의 색깔 책을 다시 꽂아 봐.": [
+  "Rearrange the colored books as the letters say.",
+  "浮かんだ文字のとおりに、本棚の色の本を並べ直してみて。",
+  "按浮现的字重新摆书柜的彩色书。"
+ ],
+ "■, ●, ★, ◆, ▲ 순서로 꽂아.": [
+  "Shelve them ■, ●, ★, ◆, ▲.",
+  "■、●、★、◆、▲の順に並べて。",
+  "按 ■、●、★、◆、▲ 的顺序摆。"
+ ],
+ "벽난로 위 그림 조각이 뒤섞였어.": [
+  "The painting over the fireplace is scrambled.",
+  "暖炉の上の絵のピースがばらばらだよ。",
+  "壁炉上的画碎片乱了。"
+ ],
+ "빈칸 옆 조각을 눌러 밀어. 맨 윗줄을 먼저 맞추고, 왼쪽 줄, 나머지 순서로 하면 쉬워. 달은 오른쪽 위, 늑대는 가운데야.": [
+  "Tap a tile next to the gap to slide it. Do the top row first, then the left column, then the rest. The moon goes top right, the wolf in the center.",
+  "空きマスの隣のピースを押すと動くよ。いちばん上の列、左の列、残りの順にやると簡単。月は右上、オオカミは真ん中だよ。",
+  "点空格旁的碎片就会滑动。先拼最上一行,再拼左边一列,最后拼其余的。月亮在右上,狼在中间。"
+ ],
+ "책장의 빈틈에 들어갈 책을 찾았지?": [
+  "You found the book for the gap in the bookcase, right?",
+  "本棚のすき間に入る本を見つけたでしょ?",
+  "找到能放进书柜空隙的书了吧?"
+ ],
+ "은빛 책을 고르고 책장의 빈틈을 눌러.": [
+  "Pick the silver book and tap the gap in the bookcase.",
+  "銀色の本を選んで、本棚のすき間を押して。",
+  "选中银色的书,点书柜的空隙。"
+ ],
+ "과자 공방": [
+  "Sweets Workshop",
+  "お菓子工房",
+  "点心工坊"
+ ],
+ "흐아암… 잘 왔어. 이 방은 문까지 과자야. 먹으면 안 된대.": [
+  "Yaaawn… Welcome. Even the door in this room is a cookie. We're not allowed to eat it.",
+  "ふわぁ… よく来たね。この部屋、ドアまでお菓子なんだ。食べちゃだめなんだって。",
+  "哈啊……欢迎。这房间连门都是点心。说是不能吃。"
+ ],
+ "문 손잡이가 떨어졌잖아! 보리, 혹시 먹었어?": [
+  "The doorknob is gone! Bori, did you eat it?",
+  "ドアの取っ手が取れてる! ボリ、まさか食べた?",
+  "门把手掉了!波莉,你该不会吃了吧?"
+ ],
+ "…조금 맛만 봤어.": [
+  "…I only had a little taste.",
+  "…ちょっと味見しただけ。",
+  "……只尝了一点点。"
+ ],
+ "이번엔 안 먹었어. 천천히 나가자.": [
+  "I didn't eat it this time. Let's take it slow.",
+  "今度は食べてないよ。ゆっくり出よう。",
+  "这次没吃。慢慢走吧。"
+ ],
+ "꿀단지": [
+  "Honey pot",
+  "はちみつのつぼ",
+  "蜂蜜罐"
+ ],
+ "달콤한 꿀. 보리가 간절한 눈으로 보고 있다.": [
+  "Sweet honey. Bori is staring at it longingly.",
+  "甘いはちみつ。ボリがせつない目で見ている。",
+  "甜甜的蜂蜜。波莉眼巴巴地看着。"
+ ],
+ "초콜릿 동전": [
+  "Chocolate coin",
+  "チョココイン",
+  "巧克力金币"
+ ],
+ "금박을 입힌 동전 초콜릿. 기계에 넣을 수 있는 크기다.": [
+  "A chocolate coin in gold foil. It would fit in a machine.",
+  "金色の紙に包まれたコインチョコ。機械に入る大きさだ。",
+  "金箔包着的硬币巧克力,大小能放进机器。"
+ ],
+ "사탕 캡슐": [
+  "Candy capsule",
+  "あめのカプセル",
+  "糖果扭蛋"
+ ],
+ "돌리면 열리는 캡슐.": [
+  "A capsule that twists open.",
+  "回すと開くカプセル。",
+  "拧一下就能打开的扭蛋。"
+ ],
+ "무지개 아이싱": [
+  "Rainbow icing",
+  "虹色アイシング",
+  "彩虹糖霜"
+ ],
+ "마르면 돌처럼 단단해지는 아이싱. 풀 대신 쓴다.": [
+  "This icing dries as hard as stone. It works like glue.",
+  "乾くと石のように固くなるアイシング。のりの代わりに使う。",
+  "干了像石头一样硬的糖霜,可以当胶水用。"
+ ],
+ "초콜릿 손잡이": [
+  "Chocolate knob",
+  "チョコの取っ手",
+  "巧克力把手"
+ ],
+ "문 손잡이 모양의 초콜릿.": [
+  "Chocolate shaped like a doorknob.",
+  "ドアの取っ手の形のチョコ。",
+  "门把手形状的巧克力。"
+ ],
+ "아이싱 비율": [
+  "Icing mix",
+  "アイシングの割合",
+  "糖霜比例"
+ ],
+ "무지개 아이싱은 이 방울 수대로!": [
+  "Rainbow icing takes this many drops!",
+  "虹色アイシングはこのしずくの数で!",
+  "彩虹糖霜按这个滴数来!"
+ ],
+ "케이크 옮기기 규칙": [
+  "Cake-moving rules",
+  "ケーキを移すルール",
+  "搬蛋糕规则"
+ ],
+ "한 번에 한 층씩만. 작은 층 위에 큰 층을 올리면 와르르! 창가 접시로 모두 옮기면 상을 줄게.": [
+  "One layer at a time. A big layer on a small one will topple! Move it all to the plate by the window and win a prize.",
+  "一度に1段ずつ。小さい段の上に大きい段をのせたらガラガラ! 窓ぎわのお皿に全部移せたらごほうびをあげる。",
+  "一次只能搬一层。大层放在小层上会哗啦倒掉!全部搬到窗边的盘子上就有奖励。"
+ ],
+ "저울 쪽지": [
+  "Scale note",
+  "はかりのメモ",
+  "天平纸条"
+ ],
+ "꿀단지와 딱 맞게 사탕 추를 올려 봐. 저울이 평평해지면 꿀단지를 가져도 좋아.": [
+  "Match the honey pot with candy weights. Once the scale is level, the honey pot is yours.",
+  "はちみつのつぼとぴったり合うように、あめのおもりをのせてごらん。はかりが水平になったら、つぼを持っていっていいよ。",
+  "用糖果砝码配平蜂蜜罐。天平平了,蜂蜜罐就归你。"
+ ],
+ "사탕 추를 올려 저울을 평평하게": [
+  "Add candy weights until the scale is level",
+  "あめのおもりをのせて、はかりを水平に",
+  "放上糖果砝码,让天平平衡"
+ ],
+ "저울이 딱 평평해졌다! 꿀단지를 받았다.": [
+  "The scale is perfectly level! You got the honey pot.",
+  "はかりがぴったり水平になった! はちみつのつぼをもらった。",
+  "天平完全平了!得到了蜂蜜罐。"
+ ],
+ "층을 하나씩 옮겨 오른쪽 접시에 모두 쌓는다": [
+  "Move one layer at a time and stack them all on the right plate",
+  "1段ずつ移して、右のお皿に全部重ねる",
+  "一层层搬,全部叠到右边的盘子"
+ ],
+ "케이크를 모두 옮기자 접시 밑에서 초콜릿 손잡이가 나왔다.": [
+  "With the whole cake moved, a chocolate knob appeared under the plate.",
+  "ケーキを全部移すと、お皿の下からチョコの取っ手が出てきた。",
+  "蛋糕全部搬完,盘子下面出现了巧克力把手。"
+ ],
+ "색소를 몇 방울씩 넣을까?": [
+  "How many drops of each color?",
+  "色を何滴ずつ入れよう?",
+  "每种颜色要加几滴?"
+ ],
+ "빙글빙글… 무지개 아이싱 완성!": [
+  "Round and round… Rainbow icing, done!",
+  "くるくる… 虹色アイシングの完成!",
+  "转呀转……彩虹糖霜完成!"
+ ],
+ "빈자리에 올 과자 네 개": [
+  "Four treats for the empty spots",
+  "空いたところに来るお菓子4つ",
+  "空位上该放的四块点心"
+ ],
+ "쿠키가 모두 제자리에 놓이자 과자 문이 바삭 소리를 내며 열렸다.": [
+  "With every cookie in place, the cookie door crunched open.",
+  "クッキーが全部そろうと、お菓子のドアがサクッと音を立てて開いた。",
+  "曲奇全部就位,点心门咔嚓一声脆响打开了。"
+ ],
+ "손잡이가 붙었네. 이제 문의 쿠키 네 개를 맞추면 돼. 컨베이어를 보면 알 수 있어.": [
+  "The knob is on. Now match the four cookies on the door. The conveyor will tell you.",
+  "取っ手がついたね。あとはドアのクッキー4つを合わせればいい。コンベヤーを見ればわかるよ。",
+  "把手装上了。接下来对好门上的四块曲奇。看看传送带就知道了。"
+ ],
+ "아이싱은 풀이야. 손잡이를 붙이기 전에 문에 발라 줘.": [
+  "Icing is glue. Spread it on the door before the knob.",
+  "アイシングはのりだよ。取っ手をつける前にドアにぬって。",
+  "糖霜就是胶水。装把手前先抹在门上。"
+ ],
+ "동전은 사탕 기계에. 아깝지만… 먹지 마.": [
+  "The coin goes in the candy machine. It's a shame, but… don't eat it.",
+  "コインはあめの機械に。もったいないけど… 食べないで。",
+  "金币放进糖果机。虽然可惜……别吃掉。"
+ ],
+ "꿀… 나 한 입만. 그럼 좋은 거 줄게.": [
+  "Honey… Just one bite. I'll give you something good.",
+  "はちみつ… ひとくちだけ。いいものあげるから。",
+  "蜂蜜……就让我吃一口。我给你好东西。"
+ ],
+ "배고프다. 저울 위에 꿀단지가 있는데 안 떨어져.": [
+  "I'm hungry. There's a honey pot on the scale, but it won't come off.",
+  "おなかすいた。はかりにはちみつのつぼがあるのに、取れないんだ。",
+  "肚子饿了。天平上有蜂蜜罐,可是拿不下来。"
+ ],
+ "저울이 평평하다.": [
+  "The scale is level.",
+  "はかりは水平だ。",
+  "天平是平的。"
+ ],
+ "빵을 안고 자는 곰 그림. 정말 닮았다.": [
+  "A picture of a bear asleep hugging bread. A perfect likeness.",
+  "パンを抱いて眠るクマの絵。本当にそっくりだ。",
+  "抱着面包睡觉的熊。画得真像。"
+ ],
+ "사탕과 도넛이 든 유리병. 전부 진짜다.": [
+  "Jars of candy and donuts. They're all real.",
+  "あめとドーナツの入ったびん。全部本物だ。",
+  "装着糖果和甜甜圈的罐子。全是真的。"
+ ],
+ "보리가 꿀을 홀랑 비우고 초콜릿 동전을 건넸다. \"주머니에 있었어.\"": [
+  "Bori emptied the honey pot and handed over a chocolate coin. \"It was in my pocket.\"",
+  "ボリがはちみつをぺろりと平らげて、チョココインを差し出した。「ポケットにあったんだ。」",
+  "波莉把蜂蜜吃了个精光,递来一枚巧克力金币。“在口袋里找到的。”"
+ ],
+ "아이싱 기계가 깨끗이 비었다.": [
+  "The icing machine is empty and clean.",
+  "アイシングの機械はきれいに空っぽだ。",
+  "糖霜机空空的了。"
+ ],
+ "사 층 케이크가 창가에 무사히 도착했다.": [
+  "The four-layer cake reached the window safely.",
+  "4段のケーキが窓ぎわに無事到着した。",
+  "四层蛋糕平安到达窗边。"
+ ],
+ "거품기와 짤주머니가 가득하다.": [
+  "Full of whisks and piping bags.",
+  "泡立て器としぼり袋がいっぱいだ。",
+  "满是打蛋器和裱花袋。"
+ ],
+ "창밖에 구름이 솜사탕처럼 떠 있다.": [
+  "Clouds drift outside like cotton candy.",
+  "窓の外に雲が綿あめのように浮かんでいる。",
+  "窗外的云像棉花糖一样飘着。"
+ ],
+ "손잡이가 자꾸 떨어진다. 먼저 붙일 것을 발라야겠다.": [
+  "The knob keeps falling off. Something sticky has to go on first.",
+  "取っ手がすぐ落ちてしまう。先にくっつけるものをぬらなくては。",
+  "把手总是掉下来。得先抹点能粘的东西。"
+ ],
+ "생강 과자로 만든 문. 손잡이가 있던 자리가 움푹 패었다.": [
+  "A gingerbread door. There's a dent where the knob was.",
+  "ジンジャークッキーのドア。取っ手のあったところがへこんでいる。",
+  "姜饼做的门。原来装把手的地方凹了下去。"
+ ],
+ "손잡이 자리에 아이싱을 듬뿍 발랐다.": [
+  "You spread plenty of icing where the knob goes.",
+  "取っ手のところにアイシングをたっぷりぬった。",
+  "在装把手的地方抹了厚厚的糖霜。"
+ ],
+ "아이싱이 반짝인다. 여기에 손잡이를 붙이면 되겠다.": [
+  "The icing glistens. A knob could go here.",
+  "アイシングがつやつやだ。ここに取っ手をつければよさそうだ。",
+  "糖霜亮晶晶的。把手装在这里就行。"
+ ],
+ "초콜릿 손잡이가 단단히 붙었다. 그러자 문에 쿠키 자리 네 개가 나타났다.": [
+  "The chocolate knob stuck fast. Then four cookie spots appeared on the door.",
+  "チョコの取っ手がしっかりついた。するとドアにクッキーの場所が4つ現れた。",
+  "巧克力把手牢牢粘住了。接着门上出现了四个放曲奇的位置。"
+ ],
+ "사탕 뽑기 기계. 동전을 넣어야 한다.": [
+  "A candy machine. It needs a coin.",
+  "あめの販売機。コインを入れなくては。",
+  "糖果扭蛋机。需要投币。"
+ ],
+ "드르륵, 툭! 캡슐이 나왔다. 가방에서 캡슐을 한 번 더 눌러 열어 보자.": [
+  "Rattle, plop! A capsule came out. Tap it again in your bag to open it.",
+  "ガラガラ、ポトン! カプセルが出てきた。かばんでカプセルをもう一度押して開けよう。",
+  "咔啦啦,咚!扭蛋出来了。在背包里再点一次扭蛋,打开它吧。"
+ ],
+ "동전을 돌려주는 구멍에서 무언가 반짝거린다.": [
+  "Something twinkles in the coin return.",
+  "コインの返却口で何かがきらきらしている。",
+  "退币口有东西在闪光。"
+ ],
+ "쿠키가 규칙을 가지고 놓여 있다. 물음표 네 개에는 무엇이 올까?": [
+  "The cookies follow a rule. What goes on the four question marks?",
+  "クッキーがきまりどおりに並んでいる。はてな4つには何が来るだろう?",
+  "曲奇按规律排着。四个问号该是什么?"
+ ],
+ "저울 왼쪽에 사탕 추를 올려 꿀단지와 무게를 맞춰 봐.": [
+  "Put candy weights on the left of the scale to match the honey pot.",
+  "はかりの左にあめのおもりをのせて、つぼと重さを合わせてみて。",
+  "在天平左边放糖果砝码,和蜂蜜罐配平。"
+ ],
+ "추 2, 3, 11을 올리면 딱 평평해져.": [
+  "Weights 2, 3 and 11 make it level.",
+  "おもり2、3、11でぴったり水平になるよ。",
+  "放上2、3、11就正好平了。"
+ ],
+ "보리가 꿀단지를 보며 침을 흘려.": [
+  "Bori is drooling over the honey pot.",
+  "ボリがはちみつのつぼを見てよだれをたらしてるよ。",
+  "波莉看着蜂蜜罐流口水呢。"
+ ],
+ "꿀단지를 고르고 보리를 눌러.": [
+  "Pick the honey pot and tap Bori.",
+  "はちみつのつぼを選んで、ボリを押して。",
+  "选中蜂蜜罐,点波莉。"
+ ],
+ "동전이 들어가는 기계가 있어. 나온 캡슐은 가방에서 다시 눌러 봐.": [
+  "There's a machine that takes coins. Tap the capsule you get again in your bag.",
+  "コインが入る機械があるよ。出てきたカプセルは、かばんでもう一度押してみて。",
+  "有台能投币的机器。出来的扭蛋在背包里再点一次。"
+ ],
+ "동전을 사탕 기계에 쓰고, 가방의 캡슐을 두 번 눌러 열어.": [
+  "Use the coin on the candy machine, then tap the capsule in your bag twice to open it.",
+  "コインをあめの機械に使って、かばんのカプセルを2回押して開けて。",
+  "把金币用在糖果机上,再点两次背包里的扭蛋打开它。"
+ ],
+ "캡슐 속 쪽지의 색 방울을 세어 아이싱 기계에 넣어.": [
+  "Count the colored drops on the note from the capsule and set the icing machine.",
+  "カプセルの中のメモの色のしずくを数えて、アイシングの機械に入れて。",
+  "数数扭蛋里纸条上的彩色水滴,设到糖霜机上。"
+ ],
+ "분홍 3, 노랑 1, 파랑 4야.": [
+  "Pink 3, yellow 1, blue 4.",
+  "ピンク3、黄1、青4だよ。",
+  "粉3、黄1、蓝4。"
+ ],
+ "케이크를 한 층씩 옮겨. 가운데 접시를 잘 써야 해.": [
+  "Move the cake one layer at a time. Make good use of the middle plate.",
+  "ケーキを1段ずつ移して。真ん中のお皿をうまく使うんだよ。",
+  "一层层搬蛋糕。要用好中间的盘子。"
+ ],
+ "제일 작은 층을 가운데로 먼저 옮겨. 위의 세 층을 가운데에 쌓고, 큰 층을 오른쪽으로 옮긴 다음, 세 층을 그 위로 옮기면 돼.": [
+  "Move the smallest layer to the middle first. Stack the top three in the middle, move the big one to the right, then move the three onto it.",
+  "いちばん小さい段をまず真ん中へ。上の3段を真ん中に重ねて、大きい段を右に移してから、3段をその上に移せばいいよ。",
+  "先把最小的一层搬到中间。把上面三层叠到中间,大层搬到右边,再把三层搬上去。"
+ ],
+ "과자 문에 손잡이를 붙이려면 풀이 될 것이 먼저야.": [
+  "Before the knob can go on the cookie door, you need glue.",
+  "お菓子のドアに取っ手をつけるには、のりになるものが先だよ。",
+  "要在点心门上装把手,得先有胶水。"
+ ],
+ "아이싱을 문에 바르고, 초콜릿 손잡이를 문에 써.": [
+  "Spread the icing on the door, then use the chocolate knob on it.",
+  "アイシングをドアにぬって、チョコの取っ手をドアに使って。",
+  "把糖霜抹在门上,再把巧克力把手用在门上。"
+ ],
+ "컨베이어의 별이 몇 개씩 늘어나는지 봐.": [
+  "See how many stars are added each time on the conveyor.",
+  "コンベヤーの星がいくつずつ増えるか見て。",
+  "看看传送带上的星星每次增加几颗。"
+ ],
+ "별 하나 마름모 동그라미, 별 둘 마름모 동그라미, 별 셋… 다음은 ◆ ● ★ ★야.": [
+  "One star, diamond, dot; two stars, diamond, dot; three stars… Next is ◆ ● ★ ★.",
+  "星1つ、ひし形、丸、星2つ、ひし形、丸、星3つ… 次は ◆ ● ★ ★ だよ。",
+  "一颗星、菱形、圆,两颗星、菱形、圆,三颗星……接下来是 ◆ ● ★ ★。"
+ ],
+ "그림 방": [
+  "Painting Room",
+  "絵の部屋",
+  "画室"
+ ],
+ "후후, 이 방에서 나가려면 그림 실력이 있어야 해.": [
+  "Heehee, you'll need some art skills to leave this room.",
+  "ふふ、この部屋を出るには絵の腕前がいるわよ。",
+  "呵呵,想离开这个房间,得有画画的本事哦。"
+ ],
+ "저 문은… 벽에 그린 그림이잖아!": [
+  "That door… It's drawn on the wall!",
+  "あのドア… 壁に描いた絵だよ!",
+  "那扇门……是画在墙上的!"
+ ],
+ "색이 빠졌을 뿐이야. 제대로 칠하면 진짜가 될지도?": [
+  "It only lacks color. Paint it properly and it might become real.",
+  "色が抜けてるだけよ。ちゃんとぬれば本物になるかもね?",
+  "只是没有颜色罢了。涂对了说不定会变成真的?"
+ ],
+ "그림 문을 열다니, 제법인데? 다음 장난은 더 어렵게 해야겠어.": [
+  "You opened a painted door. Not bad! My next prank had better be harder.",
+  "絵のドアを開けるなんて、やるじゃない。次のいたずらはもっと難しくしなくちゃ。",
+  "居然能打开画出来的门,挺厉害嘛。下次的恶作剧得更难才行。"
+ ],
+ "마법 붓": [
+  "Magic brush",
+  "魔法の筆",
+  "魔法画笔"
+ ],
+ "그림을 진짜로 만드는 붓이라고 적혀 있다.": [
+  "The label says it makes paintings real.",
+  "絵を本物にする筆と書いてある。",
+  "上面写着:能让画变成真的笔。"
+ ],
+ "빨강 물감": [
+  "Red paint",
+  "赤い絵の具",
+  "红颜料"
+ ],
+ "노을을 짜 넣은 빨강.": [
+  "Red squeezed from a sunset.",
+  "夕焼けをしぼった赤。",
+  "从晚霞里挤出的红。"
+ ],
+ "노랑 물감": [
+  "Yellow paint",
+  "黄色い絵の具",
+  "黄颜料"
+ ],
+ "햇살을 짜 넣은 노랑.": [
+  "Yellow squeezed from sunshine.",
+  "日差しをしぼった黄。",
+  "从阳光里挤出的黄。"
+ ],
+ "파랑 물감": [
+  "Blue paint",
+  "青い絵の具",
+  "蓝颜料"
+ ],
+ "바다를 짜 넣은 파랑.": [
+  "Blue squeezed from the sea.",
+  "海をしぼった青。",
+  "从大海里挤出的蓝。"
+ ],
+ "화가의 메모": [
+  "Painter's note",
+  "画家のメモ",
+  "画家的笔记"
+ ],
+ "나는 겨울에 태어나 한 해를 겨울부터 걸었다. 내 그림도 그 순서로 걸어 다오.": [
+  "I was born in winter, and I walked the year starting from winter. Hang my paintings in that order.",
+  "わたしは冬に生まれ、一年を冬から歩いた。わたしの絵もその順にかけておくれ。",
+  "我生于冬天,一年从冬天走起。请把我的画也按这个顺序挂好。"
+ ],
+ "석고상 받침의 글": [
+  "Words on the statue base",
+  "石こう像の台の文字",
+  "石膏像底座上的字"
+ ],
+ "그림을 바르게 걸었다면, 왼쪽부터 새를 세어라.": [
+  "If the paintings hang right, count the birds from the left.",
+  "絵を正しくかけたなら、左から鳥を数えよ。",
+  "画若挂对了,就从左边数鸟吧。"
+ ],
+ "문을 칠하는 법": [
+  "How to paint the door",
+  "ドアのぬり方",
+  "门的涂法"
+ ],
+ "손잡이는 노을빛, 빨강과 노랑이 만난 색. 문은 숲빛, 노랑과 파랑이 만난 색. 문틀은 포도빛, 빨강과 파랑이 만난 색.": [
+  "The knob is sunset, where red meets yellow. The door is forest, where yellow meets blue. The frame is grape, where red meets blue.",
+  "取っ手は夕焼け色、赤と黄が出会った色。ドアは森の色、黄と青が出会った色。ドア枠はブドウ色、赤と青が出会った色。",
+  "把手是晚霞色,红与黄相遇的颜色。门是森林色,黄与蓝相遇的颜色。门框是葡萄色,红与蓝相遇的颜色。"
+ ],
+ "그림을 두 장 골라 자리를 바꾼다": [
+  "Pick two paintings to swap them",
+  "絵を2枚選んで入れかえる",
+  "选两幅画交换位置"
+ ],
+ "그림이 제자리를 찾자 액자 뒤에서 붓 한 자루가 떨어졌다.": [
+  "With the paintings in place, a brush dropped from behind a frame.",
+  "絵が正しい場所に戻ると、額の後ろから筆が1本落ちてきた。",
+  "画都归位后,一支画笔从画框后掉了下来。"
+ ],
+ "숫자 네 자리 받침": [
+  "A four-digit base",
+  "4けたの数字の台",
+  "四位数字的底座"
+ ],
+ "석고상이 파랑 물감을 내밀었다.": [
+  "The statue held out some blue paint.",
+  "石こう像が青い絵の具を差し出した。",
+  "石膏像递来了蓝颜料。"
+ ],
+ "숫자만큼 이어서 칠한다. 두 번 누르면 X 표시": [
+  "Fill in runs as long as the numbers say. Tap twice to mark X",
+  "数字の分だけ続けてぬる。2回押すとX印",
+  "按数字连续涂格。点两次标记X"
+ ],
+ "하트가 완성되자 캔버스가 붉게 물들고 빨강 물감이 나왔다.": [
+  "The heart was complete. The canvas turned red and red paint came out.",
+  "ハートが完成すると、キャンバスが赤く染まり、赤い絵の具が出てきた。",
+  "爱心完成,画布染成红色,出现了红颜料。"
+ ],
+ "누르면 이웃 칸도 바뀐다. 모두 밝혀라": [
+  "Each tap flips its neighbors too. Light them all",
+  "押すと隣のマスも変わる。全部明るくしよう",
+  "点一格,相邻的格子也会变。全部点亮"
+ ],
+ "색유리가 모두 빛나자 창틀에서 노랑 물감이 굴러떨어졌다.": [
+  "All the stained glass lit up, and yellow paint rolled off the frame.",
+  "ステンドグラスが全部光ると、窓枠から黄色い絵の具が転がり落ちた。",
+  "彩色玻璃全亮了,黄颜料从窗框滚了下来。"
+ ],
+ "손잡이, 문, 문틀의 색": [
+  "Colors of the knob, door and frame",
+  "取っ手、ドア、ドア枠の色",
+  "把手、门、门框的颜色"
+ ],
+ "붓이 지나간 자리마다 그림이 부풀어 올랐다. 그림 문이 진짜 문이 되었다!": [
+  "The painting swelled wherever the brush passed. The painted door became a real one!",
+  "筆の通ったところから絵がふくらんでいく。絵のドアが本物のドアになった!",
+  "画笔划过的地方都鼓了起来。画出来的门变成真的了!"
+ ],
+ "세 가지 물감을 모두 짜 놓았다. 이제 붓으로 문을 칠할 수 있겠다.": [
+  "All three paints are on the palette. Now you can paint the door with a brush.",
+  "3色の絵の具を全部出した。これで筆でドアをぬれそうだ。",
+  "三种颜料都挤好了。现在可以用画笔涂门了。"
+ ],
+ "물감은 다 모았네. 붓을 들고 그림 문에 가 봐.": [
+  "You have all the paints. Take the brush to the painted door.",
+  "絵の具はそろったわね。筆を持って絵のドアに行ってみて。",
+  "颜料都齐了。拿着画笔去画的门那里吧。"
+ ],
+ "그 붓, 그림을 진짜로 만들어. 물감 말고도 써 볼 데가 있을걸?": [
+  "That brush makes paintings real. There may be something else to try it on.",
+  "その筆、絵を本物にするの。ドアのほかにも試すところがあるんじゃない?",
+  "那支笔能让画变成真的。除了门,应该还有别处可以试试吧?"
+ ],
+ "석고상이 새 이야기를 하던데? 후후.": [
+  "The statue was talking about birds. Heehee.",
+  "石こう像が鳥の話をしてたわよ? ふふ。",
+  "石膏像在说鸟的事呢?呵呵。"
+ ],
+ "그림 네 장을 내가 살짝 섞어 놨지. 메모를 읽어 봐.": [
+  "I shuffled the four paintings a little. Read the note.",
+  "4枚の絵、わたしがちょっと混ぜておいたの。メモを読んでみて。",
+  "四幅画我稍微打乱了。看看笔记吧。"
+ ],
+ "새빨간 하트 그림. 코코가 헛기침을 한다.": [
+  "A bright red heart. Koko clears their throat.",
+  "真っ赤なハートの絵。ココがせき払いをする。",
+  "红彤彤的爱心。可可清了清嗓子。"
+ ],
+ "빨강을 팔레트에 짰다.": [
+  "You squeezed red onto the palette.",
+  "赤をパレットに出した。",
+  "把红色挤到了调色盘上。"
+ ],
+ "노랑을 팔레트에 짰다.": [
+  "You squeezed yellow onto the palette.",
+  "黄をパレットに出した。",
+  "把黄色挤到了调色盘上。"
+ ],
+ "파랑을 팔레트에 짰다.": [
+  "You squeezed blue onto the palette.",
+  "青をパレットに出した。",
+  "把蓝色挤到了调色盘上。"
+ ],
+ "깨끗한 팔레트. 물감을 세 자리에 짤 수 있다.": [
+  "A clean palette with room for three paints.",
+  "きれいなパレット。絵の具を3か所に出せる。",
+  "干净的调色盘,能挤三种颜料。"
+ ],
+ "빨강, 노랑, 파랑이 반짝인다.": [
+  "Red, yellow and blue gleam.",
+  "赤、黄、青がつやつやだ。",
+  "红、黄、蓝亮晶晶的。"
+ ],
+ "반짝이는 구슬 그림. 진짜였다면 좋았을 텐데.": [
+  "A painting of a shining orb. If only it were real.",
+  "きらきらした玉の絵。本物だったらよかったのに。",
+  "闪亮宝珠的画。要是真的就好了。"
+ ],
+ "빈 액자. 구슬이 그림 밖으로 나왔다.": [
+  "An empty frame. The orb came out of the painting.",
+  "空の額。玉が絵の外に出てきた。",
+  "空画框。宝珠从画里出来了。"
+ ],
+ "겨울, 봄, 여름, 가을. 하늘에 새가 난다.": [
+  "Winter, spring, summer, autumn. Birds fly in the sky.",
+  "冬、春、夏、秋。空に鳥が飛んでいる。",
+  "冬、春、夏、秋。天上飞着鸟。"
+ ],
+ "석고 여우가 흐뭇하게 웃는 것 같다.": [
+  "The plaster fox seems to smile with satisfaction.",
+  "石こうのキツネが満足そうに笑っているようだ。",
+  "石膏狐狸好像满意地笑了。"
+ ],
+ "그림을 감상하는 긴 의자.": [
+  "A long bench for enjoying the paintings.",
+  "絵を眺めるための長いす。",
+  "供人赏画的长椅。"
+ ],
+ "물감은 준비됐다. 칠할 붓을 들자.": [
+  "The paints are ready. Now take up a brush.",
+  "絵の具は準備できた。ぬるための筆を持とう。",
+  "颜料准备好了。拿起画笔吧。"
+ ],
+ "붓에 물감을 듬뿍 묻혔다. 이제 어떤 색으로 칠할까?": [
+  "The brush is loaded with paint. Which colors go where?",
+  "筆に絵の具をたっぷりつけた。さて、どの色でぬろう?",
+  "画笔蘸满了颜料。要涂什么颜色呢?"
+ ],
+ "붓에 묻힐 물감이 아직 부족하다. 팔레트에 세 가지 색을 짜야 한다.": [
+  "Not enough paint for the brush yet. The palette needs all three colors.",
+  "筆につける絵の具がまだ足りない。パレットに3色出さなくては。",
+  "颜料还不够。得把三种颜色都挤到调色盘上。"
+ ],
+ "벽에 연필로 그린 문. 색이 없어서 열리지 않는다.": [
+  "A door penciled on the wall. Without color, it won't open.",
+  "壁に鉛筆で描いたドア。色がないので開かない。",
+  "用铅笔画在墙上的门。没有颜色,打不开。"
+ ],
+ "색유리가 바닥에 무지개를 그린다.": [
+  "The stained glass paints a rainbow on the floor.",
+  "ステンドグラスが床に虹を描いている。",
+  "彩色玻璃在地上映出彩虹。"
+ ],
+ "이 화분은 진짜일까? …진짜다.": [
+  "Is this plant real? …It is.",
+  "この鉢植えは本物かな? …本物だ。",
+  "这盆植物是真的吗?……是真的。"
+ ],
+ "긴 의자 위 메모를 읽어 봐. 화가의 한 해는 어디서 시작해?": [
+  "Read the note on the bench. Where does the painter's year begin?",
+  "長いすの上のメモを読んで。画家の一年はどこから始まる?",
+  "看看长椅上的笔记。画家的一年从哪里开始?"
+ ],
+ "겨울, 봄, 여름, 가을 순서로 걸어.": [
+  "Hang them winter, spring, summer, autumn.",
+  "冬、春、夏、秋の順にかけて。",
+  "按冬、春、夏、秋的顺序挂。"
+ ],
+ "바르게 걸린 그림 속 새를 왼쪽부터 세어 봐.": [
+  "Count the birds in the paintings from the left, once they hang right.",
+  "正しくかけた絵の中の鳥を左から数えてみて。",
+  "画挂对后,从左边数画里的鸟。"
+ ],
+ "1, 3, 0, 2. 석고상 받침에 1302를 맞춰.": [
+  "1, 3, 0, 2. Set the statue base to 1302.",
+  "1、3、0、2。石こう像の台を1302に合わせて。",
+  "1、3、0、2。把石膏像底座调成1302。"
+ ],
+ "이젤의 숫자는 이어서 칠할 칸 수야. 5부터 시작해 봐.": [
+  "The numbers on the easel tell how many cells to fill in a row. Start with the 5s.",
+  "イーゼルの数字は、続けてぬるマスの数だよ。5から始めてみて。",
+  "画架上的数字是连续涂的格数。从5开始吧。"
+ ],
+ "둘째 줄과 셋째 줄은 모두 칠해. 완성하면 하트 모양이야.": [
+  "Fill the second and third rows completely. It makes a heart.",
+  "2行目と3行目は全部ぬって。完成するとハートの形だよ。",
+  "第二行和第三行全涂满。完成后是爱心形状。"
+ ],
+ "색유리를 누르면 이웃 칸도 함께 바뀌어.": [
+  "Tap a piece of stained glass and its neighbors change too.",
+  "ステンドグラスを押すと、隣のマスもいっしょに変わるよ。",
+  "点彩色玻璃,相邻的格子也会一起变。"
+ ],
+ "왼쪽 위부터 번호를 1~9로 매기면 1, 3, 5, 8번을 한 번씩 눌러.": [
+  "Number the cells 1–9 from the top left, then tap 1, 3, 5 and 8 once each.",
+  "左上から1~9の番号をつけて、1、3、5、8番を1回ずつ押して。",
+  "从左上角起编号1~9,把1、3、5、8号各点一次。"
+ ],
+ "모은 물감을 팔레트에 짜 봐.": [
+  "Squeeze the paints you found onto the palette.",
+  "集めた絵の具をパレットに出してみて。",
+  "把收集的颜料挤到调色盘上。"
+ ],
+ "빨강, 노랑, 파랑 물감을 하나씩 골라 팔레트에 써.": [
+  "Pick the red, yellow and blue paints one by one and use them on the palette.",
+  "赤、黄、青の絵の具を1つずつ選んで、パレットに使って。",
+  "逐个选中红、黄、蓝颜料,用在调色盘上。"
+ ],
+ "문 옆 쪽지를 읽고 색을 섞어 봐. 붓으로 문을 칠해야 해.": [
+  "Read the note by the door and mix the colors. You paint the door with the brush.",
+  "ドアの横のメモを読んで色を混ぜてみて。筆でドアをぬるんだよ。",
+  "看门边的纸条来混色。要用画笔涂门。"
+ ],
+ "붓을 문에 쓰고 손잡이는 🟠, 문은 🟢, 문틀은 🟣로 맞춰.": [
+  "Use the brush on the door. Set the knob to 🟠, the door to 🟢 and the frame to 🟣.",
+  "筆をドアに使って、取っ手は🟠、ドアは🟢、ドア枠は🟣に合わせて。",
+  "把画笔用在门上,把手选 🟠,门选 🟢,门框选 🟣。"
+ ],
+ "둔갑 연구실": [
+  "Transformation Lab",
+  "変化の研究室",
+  "变身研究室"
+ ],
+ "여기 있는 물건은 다 조심해. 반은 진짜고 반은 둔갑한 거야!": [
+  "Careful with everything here. Half of it is real and half is in disguise!",
+  "ここにあるものはみんな気をつけて。半分は本物で、半分は化けてるんだ!",
+  "这里的东西都要小心。一半是真的,一半是变出来的!"
+ ],
+ "저기 문에 얼굴이 있어! 근데 코가 없네?": [
+  "There's a face on that door! But where's its nose?",
+  "あのドアに顔があるよ! でも鼻がないね?",
+  "那扇门上有脸!可是怎么没有鼻子?"
+ ],
+ "코가 없으면 말을 못 해. 쥐구멍으로 굴러 들어간 것 같아.": [
+  "Without a nose it can't talk. I think it rolled into the mouse hole.",
+  "鼻がないとしゃべれないんだ。ネズミの穴に転がっていったみたい。",
+  "没有鼻子就不能说话。好像滚进老鼠洞里了。"
+ ],
+ "작아졌다 커졌다 정신없었지? 이번엔 진짜 성공이야!": [
+  "Shrinking and growing, what a whirl! But this time it really worked!",
+  "小さくなったり大きくなったり、目が回ったでしょ? でも今度は本当に成功だよ!",
+  "一会儿变小一会儿变大,晕了吧?不过这次是真的成功了!"
+ ],
+ "물 네 컵": [
+  "Four cups of water",
+  "水4カップ",
+  "四杯水"
+ ],
+ "정확히 네 컵 잰 샘물.": [
+  "Exactly four cups of spring water.",
+  "きっちり4カップ量ったわき水。",
+  "正好量了四杯的泉水。"
+ ],
+ "둔갑 약초": [
+  "Changing herb",
+  "変化の薬草",
+  "变身药草"
+ ],
+ "잎이 빙글빙글 말려 있다.": [
+  "Its leaves curl round and round.",
+  "葉っぱがくるくる巻いている。",
+  "叶子一圈圈卷着。"
+ ],
+ "반짝버섯": [
+  "Glimmer mushroom",
+  "きらきらキノコ",
+  "闪光蘑菇"
+ ],
+ "갓에서 빛 가루가 떨어진다.": [
+  "Glowing dust falls from its cap.",
+  "かさから光の粉が落ちる。",
+  "伞盖上落下光粉。"
+ ],
+ "작아지는 약": [
+  "Shrinking potion",
+  "小さくなる薬",
+  "缩小药水"
+ ],
+ "마시면 생쥐만큼 작아진다. 금방 돌아온다.": [
+  "Drink it and shrink to the size of a mouse. It wears off quickly.",
+  "飲むとネズミくらい小さくなる。すぐ元に戻る。",
+  "喝了会变得像老鼠一样小,很快就会恢复。"
+ ],
+ "문의 코": [
+  "The door's nose",
+  "ドアの鼻",
+  "门的鼻子"
+ ],
+ "동그란 놋쇠 코. 문손잡이처럼 생겼다.": [
+  "A round brass nose that looks like a doorknob.",
+  "丸い真ちゅうの鼻。ドアノブみたいな形だ。",
+  "圆圆的黄铜鼻子,长得像门把手。"
+ ],
+ "작아지는 약 만들기": [
+  "How to make shrinking potion",
+  "小さくなる薬の作り方",
+  "缩小药水的做法"
+ ],
+ "물 네 컵, 둔갑 약초, 반짝버섯을 솥에 넣는다. 오른쪽으로 두 번, 왼쪽으로 한 번, 오른쪽으로 한 번, 왼쪽으로 두 번 젓는다.": [
+  "Put four cups of water, a changing herb and a glimmer mushroom in the pot. Stir right twice, left once, right once, left twice.",
+  "水4カップ、変化の薬草、きらきらキノコを釜に入れる。右に2回、左に1回、右に1回、左に2回混ぜる。",
+  "把四杯水、变身药草、闪光蘑菇放进锅里。向右搅两次,向左一次,向右一次,向左两次。"
+ ],
+ "버섯 관찰 일기": [
+  "Mushroom diary",
+  "キノコ観察日記",
+  "蘑菇观察日记"
+ ],
+ "버섯 수가 이렇게 늘었다. 1일 1, 2일 1, 3일 2, 4일 3, 5일 5, 6일 8. 앞의 이틀을 더하면 다음 날이 보인다. 상자 번호는 7일과 8일의 버섯 수.": [
+  "How the mushrooms grew: day 1, 1; day 2, 1; day 3, 2; day 4, 3; day 5, 5; day 6, 8. Add the last two days to see the next. The case code is the count on days 7 and 8.",
+  "キノコはこう増えた。1日目1、2日目1、3日目2、4日目3、5日目5、6日目8。前の2日を足すと次の日が見える。箱の番号は7日目と8日目のキノコの数。",
+  "蘑菇数量是这样增加的:第1天1、第2天1、第3天2、第4天3、第5天5、第6天8。把前两天相加就是下一天。箱子密码是第7天和第8天的蘑菇数。"
+ ],
+ "상자 위의 푯말": [
+  "Sign over the boxes",
+  "箱の上の立て札",
+  "箱子上方的牌子"
+ ],
+ "세 상자의 말 가운데 진짜는 딱 하나. 빨강: 약초는 여기 있다. 파랑: 약초는 빨강 상자에 없다. 초록: 약초는 여기 없다.": [
+  "Of the three boxes, only one tells the truth. Red: the herb is in here. Blue: the herb is not in the red box. Green: the herb is not in here.",
+  "3つの箱のうち、本当のことを言うのは1つだけ。赤: 薬草はここにある。青: 薬草は赤い箱にはない。緑: 薬草はここにはない。",
+  "三个箱子里只有一个说真话。红:药草在这里。蓝:药草不在红箱子里。绿:药草不在这里。"
+ ],
+ "다섯 컵짜리 병에 물을 딱 네 컵 담는다": [
+  "Fill the five-cup jar with exactly four cups",
+  "5カップのびんに水をちょうど4カップ入れる",
+  "在五杯瓶里装正好四杯水"
+ ],
+ "딱 네 컵! 물을 챙겼다.": [
+  "Exactly four cups! You took the water.",
+  "ちょうど4カップ! 水を手に入れた。",
+  "正好四杯!拿到了水。"
+ ],
+ "약초는 어느 상자에 있을까?": [
+  "Which box holds the herb?",
+  "薬草はどの箱に入っている?",
+  "药草在哪个箱子里?"
+ ],
+ "빨강 상자": [
+  "Red box",
+  "赤い箱",
+  "红箱子"
+ ],
+ "파랑 상자": [
+  "Blue box",
+  "青い箱",
+  "蓝箱子"
+ ],
+ "초록 상자": [
+  "Green box",
+  "緑の箱",
+  "绿箱子"
+ ],
+ "펑! 연기만 났다. 푯말을 다시 읽어 보자.": [
+  "Poof! Nothing but smoke. Read the sign again.",
+  "ポンッ! 煙だけだ。立て札をもう一度読もう。",
+  "砰!只冒了烟。再看看牌子吧。"
+ ],
+ "초록 상자에서 둔갑 약초가 나왔다!": [
+  "The changing herb was in the green box!",
+  "緑の箱から変化の薬草が出てきた!",
+  "从绿箱子里找到了变身药草!"
+ ],
+ "숫자 네 자리 유리 상자": [
+  "A four-digit glass case",
+  "4けたの数字のガラスケース",
+  "四位数字的玻璃箱"
+ ],
+ "유리 상자가 열렸다. 반짝버섯을 하나 땄다.": [
+  "The glass case opened. You picked a glimmer mushroom.",
+  "ガラスケースが開いた。きらきらキノコを1つ取った。",
+  "玻璃箱打开了。摘了一朵闪光蘑菇。"
+ ],
+ "솥을 젓는다": [
+  "Stir the pot",
+  "釜を混ぜる",
+  "搅拌锅子"
+ ],
+ "보글보글, 퐁! 작아지는 약이 완성되었다.": [
+  "Bubble, bubble, pop! The shrinking potion is ready.",
+  "ぶくぶく、ポン! 小さくなる薬が完成した。",
+  "咕嘟咕嘟,砰!缩小药水完成了。"
+ ],
+ "문이 묻는다. \"가지면 나누고 싶고, 나누면 사라지는 것은?\"": [
+  "The door asks, \"Have it, and you want to share it. Share it, and it is gone. What is it?\"",
+  "ドアが問う。「持つと分けたくなり、分けると消えるものは?」",
+  "门问道:“拥有它就想分享,一分享它就消失。是什么?”"
+ ],
+ "군고구마": [
+  "Sweet potato",
+  "焼きいも",
+  "烤红薯"
+ ],
+ "비밀": [
+  "A secret",
+  "秘密",
+  "秘密"
+ ],
+ "그림자": [
+  "A shadow",
+  "影",
+  "影子"
+ ],
+ "나뭇잎": [
+  "A leaf",
+  "葉っぱ",
+  "树叶"
+ ],
+ "문이 고개를 젓는다. \"땡! 다시 생각해 보게.\"": [
+  "The door shakes its head. \"Wrong! Think again.\"",
+  "ドアが首を振る。「ブー! もう一度考えなさい。」",
+  "门摇摇头。“错!再想想吧。”"
+ ],
+ "\"정답! 비밀은 말하는 순간 비밀이 아니지.\" 문이 껄껄 웃으며 열렸다.": [
+  "\"Correct! A secret told is a secret no more.\" The door opened with a hearty laugh.",
+  "「正解! 秘密は話したとたん秘密ではなくなる。」 ドアがからからと笑って開いた。",
+  "“答对了!秘密一说出口就不是秘密了。”门哈哈大笑着打开了。"
+ ],
+ "재료가 모두 들어갔다. 이제 솥을 저을 차례다.": [
+  "All the ingredients are in. Time to stir the pot.",
+  "材料が全部入った。次は釜を混ぜる番だ。",
+  "材料全放好了。该搅拌锅子了。"
+ ],
+ "찾았다, 문의 코! 얼른 붙여 줘.": [
+  "You found it, the door's nose! Hurry and stick it on.",
+  "見つけたね、ドアの鼻! 早くつけてあげて。",
+  "找到了,门的鼻子!快给它装上。"
+ ],
+ "그 약, 쥐구멍 앞에서 써 봐. 금방 돌아오니까 걱정 말고!": [
+  "Try that potion in front of the mouse hole. You'll be back to normal soon, don't worry!",
+  "その薬、ネズミの穴の前で使ってみて。すぐ戻るから心配しないで!",
+  "那瓶药水,在老鼠洞前用用看。很快会恢复,别担心!"
+ ],
+ "재료는 세 가지야. 솥에 다 넣고 저어!": [
+  "There are three ingredients. Put them all in the pot and stir!",
+  "材料は3つだよ。全部釜に入れて混ぜて!",
+  "材料有三种。全放进锅里搅拌!"
+ ],
+ "작아지는 약을 만들면 쥐구멍에 들어갈 수 있어. 요리법은 솥 옆에 붙여 놨지.": [
+  "Make a shrinking potion and you can get into the mouse hole. The recipe is up by the pot.",
+  "小さくなる薬を作れば、ネズミの穴に入れるよ。レシピは釜の横にはってあるんだ。",
+  "做出缩小药水就能进老鼠洞。做法贴在锅子旁边。"
+ ],
+ "말린 나뭇잎. 둔갑할 때 머리에 얹는다.": [
+  "A dried leaf. You put it on your head to transform.",
+  "乾いた葉っぱ。化けるときに頭にのせる。",
+  "干树叶。变身时放在头上。"
+ ],
+ "물 네 컵을 부었다.": [
+  "You poured in four cups of water.",
+  "水を4カップ注いだ。",
+  "倒进了四杯水。"
+ ],
+ "약초를 넣자 빙글빙글 녹았다.": [
+  "The herb swirled and dissolved.",
+  "薬草を入れると、くるくる溶けた。",
+  "药草放进去,打着转溶化了。"
+ ],
+ "버섯을 넣자 빛 가루가 퍼졌다.": [
+  "The mushroom spread glowing dust.",
+  "キノコを入れると、光の粉が広がった。",
+  "蘑菇放进去,光粉散开了。"
+ ],
+ "커다란 솥. 재료를 넣어야 한다.": [
+  "A big pot. It needs ingredients.",
+  "大きな釜。材料を入れなくては。",
+  "大锅。得放材料。"
+ ],
+ "솥은 이제 텅 비었다.": [
+  "The pot is empty now.",
+  "釜はもう空っぽだ。",
+  "锅已经空了。"
+ ],
+ "찻주전자 뚜껑의 나뭇잎을 떼자, 퐁! 주전자가 구슬로 돌아왔다.": [
+  "You took the leaf off the teapot lid and, pop! The teapot turned back into an orb.",
+  "ティーポットのふたの葉っぱを取ると、ポン! ポットが玉に戻った。",
+  "拿掉茶壶盖上的树叶,砰!茶壶变回了宝珠。"
+ ],
+ "무지개색 약병들. 이름표가 모두 물음표다.": [
+  "Rainbow-colored potions. Every label is a question mark.",
+  "虹色の薬びん。名札は全部はてなだ。",
+  "彩虹色的药瓶,标签全是问号。"
+ ],
+ "빈 상자들이 멋쩍게 서 있다.": [
+  "The empty boxes stand there looking sheepish.",
+  "空の箱が気まずそうに並んでいる。",
+  "空箱子尴尬地站在那里。"
+ ],
+ "남은 버섯들이 은은하게 빛난다.": [
+  "The remaining mushrooms glow softly.",
+  "残りのキノコがほのかに光っている。",
+  "剩下的蘑菇发着柔光。"
+ ],
+ "돋보기와 핀셋이 들어 있다.": [
+  "A magnifying glass and tweezers inside.",
+  "虫めがねとピンセットが入っている。",
+  "里面有放大镜和镊子。"
+ ],
+ "아주 작은 쥐구멍. 안에서 무언가 반짝인다.": [
+  "A tiny mouse hole. Something glints inside.",
+  "とても小さなネズミの穴。中で何かが光っている。",
+  "小小的老鼠洞,里面有东西在闪。"
+ ],
+ "약을 마시자 몸이 쑥쑥 줄어들었다. 쥐구멍 속으로!": [
+  "You drank the potion and shrank and shrank. Into the mouse hole!",
+  "薬を飲むと、体がぐんぐん縮んだ。ネズミの穴の中へ!",
+  "喝下药水,身体嗖嗖缩小。钻进老鼠洞!"
+ ],
+ "이제는 너무 커서 들어갈 수 없다.": [
+  "You're too big to fit now.",
+  "もう大きすぎて入れない。",
+  "现在太大了,进不去。"
+ ],
+ "치즈 조각. 진짜 치즈 냄새가 난다.": [
+  "A piece of cheese. It smells like real cheese.",
+  "チーズのかけら。本物のチーズのにおいがする。",
+  "一块奶酪。有真奶酪的味道。"
+ ],
+ "얼굴이 있는 문. 코가 있던 자리가 비었고, 눈을 꼭 감고 있다.": [
+  "A door with a face. Its nose is missing and its eyes are shut tight.",
+  "顔のあるドア。鼻のあったところが空いていて、目をぎゅっと閉じている。",
+  "有脸的门。鼻子的位置空着,眼睛紧闭。"
+ ],
+ "코를 붙이자 문이 번쩍 눈을 떴다. \"에취! 이제야 숨을 쉬겠군. 문제를 하나 내지.\"": [
+  "With its nose back, the door's eyes flew open. \"Achoo! I can breathe at last. Here's a riddle for you.\"",
+  "鼻をつけると、ドアがぱちっと目を開けた。「ハクション! やっと息ができる。ひとつ問題を出そう。」",
+  "装上鼻子,门猛地睁开了眼。“阿嚏!终于能呼吸了。我来出个谜题吧。”"
+ ],
+ "샘물이 졸졸 흐른다.": [
+  "Spring water trickles.",
+  "わき水がちょろちょろ流れている。",
+  "泉水潺潺地流。"
+ ],
+ "커다란 놋쇠 코를 굴려서 가지고 나왔다!": [
+  "You rolled the huge brass nose out with you!",
+  "大きな真ちゅうの鼻を転がして持ち出した!",
+  "把大大的黄铜鼻子滚了出来!"
+ ],
+ "\"찍. 그 공은 너무 시끄러웠어. 가져가.\"": [
+  "\"Squeak. That ball was far too noisy. Take it.\"",
+  "「チュウ。その玉、うるさくてかなわなかったよ。持ってって。」",
+  "“吱。那个球太吵了。拿走吧。”"
+ ],
+ "실패가 집채만 하다.": [
+  "The spool of thread is as big as a house.",
+  "糸巻きが家みたいに大きい。",
+  "线轴像房子一样大。"
+ ],
+ "샘물 옆에 다섯 컵 병과 세 컵 병이 있어. 네 컵을 만들어야 해.": [
+  "There's a five-cup jar and a three-cup jar by the spring. You need four cups.",
+  "わき水の横に5カップのびんと3カップのびんがあるよ。4カップを作らなきゃ。",
+  "泉水旁有五杯瓶和三杯瓶。要量出四杯。"
+ ],
+ "5를 채워 3에 붓고, 3을 비워. 남은 2를 3에 옮기고, 5를 다시 채워 3에 부으면 4가 남아.": [
+  "Fill the 5, pour into the 3, empty the 3. Move the remaining 2 into the 3, fill the 5 again, and pour into the 3. That leaves 4.",
+  "5をいっぱいにして3に注ぎ、3を空ける。残った2を3に移し、5をまたいっぱいにして3に注ぐと4が残るよ。",
+  "装满5倒进3,把3倒空。剩下的2倒进3,再装满5倒进3,就剩下4了。"
+ ],
+ "상자 셋의 말 중 하나만 진짜야. 하나씩 가정해 봐.": [
+  "Only one of the three boxes tells the truth. Suppose each one in turn.",
+  "3つの箱のうち本当なのは1つだけ。1つずつ仮定してみて。",
+  "三个箱子只有一个说真话。逐个假设看看。"
+ ],
+ "초록 상자야. 그러면 파랑의 말만 진짜가 돼.": [
+  "It's the green box. Then only Blue tells the truth.",
+  "緑の箱だよ。それなら青の言葉だけが本当になるの。",
+  "是绿箱子。这样只有蓝箱子说的是真话。"
+ ],
+ "버섯 일기에서 앞의 두 수를 더하면 다음 수가 나와.": [
+  "In the mushroom diary, add the last two numbers to get the next.",
+  "キノコ日記で、前の2つの数を足すと次の数になるよ。",
+  "蘑菇日记里,前两个数相加就是下一个数。"
+ ],
+ "5+8=13, 8+13=21. 번호는 1321이야.": [
+  "5+8=13, 8+13=21. The code is 1321.",
+  "5+8=13、8+13=21。番号は1321だよ。",
+  "5+8=13,8+13=21。密码是1321。"
+ ],
+ "솥에 넣을 재료 세 가지를 모두 모았어?": [
+  "Do you have all three ingredients for the pot?",
+  "釜に入れる3つの材料は全部そろった?",
+  "锅里要放的三种材料都齐了吗?"
+ ],
+ "물, 약초, 버섯을 하나씩 골라 솥에 넣어.": [
+  "Pick the water, herb and mushroom one by one and put them in the pot.",
+  "水、薬草、キノコを1つずつ選んで釜に入れて。",
+  "逐个选中水、药草、蘑菇,放进锅里。"
+ ],
+ "벽에 붙은 요리법대로 저어야 해. ↻가 오른쪽이야.": [
+  "Stir it as the recipe on the wall says. ↻ is right.",
+  "壁にはられたレシピどおりに混ぜて。↻が右だよ。",
+  "按墙上的做法搅拌。↻ 是向右。"
+ ],
+ "↻ ↻ ↺ ↻ ↺ ↺ 순서로 저어.": [
+  "Stir ↻ ↻ ↺ ↻ ↺ ↺.",
+  "↻ ↻ ↺ ↻ ↺ ↺ の順に混ぜて。",
+  "按 ↻ ↻ ↺ ↻ ↺ ↺ 的顺序搅。"
+ ],
+ "작아지면 들어갈 수 있는 곳이 있었지?": [
+  "There was a place you could enter if you were tiny, right?",
+  "小さくなれば入れるところがあったよね?",
+  "变小就能进去的地方,你见过吧?"
+ ],
+ "작아지는 약을 쥐구멍에 쓰고, 안에서 놋쇠 코를 주워.": [
+  "Use the shrinking potion on the mouse hole and pick up the brass nose inside.",
+  "小さくなる薬をネズミの穴に使って、中で真ちゅうの鼻を拾って。",
+  "把缩小药水用在老鼠洞上,在里面捡起黄铜鼻子。"
+ ],
+ "문의 얼굴에 빠진 게 있었어.": [
+  "Something was missing from the door's face.",
+  "ドアの顔に足りないものがあったよ。",
+  "门的脸上少了点什么。"
+ ],
+ "코를 문에 붙여.": [
+  "Stick the nose on the door.",
+  "鼻をドアにつけて。",
+  "把鼻子装到门上。"
+ ],
+ "남에게 말하는 순간 더는 그것이 아니게 되는 것…": [
+  "The moment you tell someone, it stops being what it was…",
+  "人に話したとたん、もうそれではなくなるもの…",
+  "一告诉别人,就不再是它的东西……"
+ ],
+ "정답은 비밀이야.": [
+  "The answer is a secret.",
+  "答えは「秘密」だよ。",
+  "答案就是“秘密”。"
+ ],
+ "태엽 공방": [
+  "Clockwork Workshop",
+  "ぜんまい工房",
+  "发条工坊"
+ ],
+ "여기 기계가 전부 멈췄어. 승강기도! 배도 고프고… 힘이 안 나.": [
+  "All the machines here stopped. Even the lift! And I'm hungry… no energy.",
+  "ここの機械、みんな止まっちゃった。エレベーターも! おなかもすいて… 力が出ないよ。",
+  "这里的机器全停了。电梯也是!肚子又饿……没力气。"
+ ],
+ "모모가 쳇바퀴를 돌리면 승강기가 움직일 것 같은데, 간식이 필요하겠다.": [
+  "If Momo runs the wheel, the lift might move. But first, a snack.",
+  "モモが回し車を回せばエレベーターが動きそうだけど、おやつがいりそうだね。",
+  "桃桃跑滚轮的话电梯应该会动,不过得先有零食。"
+ ],
+ "냠냠. 하나 더 있으면 옥상까지 한 번에 올라갈 텐데!": [
+  "Nom nom. One more of these and I'd go all the way to the roof!",
+  "もぐもぐ。もう1つあれば屋上まで一気に行けるのに!",
+  "嚼嚼。再来一颗就能一口气升到屋顶了!"
+ ],
+ "스패너": [
+  "Wrench",
+  "スパナ",
+  "扳手"
+ ],
+ "나사를 푸는 연장.": [
+  "A tool for undoing screws.",
+  "ねじを外す工具。",
+  "拧螺丝的工具。"
+ ],
+ "톱니바퀴 상자": [
+  "Box of gears",
+  "歯車の箱",
+  "齿轮盒"
+ ],
+ "크고 작은 톱니바퀴가 들어 있다.": [
+  "Gears big and small.",
+  "大小の歯車が入っている。",
+  "装着大大小小的齿轮。"
+ ],
+ "해바라기씨": [
+  "Sunflower seeds",
+  "ひまわりの種",
+  "葵花籽"
+ ],
+ "고소한 냄새. 누가 좋아할지 뻔하다.": [
+  "They smell nutty. It's obvious who'd like these.",
+  "香ばしいにおい。誰が好きかは明らかだ。",
+  "香喷喷的。谁会喜欢一目了然。"
+ ],
+ "연장통 이름표": [
+  "Toolbox label",
+  "工具箱の名札",
+  "工具箱标签"
+ ],
+ "번호는 톱니의 수. 구리, 은, 금 순서로.": [
+  "The code is the number of teeth: copper, silver, gold.",
+  "番号は歯の数。銅、銀、金の順に。",
+  "密码是齿数。按铜、银、金的顺序。"
+ ],
+ "승강기 안내": [
+  "Lift instructions",
+  "エレベーターの案内",
+  "电梯说明"
+ ],
+ "위의 등불을 거울에 비춘 것처럼, 왼쪽과 오른쪽을 뒤집어서 스위치를 올리시오.": [
+  "Set the switches like the lamps above seen in a mirror, with left and right swapped.",
+  "上のランプを鏡に映したように、左右を逆にしてスイッチを上げてください。",
+  "像把上方的灯照在镜子里那样,左右颠倒地拨上开关。"
+ ],
+ "숫자 세 자리 연장통": [
+  "A three-digit toolbox",
+  "3けたの数字の工具箱",
+  "三位数字的工具箱"
+ ],
+ "연장통이 열렸다. 스패너와 톱니바퀴 상자를 챙겼다.": [
+  "The toolbox opened. You took a wrench and a box of gears.",
+  "工具箱が開いた。スパナと歯車の箱を手に入れた。",
+  "工具箱打开了。拿到了扳手和齿轮盒。"
+ ],
+ "눌러서 크기를 바꾼다. 이웃끼리 딱 맞물리게!": [
+  "Tap to change sizes. Neighbors must just touch!",
+  "押すと大きさが変わる。隣どうしがぴったりかみ合うように!",
+  "点击改变大小。让相邻的齿轮正好咬合!"
+ ],
+ "드르르륵! 톱니바퀴가 모두 맞물려 돌기 시작했다. 뻐꾸기시계도 움직인다.": [
+  "Whirrr! All the gears mesh and turn. The cuckoo clock is running too.",
+  "ガラガラガラ! 歯車が全部かみ合って回り始めた。ハト時計も動いている。",
+  "咕噜噜!齿轮全部咬合转了起来。布谷鸟钟也动了。"
+ ],
+ "전선을 돌려 전기를 잇는다": [
+  "Turn the wires to connect the power",
+  "電線を回して電気をつなぐ",
+  "转动电线,接通电路"
+ ],
+ "파지직! 불이 들어오고 로봇의 눈이 반짝 켜졌다.": [
+  "Zap! The power is on and the robot's eyes lit up.",
+  "バチッ! 明かりがつき、ロボットの目がぴかっと光った。",
+  "滋啦!灯亮了,机器人的眼睛也亮了起来。"
+ ],
+ "로봇의 불빛을 보고 똑같이 누른다": [
+  "Watch the robot's lights and repeat them",
+  "ロボットの光を見て、同じように押す",
+  "看机器人的灯光,照样点击"
+ ],
+ "로봇이 신나게 박수를 치더니 해바라기씨를 한 줌 내밀었다.": [
+  "The robot clapped happily and held out a handful of sunflower seeds.",
+  "ロボットが大喜びで拍手して、ひまわりの種をひとつかみ差し出した。",
+  "机器人开心地鼓掌,递来一把葵花籽。"
+ ],
+ "스위치를 올리고 내린다": [
+  "Flip the switches up and down",
+  "スイッチを上げ下げする",
+  "拨动开关"
+ ],
+ "띵동! 승강기 문이 열렸다.": [
+  "Ding-dong! The lift doors opened.",
+  "ピンポーン! エレベーターのドアが開いた。",
+  "叮咚!电梯门开了。"
+ ],
+ "으쌰으쌰! 내가 돌리는 동안 승강기 스위치를 맞춰 줘!": [
+  "Heave-ho! Set the lift switches while I run!",
+  "よいしょ、よいしょ! わたしが回している間に、エレベーターのスイッチを合わせて!",
+  "嘿咻嘿咻!我跑的时候,你来调电梯开关!"
+ ],
+ "킁킁… 이 냄새는! 해바라기씨지? 나 줄 거지?": [
+  "Sniff sniff… That smell! Sunflower seeds, right? For me?",
+  "くんくん… このにおいは! ひまわりの種だよね? くれるよね?",
+  "嗅嗅……这个味道!是葵花籽吧?是给我的吧?"
+ ],
+ "로봇이 깨어났어! 같이 놀고 싶은가 봐.": [
+  "The robot woke up! I think it wants to play.",
+  "ロボットが起きたよ! いっしょに遊びたいみたい。",
+  "机器人醒了!好像想一起玩。"
+ ],
+ "꼬르륵… 해바라기씨만 있으면 쳇바퀴를 돌릴 수 있는데.": [
+  "Growl… If only I had sunflower seeds, I could run the wheel.",
+  "ぐう… ひまわりの種さえあれば、回し車を回せるのに。",
+  "咕噜……要是有葵花籽,就能跑滚轮了。"
+ ],
+ "뻐꾹! 뻐꾸기가 구슬을 물고 튀어나왔다.": [
+  "Cuckoo! The bird popped out with an orb in its beak.",
+  "カッコー! 鳥が玉をくわえて飛び出してきた。",
+  "布谷!小鸟叼着宝珠蹦了出来。"
+ ],
+ "뻐꾸기시계. 톱니바퀴 벽과 줄로 이어져 있다.": [
+  "A cuckoo clock, linked by a cord to the gear wall.",
+  "ハト時計。歯車の壁とひもでつながっている。",
+  "布谷鸟钟,用绳子和齿轮墙连着。"
+ ],
+ "톱니바퀴가 빠진 기계 벽. 축만 다섯 개 남아 있다.": [
+  "A wall machine with no gears. Only five axles are left.",
+  "歯車の抜けた機械の壁。軸だけが5本残っている。",
+  "没有齿轮的机器墙,只剩五根轴。"
+ ],
+ "톱니바퀴를 축마다 끼웠다. 크기를 맞춰야 돌아갈 것 같다.": [
+  "You put a gear on every axle. They'll need the right sizes to turn.",
+  "軸ごとに歯車をはめた。大きさを合わせれば回りそうだ。",
+  "每根轴都装上了齿轮。大小要合适才会转。"
+ ],
+ "톱니바퀴가 힘차게 돌아간다.": [
+  "The gears turn with vigor.",
+  "歯車が力強く回っている。",
+  "齿轮有力地转着。"
+ ],
+ "볼트와 너트가 가지런하다.": [
+  "Bolts and nuts in neat rows.",
+  "ボルトとナットがきちんと並んでいる。",
+  "螺栓和螺母摆得整整齐齐。"
+ ],
+ "연장통이 텅 비었다.": [
+  "The toolbox is empty.",
+  "工具箱は空っぽだ。",
+  "工具箱空空的。"
+ ],
+ "잠든 로봇. 전기가 들어오지 않는다.": [
+  "A sleeping robot. It has no power.",
+  "眠っているロボット。電気が来ていない。",
+  "沉睡的机器人。没有电。"
+ ],
+ "로봇이 콧노래를 부른다. 삐리리.": [
+  "The robot hums a tune. Beep-boop.",
+  "ロボットが鼻歌を歌っている。ピロリロ。",
+  "机器人哼着小曲。哔哩哩。"
+ ],
+ "연장이 벽에 나란히 걸려 있다. 단단히 고정되어 있다.": [
+  "Tools hang side by side, fixed firmly to the wall.",
+  "工具が壁に並んでいる。しっかり固定されている。",
+  "工具并排挂在墙上,固定得很牢。"
+ ],
+ "승강기 위의 등불 여섯 개. 켜진 것과 꺼진 것이 있다.": [
+  "Six lamps above the lift. Some are lit, some are not.",
+  "エレベーターの上のランプ6つ。ついているのと消えているのがある。",
+  "电梯上方有六盏灯,有的亮,有的不亮。"
+ ],
+ "승강기 스위치. 힘이 부족해서 움직이지 않는다. 톱니바퀴, 전기, 쳇바퀴가 모두 돌아야 한다.": [
+  "The lift switches. There isn't enough power to move them. The gears, the electricity and the wheel must all be running.",
+  "エレベーターのスイッチ。力が足りなくて動かない。歯車、電気、回し車が全部動いていないとだめだ。",
+  "电梯开关。动力不足,动不了。齿轮、电力、滚轮都得运转才行。"
+ ],
+ "승강기 문이 굳게 닫혀 있다.": [
+  "The lift doors are shut tight.",
+  "エレベーターのドアは固く閉まっている。",
+  "电梯门紧闭着。"
+ ],
+ "전기 상자. 나사 네 개로 잠겨 있다.": [
+  "A power box, held shut by four screws.",
+  "電気の箱。4本のねじで閉まっている。",
+  "电箱,用四颗螺丝锁着。"
+ ],
+ "나사를 모두 풀었다. 전선이 엉켜 있다.": [
+  "You undid all the screws. The wires are tangled.",
+  "ねじを全部外した。電線がからまっている。",
+  "螺丝全拧开了。电线乱成一团。"
+ ],
+ "전기가 잘 흐른다.": [
+  "The power flows nicely.",
+  "電気がよく流れている。",
+  "电流很顺畅。"
+ ],
+ "모모가 볼이 터지게 씨앗을 넣고 쳇바퀴를 돌리기 시작했다!": [
+  "Momo stuffed both cheeks with seeds and started running the wheel!",
+  "モモがほっぺいっぱいに種をつめて、回し車を回し始めた!",
+  "桃桃把腮帮子塞满葵花籽,跑起了滚轮!"
+ ],
+ "톱니바퀴 세 개의 설계도. 색마다 톱니 수가 다르다.": [
+  "A blueprint of three gears. Each color has a different number of teeth.",
+  "3つの歯車の設計図。色ごとに歯の数が違う。",
+  "三个齿轮的设计图。每种颜色的齿数不同。"
+ ],
+ "기계 벽 아래 파란 설계도에서 톱니를 세어 봐. 색 순서는 이름표에 있어.": [
+  "Count the teeth on the blue plan below the wall machine. The label gives the color order.",
+  "機械の壁の下の青い設計図で歯を数えてみて。色の順番は名札にあるよ。",
+  "数数机器墙下蓝色设计图上的齿。颜色顺序在标签上。"
+ ],
+ "구리 9, 은 6, 금 8. 번호는 968이야.": [
+  "Copper 9, silver 6, gold 8. The code is 968.",
+  "銅9、銀6、金8。番号は968だよ。",
+  "铜9、银6、金8。密码是968。"
+ ],
+ "톱니바퀴 상자를 벽에 쓰고, 이웃끼리 닿게 크기를 바꿔 봐.": [
+  "Use the box of gears on the wall and change sizes until neighbors touch.",
+  "歯車の箱を壁に使って、隣どうしがくっつくように大きさを変えてみて。",
+  "把齿轮盒用在墙上,改变大小让相邻的碰上。"
+ ],
+ "왼쪽부터 작은 것, 큰 것, 중간, 작은 것, 큰 것이야.": [
+  "From the left: small, large, medium, small, large.",
+  "左から小、大、中、小、大だよ。",
+  "从左起:小、大、中、小、大。"
+ ],
+ "스패너로 열 수 있는 상자가 있어.": [
+  "There's a box you can open with the wrench.",
+  "スパナで開けられる箱があるよ。",
+  "有个能用扳手打开的箱子。"
+ ],
+ "전기 상자를 스패너로 열고, 왼쪽에서 들어온 빛이 오른쪽 위까지 이어지게 한 칸씩 돌려.": [
+  "Open the power box with the wrench, then turn the tiles until the light from the left reaches the top right.",
+  "電気の箱をスパナで開けて、左から入った光が右上までつながるように1マスずつ回して。",
+  "用扳手打开电箱,一格格转,让左边进来的光一直通到右上。"
+ ],
+ "깨어난 로봇이 불빛 놀이를 하고 싶대. 여섯 번 반짝여.": [
+  "The robot is awake and wants to play a light game. It flashes six times.",
+  "起きたロボットが光の遊びをしたいんだって。6回光るよ。",
+  "醒来的机器人想玩灯光游戏。会闪六次。"
+ ],
+ "■ ● ★ ▲ ● ■ 순서로 눌러.": [
+  "Press ■ ● ★ ▲ ● ■.",
+  "■ ● ★ ▲ ● ■ の順に押して。",
+  "按 ■ ● ★ ▲ ● ■ 的顺序点。"
+ ],
+ "모모가 좋아하는 간식을 얻었지?": [
+  "You've got Momo's favorite snack, right?",
+  "モモの好きなおやつが手に入ったよね?",
+  "拿到桃桃爱吃的零食了吧?"
+ ],
+ "해바라기씨를 모모에게 줘.": [
+  "Give the sunflower seeds to Momo.",
+  "ひまわりの種をモモにあげて。",
+  "把葵花籽给桃桃。"
+ ],
+ "승강기 위 등불을 거울처럼 뒤집어 봐.": [
+  "Flip the lamps above the lift, like in a mirror.",
+  "エレベーターの上のランプを鏡みたいに左右逆にしてみて。",
+  "把电梯上方的灯像照镜子一样左右颠倒。"
+ ],
+ "왼쪽부터 내림, 올림, 올림, 내림, 올림, 올림이야.": [
+  "From the left: down, up, up, down, up, up.",
+  "左から下、上、上、下、上、上だよ。",
+  "从左起:下、上、上、下、上、上。"
+ ],
+ "별 관측실": [
+  "Star Observatory",
+  "星の観測室",
+  "观星室"
+ ],
+ "쉿… 불이 꺼졌어. 어두울 때는 소리를 잘 들어야 해.": [
+  "Shh… The lights are out. In the dark, you have to listen well.",
+  "しっ… 明かりが消えた。暗いときは音をよく聞かなきゃ。",
+  "嘘……灯灭了。黑的时候要仔细听声音。"
+ ],
+ "으으, 하나도 안 보여! 어디 손전등 없을까?": [
+  "Eek, I can't see a thing! Isn't there a flashlight somewhere?",
+  "うう、何も見えない! どこかに懐中電灯ないかな?",
+  "呜呜,什么都看不见!哪里有手电筒吗?"
+ ],
+ "난 숨을게. 세 번 찾아내면 좋은 걸 줄게. 킥킥.": [
+  "I'll hide. Find me three times and I'll give you something good. Giggle.",
+  "ぼくは隠れるね。3回見つけたらいいものをあげる。くすくす。",
+  "我要躲起来啦。找到我三次就给你好东西。嘻嘻。"
+ ],
+ "나를 세 번이나 찾다니. 너도 귀가 밝구나.": [
+  "You found me three times. You have good ears too.",
+  "ぼくを3回も見つけるなんて。きみも耳がいいんだね。",
+  "居然找到我三次。你的耳朵也很灵呢。"
+ ],
+ "옥상이다! 바람이 시원해!": [
+  "The roof! What a cool breeze!",
+  "屋上だ! 風が気持ちいい!",
+  "是屋顶!风好凉爽!"
+ ],
+ "꺼진 손전등": [
+  "Dead flashlight",
+  "つかない懐中電灯",
+  "不亮的手电筒"
+ ],
+ "건전지가 없다.": [
+  "It has no battery.",
+  "電池がない。",
+  "没有电池。"
+ ],
+ "건전지": [
+  "Battery",
+  "電池",
+  "电池"
+ ],
+ "아직 힘이 남아 있다.": [
+  "There's still some charge left.",
+  "まだ力が残っている。",
+  "还有电。"
+ ],
+ "망원경 렌즈": [
+  "Telescope lens",
+  "望遠鏡のレンズ",
+  "望远镜镜片"
+ ],
+ "흠집 하나 없는 렌즈.": [
+  "A lens without a scratch.",
+  "傷一つないレンズ。",
+  "毫无划痕的镜片。"
+ ],
+ "별 열쇠": [
+  "Star key",
+  "星の鍵",
+  "星星钥匙"
+ ],
+ "별 모양 열쇠.": [
+  "A star-shaped key.",
+  "星の形の鍵。",
+  "星星形状的钥匙。"
+ ],
+ "딸깍! 손전등이 켜졌다. 이제 방이 환하게 보인다.": [
+  "Click! The flashlight is on. Now you can see the whole room.",
+  "カチッ! 懐中電灯がついた。これで部屋が明るく見える。",
+  "咔嗒!手电筒亮了。现在能看清房间了。"
+ ],
+ "행성들의 다툼": [
+  "The planets' quarrel",
+  "惑星たちのけんか",
+  "行星们的争吵"
+ ],
+ "고리 별: 나는 제일 바깥에서 춥다. 파란 별: 나는 빨간 별보다 태양에 가깝다. 초록 별: 나는 파란 별과 빨간 별 사이에 있다.": [
+  "Ringed planet: I'm the farthest out, and cold. Blue planet: I'm closer to the sun than Red. Green planet: I'm between Blue and Red.",
+  "輪の星: ぼくはいちばん外で寒い。青い星: わたしは赤い星より太陽に近い。緑の星: わたしは青い星と赤い星の間にいる。",
+  "带环的星:我在最外面,好冷。蓝星:我比红星离太阳近。绿星:我在蓝星和红星之间。"
+ ],
+ "달빛 상자": [
+  "Moonlight box",
+  "月明かりの箱",
+  "月光盒"
+ ],
+ "달빛은 곧게 달리다 거울을 만나면 꺾인다. 빛을 별까지 데려다 다오.": [
+  "Moonlight runs straight until it meets a mirror and turns. Please take the light to the star.",
+  "月明かりはまっすぐ走り、鏡に当たると曲がる。光を星まで連れていっておくれ。",
+  "月光笔直前行,遇到镜子就会转弯。请把光带到星星那里。"
+ ],
+ "거울을 눌러 뒤집고 달빛을 별까지 보낸다": [
+  "Tap the mirrors to flip them and send the moonlight to the star",
+  "鏡を押して裏返し、月明かりを星まで届ける",
+  "点镜子翻转,把月光送到星星"
+ ],
+ "별을 차례로 눌러 별자리를 잇는다": [
+  "Tap the stars in turn to draw the constellation",
+  "星を順番に押して星座をつなぐ",
+  "依次点星星,连成星座"
+ ],
+ "고양이자리가 반짝이자 천장에서 사다리가 스르르 내려왔다!": [
+  "The Cat constellation twinkled, and a ladder slid down from the ceiling!",
+  "ネコ座がきらめくと、天井からはしごがするすると下りてきた!",
+  "猫座一闪,梯子从天花板缓缓降下!"
+ ],
+ "행성을 두 개 골라 자리를 바꾼다. 왼쪽이 태양 쪽": [
+  "Pick two planets to swap them. The sun is on the left",
+  "惑星を2つ選んで入れかえる。左が太陽側",
+  "选两颗行星交换位置。左边是太阳一侧"
+ ],
+ "행성들이 제 궤도를 돌기 시작했다. 장식장이 달칵 열리고, 안에서 킥킥 소리가 난다.": [
+  "The planets began to orbit properly. The cabinet clicked open, and someone giggled inside.",
+  "惑星が正しい軌道を回り始めた。飾り棚がカチャッと開き、中からくすくす笑う声がする。",
+  "行星在各自轨道上转了起来。陈列柜咔嗒打开,里面传来嘻嘻的笑声。"
+ ],
+ "킥킥.": [
+  "Giggle.",
+  "くすくす。",
+  "嘻嘻。"
+ ],
+ "야광 스티커가 붙은 손전등을 찾았다. 그런데 켜지지 않는다.": [
+  "You found a flashlight with glow-in-the-dark stickers. It won't turn on, though.",
+  "光るシールのついた懐中電灯を見つけた。でも、つかない。",
+  "找到了贴着夜光贴纸的手电筒。可是不亮。"
+ ],
+ "창밖에 별이 쏟아질 것 같다.": [
+  "Outside, the stars look ready to pour down.",
+  "窓の外は星が降ってきそうだ。",
+  "窗外的星星像要倾泻下来。"
+ ],
+ "너무 어두워서 보이지 않는다.": [
+  "It's too dark to see.",
+  "暗すぎて見えない。",
+  "太暗了,看不见。"
+ ],
+ "커튼 뒤의 꼬리를 톡! \"들켰다. 킥킥, 다음은 어려울걸?\" 나비가 후다닥 달아났다.": [
+  "You tapped the tail behind the curtain! \"You got me. Giggle, the next one's harder.\" Nabi scampered off.",
+  "カーテンの後ろのしっぽをちょん!「見つかった。くすくす、次は難しいよ?」 ナビがぱっと逃げていった。",
+  "戳了戳窗帘后的尾巴!“被发现了。嘻嘻,下次可没这么简单。”纳比一溜烟跑了。"
+ ],
+ "두꺼운 커튼이다.": [
+  "A thick curtain.",
+  "厚いカーテンだ。",
+  "厚厚的窗帘。"
+ ],
+ "커다란 망원경. 렌즈가 빠져서 뿌옇기만 하다.": [
+  "A huge telescope. The lens is missing, so everything's a blur.",
+  "大きな望遠鏡。レンズがなくてぼやけるだけだ。",
+  "大望远镜。没有镜片,只看见一片模糊。"
+ ],
+ "렌즈를 끼웠다. 이제 하늘이 또렷하게 보이겠다.": [
+  "You fitted the lens. The sky should be clear now.",
+  "レンズをはめた。これで空がはっきり見えそうだ。",
+  "装上了镜片。现在能看清天空了。"
+ ],
+ "관측 일지. \"오늘도 여우가 옥상에서 혼자 별을 봤다.\"": [
+  "The observation log. \"The fox watched the stars alone on the roof again today.\"",
+  "観測日誌。「今日もキツネが屋上でひとり星を見ていた。」",
+  "观测日志。“今天狐狸也独自在屋顶看星星。”"
+ ],
+ "초록 불이 깜빡이는 충전기에서 건전지를 뺐다.": [
+  "You took the battery from the charger with the blinking green light.",
+  "緑のランプが点滅する充電器から電池を外した。",
+  "从闪着绿灯的充电器上取下了电池。"
+ ],
+ "고양이자리가 별 지도 위에서 빛난다.": [
+  "The Cat constellation shines on the star chart.",
+  "星図の上でネコ座が光っている。",
+  "猫座在星图上闪耀。"
+ ],
+ "장식장이 잠겨 있다. 태양계 모형이 새겨져 있다.": [
+  "The cabinet is locked. A model of the solar system is carved on it.",
+  "飾り棚は鍵がかかっている。太陽系の模型が彫ってある。",
+  "陈列柜锁着。上面刻着太阳系模型。"
+ ],
+ "장식장 안에 웅크린 나비를 찾았다! \"또 들켰네. 이번엔 진짜 어려울 거야.\"": [
+  "You found Nabi curled up in the cabinet! \"Caught again. The next one's really hard.\"",
+  "飾り棚の中で丸まっているナビを見つけた!「また見つかった。今度は本当に難しいよ。」",
+  "找到了缩在陈列柜里的纳比!“又被发现了。这次可真的很难哦。”"
+ ],
+ "장식장 안에서 눈 두 개가 깜빡! 그런데 금방 숨어 버렸다. 커튼 쪽부터 찾아보라는 듯 꼬리로 가리킨다.": [
+  "Two eyes blinked in the cabinet, then vanished. A tail points toward the curtain, as if to say: look there first.",
+  "飾り棚の中で目が2つぱちり! でもすぐ隠れてしまった。カーテンから探してというように、しっぽで指している。",
+  "陈列柜里两只眼睛一眨!可马上又躲了起来。尾巴指着窗帘那边,好像在说先去那里找。"
+ ],
+ "장식장은 비었다. 고양이 털만 남았다.": [
+  "The cabinet is empty. Only cat hair is left.",
+  "飾り棚は空だ。ネコの毛だけが残っている。",
+  "陈列柜空了,只剩下猫毛。"
+ ],
+ "나침반이 자꾸 위를 가리킨다.": [
+  "The compass keeps pointing up.",
+  "方位磁石がずっと上を指している。",
+  "指南针一直指着上方。"
+ ],
+ "별 사진이 가득한 상자.": [
+  "A box full of star photos.",
+  "星の写真がいっぱいの箱。",
+  "装满星星照片的箱子。"
+ ],
+ "작은 태양 모형만 희미하게 빛난다. 다른 건 보이지 않는다.": [
+  "Only a little model sun glows faintly. You can't see anything else.",
+  "小さな太陽の模型だけがぼんやり光っている。ほかは見えない。",
+  "只有小小的太阳模型微微发光,别的都看不见。"
+ ],
+ "천장에 난 문. 너무 높아서 손이 닿지 않는다.": [
+  "A door in the ceiling. It's too high to reach.",
+  "天井のドア。高すぎて手が届かない。",
+  "天花板上的门。太高了,够不着。"
+ ],
+ "사다리를 올라 보니 천장 문이 잠겨 있다. 별 모양 열쇠 구멍이다.": [
+  "You climbed the ladder, but the ceiling door is locked. The keyhole is a star.",
+  "はしごを上ってみると、天井のドアに鍵がかかっている。星の形の鍵穴だ。",
+  "爬上梯子,发现天花板的门锁着。锁孔是星星形的。"
+ ],
+ "별 열쇠가 딱 맞았다. 천장 문이 열리고 밤바람이 불어온다!": [
+  "The star key fits perfectly. The ceiling door opened and night air blew in!",
+  "星の鍵がぴったり合った。天井のドアが開いて、夜風が吹いてくる!",
+  "星星钥匙正好合适。天花板的门打开,夜风吹了进来!"
+ ],
+ "튼튼한 사다리다. 위쪽 문으로 이어진다.": [
+  "A sturdy ladder. It leads to the door above.",
+  "丈夫なはしごだ。上のドアへ続いている。",
+  "结实的梯子,通向上方的门。"
+ ],
+ "달빛 상자가 열려 있다.": [
+  "The moonlight box is open.",
+  "月明かりの箱は開いている。",
+  "月光盒开着。"
+ ],
+ "행성들이 사이좋게 돌고 있다.": [
+  "The planets circle in harmony.",
+  "惑星たちが仲よく回っている。",
+  "行星们和睦地转着。"
+ ],
+ "상자 위로 삐죽 나온 귀! \"세 번 다 찾았네. 자, 약속한 별 열쇠야.\"": [
+  "Two ears stick out of the box! \"You found me all three times. Here, the star key I promised.\"",
+  "箱からぴょこんと出た耳!「3回とも見つけたね。はい、約束の星の鍵。」",
+  "箱子上冒出一对耳朵!“三次都找到啦。给,说好的星星钥匙。”"
+ ],
+ "빈 상자. 고양이가 들어가기 딱 좋은 크기다.": [
+  "An empty box. Just the right size for a cat.",
+  "空の箱。ネコが入るのにちょうどいい大きさだ。",
+  "空箱子。大小正好能钻进一只猫。"
+ ],
+ "별들이 고양이 얼굴처럼 이어져 있다. 잘 기억해 두자.": [
+  "The stars join up like a cat's face. Remember it well.",
+  "星がネコの顔のようにつながっている。よく覚えておこう。",
+  "星星连成了猫脸的样子。好好记住吧。"
+ ],
+ "달인 줄 알았는데 구슬이었다.": [
+  "You thought it was the moon, but it was an orb.",
+  "月だと思ったら、玉だった。",
+  "还以为是月亮,原来是宝珠。"
+ ],
+ "어두운 곳에서도 반짝이는 것이 있어. 손전등과 건전지를 찾아 합쳐 봐.": [
+  "Some things glow even in the dark. Find a flashlight and a battery and put them together.",
+  "暗いところでも光るものがあるよ。懐中電灯と電池を見つけて合わせてみて。",
+  "黑暗中也有会发光的东西。找到手电筒和电池,合在一起。"
+ ],
+ "탁자의 손전등과 상자 위 건전지를 챙기고, 가방에서 하나를 고른 다음 다른 하나를 눌러.": [
+  "Take the flashlight on the table and the battery on the chest. Pick one in your bag, then tap the other.",
+  "テーブルの懐中電灯と箱の上の電池を取って、かばんで1つ選んでからもう1つを押して。",
+  "拿走桌上的手电筒和箱子上的电池,在背包里选一个,再点另一个。"
+ ],
+ "달빛 상자의 거울을 뒤집어 빛을 별까지 보내.": [
+  "Flip the mirrors in the moonlight box to send the light to the star.",
+  "月明かりの箱の鏡を裏返して、光を星まで届けて。",
+  "翻转月光盒里的镜子,把光送到星星。"
+ ],
+ "빛이 닿는 거울마다 한 번씩만 뒤집어 봐. 아래로, 오른쪽으로, 위로, 다시 왼쪽으로 가면 별이야.": [
+  "Flip each mirror the light reaches just once. Down, right, up, then left again, and there's the star.",
+  "光が当たる鏡を1回ずつ裏返してみて。下、右、上、そしてまた左に行けば星だよ。",
+  "光照到的镜子各翻一次。向下、向右、向上,再向左,就到星星了。"
+ ],
+ "렌즈를 망원경에 끼우면 별자리가 보여. 벽의 별 지도에 똑같이 그려 봐.": [
+  "Put the lens in the telescope to see a constellation. Draw the same one on the star chart on the wall.",
+  "レンズを望遠鏡にはめると星座が見えるよ。壁の星図に同じように描いてみて。",
+  "把镜片装到望远镜上就能看到星座。在墙上的星图画出一样的吧。"
+ ],
+ "고양이 얼굴이야. 왼쪽 귀에서 시작해 오른쪽 귀, 볼, 턱, 볼을 지나 왼쪽 귀로 돌아와. 가운데와 양 끝의 별은 쓰지 않아.": [
+  "It's a cat's face. Start at the left ear, go to the right ear, cheek, chin, cheek, and back to the left ear. Skip the stars in the middle and at both ends.",
+  "ネコの顔だよ。左の耳から始めて、右の耳、ほっぺ、あご、ほっぺを通って左の耳に戻るの。真ん中と両はしの星は使わないよ。",
+  "是猫脸。从左耳开始,经过右耳、脸颊、下巴、脸颊,回到左耳。中间和两端的星星不用。"
+ ],
+ "태양계 모형 옆 쪽지의 세 문장을 모두 맞게 해 봐.": [
+  "Make all three sentences on the note by the solar system model true.",
+  "太陽系の模型の横のメモの3つの文が、全部正しくなるようにしてみて。",
+  "让太阳系模型旁纸条上的三句话全部成立。"
+ ],
+ "태양에서 가까운 순서로 파랑, 초록, 빨강, 고리 별이야.": [
+  "From the sun outward: blue, green, red, ringed.",
+  "太陽に近い順に、青、緑、赤、輪の星だよ。",
+  "从离太阳近的开始:蓝、绿、红、带环的星。"
+ ],
+ "나비가 숨어 있어. 커튼 밑을 잘 봐.": [
+  "Nabi is hiding. Look closely under the curtain.",
+  "ナビが隠れてるよ。カーテンの下をよく見て。",
+  "纳比躲起来了。仔细看看窗帘下面。"
+ ],
+ "망원경이 있는 쪽, 커튼 아래로 나온 꼬리를 눌러.": [
+  "On the telescope side, tap the tail under the curtain.",
+  "望遠鏡のあるほうで、カーテンの下から出たしっぽを押して。",
+  "在有望远镜的那边,点窗帘下露出的尾巴。"
+ ],
+ "장식장이 열렸지? 안에서 눈이 반짝여.": [
+  "The cabinet is open, right? Eyes are shining inside.",
+  "飾り棚が開いたでしょ? 中で目が光ってるよ。",
+  "陈列柜开了吧?里面有眼睛在发光。"
+ ],
+ "별 지도 옆 장식장을 눌러.": [
+  "Tap the cabinet next to the star chart.",
+  "星図の隣の飾り棚を押して。",
+  "点星图旁的陈列柜。"
+ ],
+ "상자 위로 귀가 삐죽 나왔어.": [
+  "Ears are sticking out of the box.",
+  "箱の上に耳がぴょこんと出てるよ。",
+  "箱子上冒出耳朵了。"
+ ],
+ "태양계 모형 앞의 작은 상자를 눌러.": [
+  "Tap the small box in front of the solar system model.",
+  "太陽系の模型の前の小さな箱を押して。",
+  "点太阳系模型前的小箱子。"
+ ],
+ "사다리와 열쇠가 다 있으니 올라가자.": [
+  "You have the ladder and the key, so let's go up.",
+  "はしごと鍵がそろったから上ろう。",
+  "梯子和钥匙都有了,上去吧。"
+ ],
+ "별 열쇠를 고르고 천장 문을 눌러.": [
+  "Pick the star key and tap the ceiling door.",
+  "星の鍵を選んで、天井のドアを押して。",
+  "选中星星钥匙,点天花板的门。"
+ ],
+ "옥상의 새벽": [
+  "Dawn on the Roof",
+  "屋上の夜明け",
+  "屋顶的黎明"
+ ],
+ "옥상 문이 열리자 별이 한가득 쏟아졌다. 난간 끝에 아리가 등을 돌리고 앉아 있다.": [
+  "The roof door opened on a sky full of stars. At the end of the railing sits Ari, back turned.",
+  "屋上のドアが開くと、満天の星が広がった。手すりの端にアリが背を向けて座っている。",
+  "屋顶的门打开,满天繁星倾泻而来。栏杆尽头,阿丽背对着大家坐着。"
+ ],
+ "\"벌써 다 풀었어? …그래. 약속대로 놓아줄게.\" 아리는 손을 흔들고, 친구들은 계단을 내려온다. 뒤를 돌아보니 저택 창문 하나에 아직 불이 켜져 있다.": [
+  "\"You've solved them all already? …Fine. I'll let you go, as promised.\" Ari waves, and the friends go down the stairs. When they look back, one window of the manor is still lit.",
+  "「もう全部解いたの? …そう。約束どおり帰してあげる。」 アリは手を振り、友だちは階段を下りていく。振り返ると、屋敷の窓が1つ、まだ明るい。",
+  "“已经全解开了?……好吧。说好了,放你们走。”阿丽挥挥手,朋友们走下楼梯。回头一看,宅邸还有一扇窗亮着灯。"
+ ],
+ "\"아리, 어쩐지 쓸쓸해 보였어.\" 콩이가 중얼거린다. 방마다 숨겨진 여우 구슬 아홉 개를 모두 모으면, 그 창문의 방에 갈 수 있을지도 모른다.": [
+  "\"Ari seemed kind of lonely,\" Kongi murmurs. Collect all nine fox orbs hidden in the rooms, and maybe you can reach the room behind that window.",
+  "「アリ、なんだかさびしそうだったね。」 コンイがつぶやく。部屋ごとに隠されたキツネの玉を9個すべて集めれば、あの窓の部屋に行けるかもしれない。",
+  "“阿丽看起来有点寂寞。”小豆喃喃道。集齐各个房间藏着的九颗狐狸宝珠,也许就能去那扇窗的房间。"
+ ],
+ "천 번째 생일": [
+  "The Thousandth Birthday",
+  "千回目の誕生日",
+  "第一千个生日"
+ ],
+ "커튼이 걷히고, 눈이 동그래진 아리가 서 있다. 아홉 친구가 한목소리로 외친다. \"생일 축하해!\"": [
+  "The curtain opens, and there stands Ari, wide-eyed. Nine friends shout as one, \"Happy birthday!\"",
+  "カーテンが開き、目を丸くしたアリが立っている。9人の友だちが声をそろえて叫ぶ。「お誕生日おめでとう!」",
+  "窗帘拉开,阿丽瞪圆了眼睛站在那里。九位朋友齐声喊道:“生日快乐!”"
+ ],
+ "\"수수께끼를 잔뜩 내면… 조금이라도 더 오래 있어 줄 줄 알았어.\" 아리가 소매로 눈을 문지른다. 미유가 케이크를 자르고, 보리는 벌써 두 조각째다.": [
+  "\"I thought if I gave you lots of riddles… you'd stay a little longer.\" Ari rubs their eyes with a sleeve. Miyu cuts the cake, and Bori is already on a second slice.",
+  "「なぞなぞをたくさん出せば… 少しでも長くいてくれると思ったの。」 アリが袖で目をこする。ミユがケーキを切り分け、ボリはもう2切れ目だ。",
+  "“我以为多出些谜题……你们就会多留一会儿。”阿丽用袖子揉了揉眼睛。美柚切着蛋糕,波莉已经在吃第二块了。"
+ ],
+ "새 사진이 벽에 걸렸다. 열 명이 모두 웃고 있다. \"내년에는 초대장에 제대로 쓸게. 생일이라고.\" 수수께끼 저택의 문은, 이제 언제나 열려 있다.": [
+  "A new photo hangs on the wall, all ten of them smiling. \"Next year I'll write it properly on the invitation. That it's my birthday.\" The door of the Riddle Manor now stands open, always.",
+  "新しい写真が壁に飾られた。10人みんなが笑っている。「来年は招待状にちゃんと書くね。誕生日だって。」 なぞなぞ屋敷のドアは、もういつでも開いている。",
+  "墙上挂起了新照片,十个人都在笑。“明年我会在邀请函上好好写清楚。写上是生日。”谜题宅邸的门,从此永远敞开。"
+ ],
+ "▶︎ 다시 보기": [
+  "▶︎ Show again",
+  "▶︎ もう一度見る",
+  "▶︎ 再看一次"
+ ],
+ "채우기": [
+  "Fill",
+  "入れる",
+  "装满"
+ ],
+ "옮기기 ▶︎": [
+  "Pour ▶︎",
+  "移す ▶︎",
+  "倒过去 ▶︎"
+ ],
+ "비우기": [
+  "Empty",
+  "空ける",
+  "倒空"
+ ],
+ "◀︎ 옮기기": [
+  "◀︎ Pour",
+  "◀︎ 移す",
+  "◀︎ 倒过去"
+ ],
+ "시": [
+  "h",
+  "時",
+  "时"
+ ],
+ "분": [
+  "min",
+  "分",
+  "分"
+ ],
+ "모두 지우기": [
+  "Clear all",
+  "全部消す",
+  "全部清除"
+ ],
+ "케모미미 방 탈출 - 케모미미 프렌즈": [
+  "Kemomimi Escape Rooms - Kemomimi Friends",
+  "ケモミミ脱出ゲーム - ケモミミフレンズ",
+  "兽耳密室逃脱 - 兽耳朋友"
+ ],
+ "방": [
+  "Room",
+  "部屋",
+  "房间"
+ ],
+ "왼쪽 보기": [
+  "Look left",
+  "左を見る",
+  "看左边"
+ ],
+ "오른쪽 보기": [
+  "Look right",
+  "右を見る",
+  "看右边"
+ ],
+ "이어 하기: {}": [
+  "Continue: {}",
+  "続きから: {}",
+  "继续: {}"
+ ],
+ "케모미미 방 탈출": [
+  "Kemomimi Escape Rooms",
+  "ケモミミ脱出ゲーム",
+  "兽耳密室逃脱"
+ ],
+ "모은 여우 구슬 {}/9": [
+  "Fox orbs found {}/9",
+  "集めたキツネの玉 {}/9",
+  "收集的狐狸宝珠 {}/9"
+ ],
+ "달빛이 별에 닿자 상자가 열리고 렌즈가 나왔다.": [
+  "The moonlight touched the star, the box opened, and out came a lens.",
+  "月明かりが星に届くと箱が開き、レンズが出てきた。",
+  "月光照到星星,盒子打开,出现了镜片。"
+ ],
+ "정답": [
+  "Answer",
+  "答え",
+  "答案"
+ ]
+}
