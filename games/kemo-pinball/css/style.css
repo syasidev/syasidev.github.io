@@ -1,2 +1,11 @@
 /* 케모미미 핀볼 축제: 공용 game.css 위에 따로 더할 것 없음 */
 #cv { cursor: pointer; }
+/* 판 고르기 */
+.tables { display: grid; gap: 8px; margin: 12px 0 4px; text-align: left; }
+.tcard { display: flex; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--line, #3f3466); background: var(--panel2, #2a2147); color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.tcard.on { border-color: #ff9fc0; box-shadow: 0 0 0 2px rgba(255,159,192,.25) inset; }
+.tcard .tface { width: 48px; height: 48px; flex: none; border-radius: 10px; background: rgba(255,255,255,.05); }
+.tcard .tt { display: grid; gap: 2px; }
+.tcard b { font-size: 15px; }
+.tcard small { font-size: 12px; color: var(--muted, #b3a8d4); line-height: 1.35; }
+.tcard em { font-style: normal; font-size: 12px; color: #ffd27a; font-weight: 700; }
