@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1430">
+<title>케모미미 꿈요정 도감 - 케모미미 프렌즈</title>
+<!-- seo -->
+<meta name="description" content="케모미미 친구와 함께 풀숲의 꿈요정을 만나 잡고, 키우고, 진화시키는 모험 RPG. 73종 꿈요정, 8가지 속성 상성, 여덟 관문 퍼즐과 꿈의 탑 챔피언, 숨은 전설의 꿈요정">
+<link rel="canonical" href="https://syasidev.github.io/games/kemo-dex/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="케모미미 프렌즈">
+<meta property="og:title" content="케모미미 꿈요정 도감 - 케모미미 프렌즈">
+<meta property="og:description" content="케모미미 친구와 함께 풀숲의 꿈요정을 만나 잡고, 키우고, 진화시키는 모험 RPG. 73종 꿈요정, 8가지 속성 상성, 여덟 관문 퍼즐과 꿈의 탑 챔피언, 숨은 전설의 꿈요정">
+<meta property="og:url" content="https://syasidev.github.io/games/kemo-dex/">
+<meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<!-- pwa -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="케모미미">
+<!-- /pwa -->
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/kemo/game.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/game-i18n.js"></script>
+<script src="../../assets/js/home-button.js"></script>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<button type="button" id="pauseBtn" hidden aria-label="메뉴">≡</button>
+<div id="hud" hidden>
+  <button type="button" id="bA" aria-label="말 걸기">✋</button>
+</div>
+<div id="bpanel" hidden><p id="bmsg"></p><div id="bcmd"></div></div>
+<div id="talk" hidden><canvas id="talkFace"></canvas><div class="tbody"><b id="talkWho"></b><p id="talkText"></p><span class="more">▼</span></div></div>
+<div id="screen" hidden><div class="box" id="screenBox" role="dialog" aria-modal="true"></div></div>
+<script type="module" src="js/main.js"></script>
+<script type="module">import { SONG } from './js/song.js'; import { autoMusic } from '../../assets/kemo/bgm.js'; autoMusic(SONG, { active: () => !!(window.__kdMusic && window.__kdMusic()) });</script>
+</body>
+</html>
