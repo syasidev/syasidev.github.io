@@ -13,6 +13,7 @@ import './pics.js';
 const SAVE = 'kemo_escape_save_v1', BEST = 'kemo_escape_best';
 const $ = (id) => document.getElementById(id);
 const T = (ko, en, ja, zh) => (window.Syasi ? Syasi.t(ko, en, ja, zh) : ko);
+const L = (s) => (window.KemoTr ? KemoTr(s) : s);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 function josa(s) {
   return String(s).replace(/(.)\[([^\]/]+)\/([^\]]+)\]/g, (m, ch, a, b) => {
@@ -106,7 +107,7 @@ cv.addEventListener('pointerdown', (ev) => {
 // ───────── 사건 진행 ─────────
 function run(ev) {
   for (const e of ev) {
-    if (e.k === 'get') { banners.push({ s: C.items[e.item].e + ' ' + josa(T(C.items[e.item].n + '[을/를] 얻었다!', 'Got: ' + C.items[e.item].n)), t: now }); sfx.coin(); log('n', josa(C.items[e.item].n + '[을/를] 얻었다!')); }
+    if (e.k === 'get') { banners.push({ s: C.items[e.item].e + ' ' + josa(C.items[e.item].n + '[을/를] 얻었다!'), t: now }); sfx.coin(); log('n', josa(C.items[e.item].n + '[을/를] 얻었다!')); }
     else if (e.k === 'clue') { banners.push({ s: '📖 ' + T('단서', 'Clue', '手がかり', '线索') + ': ' + C.clues[e.id].n, t: now + 0.15, c: 'rgba(58,36,72,.95)' }); sfx.up(); pulse(); }
     else if (e.k === 'shard') { const n = shardCount() + 1; banners.push({ s: '🪞 ' + T('거울 조각', 'Mirror shard', '鏡のかけら', '镜子碎片') + ' (' + n + '/8)', t: now + 0.3, c: 'rgba(40,60,110,.95)' }); beep(1568, 0.3, { type: 'triangle', vol: 0.15 }); beep(2093, 0.4, { type: 'triangle', vol: 0.12, delay: 0.12 }); }
     else if (e.k === 'solved') { sfx.win(); }
@@ -163,7 +164,7 @@ function pickItem(it) {
   if (S.sel === it) { S.sel = null; renderInv(); run(E.examine(C, S, it)); return; }
   if (S.sel) { const a = S.sel; S.sel = null; run(E.combine(C, S, a, it)); return; }
   S.sel = it; renderInv();
-  msg = { who: 'n', t: josa(T(C.items[it].n + '[을/를] 골랐다. 쓸 곳을 누르거나, 다른 아이템을 눌러 합쳐 보자. (한 번 더 누르면 살펴보기)', 'Selected: ' + C.items[it].n + '. Tap where to use it, or tap another item to combine. (Tap again to examine.)')) }; paintMsg();
+  msg = { who: 'n', t: josa(C.items[it].n + '[을/를] 골랐다. 쓸 곳을 누르거나, 다른 아이템을 눌러 합쳐 보자. (한 번 더 누르면 살펴보기)') }; paintMsg();
 }
 // 가방: 누르기·끌어서 쓰기
 $('inv').addEventListener('pointerdown', (ev) => {
@@ -277,7 +278,7 @@ function showHint() {
   const back = mode === 'puzzle' && pz ? pz.id : null;
   const F = FRIENDS[C.helper];
   show(`<div class="head"><h2>💡 ${T('힌트', 'Hint', 'ヒント', '提示')}</h2><button class="x" data-act="close">✕</button></div>
-    <p class="lead">${esc(josa(T(F.name + '[이/가] 귀띔해 준다. 힌트를 열면 별 기준(힌트 2개 이하)에 들어가요.', F.name + ' gives you a tip. Opened hints count toward the star rule (2 or fewer).')))}</p>
+    <p class="lead">${esc(josa(F.name + '[이/가] 귀띔해 준다. 힌트를 열면 별 기준(힌트 2개 이하)에 들어가요.'))}</p>
     <ol class="hints">${list || `<li class="muted">${T('아직 연 힌트가 없어요.', 'No hints opened yet.', 'まだ開いたヒントはありません。', '还没有打开提示。')}</li>`}</ol>
     <p class="muted small">${T('지금까지 쓴 힌트', 'Hints used', '使ったヒント', '已用提示')}: ${S.hp + S.miss}</p>
     <div class="btns two">${opened < txt.length ? `<button class="btn gold" data-act="more">💡 ${opened ? T('더 자세히', 'More detail', 'もっと詳しく', '更详细') : T('힌트 보기', 'Show hint', 'ヒントを見る', '查看提示')} (${opened + 1}/3)</button>` : ''}<button class="btn" data-act="close">${T('닫기', 'Close', '閉じる', '关闭')}</button></div>`, 'narrow');
@@ -301,7 +302,7 @@ function notebook() {
     body = `<div class="logs">${S.log.slice().reverse().map(([w, t]) => { const who = speaker(w), F = FRIENDS[who], ca = C.cast && C.cast[who]; return `<p>${F || ca ? `<b>${esc(F ? F.name : ca.n)}</b> ` : ''}${esc(t)}</p>`; }).join('')}</div>`;
   } else {
     const F = FRIENDS[C.helper];
-    body = `<div class="cinfo"><p><b>${T('사건', 'Case', '事件', '案件')} ${C.n}</b> ${esc(C.title)}</p><p>${T('장소', 'Place', '場所', '地点')}: ${esc(C.place)} · ${T('조수', 'Partner', '助手', '助手')}: ${esc(F.name)}</p>
+    body = `<div class="cinfo"><p><b>${T('사건', 'Case', '事件', '案件')} ${C.n}</b> ${esc(L(C.title))}</p><p>${T('장소', 'Place', '場所', '地点')}: ${esc(L(C.place))} · ${T('조수', 'Partner', '助手', '助手')}: ${esc(L(F.name))}</p>
       <p>${T('걸린 시간', 'Time', '経過時間', '用时')}: ${fmtT(S.t)} / ${T('기준', 'Goal', '目安', '目标')} ${C.par}${T('분', ' min', '分', '分钟')}</p><p>${T('힌트', 'Hints', 'ヒント', '提示')}: ${S.hp + S.miss} (${T('별을 받으려면 2 이하', '2 or fewer for a star', '星は2以下', '2个以下得星')})</p>
       <p>🪞 ${T('거울 조각', 'Mirror shard', '鏡のかけら', '镜子碎片')}: ${S.f.shard || meta.shards[C.id] ? T('찾았다!', 'Found!', '見つけた!', '找到了!') : T('아직', 'Not yet', 'まだ', '还没有')}</p></div>
       <div class="btns col"><button class="btn" data-act="snd">${isMuted() ? '🔇' : '🔊'} ${T('효과음', 'Sound', '効果音', '音效')}</button><button class="btn" data-act="help">❔ ${T('하는 방법', 'How to play', '遊び方', '玩法')}</button><button class="btn" data-act="list">📚 ${T('사건 목록으로 (저장됨)', 'Back to cases (saved)', '事件リストへ (保存済み)', '返回案件列表 (已保存)')}</button><button class="btn danger" data-act="restart">↺ ${T('이 사건 처음부터', 'Restart this case', 'この事件を最初から', '从头开始此案件')}</button></div>`;
@@ -362,11 +363,11 @@ function result(r) {
   const stars = '★'.repeat(r.st) + '☆'.repeat(3 - r.st), next = CASES[CASES.indexOf(C) + 1];
   const total = Object.values(meta.done).reduce((a, d) => a + d.st, 0);
   const rec = T('별 ' + total + '개', total + ' stars', '星' + total + '個', total + '颗星');
-  show(`<div class="title"><div class="series">${T('사건 해결', 'Case closed', '事件解決', '案件解决')}</div><h1>${esc(C.title)}</h1></div>
+  show(`<div class="title"><div class="series">${T('사건 해결', 'Case closed', '事件解決', '案件解决')}</div><h1>${esc(L(C.title))}</h1></div>
     <div class="bigstars">${stars}</div>
     <div class="stats"><div><b>${fmtT(r.t)}</b><span>${T('걸린 시간', 'Time', '経過時間', '用时')} (${C.par}${T('분', ' min', '分', '分钟')} ${r.t <= C.par * 60 ? '✓' : '✗'})</span></div><div><b>${r.hp}</b><span>${T('힌트', 'Hints', 'ヒント', '提示')} (≤2 ${r.hp <= 2 ? '✓' : '✗'})</span></div><div><b>${r.shard || meta.shards[C.id] ? '🪞' : '—'}</b><span>${T('거울 조각', 'Mirror shard', '鏡のかけら', '镜子碎片')}</span></div></div>
     ${C.id === 'c9' ? `<p class="gain">${r.trueEnd ? T('🌈 진짜 결말을 보았다!', '🌈 You saw the true ending!', '🌈 真のエンディングを見た!', '🌈 看到了真结局!') : T('거울 조각 8개를 모두 모으면 다른 결말이 기다려요.', 'Collect all 8 mirror shards for a different ending.', '鏡のかけらを8つ集めると別の結末が待っています。', '集齐8块镜子碎片会有不同的结局。')}</p>` : ''}
-    <div class="btns col">${next ? `<button class="btn primary block" data-act="next">▶ ${T('다음 사건', 'Next case', '次の事件', '下一个案件')}: ${esc(next.title)}</button>` : ''}<button class="btn block" data-act="list">📚 ${T('사건 목록', 'Case list', '事件リスト', '案件列表')}</button><button class="btn block" data-syasi-share data-record="${esc(rec)}">📤 ${T('결과 공유', 'Share result', '結果をシェア', '分享结果')}</button></div>`, 'narrow');
+    <div class="btns col">${next ? `<button class="btn primary block" data-act="next">▶ ${T('다음 사건', 'Next case', '次の事件', '下一个案件')}: ${esc(L(next.title))}</button>` : ''}<button class="btn block" data-act="list">📚 ${T('사건 목록', 'Case list', '事件リスト', '案件列表')}</button><button class="btn block" data-syasi-share data-record="${esc(rec)}">📤 ${T('결과 공유', 'Share result', '結果をシェア', '分享结果')}</button></div>`, 'narrow');
   bind({ next: () => startCase(next.id, true), list: () => { C = null; S = null; caseList(); } });
 }
 
@@ -389,12 +390,12 @@ function caseList() {
   show(`<div class="head"><h2>📚 ${T('사건 파일', 'Case files', '事件ファイル', '案件档案')}</h2><span class="gold">★ ${total}/27 · 🪞 ${shardCount()}/8</span><button class="x" data-act="back">✕</button></div>
     <ul class="list cases">${CASES.map((c, i) => {
       const d = meta.done[c.id], open = unlocked(i), F = FRIENDS[c.helper], cur = meta.cur && meta.cur.c === c.id;
-      return `<li class="${cur ? 'on' : ''}${open ? '' : ' locked'}"><span class="cn" style="background:${c.color}">${open ? c.icon : '🔒'}</span><div class="grow"><b>${T('사건', 'Case', '事件', '案件')} ${c.n}. ${esc(open ? c.title : '???')}</b><span class="sub">${esc(c.place)} · ${T('조수', 'Partner', '助手', '助手')} ${esc(F.name)}${cur ? ' · ' + T('하던 중', 'In progress', '進行中', '进行中') : ''}</span></div><span class="st">${d ? '★'.repeat(d.st) + '☆'.repeat(3 - d.st) : ''}${meta.shards[c.id] ? ' 🪞' : ''}</span>${open ? `<button class="btn small${cur || !d ? ' primary' : ''}" data-act="go" data-id="${c.id}">${cur ? T('이어 하기', 'Continue', '続きから', '继续') : d ? T('다시', 'Replay', 'もう一度', '再玩') : T('시작', 'Start', 'スタート', '开始')}</button>` : ''}</li>`;
+      return `<li class="${cur ? 'on' : ''}${open ? '' : ' locked'}"><span class="cn" style="background:${c.color}">${open ? c.icon : '🔒'}</span><div class="grow"><b>${T('사건', 'Case', '事件', '案件')} ${c.n}. ${esc(open ? L(c.title) : '???')}</b><span class="sub">${esc(L(c.place))} · ${T('조수', 'Partner', '助手', '助手')} ${esc(L(F.name))}${cur ? ' · ' + T('하던 중', 'In progress', '進行中', '进行中') : ''}</span></div><span class="st">${d ? '★'.repeat(d.st) + '☆'.repeat(3 - d.st) : ''}${meta.shards[c.id] ? ' 🪞' : ''}</span>${open ? `<button class="btn small${cur || !d ? ' primary' : ''}" data-act="go" data-id="${c.id}">${cur ? T('이어 하기', 'Continue', '続きから', '继续') : d ? T('다시', 'Replay', 'もう一度', '再玩') : T('시작', 'Start', 'スタート', '开始')}</button>` : ''}</li>`;
     }).join('')}</ul>
     <p class="muted small">${T('앞 사건을 해결하면 다음 사건이 열려요. 별: 해결 ★ · 힌트 2개 이하 ★ · 기준 시간 안 ★', 'Solving a case opens the next. Stars: solve ★ · 2 hints or fewer ★ · within the goal time ★', '前の事件を解決すると次が開きます。星: 解決★・ヒント2つ以下★・目安時間内★', '解决前一个案件后开启下一个。星星：解决★·提示2个以下★·目标时间内★')}</p>`);
   bind({ back: title, go: (b) => {
     const id = b.dataset.id, cur = meta.cur && meta.cur.c === id;
-    if (!cur && meta.cur && CASE[meta.cur.c] && !confirm(T('하던 사건(' + CASE[meta.cur.c].title + ')은 처음부터 다시 해야 해요. 새 사건을 시작할까요?', 'Your case in progress (' + CASE[meta.cur.c].title + ') will be lost. Start the new case?'))) return;
+    if (!cur && meta.cur && CASE[meta.cur.c] && !confirm('하던 사건(' + CASE[meta.cur.c].title + ')은 처음부터 다시 해야 해요. 새 사건을 시작할까요?')) return;
     startCase(id, !cur);
   } });
 }
@@ -449,5 +450,5 @@ window.addEventListener('keydown', (e) => {
 loop((dt, t) => { if (S && !document.hidden && (mode === 'play' || mode === 'puzzle') && !queue.length) S.t += dt; draw(t); });
 window.__escPlaying = () => mode === 'play' || mode === 'puzzle' || mode === 'puzzle-hint' || mode === 'menu';
 window.syasiShareRecord = () => { const n = Object.values(meta.done).reduce((a, d) => a + d.st, 0); return n ? { record: T('별 ' + n + '개', n + ' stars', '星' + n + '個', n + '颗星') } : {}; };
-window.__esc = { meta, get S() { return S; }, get C() { return C; }, startCase, run, E, openPuzzle, solve: (id) => run(E.solvePuzzle(C, S, id)) };
+window.__esc = { meta, get S() { return S; }, get C() { return C; }, startCase, run, E, openPuzzle, solve: (id) => run(E.solvePuzzle(C, S, id)), ui: { title, caseList, notebook, startDeduce, showHint, help } };
 title();
