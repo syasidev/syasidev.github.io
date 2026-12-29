@@ -29,7 +29,7 @@ export function runBot(o = {}) {
     if (d.cover) {
       // 범위 안의 집이 많은 곳
       let c = 0; for (const b of g.b) if (b.occ != null && Math.hypot(b.x + 0.5 - cx, b.y + 0.5 - cy) <= d.cover.r && !g.cov[d.cover.k][G.idx(g, b.x, b.y)]) c += 1 + b.occ * 0.2;
-      if (needCover && c < 2) return -Infinity;
+      if (needCover && c < (d.cover.k === 'water' ? 1 : 2)) return -Infinity;
       s += c * 3;
     }
     if (d.fun && !d.home) { let c = 0; for (const b of g.b) if (b.occ != null && Math.hypot(b.x + 0.5 - cx, b.y + 0.5 - cy) <= (d.funR || 4)) c++; s += c * 1.5; }
@@ -220,7 +220,7 @@ export function runBot(o = {}) {
     // 축제
     if (G.canFest(g).ok && (st >= 4 || g.stats.fest < 1)) G.holdFest(g);
     // 집 (일자리가 남거나 빈 집이 없으면)
-    const free = g.cap - g.pop;
+    let free = 0; for (const b of g.b) if (b.occ != null && b.on && g.cov.water[G.idx(g, b.x, b.y)]) free += BUILD[b.id].home[b.hl - 1] - b.occ;
     const jobsLeft = g.jobs - g.workers;
     const homeId = G.unlocked(g, 'apt') && g.r.coin > 2500 && g.pw.ratio >= 1 ? 'apt' : G.unlocked(g, 'row') && g.r.coin > 900 ? 'row' : 'house';
     // 집 재료가 모자라면 포코에게 사기
