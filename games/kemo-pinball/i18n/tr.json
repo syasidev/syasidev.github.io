@@ -32,7 +32,7 @@
 "아리의 구멍에 {}번 넣기": [
 "Sink Ari's hole {} times",
 "アリの穴に{}回入れる",
-"打进阿狸的洞{}次"
+"打进阿丽的洞{}次"
 ],
 "표적 완성": [
 "Targets cleared",
@@ -127,7 +127,7 @@
 "아리의 구슬 {}/3": [
 "Ari's orb {}/3",
 "アリの玉 {}/3",
-"阿狸的宝珠 {}/3"
+"阿丽的宝珠 {}/3"
 ],
 "핀볼": [
 "Pinball",
@@ -242,12 +242,12 @@
 "아리의 구멍과 멀티볼": [
 "Ari's hole and multiball",
 "アリの穴とマルチボール",
-"阿狸的洞和多球"
+"阿丽的洞和多球"
 ],
 "오른쪽 아리의 구멍에 공을 세 번 넣으면": [
 "Sink the ball in Ari's hole on the right three times for",
 "右のアリの穴にボールを3回入れると",
-"把弹珠打进右边阿狸的洞三次就是"
+"把弹珠打进右边阿丽的洞三次就是"
 ],
 "! 공 세 개가 한꺼번에 나와요. 멀티볼 중에 구멍에 넣으면": [
 "! Three balls at once. Sink the hole during multiball for a",
@@ -437,7 +437,7 @@
 "범퍼와 궤도, 아리의 구멍이 있는 처음 판. 표적을 다 쓰러뜨리면 가운데 별빛 기둥이 올라와요.": [
 "The first table, with bumpers, an orbit and Ari's hole. Knock down every target and the starlight post rises in the middle.",
 "バンパーとオービット、アリの穴がある最初の台。ターゲットを全部倒すと真ん中に星明かりの柱が立つよ。",
-"有弹射器、环道和阿狸之洞的第一张台。击倒所有靶子，中间就会升起星光柱。"
+"有弹射器、环道和阿丽之洞的第一张台。击倒所有靶子，中间就会升起星光柱。"
 ],
 "왼쪽 위로 올라가는 달빛 레일과 그루터기 구멍, 움직이는 보름달. 레일을 세 번 타면 별빛 기둥이 올라와요.": [
 "A moonlight rail up the left, a tree-stump hole and a moving full moon. Ride the rail three times and the starlight post rises.",

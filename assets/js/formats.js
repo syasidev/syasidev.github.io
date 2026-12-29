@@ -23,6 +23,7 @@
     farm: function (v) { return T('농장 Lv ', 'Farm Lv ', '農場 Lv ', '农场 Lv ') + v; },
     pics: function (v) { return T(v + '장 완성', v + ' pictures', v + '枚完成', '完成' + v + '幅'); },
     maze: function (v) { return T(v + '일 완주', v + ' days cleared', v + '日クリア', '完成' + v + '天'); },
+    people: function (v) { return T(v + '명', v + ' residents', '住民' + v + '人', '居民' + v + '人'); },
     tower: function (v) { return T(v + '층', v + ' floors', v + '階', v + '层'); },
     strokes: function (v) { return T(v + '타', v + ' strokes', v + '打', v + '杆'); },
     meter: function (v) { return v.toLocaleString() + 'm'; },
