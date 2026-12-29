@@ -1,0 +1,34 @@
+/* 루의 달그림자 성 */
+#talk[hidden], #panel[hidden] { display: none !important; }
+#panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100% - 24px)); max-height: calc(100dvh - 110px); overflow: auto; padding: 16px; border-radius: 18px; background: rgba(34,26,59,.97); border: 1px solid var(--line); z-index: 8; box-shadow: 0 10px 30px rgba(0,0,0,.45); touch-action: pan-y; }
+#panel .btns { margin-top: 12px; }
+#panel .btns .btn { flex: 1; }
+#panel .get b { display: block; font-size: 18px; color: var(--gold); margin-bottom: 4px; }
+#panel .get p { margin: 4px 0; line-height: 1.55; font-size: 14px; }
+#panel .tag { display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--bg); background: var(--pink); padding: 2px 8px; border-radius: 8px; margin-bottom: 6px; }
+#panel .who { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; }
+#panel .who canvas { flex: none; border-radius: 12px; background: var(--panel-2); }
+#panel .who b { color: var(--pink); font-size: 15px; }
+#panel .who p { margin: 3px 0 0; font-size: 14px; line-height: 1.55; }
+#panel .grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); margin-top: 6px; }
+#panel .tile b { font-size: 13px; color: var(--text); margin: 0; }
+#panel .tile .sub { display: block; font-size: 11px; color: var(--muted); }
+#panel .list { margin-top: 6px; }
+#panel .list li { padding: 7px 9px; }
+#panel .list li b { font-size: 14px; color: var(--text); margin: 0; }
+.muted { color: var(--muted); font-size: 13px; }
+#talk { position: fixed; left: 50%; transform: translateX(-50%); bottom: max(14px, env(safe-area-inset-bottom)); width: min(640px, calc(100% - 20px)); display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 18px; background: rgba(34,26,59,.97); border: 1px solid var(--line); z-index: 8; box-shadow: 0 10px 30px rgba(0,0,0,.45); cursor: pointer; }
+#talk canvas { flex: none; border-radius: 14px; background: var(--panel-2); }
+#talk.sys canvas, #talk.foe canvas { display: none; }
+#talk.foe b { color: #ff9aaa; }
+#talk .tbody { flex: 1; min-width: 0; }
+#talk b { color: var(--pink); font-size: 15px; }
+#talk p { margin: 4px 0 0; font-size: 16px; line-height: 1.6; min-height: 3.2em; }
+#talk .more { position: absolute; right: 14px; bottom: 8px; color: var(--muted); font-size: 12px; animation: kcbob 1s infinite; }
+@keyframes kcbob { 50% { transform: translateY(3px); } }
+#pauseBtn { right: 10px; }
+#mapc { display: block; margin: 0 auto; border-radius: 10px; }
+.legend { margin-top: 8px; line-height: 1.8; }
+.legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin: 0 4px 0 8px; }
+.sec { font-size: 15px; margin: 14px 0 6px; }
+.list li canvas.face { flex: none; border-radius: 10px; background: var(--panel-2); }
