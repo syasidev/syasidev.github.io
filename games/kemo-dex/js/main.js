@@ -1079,8 +1079,8 @@ function drawBattle(t, dt) {
   g.addColorStop(0, shade(th.ground, -0.55)); g.addColorStop(1, shade(th.ground, -0.15));
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   for (let k = 0; k < 20; k++) { ctx.fillStyle = 'rgba(255,255,255,' + (0.15 + 0.15 * Math.sin(t + k)) + ')'; ctx.fillRect((k * 97) % W, (k * 53) % (aH * 0.5), 2, 2); }
-  const sz = Math.min(W * (portrait ? 0.36 : 0.22), aH * 0.38);
-  const E = { x: W * (portrait ? 0.7 : 0.68), y: aH * 0.36 }, P = { x: W * (portrait ? 0.3 : 0.3), y: aH * 0.72 };
+  const sz = Math.min(W * (portrait ? 0.34 : 0.2), aH * (portrait ? 0.34 : 0.28));
+  const E = { x: W * (portrait ? 0.7 : 0.68), y: aH * 0.36 }, P = { x: W * 0.3, y: aH * 0.68 };
   ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.ellipse(E.x, E.y + sz * 0.42, sz * 0.75, sz * 0.18, 0, 0, 7); ctx.fill();
   ctx.beginPath(); ctx.ellipse(P.x, P.y + sz * 0.5, sz * 0.85, sz * 0.2, 0, 0, 7); ctx.fill();
   const b = BT.b;
