@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#1a1430">
+<title>코코의 방탈출 추리 - 케모미미 프렌즈</title>
+<!-- seo -->
+<meta name="description" content="꼬마 탐정 코코와 친구들의 포인트앤클릭 방탈출 추리. 잠긴 방을 살펴보고, 단서를 모으고, 아이템을 합치고, 자물쇠·거울·톱니바퀴·저울 퍼즐 36개를 풀어 탈출한 뒤 범인·방법·이유를 밝힌다. 사건 9개와 수수께끼의 거울 여우, 진짜 결말까지">
+<link rel="canonical" href="https://syasidev.github.io/games/kemo-escape/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="케모미미 프렌즈">
+<meta property="og:title" content="코코의 방탈출 추리 - 케모미미 프렌즈">
+<meta property="og:description" content="꼬마 탐정 코코와 친구들의 포인트앤클릭 방탈출 추리. 잠긴 방을 살펴보고, 단서를 모으고, 아이템을 합치고, 자물쇠·거울·톱니바퀴·저울 퍼즐 36개를 풀어 탈출한 뒤 범인·방법·이유를 밝힌다. 사건 9개와 수수께끼의 거울 여우, 진짜 결말까지">
+<meta property="og:url" content="https://syasidev.github.io/games/kemo-escape/">
+<meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<!-- /seo -->
+<!-- pwa -->
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="케모미미">
+<!-- /pwa -->
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/kemo/game.css">
+<link rel="stylesheet" href="css/style.css">
+<script src="../../assets/js/common.js"></script>
+<script src="../../assets/js/game-i18n.js"></script>
+<script src="../../assets/js/home-button.js"></script>
+</head>
+<body>
+<div id="app">
+  <div id="top"><button id="hintBtn" class="tbtn" type="button" hidden>💡 <span>힌트</span></button><button id="pauseBtn" class="tbtn" type="button" hidden>📖 <span>수첩</span></button></div>
+  <div id="sceneWrap">
+    <canvas id="scene" aria-label="방 그림"></canvas>
+    <button id="navL" class="nav l" type="button" aria-label="왼쪽으로 둘러보기" hidden>‹</button>
+    <button id="navR" class="nav r" type="button" aria-label="오른쪽으로 둘러보기" hidden>›</button>
+    <button id="backBtn" class="btn small" type="button" hidden>↩ 돌아가기</button>
+  </div>
+  <div id="msg" aria-live="polite"></div>
+  <div id="inv"></div>
+</div>
+<div id="screen" hidden><div class="box" id="screenBox" role="dialog" aria-modal="true"></div></div>
+<script type="module" src="js/main.js"></script>
+<script type="module">import { SONG } from './js/song.js'; import { autoMusic } from '../../assets/kemo/bgm.js'; autoMusic(SONG, { active: () => window.__escPlaying && window.__escPlaying() });</script>
+</body>
+</html>
