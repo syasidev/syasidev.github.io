@@ -376,8 +376,8 @@ export const TOWN_NPC = [
 // ───────── 관문·탑·라이벌 ─────────
 // 관문지기: 기본 친구(주인공이면 모모가 대신)
 export const GYMS = [
-  { t: 'fl', n: '꽃의 관문', lead: 'toto', badge: '새싹 배지', lv: 12, team: [[44, 9], [32, 10], [45, 12]], items: { potion: 1 } },
-  { t: 'wa', n: '물의 관문', lead: 'miyu', badge: '물방울 배지', lv: 18, team: [[67, 15], [30, 16], [51, 16], [23, 18]], items: { super: 1 } },
+  { t: 'fl', n: '꽃의 관문', lead: 'toto', badge: '새싹 배지', lv: 10, team: [[44, 8], [32, 8], [45, 10]], items: { potion: 1 } },
+  { t: 'wa', n: '물의 관문', lead: 'miyu', badge: '물방울 배지', lv: 17, team: [[67, 14], [30, 15], [51, 15], [23, 17]], items: { super: 1 } },
   { t: 'fi', n: '불의 관문', lead: 'koko', badge: '불씨 배지', lv: 24, team: [[61, 21], [37, 21], [24, 22], [25, 24]], items: { super: 2 } },
   { t: 'wi', n: '바람의 관문', lead: 'kongi', badge: '깃털 배지', lv: 29, team: [[26, 26], [11, 27], [28, 27], [27, 29]], items: { super: 2 } },
   { t: 'ea', n: '땅의 관문', lead: 'bori', badge: '바위 배지', lv: 33, team: [[13, 30], [47, 31], [29, 32], [14, 33]], items: { hyper: 1, super: 1 } },

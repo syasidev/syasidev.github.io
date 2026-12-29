@@ -1026,7 +1026,7 @@ let EVO = null;
 function evolveScene(list, done) {
   const go = () => {
     const it = list.shift();
-    if (!it) { EVO = null; mode = 'walk'; persist(); done && done(); return; }
+    if (!it) { EVO = null; hide(); mode = 'walk'; persist(); done && done(); return; }
     const m = G.party[it.i];
     if (!m || m.hp <= 0) return go();
     const from = m.sp, to = it.to;
@@ -1269,6 +1269,7 @@ function frame(now) {
 }
 const pbEl = $('pauseBtn'), hudEl = $('hud');
 function syncUI() {
+  if (BT && mode === 'battle' && !$('screen').hidden) mode = 'menu';
   const pb = !(G && mode === 'walk' && !BT), hd = !(G && !BT && (mode === 'walk' || mode === 'talk'));
   if (pbEl.hidden !== pb) pbEl.hidden = pb;
   if (hudEl.hidden !== hd) hudEl.hidden = hd;
