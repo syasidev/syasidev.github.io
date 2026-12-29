@@ -343,7 +343,7 @@ export function drawBoss(c, b, t, g) {
     }
     case 'spider': {
       const cy = y - b.h / 2;
-      if (b.y > b.A.C + 0.2) { c.strokeStyle = 'rgba(220,240,255,.7)'; c.lineWidth = 0.04; c.beginPath(); c.moveTo(x, b.A.C); c.lineTo(x, b.y); c.stroke(); }
+      { c.strokeStyle = 'rgba(220,240,255,.7)'; c.lineWidth = 0.04; c.beginPath(); c.moveTo(x, b.A.top ?? b.A.C); c.lineTo(x, b.y); c.stroke(); }
       c.strokeStyle = W('#7ab0d0'); c.lineWidth = 0.1;
       for (let i = 0; i < 4; i++) for (const s of [-1, 1]) { const ph = Math.sin(b.t * 10 + i) * 0.1; c.beginPath(); c.moveTo(x + s * 0.4, cy); c.lineTo(x + s * (0.9 + i * 0.15), cy - 0.6 + i * 0.1 + ph); c.lineTo(x + s * (1.1 + i * 0.2), cy + 0.7); c.stroke(); }
       ell(c, x, cy - 0.1, 0.8, 0.6, W('#a8d8f0')); ell(c, x, cy + 0.1, 0.5, 0.4, W('#cfefff'));

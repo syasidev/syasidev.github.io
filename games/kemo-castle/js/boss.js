@@ -8,8 +8,17 @@ function arena(g, e) {
   const w = g.world, r = g.room;
   let fy = e.y; while (fy < r.y0 + r.h && !hard(tileAt(w, e.x, fy))) fy++;
   let cy = e.y; while (cy > r.y0 && !hard(tileAt(w, e.x, cy - 1))) cy--;
-  let L = e.x; while (L > r.x0 && !hard(tileAt(w, L - 1, fy - 1))) L--;
-  let R = e.x; while (R < r.x0 + r.w - 1 && !hard(tileAt(w, R + 1, fy - 1))) R++;
+  const ly = Math.max(cy, fy - 4);
+  let L = e.x; while (L > r.x0 && !hard(tileAt(w, L - 1, ly))) L--;
+  let R = e.x; while (R < r.x0 + r.w - 1 && !hard(tileAt(w, R + 1, ly))) R++;
+  // 물웅덩이 (메기): 물 위 2칸 줄로 너비를 다시 재고, 물 표면 줄에서 웅덩이를 찾음
+  if (tileAt(w, e.x, e.y) === TL.WATER) {
+    let sy = e.y; while (tileAt(w, e.x, sy - 1) === TL.WATER) sy--;
+    const yy = sy - 2; L = e.x; while (L > r.x0 && !hard(tileAt(w, L - 1, yy))) L--; R = e.x; while (R < r.x0 + r.w - 1 && !hard(tileAt(w, R + 1, yy))) R++;
+    const pools = []; let s0 = -1;
+    for (let x = L; x <= R + 1; x++) { const wet = x <= R && tileAt(w, x, sy) === TL.WATER; if (wet && s0 < 0) s0 = x; if (!wet && s0 >= 0) { pools.push([s0, x]); s0 = -1; } }
+    return { L, R: R + 1, F: sy + 2, C: cy, pools, surf: sy, bottom: sy + 2, cx: (L + R + 1) / 2 };
+  }
   // 물웅덩이 (메기)
   const pools = [];
   let s = -1;
@@ -24,9 +33,9 @@ function arena(g, e) {
 export function newBoss(id, e, g) {
   const [w, h] = SIZE[id], A = arena(g, e), d = BOSSES[id];
   const b = { id, n: d.n, hp: d.hp, max: d.hp, w, h, x: e.x + 0.5 - w / 2, y: A.F - h, vx: 0, vy: 0, t: 0, face: -1, flash: 0, touch: 1, A, mv: null, last: '', intro: 1.6, rage: false, e, hitbox: true, guard: false, alpha: 1, n2: 0, ang: 0 };
-  if (id === 'owl' || id === 'duke') b.y = A.C + 2;
-  if (id === 'spider') b.y = A.C;
-  if (id === 'shadow' || id === 'ari') { b.y = A.F - 9; b.x = A.cx - w / 2; b.fly = true; }
+  if (id === 'owl' || id === 'duke') b.y = Math.max(A.C + 1, A.F - 7.5);
+  if (id === 'spider') { A.top = A.C; A.C = Math.max(A.C, A.F - 9); b.y = A.C; }
+  if (id === 'shadow' || id === 'ari') { b.y = A.F - 7; b.x = A.cx - w / 2; b.fly = true; }
   if (id === 'catfish') { b.y = A.surf + 0.4; b.pool = A.pools.findIndex(([a, c]) => e.x >= a && e.x < c); if (b.pool < 0) b.pool = 0; }
   return b;
 }
@@ -60,14 +69,14 @@ const MOVES = {
   },
   owl: {
     list: (b) => b.rage ? ['hover', 'books', 'dive', 'feathers', 'dive'] : ['hover', 'books', 'dive', 'feathers'],
-    hover(g, b, m, dt) { if (!m.tx) { m.tx = Math.max(b.A.L, Math.min(b.A.R - b.w, P(g).x + rnd(-5, 5))); m.ty = b.A.C + rnd(1, 3); } moveTo(b, m.tx, m.ty, 7, dt); b.face = Math.sign(P(g).x - cx(b)) || b.face; return m.t > 1.1; },
-    books(g, b, m, dt) { const n = b.rage ? 5 : 3, k = Math.floor(m.t / 0.35); if (k < n && m.k !== k) { m.k = k; const a = aim(g, b, 3); shot(g, { x: cx(b), y: cy(b), vx: a.vx, vy: a.vy - 2, kind: 'book', r: 0.38, home: 7, max: b.rage ? 6.5 : 5.5, life: 4.5 }); } return m.t > n * 0.35 + 0.6; },
+    hover(g, b, m, dt) { if (!m.tx) { m.tx = Math.max(b.A.L, Math.min(b.A.R - b.w, P(g).x + rnd(-5, 5))); m.ty = Math.max(b.A.C + 1, b.A.F - 7.5) + rnd(0, 2); } moveTo(b, m.tx, m.ty, 7, dt); b.face = Math.sign(P(g).x - cx(b)) || b.face; return m.t > 1.1; },
+    books(g, b, m, dt) { const n = b.rage ? 5 : 3, k = Math.floor(m.t / 0.35); if (k < n && m.k !== k) { m.k = k; const a = aim(g, b, 3); shot(g, { x: cx(b), y: cy(b), vx: a.vx, vy: a.vy - 2, kind: 'book', r: 0.38, home: 5, max: b.rage ? 6.5 : 5.5, life: 4.5 }); } return m.t > n * 0.35 + 0.6; },
     dive(g, b, m, dt) {
       if (!m.s) { m.s = 1; m.tx = P(g).x - b.w / 2; m.ty = Math.min(P(g).y - b.h / 2, b.A.F - b.h); g.ev.push({ t: 'warn' }); b.anim = 'warn'; }
       if (m.t < 0.55) { b.x += Math.sin(m.t * 60) * 0.03; return false; }
       b.anim = 'dive';
       if (!m.d) { if (moveTo(b, m.tx, m.ty, b.rage ? 19 : 16, dt)) m.d = m.t; return false; }
-      return moveTo(b, b.x, b.A.C + 2, 6, dt) || m.t - m.d > 1.2;
+      return moveTo(b, b.x, Math.max(b.A.C + 1, b.A.F - 7), 6, dt) || m.t - m.d > 1.2;
     },
     feathers(g, b, m, dt) { if (!m.f && m.t > 0.4) { m.f = 1; const n = b.rage ? 9 : 7; for (let i = 0; i < n; i++) { const a = Math.PI / 2 + (i - (n - 1) / 2) * 0.22; shot(g, { x: cx(b), y: cy(b), vx: Math.cos(a) * 7, vy: Math.sin(a) * 7, kind: 'feather', r: 0.25 }); } } b.anim = 'flap'; return m.t > 1.2; }
   },
@@ -87,7 +96,7 @@ const MOVES = {
     tick(g, b, m, dt) { ground(b, dt); b.anim = 'cast'; if (!m.z) { m.z = 1; const n = b.rage ? 5 : 3, px = P(g).x; const xs = [px]; while (xs.length < n) { const x = rnd(b.A.L + 1, b.A.R - 1); if (xs.every((q) => Math.abs(q - x) > 3)) xs.push(x); } xs.forEach((x, i) => zone(g, x - 0.8, b.A.C, 1.6, b.A.F - b.A.C, 0.85 + i * 0.15, 0.2, 'pendulum')); g.ev.push({ t: 'tick' }); } return m.t > 1.8; }
   },
   spider: {
-    list: (b) => b.rage ? ['crawl', 'drop', 'icicles', 'spit', 'drop'] : ['crawl', 'drop', 'icicles', 'spit'],
+    list: (b) => b.rage ? ['crawl', 'drop', 'icicles', 'drop', 'spit', 'drop'] : ['crawl', 'drop', 'icicles', 'drop', 'spit'],
     crawl(g, b, m, dt) { b.anim = 'crawl'; const tx = Math.max(b.A.L, Math.min(b.A.R - b.w, P(g).x - b.w / 2)); moveTo(b, tx, b.A.C, b.rage ? 9 : 7, dt); return m.t > 1.2; },
     drop(g, b, m, dt) {
       if (!m.s) { m.s = 1; zone(g, b.x, b.A.C, b.w, b.A.F - b.A.C, 0.55, 0.01, 'web', 0); b.anim = 'shake'; }
@@ -130,7 +139,7 @@ const MOVES = {
     list: (b) => b.rage ? ['mist', 'swoop', 'bats', 'beams', 'mist', 'swoop'] : ['mist', 'swoop', 'bats', 'beams'],
     mist(g, b, m, dt) {
       if (m.t < 0.35) { b.alpha = 1 - m.t / 0.35; b.hitbox = false; return false; }
-      if (!m.s) { m.s = 1; b.x = rnd(b.A.L + 1, b.A.R - b.w - 1); b.y = b.A.C + rnd(1, 4); g.ev.push({ t: 'mist', x: cx(b), y: cy(b) }); }
+      if (!m.s) { m.s = 1; b.x = rnd(b.A.L + 1, b.A.R - b.w - 1); b.y = Math.max(b.A.C + 1, b.A.F - 8) + rnd(0, 3); g.ev.push({ t: 'mist', x: cx(b), y: cy(b) }); }
       b.alpha = Math.min(1, (m.t - 0.35) / 0.3); if (m.t > 0.65) { b.hitbox = true; b.alpha = 1; return true; } return false;
     },
     swoop(g, b, m, dt) {
@@ -145,9 +154,9 @@ const MOVES = {
   },
   shadow: {
     list: (b) => b.rage ? ['drift', 'orbs', 'hands', 'sweep', 'rain', 'orbs', 'hands'] : ['drift', 'orbs', 'hands', 'sweep', 'rain'],
-    drift(g, b, m, dt) { if (!m.tx) { m.tx = rnd(b.A.L + 3, b.A.R - b.w - 3); m.ty = b.A.C + rnd(2, 8); } moveTo(b, m.tx, m.ty, 5, dt); b.face = Math.sign(P(g).x - cx(b)) || b.face; return m.t > 1; },
-    orbs(g, b, m, dt) { b.anim = 'cast'; const n = b.rage ? 6 : 4, k = Math.floor(m.t / 0.35); if (k < n && m.k !== k) { m.k = k; ring(g, b, b.rage ? 14 : 10, 4.5, 'shade', k * 0.25); } return m.t > n * 0.35 + 0.6; },
-    hands(g, b, m, dt) { b.anim = 'cast'; const n = b.rage ? 5 : 3, k = Math.floor(m.t / 0.5); if (k < n && m.k !== k) { m.k = k; const p = g.p; const fy = groundBelow(g, p.x + p.w / 2, p.y + p.h); zone(g, p.x + p.w / 2 - 1, fy - 2.6, 2, 2.6, 0.6, 0.3, 'hand'); } return m.t > n * 0.5 + 0.8; },
+    drift(g, b, m, dt) { if (!m.tx) { m.tx = rnd(b.A.L + 3, b.A.R - b.w - 3); m.ty = b.A.F - b.h - rnd(1, 6); } moveTo(b, m.tx, m.ty, 5, dt); b.face = Math.sign(P(g).x - cx(b)) || b.face; return m.t > 1; },
+    orbs(g, b, m, dt) { b.anim = 'cast'; const n = b.rage ? 4 : 3, k = Math.floor(m.t / 0.45); if (k < n && m.k !== k) { m.k = k; ring(g, b, b.rage ? 12 : 9, 4.2, 'shade', k * 0.3); } return m.t > n * 0.45 + 0.6; },
+    hands(g, b, m, dt) { b.anim = 'cast'; const n = b.rage ? 4 : 3, k = Math.floor(m.t / 0.5); if (k < n && m.k !== k) { m.k = k; const p = g.p; const fy = groundBelow(g, p.x + p.w / 2, p.y + p.h); zone(g, p.x + p.w / 2 - 1, fy - 2.6, 2, 2.6, 0.6, 0.3, 'hand'); } return m.t > n * 0.5 + 0.8; },
     sweep(g, b, m, dt) {
       b.anim = 'cast';
       if (!m.s) { m.s = 1; const H = b.A.F - b.A.C; const py = P(g).y; const bands = b.rage ? 3 : 2; for (let i = 0; i < bands; i++) { const y = i === 0 ? py - 1 : b.A.C + rnd(1, H - 2); zone(g, b.A.L, y, b.A.R - b.A.L, 1.6, 1 + i * 0.3, 0.4, 'beam'); } g.ev.push({ t: 'warn' }); }
@@ -157,7 +166,7 @@ const MOVES = {
   },
   ari: {
     list: (b) => b.rage ? ['blink', 'foxring', 'tails', 'slash', 'homing', 'blink', 'slash'] : ['blink', 'foxring', 'tails', 'slash', 'homing'],
-    blink(g, b, m, dt) { if (m.t < 0.25) { b.alpha = 1 - m.t / 0.25; b.hitbox = false; return false; } if (!m.s) { m.s = 1; b.x = rnd(b.A.L + 2, b.A.R - b.w - 2); b.y = b.A.C + rnd(2, 10); g.ev.push({ t: 'mist', x: cx(b), y: cy(b), col: '#ff9fc0' }); } b.alpha = Math.min(1, (m.t - 0.25) / 0.2); if (m.t > 0.5) { b.alpha = 1; b.hitbox = true; return true; } return false; },
+    blink(g, b, m, dt) { if (m.t < 0.25) { b.alpha = 1 - m.t / 0.25; b.hitbox = false; return false; } if (!m.s) { m.s = 1; b.x = rnd(b.A.L + 2, b.A.R - b.w - 2); b.y = b.A.F - b.h - rnd(0.5, 6); g.ev.push({ t: 'mist', x: cx(b), y: cy(b), col: '#ff9fc0' }); } b.alpha = Math.min(1, (m.t - 0.25) / 0.2); if (m.t > 0.5) { b.alpha = 1; b.hitbox = true; return true; } return false; },
     foxring(g, b, m, dt) { b.anim = 'cast'; if (!m.s && m.t > 0.3) { m.s = 1; for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2; shot(g, { x: cx(b), y: cy(b), vx: Math.cos(a) * 3.5, vy: Math.sin(a) * 3.5, kind: 'fox', r: 0.34, life: 5 }); } } if (b.rage && !m.s2 && m.t > 0.8) { m.s2 = 1; for (let i = 0; i < 9; i++) { const a = (i + 0.5) / 9 * Math.PI * 2; shot(g, { x: cx(b), y: cy(b), vx: Math.cos(a) * 4.5, vy: Math.sin(a) * 4.5, kind: 'fox', r: 0.34, life: 5 }); } } return m.t > 1.4; },
     tails(g, b, m, dt) { b.anim = 'tails'; if (!m.s && m.t > 0.5) { m.s = 1; for (let i = 0; i < 9; i++) { const a = aim(g, b, 6.5, (i - 4) * 0.16); shot(g, { x: cx(b), y: cy(b), vx: a.vx, vy: a.vy, kind: 'fox', r: 0.3 }); } } return m.t > 1.3; },
     slash(g, b, m, dt) {
@@ -169,7 +178,10 @@ const MOVES = {
   }
 };
 function groundBelow(g, x, y) { let ty = Math.floor(y); while (ty < g.room.y0 + g.room.h && !hard(tileAt(g.world, Math.floor(x), ty)) && tileAt(g.world, Math.floor(x), ty) !== TL.ONE) ty++; return ty; }
+// 몸에 닿으면 다치는 기술 (나머지 때는 몸을 지나갈 수 있음)
+const TOUCHY = { gate: ['stomp', 'combo'], owl: ['dive'], clock: ['rush'], spider: ['drop'], catfish: ['leap'], crab: ['scuttle'], duke: ['swoop'], shadow: [], ari: ['slash'] };
 export function updateBoss(g, b, dt) {
+  b.touch = b.mv && TOUCHY[b.id].includes(b.mv.name) ? 1 : 0;
   b.t += dt; if (b.flash > 0) b.flash -= dt;
   if (b.dying) return;
   if (b.intro > 0) { b.intro -= dt; b.anim = 'idle'; return; }

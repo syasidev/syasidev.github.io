@@ -153,9 +153,9 @@ export function update(g, inp) {
   updateDrops(g);
   // 몸으로 부딪힘
   if (p.inv <= 0 && !(p.dashT > 0 && has(g, 'dashguard'))) {
-    for (const f of g.foes) if (f.hp > 0 && f.st !== 'sleep' && overlap(p, f, -0.1)) { hurt(g, f.d.dmg, f.x + f.w / 2); break; }
+    for (const f of g.foes) if (f.hp > 0 && f.st !== 'sleep' && overlap(p, f, -0.1)) { hurt(g, f.d.dmg, f.x + f.w / 2, 'foe'); break; }
     const b = g.boss;
-    if (b && b.touch && b.hp > 0 && !b.dying && overlap(p, b, 0.05)) hurt(g, b.touch, b.x + b.w / 2);
+    if (b && b.touch && b.hp > 0 && !b.dying && overlap(p, b, 0.05)) hurt(g, b.touch, b.x + b.w / 2, 'touch');
   }
   return g.ev;
 }
@@ -183,13 +183,13 @@ function hazard(g, kind) {
   p.vx = 0; p.vy = 0; p.dashT = 0; p.slam = false; p.inv = 1; g.freeze = 0.25;
   g.ev.push({ t: 'warp' });
 }
-export function hurt(g, dmg, fromX) {
+export function hurt(g, dmg, fromX, src) {
   const p = g.p;
   if (p.inv > 0 || p.dead > 0) return;
   p.hp -= dmg; p.inv = 1.1 * (has(g, 'iron') ? 1.6 : 1); p.hurtT = 0.3;
   const d = p.x + p.w / 2 < fromX ? -1 : 1;
   p.vx = d * 9; p.vy = -9; p.kb = 0.18; p.dashT = 0; p.slam = false; p.healT = 0;
-  g.ev.push({ t: 'hurt' });
+  g.ev.push({ t: 'hurt', src });
   if (p.hp <= 0) die(g);
   else g.freeze = 0.06;
 }
@@ -255,7 +255,7 @@ function attackHits(g) {
   if (!p.hitSet.has('tiles')) {
     for (let ty = Math.floor(box.y); ty <= Math.floor(box.y + box.h); ty++) for (let tx = Math.floor(box.x); tx <= Math.floor(box.x + box.w); tx++) {
       const t = tileAt(g.world, tx, ty);
-      if (t === TL.BREAK) { p.hitSet.add('tiles'); breakTiles(g, flood(g.world, tx, ty, TL.BREAK, 30), 'wall'); }
+      if (t === TL.BREAK && !g.world.lock) { p.hitSet.add('tiles'); breakTiles(g, flood(g.world, tx, ty, TL.BREAK, 30), 'wall'); }
     }
     for (const e of g.room.ents) if (e.t === 'lever' && !s.opened.includes(g.room.id + '|gate') && overlap(box, { x: e.x, y: e.y, w: 1, h: 1 })) {
       p.hitSet.add('tiles'); openRoomTiles(g, g.room.id + '|gate'); g.ev.push({ t: 'lever', x: e.x + 0.5, y: e.y + 0.5 });
@@ -425,7 +425,7 @@ function updateShots(g) {
     } else {
       if (!s.ghost && solidFor(w, t, null)) { s.life = 0; g.ev.push({ t: 'poof', x: s.x, y: s.y, kind: s.kind }); continue; }
       const m = s.r * 0.8;
-      if (p.inv <= 0 && !(p.dashT > 0 && has(g, 'dashguard')) && p.x < s.x + m && p.x + p.w > s.x - m && p.y < s.y + m && p.y + p.h > s.y - m) { hurt(g, s.dmg, s.x); if (!s.pierce) s.life = 0; }
+      if (p.inv <= 0 && !(p.dashT > 0 && has(g, 'dashguard')) && p.x < s.x + m && p.x + p.w > s.x - m && p.y < s.y + m && p.y + p.h > s.y - m) { hurt(g, s.dmg, s.x, 'shot:' + s.kind); if (!s.pierce) s.life = 0; }
     }
   }
   g.shots = g.shots.filter((s) => s.life > 0);
@@ -436,7 +436,7 @@ function updateZones(g) {
   for (const z of g.zones) {
     if (z.warn > 0) { z.warn -= DT; continue; }
     z.t -= DT;
-    if (p.inv <= 0 && !(p.dashT > 0 && has(g, 'dashguard')) && overlap(p, z, 0.1)) hurt(g, z.dmg || 1, z.x + z.w / 2);
+    if (z.dmg !== 0 && p.inv <= 0 && !(p.dashT > 0 && has(g, 'dashguard')) && overlap(p, z, 0.1)) hurt(g, z.dmg || 1, z.x + z.w / 2, 'zone:' + z.kind);
   }
   g.zones = g.zones.filter((z) => z.warn > 0 || z.t > 0);
 }
