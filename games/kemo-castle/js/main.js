@@ -10,7 +10,8 @@ const $ = (id) => document.getElementById(id);
 const SLOT = (n) => 'kemo_castle_slot' + n;
 const META = 'kemo_castle_save_v1', BEST = 'kemo_castle_best';
 const meta = load(META, { last: 1 });
-const cv = canvas('cv', () => layout());
+let cv = null;
+cv = canvas('cv', () => { if (cv) layout(); });
 const ctx = cv.ctx;
 let g = null, slot = 1, state = 'title', t = 0, acc = 0, cam = { x: 0, y: 0 }, shake = 0, fx = [], texts = [], banner = null, areaShown = '', toastQ = [];
 let L = {}; // 화면 배치
@@ -25,7 +26,7 @@ function layout() {
   const W = cv.W, H = cv.H, touch = isTouch(), port = H > W;
   const padH = touch && port ? Math.round(Math.min(H * 0.34, 300)) : 0;
   const vh = H - padH;
-  let TS = port ? Math.min(W / 18, vh / 12.5) : Math.min(W / 25, vh / 13);
+  let TS = port ? Math.min(W / 15, vh / 12.5) : Math.min(W / 26, vh / 13.5);
   TS = Math.max(14, TS);
   L = { W, H, touch, port, padH, vh, TS };
   // 터치 버튼 (화면 좌표)
@@ -42,6 +43,7 @@ function layout() {
   L.stick = { x: port ? W * 0.22 : W * 0.14, y: port ? H - padH / 2 + 6 : H - bs * 1.4, r: bs * 0.85 };
   L.mapBtn = { x: W - 60 - 52, y: 8, w: 46, h: 32 };
 }
+layout();
 // ───────── 입력 ─────────
 const keys = new Set(), pressed = new Set();
 const KEYMAP = { ArrowLeft: 'l', a: 'l', A: 'l', ArrowRight: 'r', d: 'r', D: 'r', ArrowUp: 'u', w: 'u', W: 'u', ArrowDown: 'dn', s: 'dn', S: 'dn',

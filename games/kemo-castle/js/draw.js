@@ -17,10 +17,10 @@ export function drawBack(c, g, cam, TS, W, H, t) {
   if (r.sky || r.area === 'F' || r.area === 'G') {
     for (let i = 0; i < 70; i++) { const x = (hash(i, 7) * W * 1.3 - cam.x * TS * 0.05) % W, y = hash(i, 3) * H * 0.8; c.globalAlpha = 0.35 + 0.4 * Math.sin(t * 2 + i); c.fillStyle = '#fff'; c.fillRect((x + W) % W, y, 2, 2); }
     c.globalAlpha = 1;
-    const mx = W * 0.78 - cam.x * TS * 0.03 % (W * 0.3), my = H * 0.2;
-    c.fillStyle = 'rgba(255,240,200,.12)'; c.beginPath(); c.arc(mx, my, TS * 4.2, 0, TAU); c.fill();
-    circ(c, mx, my, TS * 2.6, '#fff4d6'); circ(c, mx - TS * 0.7, my - TS * 0.4, TS * 0.5, '#f0e2bc'); circ(c, mx + TS * 0.8, my + TS * 0.6, TS * 0.35, '#f0e2bc');
-    if (r.area === 'G') { c.fillStyle = 'rgba(60,20,90,.45)'; c.beginPath(); c.arc(mx, my, TS * 2.6, 0, TAU); c.fill(); }
+    const mx = W * 0.78 - cam.x * TS * 0.03 % (W * 0.3), my = H * 0.2, mr = Math.min(W, H) * 0.09;
+    c.fillStyle = 'rgba(255,240,200,.12)'; c.beginPath(); c.arc(mx, my, mr * 1.6, 0, TAU); c.fill();
+    circ(c, mx, my, mr, '#fff4d6'); circ(c, mx - mr * 0.27, my - mr * 0.15, mr * 0.2, '#f0e2bc'); circ(c, mx + mr * 0.3, my + mr * 0.23, mr * 0.14, '#f0e2bc');
+    if (r.area === 'G') { c.fillStyle = 'rgba(60,20,90,.45)'; c.beginPath(); c.arc(mx, my, mr, 0, TAU); c.fill(); }
   }
   // 먼 기둥과 창문 (느리게 움직임)
   const k = 0.45, sw = TS * 7, off = -(cam.x * TS * k) % sw, oy = -(cam.y * TS * k) % (TS * 9);

@@ -55,7 +55,7 @@ function bfs(ab, starts, out, st) {
   let changed = false, n = 0;
   const touch = (p) => {
     const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
-    out.cells.add(Math.floor(cy) * W + Math.floor(cx));
+    if (p.ground || p.wall || p.wet) out.cells.add(Math.floor(cy) * W + Math.floor(cx)); // 방에 닿았다 = 그 방에 서거나 매달리거나 헤엄칠 수 있음 (점프로 살짝 엿보기는 안 셈)
     for (let ty = Math.floor(p.y - 0.5); ty <= Math.floor(p.y + p.h + 0.5); ty++) for (let tx = Math.floor(p.x - 0.5); tx <= Math.floor(p.x + p.w + 0.5); tx++) {
       const es = entAt.get(ty * W + tx); if (!es) continue;
       for (const e of es) if (!out.ents.has(e.id)) {
@@ -147,6 +147,7 @@ for (;;) {
     console.log(`  → ${f.n} 구출 (${e.room != null ? world.rooms[e.room].id : ''})${f.ability ? ' · 능력 ' + f.ability : ''}`);
   }
   stage++;
+  if (process.env.STOP && stage > +process.env.STOP) break;
 }
 function uniq(a) { const s = new Set(); return a.filter((p) => { const k = p.join(); if (s.has(k)) return false; s.add(k); return true; }); }
 
