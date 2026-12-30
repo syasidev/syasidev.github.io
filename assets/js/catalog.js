@@ -110,7 +110,9 @@ window.CATALOG = {
     { href: 'tools/qrcode.html', name: 'QR코드 생성기', desc: '링크나 글자를 QR코드 이미지로', emoji: '🔳', color: 'g-sky',
       group: 'tools', keywords: 'qr 큐알 qrcode' },
     { href: 'tools/encoder.html', name: '인코더 / 디코더', desc: 'URL 인코딩과 Base64 변환', emoji: '🔐', color: 'g-mint',
-      group: 'tools', keywords: 'url uri base64 인코딩 디코딩 encode decode' }
+      group: 'tools', keywords: 'url uri base64 인코딩 디코딩 encode decode' },
+    { href: 'tools/nanikiru/', name: '나니키루 연습', desc: "리치마작 '무엇을 버릴까(何切る)' 문제를 끝없이 풀고, 샹텐 수와 유효패로 정답과 해설을 보는 학습 도구. 내 손패를 넣으면 버림패마다 계산해 주는 분석기도", emoji: '🀄', color: 'g-green',
+      group: 'tools', keywords: '마작 리치마작 나니키루 何切る 샹텐 유효패 우케이레 패효율 연습 mahjong riichi nanikiru shanten' }
   ]
 };
 
@@ -160,5 +162,6 @@ window.CATALOG_EN = {
   "tools/lotto.html": ["Lotto Numbers", "Generate random lottery numbers."],
   "tools/pickup.html": ["Gacha Odds Calculator", "Work out the chance of getting what you want within N pulls."],
   "tools/qrcode.html": ["QR Code Maker", "Turn a link or text into a QR code."],
-  "tools/encoder.html": ["Encoder / Decoder", "Encode and decode URL and Base64 text."]
+  "tools/encoder.html": ["Encoder / Decoder", "Encode and decode URL and Base64 text."],
+  "tools/nanikiru/": ["Nanikiru Practice", "Endless riichi mahjong \"what to discard\" problems with answers and explanations by shanten and tile acceptance, plus a hand analyzer. (Korean only)"]
 };

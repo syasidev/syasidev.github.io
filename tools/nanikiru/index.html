@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1430">
+  <title>나니키루 연습 · 케모미미 프렌즈</title>
+  <!-- seo -->
+  <meta name="description" content="리치마작 '무엇을 버릴까(何切る)' 연습. 샹텐 수와 유효패로 정답과 해설을 보여 주고, 내 손패도 분석해요.">
+  <link rel="canonical" href="https://syasidev.github.io/tools/nanikiru/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="케모미미 프렌즈">
+  <meta property="og:title" content="나니키루 연습 - 케모미미 프렌즈">
+  <meta property="og:description" content="리치마작 '무엇을 버릴까(何切る)' 연습. 샹텐 수와 유효패로 정답과 해설을 보여 주고, 내 손패도 분석해요.">
+  <meta property="og:url" content="https://syasidev.github.io/tools/nanikiru/">
+  <meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
+  <!-- pwa -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="케모미미">
+  <!-- /pwa -->
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="../../assets/js/common.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../"><span class="brand-mark">S</span><span class="brand-name">케모미미 프렌즈</span><span class="crumb-sep">/</span><span class="crumb">나니키루 연습</span></a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-green">🀄</div>
+      <h1>나니키루 연습</h1>
+      <p class="page-desc">리치마작의 '무엇을 버릴까(何切る)' 문제를 풀어요. 정답은 샹텐 수가 가장 적고 유효패가 가장 많은 버림패예요.</p>
+    </div>
+
+    <div class="segmented tabs" id="tabs">
+      <button type="button" data-tab="quiz" aria-pressed="true">문제 풀기</button>
+      <button type="button" data-tab="ana" aria-pressed="false">손패 분석기</button>
+    </div>
+
+    <section id="pQuiz">
+      <div class="card stack">
+        <div class="opts">
+          <div class="segmented" id="lvl"></div>
+          <div class="segmented" id="mode"></div>
+        </div>
+        <div class="statline" id="stats"></div>
+      </div>
+      <div class="card stack" style="margin-top:16px" id="quiz"></div>
+    </section>
+
+    <section id="pAna" hidden>
+      <div class="card stack">
+        <div class="notation">
+          <input class="input" id="nota" placeholder="예: 123m456p789s1122z" autocomplete="off" spellcheck="false" aria-label="손패 표기">
+          <button class="btn" id="notaGo" type="button">넣기</button>
+        </div>
+        <div id="ahand"></div>
+        <div class="palette" id="palette"></div>
+        <div class="row"><button class="btn ghost small" id="clear" type="button">모두 지우기</button><button class="btn ghost small" id="rand" type="button">무작위 14장</button></div>
+      </div>
+      <div class="card stack" style="margin-top:16px" id="aout"></div>
+    </section>
+
+    <div class="card help" style="margin-top:16px">
+      <dl style="margin:0">
+        <dt>샹텐</dt><dd>텐파이(한 장만 오면 화료)까지 몇 장이 더 필요한지예요. 1샹텐은 한 장만 잘 들어오면 텐파이.</dd>
+        <dt>유효패</dt><dd>뽑으면 샹텐 수가 줄어드는 패예요. 장수는 4장에서 내 손패에 있는 만큼 뺀 수로 세요 (버림패·도라 표시패 같은 다른 곳은 안 셈).</dd>
+        <dt>정답 기준</dt><dd>① 샹텐 수가 가장 적은 버림패 중에서 ② 유효패가 가장 많은 것. 같으면 모두 정답이에요. 역·점수·수비는 생각하지 않는 순수 패 효율이에요. 일반 꼴(몸통 4 + 머리) 말고 치또이츠·국사무쌍도 함께 계산해요 (쉬움·보통 문제는 일반 꼴이 정답인 것만 나와요).</dd>
+        <dt>표기</dt><dd><code>m</code> 만수 · <code>p</code> 통수 · <code>s</code> 삭수 · <code>z</code> 자패(1동 2남 3서 4북 5백 6발 7중). 예: <code>123m456p789s1122z</code>. 0은 빨간 5로 보고 5로 셈.</dd>
+      </dl>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
