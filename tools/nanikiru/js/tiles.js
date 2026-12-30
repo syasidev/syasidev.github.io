@@ -22,15 +22,33 @@ function pin(n) {
     return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r * 0.38}" fill="#fff"/>`;
   }).join('');
 }
+// 삭수: 굵은 대나무 막대 (자리·길이는 장수마다 따로)
+const SOU = {
+  2: { h: 15, p: [[15, 11], [15, 29]] },
+  3: { h: 15, p: [[15, 11], [8.5, 29], [21.5, 29]] },
+  4: { h: 15, p: [[8.5, 11], [21.5, 11], [8.5, 29], [21.5, 29]] },
+  5: { h: 15, p: [[6.5, 11], [23.5, 11], [15, 20], [6.5, 29], [23.5, 29]] },
+  6: { h: 15, p: [[6.5, 11], [15, 11], [23.5, 11], [6.5, 29], [15, 29], [23.5, 29]] },
+  7: { h: 10.5, p: [[15, 7.5], [6.5, 20.5], [15, 20.5], [23.5, 20.5], [6.5, 32.5], [15, 32.5], [23.5, 32.5]] },
+  8: { h: 15, w: 4.6, p: [[5, 11], [11.7, 11], [18.3, 11], [25, 11], [5, 29], [11.7, 29], [18.3, 29], [25, 29]] },
+  9: { h: 10.5, p: [[6.5, 8], [15, 8], [23.5, 8], [6.5, 20], [15, 20], [23.5, 20], [6.5, 32], [15, 32], [23.5, 32]] },
+};
+function stick(x, y, w, h, c) {
+  const dark = c === RED ? '#8e1426' : '#0d4a26';
+  return `<rect x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="${w / 2.2}" fill="${c}" stroke="${dark}" stroke-width=".7"/>`
+    + `<line x1="${x - w / 2 + .4}" y1="${y}" x2="${x + w / 2 - .4}" y2="${y}" stroke="${dark}" stroke-width="1"/>`
+    + `<line x1="${x}" y1="${y - h / 2 + 1.6}" x2="${x}" y2="${y - 1.4}" stroke="#fff" stroke-width=".9" opacity=".55"/>`
+    + `<line x1="${x}" y1="${y + 1.4}" x2="${x}" y2="${y + h / 2 - 1.6}" stroke="#fff" stroke-width=".9" opacity=".55"/>`;
+}
 function sou(n) {
   if (n === 1) {
     // 작은 새
-    return `<ellipse cx="15" cy="22" rx="7" ry="8" fill="${GREEN}"/><circle cx="15" cy="12" r="4.5" fill="${GREEN}"/><path d="M19 11 l5 1.5 -5 1.5z" fill="${RED}"/><circle cx="16.5" cy="11" r="1.1" fill="#fff"/><path d="M10 28 l-4 7 M20 28 l4 7 M15 29 v7" stroke="${RED}" stroke-width="2" stroke-linecap="round"/>`;
+    return `<ellipse cx="15" cy="22" rx="7.5" ry="8.5" fill="${GREEN}" stroke="#0d4a26" stroke-width=".7"/><circle cx="15" cy="11.5" r="5" fill="${GREEN}" stroke="#0d4a26" stroke-width=".7"/><path d="M19.5 10.5 l5.5 1.6 -5.5 1.6z" fill="${RED}"/><circle cx="16.6" cy="10.6" r="1.3" fill="#fff"/><path d="M10 28 l-4 7 M20 28 l4 7 M15 29 v7" stroke="${RED}" stroke-width="2.2" stroke-linecap="round"/>`;
   }
-  const h = n <= 4 ? 13 : n <= 6 ? 10 : 8;
-  return PIPS[n].map(([x, y], i) => {
-    const c = (n === 5 && i === 2) || (n === 9 && i % 3 === 1) || (n === 7 && i === 0) ? RED : GREEN;
-    return `<rect x="${x - 1.9}" y="${y - h / 2}" width="3.8" height="${h}" rx="1.9" fill="${c}"/><rect x="${x - 2.4}" y="${y - 0.7}" width="4.8" height="1.4" fill="#fff" opacity=".7"/>`;
+  const L = SOU[n], w = L.w || 5.6;
+  return L.p.map(([x, y], i) => {
+    const red = (n === 5 && i === 2) || (n === 7 && i === 0) || (n === 9 && i % 3 === 1);
+    return stick(x, y, w, L.h, red ? RED : GREEN);
   }).join('');
 }
 function face(t) {
