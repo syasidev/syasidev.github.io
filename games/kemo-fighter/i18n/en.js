@@ -198,6 +198,7 @@ window.KEMO_TR = {
 "빠르기": "Speed",
 "튼튼함": "Toughness",
 "거리": "Range",
+"몸놀림": "Agility",
 "달맞이 축제 마당": "Moon Festival Grounds",
 "카페 앞 밤거리": "Cafe Street at Night",
 "반딧불이 숲": "Firefly Forest",

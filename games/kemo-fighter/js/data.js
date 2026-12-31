@@ -37,7 +37,7 @@ const NABI = { animal: 'cat', hair: '#e8964a', hair2: '#c4733a', eye: '#5a3a2a',
 // ai: 거리별로 어떤 기술을 쓰면 좋은지 (컴퓨터가 참고) s1/s2/u: [가까이, 멀리], far: 멀리서 싸우기 좋아하는 정도 0~1
 export const HEROES = [
   { id: 'miyu', name: '미유', ch: PALETTES.cat, alt: '#6aa8e8', col: '#f2c46b', type: '무엇이든 잘하는 권투선수',
-    hp: 101, spd: 3.35, jump: 12.4, pow: 1.04, sz: 1, gear: 'boxer', stat: [3, 3, 3, 3],
+    hp: 101, spd: 3.35, jump: 12.4, pow: 1.04, sz: 1, gear: 'boxer', stat: [3, 3, 3, 3, 3],
     ai: { s1: [0, 90], s2: [0, 70], s3: [0, 75], u: [30, 190], far: 0 },
     hi: '일단 해 보자냥!', win: '이겼다냥! 끝나고 다 같이 쿠키 먹자!',
     moves: { ...normals(1, 0.97),
@@ -55,7 +55,7 @@ export const HEROES = [
     } },
 
   { id: 'koko', name: '코코', ch: PALETTES.fox, alt: '#4aa88a', col: '#f08a4b', type: '여우불로 골탕 먹이는 장난꾸러기',
-    hp: 97, spd: 3.4, jump: 12.4, pow: 1.06, sz: 1, gear: 'scarf', stat: [2, 3, 3, 5],
+    hp: 97, spd: 3.4, jump: 12.4, pow: 1.06, sz: 1, gear: 'scarf', stat: [2, 3, 3, 5, 2],
     ai: { s1: [130, 480], s2: [90, 300], s3: [70, 260], u: [100, 420], far: 0.6 },
     hi: '후후, 어디로 갈지 맞혀 봐!', win: '들켰다? 아니, 이번엔 내가 이겼지!',
     moves: { ...normals(1, 1),
@@ -70,7 +70,7 @@ export const HEROES = [
     } },
 
   { id: 'ru', name: '루', ch: PALETTES.wolf, alt: '#3a7a8a', col: '#8d96a8', type: '팔이 긴 달밤의 검사',
-    hp: 100, spd: 3.05, jump: 12.2, pow: 1.05, sz: 1.04, gear: 'sword', stat: [4, 3, 2, 5],
+    hp: 100, spd: 3.05, jump: 12.2, pow: 1.05, sz: 1.04, gear: 'sword', stat: [4, 3, 2, 5, 2],
     ai: { s1: [70, 210], s2: [90, 250], s3: [0, 85], u: [40, 330], far: 0.25 },
     hi: '…봐주지 않을게.', win: '…좋은 승부였어. 다친 데는 없지?',
     moves: { ...normals(1.18, 1.04),
@@ -85,7 +85,7 @@ export const HEROES = [
     } },
 
   { id: 'bori', name: '보리', ch: PALETTES.bear, alt: '#c8553d', col: '#a8704c', type: '느리지만 한 방이 무거운 힘쟁이',
-    hp: 112, spd: 2.5, jump: 11.4, pow: 1.09, sz: 1.16, gear: 'belt', stat: [5, 1, 5, 2],
+    hp: 112, spd: 2.5, jump: 11.4, pow: 1.09, sz: 1.16, gear: 'belt', stat: [5, 1, 5, 2, 1],
     ai: { s1: [110, 330], s2: [0, 130], s3: [0, 85], u: [40, 260], far: 0.1 },
     hi: '음냐… 살살 할게~', win: '하암, 이제 낮잠 자도 되지?',
     moves: { ...normals(1.05, 1.12),
@@ -104,7 +104,7 @@ export const HEROES = [
     } },
 
   { id: 'toto', name: '토토', ch: PALETTES.rabbit, alt: '#e88fb0', col: '#f4ede6', type: '높이 뛰고 스스로 치료하는 간호사',
-    hp: 96, spd: 3.2, jump: 13.8, pow: 0.97, sz: 1, gear: 'nurse', stat: [2, 3, 3, 4],
+    hp: 96, spd: 3.2, jump: 13.8, pow: 0.97, sz: 1, gear: 'nurse', stat: [2, 3, 3, 4, 5],
     ai: { s1: [120, 330], s2: [40, 170], s3: [85, 170], u: [0, 500], far: 0.45 },
     hi: '아프면 바로 말해 줘!', win: '자, 이제 반창고 붙이자. 이리 와!',
     moves: { ...normals(1, 1),
@@ -119,7 +119,7 @@ export const HEROES = [
     } },
 
   { id: 'kongi', name: '콩이', ch: PALETTES.dog, alt: '#7a6ad8', col: '#c9925a', type: '제일 빠른 막내',
-    hp: 96, spd: 3.9, jump: 13, pow: 0.96, sz: 0.95, gear: 'bandana', stat: [2, 5, 2, 3],
+    hp: 96, spd: 3.9, jump: 13, pow: 0.96, sz: 0.95, gear: 'bandana', stat: [2, 5, 2, 3, 4],
     ai: { s1: [120, 360], s2: [70, 230], s3: [100, 240], u: [40, 380], far: 0.1 },
     hi: '멍! 나 잡아 봐라!', win: '멍멍! 한 판 더! 한 판 더!',
     moves: { ...normals(0.97, 0.92),
@@ -135,7 +135,7 @@ export const HEROES = [
     } },
 
   { id: 'momo', name: '모모', ch: PALETTES.hamster, alt: '#8fc46a', col: '#e8b07a', type: '작아서 맞히기 어려운 먹보',
-    hp: 93, spd: 3.6, jump: 12.6, pow: 0.95, sz: 0.84, gear: 'none', stat: [2, 4, 1, 4],
+    hp: 93, spd: 3.6, jump: 12.6, pow: 0.95, sz: 0.84, gear: 'none', stat: [2, 4, 1, 4, 5],
     ai: { s1: [100, 380], s2: [30, 210], s3: [90, 360], u: [60, 420], far: 0.45 },
     hi: '이기면 간식 주는 거지?', win: '배고파… 이겼으니까 두 그릇!',
     moves: { ...normals(0.98, 0.93),
@@ -150,7 +150,7 @@ export const HEROES = [
     } },
 
   { id: 'poko', name: '포코', ch: PALETTES.tanuki, alt: '#d8a03a', col: '#b08a68', type: '무엇이 될지 모르는 둔갑술사',
-    hp: 104, spd: 3, jump: 12.2, pow: 1.07, sz: 1.02, gear: 'leaf', stat: [3, 2, 4, 4],
+    hp: 104, spd: 3, jump: 12.2, pow: 1.07, sz: 1.02, gear: 'leaf', stat: [3, 2, 4, 4, 2],
     ai: { s1: [100, 300], s2: [20, 150], s3: [0, 80], u: [0, 460], far: 0.35 },
     hi: '이번엔 진짜 성공이야!', win: '봤지? 둔갑 성공! …어, 꼬리가 나왔네.',
     moves: { ...normals(1, 1.03),
@@ -166,7 +166,7 @@ export const HEROES = [
     } },
 
   { id: 'nabi', name: '나비', ch: NABI, alt: '#9a6ad0', col: '#e8a05e', type: '받아치기가 매서운 조용한 고양이',
-    hp: 98, spd: 3.55, jump: 12.8, pow: 1.05, sz: 0.98, gear: 'bell', stat: [3, 4, 2, 4],
+    hp: 98, spd: 3.55, jump: 12.8, pow: 1.05, sz: 0.98, gear: 'bell', stat: [3, 4, 2, 4, 3],
     ai: { s1: [0, 90], s2: [60, 200], s3: [30, 95], u: [20, 200], far: 0.05, counter: true },
     hi: '쉿… 발소리가 들려.', win: '다 들렸어. 네가 어디로 움직일지.',
     moves: { ...normals(1, 0.95),
@@ -184,7 +184,7 @@ export const HEROES = [
     } },
 
   { id: 'ari', name: '아리', ch: ARI, alt: '#3a5a9a', col: '#c23a6a', type: '천 년 묵은 라이벌', locked: true,
-    hp: 104, spd: 3.05, jump: 12.4, pow: 1.02, sz: 1.04, gear: 'orb', stat: [4, 2, 3, 5],
+    hp: 104, spd: 3.05, jump: 12.4, pow: 1.02, sz: 1.04, gear: 'orb', stat: [4, 2, 3, 5, 2],
     ai: { s1: [130, 460], s2: [0, 100], s3: [20, 95], u: [60, 460], far: 0.5 },
     hi: '후훗, 어디 놀아 볼까?', win: '후훗, 아직 멀었단다. …또 올 거지?',
     moves: { ...normals(1.08, 1.02),
@@ -199,7 +199,7 @@ export const HEROES = [
     } }
 ];
 export const HERO = Object.fromEntries(HEROES.map((h) => [h.id, h]));
-export const STAT_NAMES = ['힘', '빠르기', '튼튼함', '거리'];
+export const STAT_NAMES = ['힘', '빠르기', '튼튼함', '거리', '몸놀림']; // 몸놀림 = 점프 높이·작은 몸·스스로 회복
 
 export const STAGES = [
   { id: 'plaza', name: '달맞이 축제 마당' },
