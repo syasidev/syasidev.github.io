@@ -1,7 +1,7 @@
 // node tools/char3d/test/check.mjs : 데이터·조각·뼈대 점검
 import fs from 'fs';
 import { OPT, JOBS, PRESETS, KITS, POSES, ANIMS, NUM, norm, random, label } from '../js/model.js';
-import { boneQuats, animPose, ANIM } from '../js/anim.js';
+import { boneQuats, animPose, ANIM, qmul } from '../js/anim.js';
 import { decode } from '../js/kit.js';
 import { makeRig, refit, regions, hideIdx, faceInfo, faceWarp, hairWarp, ALIAS } from '../js/rig.js';
 import { layers, EXPR, MOUTH } from '../js/wear.js';
@@ -25,7 +25,7 @@ const look = (c, m) => { for (const l of layers(c)) { ok(man.part[l.part], m + '
 const where = { base: 'body.base', face: 'face.base', iris: 'face.iris', lash: 'face.lash', brow: 'face.brow', hf: 'hair.f', hb: 'hair.b', hx: 'hair.x', top: 'wear.top', bot: 'wear.bot', neck: 'wear.neck', shoe: 'wear.shoe', sock: 'wear.sock' };
 for (const sex of ['f', 'm']) for (const k in where) for (const [v] of OPT[k]) { const c = norm({ body: { base: sex } }), [a, b] = where[k].split('.'); c[a][b] = v; look(c, `${sex} ${k}=${v}`); }
 // 직업 의상: 직업 × 체형 × 아래옷 × 모자
-for (const [job] of OPT.job) { ok(JOBS[job], job); for (const sex of ['f', 'm']) for (const [jb] of OPT.jb) for (const jhat of [true, false]) { const c = same({ body: { base: sex }, hair: { x: 'cat' }, wear: { set: 'job', job, jb, jhat } }, job); ok(c.wear.jC === JOBS[job].c.C && c.wear.jhat === jhat, job + ' 처음 색'); look(c, `${job} ${sex} ${jb}`); const k = layers(c).map((l) => l.key); ok(k.includes('hat') === (jhat && !!JOBS[job].hat), job + ' 모자'); ok(k.includes('hx') !== k.includes('hat'), job + ' 머리 장식'); ok(new Set(k).size === k.length, job + ' 겹친 열쇠 ' + k); } }
+for (const [job] of OPT.job) { ok(JOBS[job], job); for (const sex of ['f', 'm']) for (const [jb] of OPT.jb) for (const jhat of [true, false]) { const c = same({ body: { base: sex }, hair: { x: 'cat' }, wear: { set: 'job', job, jb, jhat } }, job); ok(c.wear.jC === JOBS[job].c.C && c.wear.jhat === jhat, job + ' 처음 색'); look(c, `${job} ${sex} ${jb}`); const k = layers(c).map((l) => l.key); ok(k.includes('hat') === (jhat && !!JOBS[job].hat), job + ' 모자'); ok(JOBS[job].light ? k.includes('hx') : k.includes('hx') !== k.includes('hat'), job + ' 머리 장식'); ok(k.includes('hold') === !!JOBS[job].hold, job + ' 들기'); ok(new Set(k).size === k.length, job + ' 겹친 열쇠 ' + k); } }
 ok(norm({ wear: { top: 'vest' } }).wear.set === 'basic', '예전 저장은 기본 옷'); ok(norm({ wear: { set: 'job', job: 'fire', jC: '#123456' } }).wear.jC === '#123456', '고른 색');
 for (const [v] of OPT.expr) ok(v === 'none' || EXPR[v], '표정 ' + v); for (const [v] of OPT.mouth) ok(v === 'auto' || MOUTH[v], '입 ' + v);
 for (const [b] of OPT.face) { const m = get('face_' + b).mor; for (const E of [...Object.values(EXPR), ...Object.values(MOUTH)]) for (const k in E) ok(m[k], `${b} 얼굴에 ${k}`); }
@@ -34,7 +34,7 @@ for (const [b] of OPT.face) { const m = get('face_' + b).mor; for (const E of [.
 const ext = [{}, ...Object.entries(NUM.body).flatMap(([k, [a, b]]) => [{ [k]: a }, { [k]: b }])];
 for (const sex of ['f', 'm']) for (const e of ext) {
   const c = norm({ body: { base: sex, ...e } }), D = makeRig(man.rig, { ...c.body, fh: man.rig.vic.leftFoot[2] }); ok(Math.abs(D.J.head[1] + 0.222 * D.head - c.body.h / 100) < 0.02, `키 ${sex} ${JSON.stringify(e)}`);
-  for (const p of Object.keys(e).length && !/^(h|w|head|limb)$/.test(Object.keys(e)[0]) ? ['body_' + sex, 'hoodie', 'pants'] : Object.keys(man.part)) { const r = refit(get(p), man.rig, D, { skirt: /^(skirt|pleat)|^j_mage_low|_cape_/.test(p) }); let fin = true, lo = 9, hi = -9; for (let i = 0; i < r.pos.length; i++) { const v = r.pos[i]; if (!isFinite(v)) fin = false; if (i % 3 === 1) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } ok(fin && lo > -0.12 && hi < D.J.head[1] + (/^j_hat/.test(p) ? 0.56 : 0.45) * D.head, `${p} ${sex} ${JSON.stringify(e)} ${lo.toFixed(2)} ${hi.toFixed(2)}`); }
+  for (const p of Object.keys(e).length && !/^(h|w|head|limb)$/.test(Object.keys(e)[0]) ? ['body_' + sex, 'hoodie', 'pants'] : Object.keys(man.part)) { const r = refit(get(p), man.rig, D, { skirt: /^(skirt|pleat)|^j_(mage|priest)_low|_cape_/.test(p) }); let fin = true, lo = 9, hi = -9; for (let i = 0; i < r.pos.length; i++) { const v = r.pos[i]; if (!isFinite(v)) fin = false; if (i % 3 === 1) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } ok(fin && lo > -0.12 && hi < D.J.head[1] + (/^j_hat/.test(p) ? 0.56 : 0.45) * D.head, `${p} ${sex} ${JSON.stringify(e)} ${lo.toFixed(2)} ${hi.toFixed(2)}`); }
 }
 // 가슴: 기본값은 그대로, 몸과 옷이 같이 움직이고 남자 체형은 안 바뀐다
 for (const sex of ['f', 'm']) for (const bu of NUM.body.bu) { const mk = (v) => makeRig(man.rig, { ...norm({ body: { base: sex, bu: v } }).body, fh: 0.09 }), A = mk(1), B = mk(bu); for (const p of ['body_' + sex, 'blouse', 'hoodie', 'tee', 'vest_' + sex]) { const a = refit(get(p), man.rig, A, {}), b = refit(get(p), man.rig, B, {}); let m = 0; for (let i = 0; i < a.pos.length; i++) { const d = b.pos[i] - a.pos[i]; if (Math.abs(d) > Math.abs(m)) m = d; } ok(sex === 'm' || bu === 1 ? m === 0 : m * (bu - 1) > 0 && Math.abs(m) > 0.012 && Math.abs(m) < 0.035, `가슴 ${p} ${bu} ${m}`); ok(b.nor.every(isFinite), '가슴 법선 ' + p); } }
@@ -46,5 +46,8 @@ for (const s of ['f', 'm']) { const b = get('body_' + s), R = regions(b, man.rig
 // 5. 자세와 움직임
 const unit = (q, m) => { for (const k in q) ok(Math.abs(Math.hypot(...q[k]) - 1) < 1e-3, m + ' ' + k); for (const k in q) ok(D0.J[k], '뼈 이름 ' + k); };
 for (const k in POSES) unit(boneQuats(POSES[k][1], { L: POSES[k][2], R: POSES[k][3] }), k);
+// 지팡이: 어느 자세에서도 손의 +z가 똑바로 위를 향한다
+const rot = ([x, y, z, w]) => [2 * (x * z + y * w), 2 * (y * z - x * w), 1 - 2 * (x * x + y * y)];
+for (const k in POSES) { const q = boneQuats(POSES[k][1], {}, true); unit(q, k + ' 들기'); const w = ['hips', 'spine', 'chest', 'upperChest', 'rightShoulder', 'rightUpperArm', 'rightLowerArm', 'rightHand'].map((n) => q[n]).reduce(qmul); ok(rot(w)[1] > 0.999, k + ' 지팡이 ' + rot(w)); }
 for (const [id] of ANIMS) if (ANIM[id]) { const d = ANIM[id][0], a = animPose(id, 0, POSES.stand[1]), b = animPose(id, d * 0.9999, POSES.stand[1]); for (let i = 0; i < 20; i++) unit(boneQuats(animPose(id, (d * i) / 20, POSES.stand[1]), { L: 'relax', R: 'relax' }), id); for (const k in a) ok(Math.abs(a[k] - b[k]) < (k === 'y' ? 0.02 : 2), `${id} 이음새 ${k}`); }
 console.log(bad ? `✗ ${bad}건 실패 / ${n}` : `✓ ${n}건 모두 통과`); process.exit(bad ? 1 : 0);

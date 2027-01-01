@@ -41,8 +41,11 @@ npx esbuild e.js --bundle --minify --format=esm --legal-comments=inline --outfil
 ## 옷 종류: 기본과 특수(직업 의상) (2027-01-01 사용자 요청)
 
 - `wear.set` = `basic`(예전 옷 전부, 드레스 셋 포함) / `job`. 서로의 고른 값은 그대로 남는다. 예전 저장은 `basic`.
-- 직업 8개 `OPT.job`: 의사·간호사·경찰관·소방관·회사원·카페 직원·기사·마법사. 처음 색과 색 이름은 `model.js`의 `JOBS`, 저장은 `wear.job`·`jb`(바지/치마)·`jhat`(모자)·색 `jC`/`jC2`/`jC3`/`jnC`(셔츠)/`jtC`(목 장식)/`jbC`(아래옷)/`jsC`(신발).
+- 직업 15개 `OPT.job`: 의사·간호사·경찰관·소방관·회사원·카페 직원·기사·마법사 + 선생님·승무원·해군·아이돌·해적·닌자·성직자(사용자가 30개 후보에서 고름). 처음 색과 색 이름은 `model.js`의 `JOBS`, 저장은 `wear.job`·`jb`(바지/치마)·`jhat`(모자·소품)·`jhold`(지팡이)·색 `jC`/`jC2`/`jC3`/`jnC`(셔츠)/`jtC`(목 장식)/`jbC`(아래옷)/`jsC`(신발).
 - 조각 목록은 `wear.js`의 `JOB`·`jobLayers`: 윗도리 `j_<직업>_top_<f|m>`, 아랫자락 `_low`/앞치마 `_ap`, 망토 `_cape`, 셔츠 앞판 `j_inner_top`, 통 좁은 치마 `j_pencil_tight`, 모자 `j_hat_<직업>`. 바지·신발·넥타이·리본은 기본 조각을 다시 쓴다. 그림의 둘째 그림 `_z`는 R 둘째 색, G 셋째 색, B 넷째 색(금속·띠).
-- 만드는 법: 바깥 재료 없이 몸 조각에서 재단한다. `tools/jobs.py`(몸을 따라 띄우기 `top`, 깃 `collar`, 얹은 조각 `patch`, 아랫자락 `low`, 주름·박음선 그림), `jobs2.py`(직업마다의 본), `hats.py`(모자·치마). 작업 폴더에서 `python3 jobs2.py <모델 폴더> oj_<직업> <직업>`, 모자는 `hat`, 셔츠 앞판은 `inner`, 끝으로 `python3 merge.py`. 바꾸면 `kit.js`의 `VER`를 올린다.
+- 얼굴 소품(안경 `j_glass_*`, 마이크 `j_mic_*`, 복면 `j_mask_*`)은 얼굴 8개마다 따로 맞춘 조각이고 `onface`라 얼굴 모양 숫자를 같이 따른다. 안경·마이크·복면처럼 머리를 누르지 않는 소품은 `JOBS[].light`: 머리 장식과 같이 쓴다. 머리띠는 `PRESS`의 `band` 너비만 누른다.
+- 지팡이 `j_staff`는 오른손에 붙고, 드는 동안 `boneQuats(…, hold)`가 오른팔 자세를 정해 어느 자세·움직임에서도 똑바로 선다.
+- 치마: 앉으면 들뜨지 않게 `scene.js`의 `sitMorph`가 허벅지 둘레(`slice`)에 붙는 모양을 만들고 다리를 든 만큼 섞는다. 직업 의상 치마 안에는 몸에서 떼어 낸 속바지(`under`, `keep`)를 입힌다.
+- 만드는 법: 바깥 재료 없이 몸 조각에서 재단한다. `tools/jobs.py`(몸을 따라 띄우기 `top`, 깃 `collar`, 얹은 조각 `patch`, 아랫자락 `low`, 주름·박음선 그림), `jobs2.py`(직업마다의 본), `hats.py`(모자·치마), `jobs3.py`(선생님부터 성직자까지 7벌의 본), `acc.py`(그 7벌의 모자와 소품, `jobs3.py … acc`). 작업 폴더에서 `python3 jobs2.py <모델 폴더> oj_<직업> <직업>`, 모자는 `hat`, 셔츠 앞판은 `inner`, 끝으로 `python3 merge.py`. 바꾸면 `kit.js`의 `VER`를 올린다.
 - 아랫자락과 좁은 치마는 허벅지 뼈를 따라가서 앉아도 다리가 뚫고 나오지 않는다. 긴 로브만 치마 뼈.
 - 모자를 쓰면 머리카락을 모자 안쪽으로 누르고(`wear.js`의 `PRESS`, `rig.js`의 `hairWarp`) 머리 장식은 숨긴다.

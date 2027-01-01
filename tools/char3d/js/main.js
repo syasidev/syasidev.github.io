@@ -51,6 +51,7 @@ tc.addEventListener('objectChange', () => { const p = part(); if (!p) return; P.
 let want = null, lastFocus = '';
 function focus(kind, now = false) {
   lastFocus = kind; const D = P.D; if (!D) return; const az = Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z); let y = D.H * 0.5, h = D.H * 1.28, a = az, el0 = 0.06;
+  if (P.lay.has('hold')) { y = D.H * 0.56; h = D.H * 1.42; } // 지팡이 끝까지 보이게
   const hp = new T.Vector3(); if (kind === 'head') { P.bones.head.getWorldPosition(hp); y = hp.y + D.chin + D.hh * 0.5; h = D.hh * 2.1; hp.y = 0; } if (kind === 'front') a = 0.32; if (kind === 'back') a = Math.PI - 0.4; if (kind === 'side') a = Math.PI / 2;
   if (kind === 'head' && Math.abs(az) > 1) a = 0.3;
   const asp = cam.aspect, tan = Math.tan((cam.fov * Math.PI) / 360), d = Math.max(h / 2 / tan, (kind === 'head' ? D.hh * 1.5 : D.H * 0.62) / 2 / tan / asp);
@@ -76,7 +77,7 @@ async function doBuild() {
     try { await P.prep(c); } catch (e) { if (my === want3) { wait('조각을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 골라 주세요.'); } console.error(e); return false; }
     if (my !== want3) return false; if (!P.has(c)) return doBuild(); wait('');
   } else if (!working) wait('');
-  const first = !P.D; P.build(c); P.tick(clock(), true); light(); stage.style.background = bgCss(); floor.scale.setScalar(P.D.H); disc.material.color.set(c.view.bg).lerp(new T.Color('#ffffff'), 0.28); attach();
+  const first = !P.D, had = P.lay.has('hold'); P.build(c); if (!first && had !== P.lay.has('hold') && lastFocus !== 'head') refocus = refocus || lastFocus; P.tick(clock(), true); light(); stage.style.background = bgCss(); floor.scale.setScalar(P.D.H); disc.material.color.set(c.view.bg).lerp(new T.Color('#ffffff'), 0.28); attach();
   if (first) { size(); focus('front', true); } if (refocus) { const f = refocus; refocus = ''; focus(f); } if (thumbNext || first) { thumbNext = false; store(true); } return true;
 }
 let refocus = '', working = false;
@@ -163,9 +164,10 @@ function sockPanel() {
 }
 function jobPanel() {
   const w = c.wear, J = JOBS[w.job], skirt = J.bot && w.jb === 'skirt', o = [group('직업', chips(OPT.job, w.job, (v) => { Object.assign(w, jobWear(v, c.body.base)); change('wear.job', v); panel(); }), el('p', { class: 'muted', text: '기본에서 고른 옷은 그대로 남아 있어요.' }))];
-  if (J.hat) o.push(group('모자', check(J.hat + ' 쓰기', 'wear.jhat'), w.jhat && c.hair.x !== 'none' ? el('p', { class: 'muted', text: '모자를 쓰는 동안 머리 장식은 숨겨져요.' }) : null));
+  if (J.hat) o.push(group(J.light ? '소품' : '모자', check(J.hat + ' 쓰기', 'wear.jhat'), w.jhat && !J.light && c.hair.x !== 'none' ? el('p', { class: 'muted', text: '모자를 쓰는 동안 머리 장식은 숨겨져요.' }) : null));
+  if (J.hold) o.push(group('손에 들기', check(J.hold + ' 들기', 'wear.jhold'), w.jhold ? el('p', { class: 'muted', text: '드는 동안 오른팔은 ' + J.hold + '를 세워 들어요.' }) : null));
   if (J.bot) o.push(choose('아래옷', 'wear.jb', 'jb'));
-  o.push(group('색', ...Object.entries(J.t).filter(([k]) => !(k === 'b' && w.job === 'nurse' && skirt)).map(([k, t]) => color(t, 'wear.' + (k[0] === 'C' ? 'j' + k : 'j' + k + 'C'), CLOTHS)), el('button', { type: 'button', class: 'btn', onclick: () => { const { jb, jhat, ...q } = jobWear(w.job); Object.assign(w, q); rebuild(); commit(); panel(); }, text: '처음 색으로' })));
+  o.push(group('색', ...Object.entries(J.t).filter(([k]) => !(k === 'b' && ['nurse', 'idol'].includes(w.job) && skirt)).map(([k, t]) => color(t, 'wear.' + (k[0] === 'C' ? 'j' + k : 'j' + k + 'C'), CLOTHS)), el('button', { type: 'button', class: 'btn', onclick: () => { const { jb, jhat, jhold, ...q } = jobWear(w.job); Object.assign(w, q); rebuild(); commit(); panel(); }, text: '처음 색으로' })));
   if (skirt) o.push(...sockPanel()); return o;
 }
 function basicPanel() {

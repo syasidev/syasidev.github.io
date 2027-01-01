@@ -51,22 +51,37 @@ const JOB = {
   office: { low: 'low', inner: true, tie: 'tie', shoe: 'loafer', cols: (w) => [w.jC, w.jC2, w.jC3, GOLD] },
   cafe: { low: 'ap', tie: 'bow', shoe: 'loafer', cols: (w) => [w.jC, w.jC2, w.jC3, GOLD], hat: (w) => [w.jC2, mix(w.jC2, '#1a1020', 0.25), w.jC3, GOLD], arm: 1.2 },
   knight: { low: 'low', shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, w.jC3], hat: (w) => [w.jC, w.jC2, w.jC3, w.jC3] },
-  mage: { low: 'low', shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, GOLD], hat: (w) => [w.jC, w.jC2, w.jC3, GOLD] }
+  mage: { low: 'low', shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, GOLD], hat: (w) => [w.jC, w.jC2, w.jC3, GOLD] },
+  teacher: { low: 'low', inner: true, tie: 'tie', shoe: 'loafer', cols: (w) => [w.jC, w.jC2, w.jC3, GOLD], hat: (w) => [w.jC3, w.jC3, w.jC3], face: 'glass' },
+  attendant: { low: 'low', shoe: 'loafer', cols: (w) => [w.jC, w.jC2, w.jC3, GOLD], hat: (w) => [w.jC, w.jC2, w.jC3, GOLD] },
+  navy: { low: 'low', shoe: 'loafer', cols: (w) => [w.jC, w.jC2, w.jC3, GOLD], hat: (w) => [w.jC, w.jC2, w.jC3, GOLD] },
+  idol: { low: 'low', own: true, tie: 'bow', shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, '#8fe0f4'], hat: (w) => [w.jC2, w.jC, '#4a4658', '#8a8698'], face: 'mic', arm: { f: 0.4, m: 1.7 }, glove: { f: 1.55, m: 1.85 } },
+  pirate: { low: 'low', inner: true, shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, GOLD], hat: (w) => [w.jC3, w.jC2, '#f6f2ea', GOLD] },
+  ninja: { low: 'low', shoe: 'sneaker', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, SILVER], hat: (w) => [w.jC, w.jC2, w.jC3, SILVER], mask: true, glove: { f: 1.9, m: 1.9 } },
+  priest: { low: 'low', shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, '#6fc8ea'], hat: (w) => [w.jC, w.jC2, w.jC3, '#6fc8ea'] }
 };
-const PRESS = { nurse: { y: 0.172, r: 0.115, h: 0.068 }, police: { y: 0.13, r: 0.117, h: 0.098 }, fire: { y: 0.122, r: 0.124, h: 0.132 }, cafe: { y: 0.137, r: 0.114, h: 0.094 }, knight: { y: 0.13, r: 0.12, h: 0.13, side: true }, mage: { y: 0.148, r: 0.114, h: 0.16 } };
+const SHORTS = { t: [[-9, 0.02]], l: [[-1, 0.34]] }; // 속바지 자리 (몸에서 떼어 쓴다)
+const LONG = ['mage', 'priest'];
+const PRESS = { attendant: { y: 0.192, r: 0.1, h: 0.052 }, navy: { y: 0.137, r: 0.115, h: 0.082 }, pirate: { y: 0.137, r: 0.115, h: 0.105 }, ninja: { y: 0.123, r: 0.1155, band: 0.016 }, priest: { y: 0.137, r: 0.114, h: 0.1 }, nurse: { y: 0.172, r: 0.115, h: 0.068 }, police: { y: 0.13, r: 0.117, h: 0.098 }, fire: { y: 0.122, r: 0.124, h: 0.132 }, cafe: { y: 0.137, r: 0.114, h: 0.094 }, knight: { y: 0.13, r: 0.12, h: 0.13, side: true }, mage: { y: 0.148, r: 0.114, h: 0.16 } };
 const RUBBER = { part: 'boots', tex: 'j_rubber', hide: { l: [[1.2, 9]], f: [[0, 9]] } };
 function jobLayers(c, sex) {
-  const w = c.wear, id = w.job, J = JOB[id], tex = `j_${id}_${sex}`, o = [], skirt = w.jb === 'skirt' && JOBS[id].bot, cut = { tex, zone: tex + '_z' }, cols = (d) => ({ cols: J.cols(d.wear) });
-  o.push(fab('top', { part: `j_${id}_top_${sex}`, ...cut, hide: { t: [[J.t0 || -0.04, 0.97]], a: [[-1, J.arm || 1.8]] } }, sex, cols));
+  const w = c.wear, id = w.job, J = JOB[id], tex = `j_${id}_${sex}`, o = [], skirt = w.jb === 'skirt' && JOBS[id].bot, fb = c.face.base, cut = { tex, zone: tex + '_z' }, cols = (d) => ({ cols: J.cols(d.wear) });
+  o.push(fab('top', { part: `j_${id}_top_${sex}`, ...cut, hide: { t: [[J.t0 || -0.04, 0.97]], a: [[-1, (J.arm && J.arm[sex]) || J.arm || 1.8], ...(J.glove ? [[J.glove[sex], 99]] : [])] } }, sex, cols));
   if (J.inner) o.push(fab('inner', { part: `j_inner_top_${sex}`, tex: `j_inner_${sex}`, zone: `j_inner_${sex}_z` }, sex, (d) => ({ cols: [d.wear.jnC, d.wear.jnC, d.wear.jnC] }), { back: true }));
-  if (J.low) o.push(fab('low', { part: `j_${id}_${J.low}_${sex}`, ...cut, skirt: id === 'mage' }, sex, cols));
+  if (J.low && (!J.own || skirt)) o.push(fab('low', { part: `j_${id}_${J.low}_${sex}`, ...cut, skirt: LONG.includes(id) }, sex, cols, LONG.includes(id) || id === 'pirate' ? {} : { sit: id === 'idol' ? 0.014 : 0.008 }));
   if (id === 'knight') o.push(fab('cape', { part: 'j_knight_cape_' + sex, ...cut, skirt: true }, sex, cols));
-  const bc = (d) => ({ cols: [d.wear.jbC, d.wear.jC2, SILVER], soft: id === 'nurse' ? 0.6 : 0 });
+  if (J.own && skirt) o.push(fab('frill', { part: `j_${id}_frill_${sex}`, ...cut }, sex, cols, { sit: 0.007 }));
+  if (skirt) o.push({ key: 'under', part: 'body_' + sex, keep: SHORTS, hide: SHORTS, look: () => ({ kind: 'cloth', two: true, c: '#3a3a4a' }) }); // 속바지
+  if (id === 'pirate') o.push(fab('jabot', { part: 'j_pirate_jabot_' + sex, ...cut }, sex, (d) => ({ cols: [d.wear.jnC, d.wear.jnC, d.wear.jnC] })));
+  const bc = (d) => ({ cols: [d.wear.jbC, d.wear.jC2, SILVER], soft: ['nurse', 'navy', 'idol'].includes(id) ? 0.6 : 0 });
   if (!skirt) o.push(fab('bot', id === 'fire' ? { ...BOT.pants, zone: 'j_firepants_z' } : J.slim ? BOT.slim : BOT.pants, sex, bc, { grow: J.slim ? 1 : sex === 'f' ? 1.1 : 1, back: true }));
-  else if (id !== 'nurse') o.push(fab('bot', { part: `j_pencil_tight_${sex}`, tex: `j_pencil_${sex}`, zone: `j_pencil_${sex}_z`, hide: { t: [[-9, 0.02]], l: [[-1, 0.8]] } }, sex, bc, { back: true }));
+  else if (id !== 'nurse' && !J.own) o.push(fab('bot', { part: `j_pencil_tight_${sex}`, tex: `j_pencil_${sex}`, zone: `j_pencil_${sex}_z`, hide: { t: [[-9, 0.02]], l: [[-1, 0.8]] } }, sex, bc, { back: true }));
   if (J.tie) o.push(fab('neck', { part: J.tie, tex: 'c_' + J.tie }, sex, (d) => ({ cols: [d.wear.jtC, '#ffffff', '#ffffff'] }), { dz: sex === 'm' ? 0.016 : 0.008 }));
   o.push(fab('shoe', id === 'knight' ? RUBBER : SHOE[J.shoe], sex, (d) => ({ cols: [d.wear.jsC, J.shoe === 'boots' ? mix(d.wear.jsC, '#ffc890', 0.75) : '#ffffff', '#ffffff'] })));
-  if (J.hat && w.jhat) o.push(fab('hat', { part: 'j_hat_' + id, tex: 'j_hat_' + id, zone: `j_hat_${id}_z` }, sex, (d) => ({ cols: J.hat(d.wear) })));
+  const hc = (d) => ({ cols: J.hat(d.wear) }), on = (k) => ({ part: `j_${k}_${fb}`, tex: 'j_' + k, zone: `j_${k}_z` }); // on: 얼굴마다 맞춘 소품
+  if (J.hat && w.jhat) o.push(J.face ? fab('hat', on(J.face), sex, hc, { onface: true }) : fab('hat', { part: 'j_hat_' + id, tex: 'j_hat_' + id, zone: `j_hat_${id}_z` }, sex, hc));
+  if (J.mask && w.jhat) o.push(fab('mask', on('mask'), sex, hc, { onface: true }));
+  if (JOBS[id].hold && w.jhold) o.push(fab('hold', { part: 'j_staff', tex: 'j_staff', zone: 'j_staff_z' }, sex, (d) => ({ cols: ['#9a7048', d.wear.jC3, '#6fc8ea'] })));
   return o;
 }
 
@@ -82,7 +97,7 @@ export function layers(c) {
   } });
   const job = w.set === 'job', press = job && w.jhat ? PRESS[w.job] : null, n0 = o.length;
   if (c.hair.f !== 'none') o.push(hair(c.hair.f, 'f')); if (c.hair.b !== 'none') o.push(hair(c.hair.b, 'b'));
-  if (c.hair.x !== 'none' && !(job && w.jhat && JOB[w.job].hat)) o.push(hair(c.hair.x, 'x'));
+  if (c.hair.x !== 'none' && !(job && w.jhat && JOB[w.job].hat && !JOBS[w.job].light)) o.push(hair(c.hair.x, 'x'));
   for (const l of o.slice(n0)) l.press = press; if (job) return [...o, ...jobLayers(c, sex)];
   const T = TOP[w.top], dress = DRESS.includes(w.top), full = FIXED.includes(w.top), tc = (d) => (full ? { hue: d.wear.hue } : { cols: [d.wear.topC, d.wear.topC2, d.wear.topC3], pat: d.wear.topP, text: d.wear.txt });
   o.push(fab('top', T, sex, tc, { grow: LOOSE.includes(w.top) && sex === 'f' ? 1.1 : 1 }));

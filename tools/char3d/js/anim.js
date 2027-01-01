@@ -13,7 +13,9 @@ const REST = Math.PI / 2;
 // 손 모양: [엄지, 검지, 중지, 약지, 새끼] 굽힘(도), 벌림
 const HANDS = { relax: [[12, 22, 26, 30, 34], 2], open: [[-8, 2, 1, 2, 3], 9], fist: [[38, 84, 86, 86, 84], 0], v: [[44, 2, 2, 84, 86], 11], point: [[40, 2, 84, 86, 86], 0], grip: [[26, 64, 68, 70, 70], 1] };
 const FING = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'];
-export function boneQuats(p, hands = {}) {
+// hold: 오른손에 지팡이를 곧게 세워 든다 (오른팔 숫자는 쓰지 않음)
+export function boneQuats(p, hands = {}, hold = false) {
+  if (hold) { p = { ...p, auR: 16, afR: 24, aeR: 66, atR: 0, wrR: 0 }; hands = { ...hands, R: 'grip' }; }
   const d = (k) => (p[k] || 0) * D2R, o = {};
   o.hips = M(ry(d('turn') * 0.35), rz(-d('side') * 0.2));
   o.spine = M(ry(d('turn') * 0.25), rx(d('lean') * 0.4), rz(-d('side') * 0.35));
@@ -33,6 +35,10 @@ export function boneQuats(p, hands = {}) {
     o[s + 'Foot'] = M(rz(-q * lu * fl), rx(clamp((lf - lk) * fl, -0.9, 0.7)));
     const [c, sp] = HANDS[hands[S] || 'relax'] || HANDS.relax;
     FING.forEach((f, i) => { const b = c[i] * D2R; if (i === 0) { o[s + 'ThumbProximal'] = M(ry(q * b * 0.5), rz(-q * b * 0.35)); o[s + 'ThumbIntermediate'] = ry(q * b * 0.7); o[s + 'ThumbDistal'] = ry(q * b * 0.7); return; } o[s + f + 'Proximal'] = M(rz(-q * b), ry(q * (i - 2.5) * sp * D2R)); o[s + f + 'Intermediate'] = rz(-q * b * 1.05); o[s + f + 'Distal'] = rz(-q * b * 0.7); });
+  }
+  if (hold) {
+    const w = ['hips', 'spine', 'chest', 'upperChest', 'rightShoulder', 'rightUpperArm', 'rightLowerArm'].map((n) => o[n]).reduce(qmul), [x, y, z, k] = w, fx = -(1 - 2 * (y * y + z * z)), fz = -2 * (x * z - y * k), a = Math.atan2(fx, fz);
+    o.rightHand = M([-x, -y, -z, k], ry(a), rx(-Math.PI / 2), rz(Math.PI / 2)); // 손가락(-x)은 팔뚝 방향, 지팡이(+z)는 위
   }
   return o;
 }

@@ -4,6 +4,7 @@ with contextlib.redirect_stdout(io.StringIO()) if 0 else contextlib.nullcontext(
 import build as BB
 pi=np.pi; sst=lambda a,b,v:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
 T_,A_,E_,O_=(0,0,1,.5),(0,.5,.7,.25),(.7,.5,.3,.25),(0,.75,1,.25)
+DIL=('teacher','attendant','navy','idol','pirate','ninja','priest'); LONG=('mage','priest')  # 치마 뼈를 쓰는 긴 옷
 def unit(N): return N/np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-9)
 def vnorm(P,T):
     n=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]); N=np.zeros_like(P)
@@ -98,17 +99,17 @@ class G:
             a,b=p[i],p[(i+1)%len(p)]; n=np.array([-(b-a)[1],(b-a)[0]]); n=n/np.linalg.norm(n); n=n if n@(c-a)>0 else -n; o.append(lambda q,a=a,n=n:(q[:,0]-a[0])*n[0]+(q[:,1]-a[1])*n[1])
         return o
     # 아랫자락: 허리에서 늘어지는 통. gap 앞을 튼 각(라디안, 아래로 갈수록 gap2), arc 앞쪽만 남길 각
-    def low(s,y0,y1,off,flare=0,gap=0,gap2=None,arc=None,nt=60,nr=10,box=.0,hang=1,z=0,grp='low',wave=0):
-        b=s.b; gap2=gap if gap2 is None else gap2; ys=np.linspace(y0,y1,nr+1); P=[];U=[]; full=not gap and not arc; prev=None
+    def low(s,y0,y1,off,flare=0,gap=0,gap2=None,arc=None,nt=60,nr=10,box=.0,hang=1,z=0,grp='low',wave=0,hem=None):
+        b=s.b; gap2=gap if gap2 is None else gap2; ys=np.linspace(y0,y1,nr+1) if not hem else np.r_[np.linspace(y0,y1+hem[0],nr-3),np.linspace(y1+hem[0],y1,5)[1:]]; P=[];U=[]; full=not gap and not arc; prev=None
         for k,y in enumerate(ys):
-            t=k/nr
+            t=k/nr if not hem else (y0-y)/(y0-y1); tv=t if not hem else (t/((y0-y1-hem[0])/(y0-y1))*(1-hem[1]) if y>y1+hem[0]-1e-6 else 1-hem[1]*(y-y1)/hem[0]) # hem: 밑단에 그림 자리를 더 준다
             if arc: th=np.linspace(-arc,arc,nt+1)
             else: g=gap+(gap2-gap)*t; th=np.linspace(g,2*pi-g,nt+1) if not full else np.linspace(-pi,pi,nt+1)
             tw=(th+pi)%(2*pi)-pi; r=b.rad(np.full(len(th),max(y,b.hy-.14)),tw)
             if prev is not None and hang: r=np.maximum(r,prev)
             prev=r; rr=r+off+flare*t**1.15*(1+wave*np.cos(th*9)); P.append(np.stack([np.sin(th)*rr,np.full(len(th),y),b.cz+z+np.cos(th)*rr],1)); uu=th/(2*pi) if not arc else .5+th/(2*pi)
             if full: uu=np.linspace(0,1,nt+1)
-            U.append(np.stack([uu,np.full(len(th),t)],1))
+            U.append(np.stack([uu,np.full(len(th),tv)],1))
         s.grid(grp,'O',P,U,O_,b.tor)
     def grid(s,grp,reg,P,U,rect,mask=None,out=None,JW=None,flip=False):
         r,c=len(P),len(P[0]); P=np.concatenate(P); U=np.concatenate(U); i=np.arange((r-1)*c).reshape(r-1,c)[:,:-1].ravel(); T=np.concatenate([np.stack([i,i+c,i+1],1),np.stack([i+1,i+c,i+c+1],1)]); _,v=np.unique(np.round(P,5),axis=0,return_inverse=True); v=v.ravel(); Pw=np.zeros((v.max()+1,3)); Pw[v]=P; N=vnorm(Pw,v[T])[v]
@@ -159,7 +160,7 @@ class G:
     def bake(s):
         S=s.S; s.pos=np.zeros((S,S,3)); s.reg=np.zeros((S,S),'U1')
         for grp,reg,P,N,U,J,W,T in s.soup:
-            if reg not in 'TAO': continue
+            if reg not in 'TAOS': continue
             for f in T:
                 tri=U[f]*S; lo=np.floor(tri.min(0)-2).astype(int).clip(0,S-1); hi=np.ceil(tri.max(0)+2).astype(int).clip(0,S-1); y,x=np.mgrid[lo[1]:hi[1]+1,lo[0]:hi[0]+1]; (ax,ay),(bx,by),(cx,cy)=tri; d=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy)
                 if abs(d)<1e-6: continue
@@ -196,14 +197,26 @@ class G:
         s.L*=M
     def legs(s,q): # 아랫자락이 허벅지를 따라 움직이게 (앉으면 무릎 위에 얹힌다)
         b=s.b; jn={v:kk for kk,v in b.m.nh.items()}; n=len(q[2]); J=np.zeros((n,4),int); W=np.zeros((n,4)); J[:]=[jn['hips'],jn['leftUpperLeg'],jn['rightUpperLeg'],jn['hips']]; x,y=q[2][:,0],q[2][:,1]; t=sst(b.hy+.01,b.hy-.13,y); l=sst(-.075,.075,x); W[:,0]=1-t; W[:,1]=t*l; W[:,2]=t*(1-l); q[5],q[6]=J,W
+    def strip(s,pts,w,L=.95,z=None,grp='top',ax=(1,0,0),thin=.004,off=None,JW=None,mask=None,out=None): # 띠·끈: 점들을 따라가는 좁은 판
+        rect=s.newcell(L,z); p=np.array(pts,float); n=7; u=np.linspace(-1,1,n); w=np.broadcast_to(np.asarray(w,float),(len(p),)); ax=np.broadcast_to(np.asarray(ax,float),(len(p),3)); R=[]; U=[]
+        for i in range(len(p)):
+            q=p[i]+np.outer(u*w[i],ax[i]); q=q if off is None else s.drape(q,off); R.append(q); U.append(np.stack([(u+1)/2,np.full(n,i/(len(p)-1))],1))
+        s.grid(grp,'E',R,U,rect,s.b.tor if mask is None else mask,out=(0,p[:,1].mean(),s.b.cz) if out is None else out,JW=JW); return s.cells[-1][0]
+    def celluv(s,a): h,w=s.L[a].shape; v,u=np.mgrid[0:h,0:w]; return (u/w-.06)/.88,(v/h-.06)/.88
+    def glove(s,x0,off=.003,grp='top',L=.95,z=None): # 장갑: 손 살갗을 그대로 띄운다
+        b=s.b; F=b.IX.reshape(-1,3); m=(abs(b.P[F][:,:,0]).min(1)>x0-.03)&(b.P[F][:,:,1].min(1)>1); F=F[m]; ids,inv=np.unique(F,return_inverse=True); P,N,J,W=b.P[ids],b.N[ids],b.J[ids],b.W[ids]; r=s.newcell(L,z); a=(abs(P[:,0])-x0)/(abs(P[:,0]).max()-x0); q=[P+unit(N)*off,N,s.uv(r,np.clip(.5+(P[:,2]-b.sh[2])*4,0,1),a),J,W]; *q,ix=clip(*q,inv.ravel(),lambda p:abs(p[:,0])-x0); s.add(grp,'E',*q,ix)
     def save(s,suffix=''):
         for q in s.soup:
-            if q[0] in('low','ap','tight') and s.name!='mage': s.legs(q)
+            if q[0] in('low','ap','tight','frill') and s.name not in LONG: s.legs(q)
+        if s.reg is not None and s.name in DIL: # 그림 가장자리를 바깥으로 번지게 (이음새에 바탕색이 비치지 않게)
+            f=s.reg!=''; f[int(E_[1]*s.S):int((E_[1]+E_[3])*s.S),int(E_[0]*s.S):]=True
+            for _ in range(8):
+                for d in((0,1),(0,-1),(1,1),(1,-1)): g=np.roll(f,d[1],d[0])&~f; s.L[g]=np.roll(s.L,d[1],d[0])[g]; s.Z[g]=np.roll(s.Z,d[1],d[0])[g]; f|=g
         n='j_%s_%s%s'%(s.name,s.sex,suffix); R=lambda a,q:Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8)).resize((q,q),Image.LANCZOS); g=np.dstack([s.L]*3); R(g if s.A.min()==1 else np.dstack([g,s.A]),1024).save('%s/%s.webp'%(OUT,n),quality=84,method=6); R(s.Z,512).save('%s/%s_z.webp'%(OUT,n),quality=88,method=6)
         for grp in sorted({q[0] for q in s.soup}):
             l=[q for q in s.soup if q[0]==grp]; o=0; T=[]
             for q in l: T.append(q[7]+o); o+=len(q[2])
-            P,N,U,J,W=[np.concatenate([q[k] for q in l]) for k in range(2,7)]; ix=np.concatenate(T).ravel(); nm='j_%s_%s_%s'%(s.name,grp,s.sex); emit(s.b.m,nm,s.b.key,P,N,U,J,W,ix,skirt=grp=='low' and s.name=='mage')
+            P,N,U,J,W=[np.concatenate([q[k] for q in l]) for k in range(2,7)]; ix=np.concatenate(T).ravel(); nm='j_%s_%s_%s'%(s.name,grp,s.sex); emit(s.b.m,nm,s.b.key,P,N,U,J,W,ix,skirt=(grp=='low' and s.name in LONG) or grp=='long')
 def emit(m,nm,key,P,N,U,J,W,ix,skirt=False):
     Gq=[['cloth',0,len(ix)]]
     if skirt: packskirt(nm,key,P,N,U,J,W,ix,Gq); return

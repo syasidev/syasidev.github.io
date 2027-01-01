@@ -96,7 +96,8 @@ export class Person {
   drop(k) { const l = this.lay.get(k); if (!l) return; for (const m of l.mesh) this.kill(m); for (const b of l.ex) b.removeFromParent(); this.lay.delete(k); }
   kill(m) { m.removeFromParent(); if (m.userData.out) { m.userData.out.removeFromParent(); m.userData.out.material.dispose(); } m.geometry.dispose(); m.material.dispose(); }
   layer(l, c, L) {
-    const p = this.P[l.part], D = this.D, warp = l.key === 'face' ? faceWarp(c.face, p.info) : l.hair ? hairWarp(c.hair, l.hair === 'b', l.press) : null, r = refit(p, this.rigs, D, { grow: l.grow, skirt: l.skirt, warp }); if (l.tuck) this.tuck(r.pos, l.tuck); if (l.dz) for (let i = 2; i < r.pos.length; i += 3) r.pos[i] += l.dz * D.k;
+    const p = this.P[l.part], D = this.D, fi = l.onface && this.P['face_' + c.face.base].info, fw = fi && faceWarp(c.face, fi), warp = fw ? (v) => fw(v, -1) : l.key === 'face' ? faceWarp(c.face, p.info) : l.hair ? hairWarp(c.hair, l.hair === 'b', l.press) : null, r = refit(p, this.rigs, D, { grow: l.grow, skirt: l.skirt, warp }); if (l.tuck) this.tuck(r.pos, l.tuck); if (l.dz) for (let i = 2; i < r.pos.length; i += 3) r.pos[i] += l.dz * D.k;
+    if (l.key === 'body') this.slice(r.pos); const sit = l.sit ? this.sitMorph(r.pos, l.sit) : null;
     let s = this.lay.get(l.key); if (s && s.part !== l.part) { this.drop(l.key); s = null; }
     if (!s) {
       s = { part: l.part, mesh: [], ex: [] }; this.lay.set(l.key, s);
@@ -104,19 +105,33 @@ export class Person {
       p.extra.forEach((e, i) => { const q = e[1], n = p.bones.length; s.ex[i].userData.up = typeof q === 'number' ? (q >= n ? s.ex[q - n] : p.bones[q]) : q || 'hips'; });
       for (const [slot] of p.g) { if (s.mesh.some((m) => m.userData.slot === slot)) continue; const m = new T.SkinnedMesh(new T.BufferGeometry(), new T.MeshBasicMaterial()); m.name = l.key + '_' + slot; m.userData.slot = slot; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; s.mesh.push(m); }
     }
-    s.l = l;
+    s.l = l; s.sit = !!sit;
     p.extra.forEach((e, i) => { const b = s.ex[i], up = b.userData.up, par = up.isBone ? up : this.bones[up] || this.bones.head, q = up.isBone ? r.ex[s.ex.indexOf(up)] : D.J[up] || D.J.head, a = r.ex[i]; if (b.parent !== par) par.add(b); b.position.set(a[0] - q[0], a[1] - q[1], a[2] - q[2]); b.quaternion.identity(); b.userData.rest = a; });
     const list = [...p.bones.map((n) => this.bones[n] || this.bones.head), ...s.ex], inv = list.map((b, i) => { const a = i < p.bones.length ? D.J[b.name] : r.ex[i - p.bones.length]; return new T.Matrix4().makeTranslation(-a[0], -a[1], -a[2]); });
     const sk = new T.Skeleton(list, inv), at = { position: new T.BufferAttribute(r.pos, 3), normal: new T.BufferAttribute(r.nor, 3), uv: new T.BufferAttribute(p.uv, 2), skinIndex: new T.BufferAttribute(p.j, 4), skinWeight: new T.BufferAttribute(p.w, 4, true) };
     if (l.hair && c.hair.grad > 0.01) at.color = this.hairGrad(r.pos, c, s);
     let idx = p.idx; if (l.key === 'body') { const hide = {}; for (const q of L) for (const k in q.hide || {}) (hide[k] = hide[k] || []).push(...q.hide[k]); p.reg = p.reg || regions(p, this.rigs); idx = hideIdx(p, p.reg, hide); }
+    if (l.keep) { p.reg = p.reg || regions(p, this.rigs); idx = hideIdx(p, p.reg, l.keep, true); for (let i = 0; i < r.pos.length; i++) r.pos[i] += r.nor[i] * 0.0025; } // 몸에 붙는 옷: 살갗에서 그 부분만 떼어 띄운다
     for (const m of s.mesh) {
       const g = new T.BufferGeometry(); for (const k in at) g.setAttribute(k, at[k]);
-      let ix; if (l.key === 'body') ix = idx; else { const gs = p.g.filter((q) => q[0] === m.userData.slot); ix = gs.length === 1 ? idx.subarray(gs[0][1], gs[0][1] + gs[0][2]) : Uint16Array.from(gs.flatMap((q) => [...idx.subarray(q[1], q[1] + q[2])])); } g.setIndex(new T.BufferAttribute(ix.slice(), 1));
+      let ix; if (l.key === 'body') ix = idx; else if (l.keep) ix = idx; else { const gs = p.g.filter((q) => q[0] === m.userData.slot); ix = gs.length === 1 ? idx.subarray(gs[0][1], gs[0][1] + gs[0][2]) : Uint16Array.from(gs.flatMap((q) => [...idx.subarray(q[1], q[1] + q[2])])); } g.setIndex(new T.BufferAttribute(ix.slice(), 1));
       if (l.key === 'face') { const names = (this.morphs = Object.keys(p.mor)); g.morphAttributes.position = names.map((n) => { const a = new T.BufferAttribute(p.mor[n].map((v) => v * D.head), 3); a.name = n; return a; }); g.morphTargetsRelative = true; }
-      m.geometry.dispose(); m.geometry = g; m.userData.layer = l.key; if (l.key === 'face') m.updateMorphTargets(); if (m.parent !== this.group) this.group.add(m); m.bind(sk, new T.Matrix4());
+      if (sit) { g.morphAttributes.position = sit.map((v, i) => { const a = new T.BufferAttribute(v, 3); a.name = 'sit' + 'LR'[i]; return a; }); g.morphTargetsRelative = true; }
+      m.geometry.dispose(); m.geometry = g; m.userData.layer = l.key; if (l.key === 'face' || sit) m.updateMorphTargets(); else { delete m.morphTargetInfluences; delete m.morphTargetDictionary; } if (m.parent !== this.group) this.group.add(m); m.bind(sk, new T.Matrix4());
     }
     if (l.hair) for (const b of s.ex) this.springs.push(b); if (l.skirt) for (const b of s.ex) { const q = /_([LR])_Skirt(Front|Back|Side)/.exec(b.name); if (q) this.skirt.push([b, q[1], q[2], { pleat: 0.05, pleatl: 0.1, skirtl: 0.25 }[l.part] || (l.key === 'low' ? 0.3 : 0.42)]); }
+  }
+  // 허벅지 둘레를 높이마다 재 둔다 (앉을 때 치마가 내려앉을 자리)
+  slice(pos) { const h = this.D.J.hips[1] + 0.06, s = (this.girth = Array.from({ length: 40 }, () => [0, -9, 9])); for (let i = 0; i < pos.length; i += 3) { const q = s[Math.floor((h - pos[i + 1]) / 0.02)]; if (!q) continue; q[0] = Math.max(q[0], Math.abs(pos[i])); q[1] = Math.max(q[1], pos[i + 2]); q[2] = Math.min(q[2], pos[i + 2]); } for (let i = 1; i < 40; i++) if (s[i][1] < -8) s[i] = s[i - 1]; }
+  // 퍼진 치마가 들뜨지 않게: 다리를 굽힌 만큼 허벅지에 붙는 모양 (왼쪽·오른쪽), gap 살에서 띄울 거리
+  sitMorph(pos, gap) {
+    const h = this.D.J.hips[1] + 0.06, k = this.D.k, o = [new Float32Array(pos.length), new Float32Array(pos.length)];
+    for (let i = 0; i < pos.length; i += 3) {
+      const [x, y, z] = [pos[i], pos[i + 1], pos[i + 2]], q = this.girth[clamp(Math.floor((h - y) / 0.02), 0, 39)], t = smooth(h - 0.03 * k, h - 0.12 * k, y), l = smooth(-0.075 * k, 0.075 * k, x); if (q[1] < -8 || !t) continue;
+      const rx = q[0] + gap * 1.5, zc = (q[1] + q[2]) / 2, rz = (q[1] - q[2]) / 2 + gap, a = clamp(x / rx, -1, 1), b = clamp((z - zc) / rz, -1, 1), m = Math.max(1, Math.pow(a ** 4 + b ** 4, 0.25)), dx = ((a * rx) / m - x) * t, dz = (zc + (b * rz) / m - z) * t; // 모서리가 둥근 네모
+      o[0][i] = dx * l; o[0][i + 2] = dz * l; o[1][i] = dx * (1 - l); o[1][i + 2] = dz * (1 - l);
+    }
+    return o;
   }
   // 헐렁한 윗옷 안으로 치마 윗부분을 모은다
   tuck(pos, f) { const h = this.D.J.hips, k = this.D.k, y1 = h[1] - 0.10 * k, y0 = y1 - 0.11 * k; for (let i = 0; i < pos.length; i += 3) { const s = 1 - f * (pos[i + 2] < h[2] ? 0.35 : 1) * smooth(y0, y1, pos[i + 1]); pos[i] = h[0] + (pos[i] - h[0]) * s; pos[i + 2] = h[2] + (pos[i + 2] - h[2]) * s; } }
@@ -170,12 +185,14 @@ export class Person {
   pose(v, y = 0) {
     // 몸이 넓으면 팔을 조금 벌려 옷에 파묻히지 않게
     const b = this.c.body, fat = Math.max(0, b.w * (b.hi + b.wa) / 2 - 1) * 42; if (fat) { v = { ...v }; for (const k of ['auL', 'auR']) if (v[k] < 40) v[k] += fat * (1 - Math.max(0, v[k] - 10) / 30); }
-    const q = boneQuats(v, { L: this.c.pose.hl, R: this.c.pose.hr }), D = this.D, R = Math.PI / 180; for (const n in q) if (this.bones[n]) this.bones[n].quaternion.set(...q[n]);
+    if (this.lay.has('frill')) { v = { ...v }; for (const k of ['auL', 'auR']) if (v[k] < 24) v[k] = Math.max(v[k], 24 - Math.abs(v[k.replace('u', 'f')] || 0) * 0.5); } // 퍼진 치마에 손이 묻히지 않게
+    const q = boneQuats(v, { L: this.c.pose.hl, R: this.c.pose.hr }, this.lay.has('hold')), D = this.D, R = Math.PI / 180; for (const n in q) if (this.bones[n]) this.bones[n].quaternion.set(...q[n]);
     // 치마는 다리를 따라 들린다
     for (const [b, s, w, fl] of this.skirt) {
       const g = s === 'L' ? 1 : -1, lf = (v['lf' + s] || 0) * R, lu = (v['lu' + s] || 0) * R, ot = (v['lf' + (s === 'L' ? 'R' : 'L')] || 0) * R;
       if (w === 'Front') b.rotation.set(-Math.max(0.02, lf * 1.02 - fl * smooth(0.4, 1.4, lf), ot * 0.3), 0, g * Math.max(0, lu) * 0.9); else if (w === 'Back') b.rotation.set(Math.max(0.02, -lf * 1.02, -ot * 0.3), 0, g * Math.max(0, lu) * 0.6); else b.rotation.set(-lf * 0.55, 0, g * (Math.max(0, lu) + Math.min(0.14, Math.abs(lf) * 0.14)));
     }
+    for (const s of this.lay.values()) if (s.sit) for (const m of s.mesh) 'LR'.split('').forEach((k, i) => { m.morphTargetInfluences[i] = smooth(20, 75, v['lf' + k] || 0); });
     this.bones.hips.position.set(...D.J.hips); this.group.updateMatrixWorld(true);
     // 가장 낮은 곳이 바닥에 닿게
     const t = new T.Vector3(); let lo = 1e9; const gy = this.group.matrixWorld.elements[13], at = (b, x, yy, z) => { t.set(x, yy, z).applyMatrix4(this.bones[b].matrixWorld); lo = Math.min(lo, t.y - gy); };

@@ -90,9 +90,9 @@ export function regions(p, rigs) {
   }
   return { kind, val };
 }
-export function hideIdx(p, reg, hide) {
+export function hideIdx(p, reg, hide, keep = false) { // keep: 거꾸로 그 부분만 남긴다
   const K = ['', 't', 'a', 'l', 'f'], on = (i) => { const r = hide[K[reg.kind[i]]]; if (!r) return false; return r.some(([a, b]) => reg.val[i] >= a && reg.val[i] <= b); };
-  const o = []; for (let i = 0; i < p.idx.length; i += 3) { const a = p.idx[i], b = p.idx[i + 1], c = p.idx[i + 2]; if (!(on(a) && on(b) && on(c))) o.push(a, b, c); } return Uint16Array.from(o);
+  const o = []; for (let i = 0; i < p.idx.length; i += 3) { const a = p.idx[i], b = p.idx[i + 1], c = p.idx[i + 2]; if ((on(a) && on(b) && on(c)) === keep) o.push(a, b, c); } return Uint16Array.from(o);
 }
 
 /* ---------- 얼굴 모양: 머리뼈 기준 좌표를 부드럽게 민다 ---------- */
@@ -123,12 +123,13 @@ export function faceWarp(f, I) {
   };
 }
 // 뒷머리 길이·숱
-// hat: 모자에 눌리는 머리 { y 모자 테 높이, r 안쪽 반지름, h 안쪽 높이, side 옆·뒤까지 덮음 } (머리뼈 기준 미터)
+// hat: 모자에 눌리는 머리 { y 모자 테 높이, r 안쪽 반지름, h 안쪽 높이, side 옆·뒤까지 덮음, band 머리띠처럼 이 너비만 누름 } (머리뼈 기준 미터)
 export function hairWarp(h, back, hat) {
   return (v) => {
     const k = 1 + (h.vol - 1) * 0.5, cy = 0.11; v[0] *= k; v[1] = cy + (v[1] - cy) * (v[1] > cy ? k : 1); v[2] = (v[2] - 0.0) * (v[2] > 0 ? 1 + (k - 1) * 0.5 : k); const y = back ? 0.05 : 0.06;
     if (v[1] < y) { const d = y - v[1], L = back ? h.len : h.flen; v[1] = y - d * L; if (back && L > 1) v[2] -= d * (L - 1) * 0.03; }
     if (!hat) return;
+    if (hat.band) { const d = Math.abs(v[1] - hat.y + 0.012 * (1 - clamp(v[2] / 0.1, -1, 1))), q = Math.hypot(v[0] / hat.r, (v[2] + 0.014) / (hat.r * 1.08)), f = 1 - smooth(hat.band, hat.band + 0.03, d); if (q > 1 && f) { const s = 1 + (1 / q - 1) * f; v[0] *= s; v[2] = (v[2] + 0.014) * s - 0.014; } return; }
     const cz = -0.014, up = v[1] - hat.y; if (up > 0) v[1] = hat.y + hat.h * 0.94 * Math.tanh(up / hat.h);
     const t = clamp((v[1] - hat.y) / hat.h, 0, 1), a = Math.abs(Math.atan2(v[0], v[2] - cz)), lim = Math.sqrt(1 - t * t), rx = hat.r * lim, rz = hat.r * 1.08 * lim, q = Math.hypot(v[0] / (rx || 1e-6), (v[2] - cz) / (rz || 1e-6));
     let f = smooth(hat.y - 0.035, hat.y - 0.004, v[1]); if (hat.side) f = Math.max(f, smooth(0.8, 1.05, a) * smooth(-0.045, -0.01, v[1])); if (q > 1 && f) { const s = 1 + (1 / q - 1) * f; v[0] *= s; v[2] = cz + (v[2] - cz) * s; }
