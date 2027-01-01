@@ -1,66 +1,50 @@
-// three 장면: 메시 조각을 뼈대에 붙이고, 조립 부품·자세·움직임을 다룬다
+// three 장면: 조각을 뼈대에 붙이고, 조립 부품·자세·움직임을 다룬다
 import * as T from '../../../assets/vendor/three/three.min.js';
-import { Builder } from './build.js';
-import { BONES } from './body.js';
-import { drawFace, drawPattern, drawText, mix } from './face.js';
+import * as K from './kit.js';
+import { ALIAS, makeRig, refit, regions, hideIdx, faceInfo, faceWarp, hairWarp, clamp, smooth } from './rig.js';
+import { cloth, bodyTex, faceTex, irisTex, canvas, mix } from './paint.js';
+import { layers, EXPR, MOUTH } from './wear.js';
 import { boneQuats, animPose } from './anim.js';
 
 const grad = (() => { const t = new T.DataTexture(new Uint8Array([255]), 1, 1, T.RedFormat); t.needsUpdate = true; return t; })();
-const canvas = (n) => { const c = document.createElement('canvas'); c.width = c.height = n; return c; };
-const ctex = (cv) => { const t = new T.CanvasTexture(cv); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
-const get = (c, path) => (path[0] === '#' ? path : path.split('.').reduce((o, k) => o[k], c));
-export const cmat = () => new T.MeshStandardMaterial();
+const tset = (t) => { t.colorSpace = T.SRGBColorSpace; t.flipY = false; t.anisotropy = 8; t.wrapS = t.wrapT = T.RepeatWrapping; t.needsUpdate = true; return t; };
 
-/* ---------- 애니 재질: 색이 도는 두 단계 그림자 + 테두리 빛 + 머리카락 윤기 ---------- */
-// 그림자 색 = 바탕색 × 이 값. 살은 붉게, 천은 보랏빛으로
-const SHADE = { skin: '#f2c3bb', face: '#f8d6cf', hair: '#a890c8', cloth: '#b3a6d6', gloss: '#a596cc', metal: '#8d86b8', matte: '#b3a6d6' };
-const HEADU = { c: { value: new T.Vector3(0, 1.4, 0) }, h: { value: 0.25 } };
+/* ---------- 애니 재질: 두 단계 그림자 + 테두리 빛 + 머리카락 윤기 ---------- */
+// 그림자 색 = 바탕색 × 이 값
+const SHADE = { skin: '#f6cfca', face: '#f8d8d4', hair: '#b9a4d2', cloth: '#bdb2dc', gloss: '#a596cc', metal: '#8d86b8', matte: '#b3a6d6' };
+const SPE = { value: null };
 export function cel(kind, extra) {
-  const m = new T.MeshToonMaterial({ gradientMap: grad, ...extra }), mode = { hair: 1, gloss: 2, metal: 3, skin: 4, face: 5 }[kind] || 0;
-  const sh = { value: new T.Color(SHADE[kind] || SHADE.cloth) };
-  m.customProgramCacheKey = () => 'cel' + mode;
+  const m = new T.MeshToonMaterial({ gradientMap: grad, ...extra }), mode = { hair: 1, gloss: 2, metal: 3, skin: 4, face: 5 }[kind] || 0, skin = mode === 4 || mode === 5;
+  const sh = { value: new T.Color(SHADE[kind] || SHADE.cloth) }, spe = mode === 1 && extra.map;
+  m.customProgramCacheKey = () => 'cel2' + mode + (spe ? 's' : '');
   m.onBeforeCompile = (s) => {
-    s.uniforms.uSh = sh; s.uniforms.uHc = HEADU.c; s.uniforms.uHh = HEADU.h;
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vOp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvOp = position;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vOp; uniform vec3 uSh; uniform vec3 uHc; uniform float uHh;`)
+    s.uniforms.uSh = sh; if (spe) s.uniforms.uSpe = SPE;
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nuniform vec3 uSh; ${spe ? 'uniform sampler2D uSpe;' : ''}`)
       .replace('#include <lights_toon_fragment>', '#include <lights_toon_fragment>\nmaterial.diffuseColor = vec3(1.0);')
       .replace('vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + totalEmissiveRadiance;', `
   vec3 Ld = directionalLights[0].direction, Vd = normalize(vViewPosition);
   float got = clamp(reflectedLight.directDiffuse.g * PI / max(directionalLights[0].color.g, 0.001), 0.0, 1.0);
   float nl = dot(normal, Ld), fre = 1.0 - clamp(dot(normal, Vd), 0.0, 1.0);
-  float lit = smoothstep(${mode === 4 || mode === 5 ? '-0.06, 0.05' : '0.10, 0.17'}, nl) * smoothstep(0.35, 0.65, got);
-  vec3 base = diffuseColor.rgb;
-  // 그림자 안에도 옅은 단계를 하나 더
-  vec3 shade = base * uSh, deep = shade * mix(vec3(1.0), uSh, 0.45);
-  shade = mix(deep, shade, smoothstep(-0.62, -0.42, nl));
+  float lit = smoothstep(${mode === 5 ? '-0.30, -0.16' : mode === 4 ? '-0.08, 0.05' : '0.02, 0.14'}, nl) * ${mode === 5 ? 'mix(1.0, smoothstep(0.3, 0.7, got), step(-0.05, nl))' : 'smoothstep(0.35, 0.65, got)'};
+  vec3 base = diffuseColor.rgb, shade = base * uSh;
   vec3 outgoingLight = mix(shade, base, lit);
-  // 명암 경계에 도는 붉은 기
-  ${mode === 4 || mode === 5 ? 'float ed = smoothstep(-0.16, -0.02, nl) * (1.0 - smoothstep(0.02, 0.16, nl)); outgoingLight = mix(outgoingLight, base * vec3(1.0, 0.76, 0.70), ed * 0.28);' : ''}
-  ${mode === 1 ? `vec3 hp = (vOp - uHc) / uHh; float an = atan(hp.x, hp.z + 0.03);
-  vec3 sn = normalize(vec3(hp.x, hp.y * 1.05, hp.z)); float jag = abs(fract(an * 3.1 + 0.2) - 0.5) * 0.17 + abs(fract(an * 7.7) - 0.5) * 0.07;
-  float yb = sn.y + jag + normal.y * 0.10 - 0.06, ring = smoothstep(0.55, 0.575, yb) * (1.0 - smoothstep(0.64, 0.665, yb)) * step(hp.y, 0.5);
-  float lum = dot(base, vec3(0.3, 0.6, 0.1)); vec3 hi = mix(base * (1.0 + 1.1 * (1.0 - lum)), vec3(1.0, 0.97, 1.0), mix(0.13, 0.42, smoothstep(0.02, 0.45, lum))); outgoingLight = mix(outgoingLight, hi * mix(uSh, vec3(1.0), 0.35 + 0.65 * lit), ring * 0.8);
-  float st = abs(fract(an * 4.3 + sin(hp.y * 5.0) * 0.12) - 0.5), s2 = abs(fract(an * 9.1 + 0.3 + sin(hp.y * 3.0) * 0.1) - 0.5); outgoingLight *= 1.0 - 0.16 * (1.0 - smoothstep(0.012, 0.03, st)) - 0.09 * (1.0 - smoothstep(0.01, 0.04, s2));
-  outgoingLight *= mix(0.88, 1.06, smoothstep(-0.6, 0.35, hp.y));` : ''}
+  ${spe ? `float sp = texture2D(uSpe, vMapUv).r, lu = dot(diffuse, vec3(0.3, 0.6, 0.1)); outgoingLight += sp * mix(base * 1.6 + 0.03, vec3(0.5), smoothstep(0.02, 0.6, lu)) * (0.35 + 0.65 * lit) * 0.55;` : ''}
   ${mode === 2 ? 'float sp = pow(max(dot(normal, normalize(Ld + Vd)), 0.0), 60.0); outgoingLight = mix(outgoingLight, vec3(1.0), smoothstep(0.35, 0.5, sp) * 0.8);' : ''}
   ${mode === 3 ? 'float mt = normal.y * 0.5 + normal.x * 0.35; outgoingLight = mix(base * uSh * 0.9, base * 1.12, smoothstep(-0.12, -0.02, mt)); outgoingLight = mix(outgoingLight, mix(base, vec3(1.0), 0.75), smoothstep(0.34, 0.38, mt) * (1.0 - smoothstep(0.5, 0.54, mt)));' : ''}
-  ${mode === 5 ? '' : 'float rl = smoothstep(0.66, 0.74, fre) * smoothstep(-0.25, 0.35, normal.y * 0.4 + nl * 0.7); outgoingLight += (base * 0.35 + 0.05) * rl;'}
+  ${skin ? '' : 'float rl = smoothstep(0.68, 0.8, fre) * smoothstep(-0.25, 0.35, normal.y * 0.4 + nl * 0.7); outgoingLight += (base * 0.28 + 0.03) * rl;'}
   outgoingLight += totalEmissiveRadiance;`);
   };
   return m;
 }
 /* ---------- 재질 ---------- */
 export function material(kind, col, style, extra = {}) {
-  const c = new T.Color(col), toon = style === 'toon', rough = style === 'clay' ? 0.95 : null;
-  if (kind === 'glass' || kind === 'lens' || kind === 'sunlens') return new T.MeshStandardMaterial({ color: kind === 'lens' ? 0xdfefff : kind === 'sunlens' ? 0x14141c : c, transparent: true, opacity: kind === 'lens' ? 0.1 : kind === 'sunlens' ? 0.86 : 0.48, roughness: 0.08, metalness: 0.1, depthWrite: false, side: kind === 'glass' ? T.DoubleSide : T.FrontSide, ...extra });
+  const c = col && col.isColor ? col : new T.Color(col), toon = style === 'toon';
+  if (kind === 'glass') return new T.MeshStandardMaterial({ color: c, transparent: true, opacity: 0.48, roughness: 0.08, metalness: 0.1, depthWrite: false, side: T.DoubleSide, ...extra });
   if (kind === 'glow') return new T.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: 0.9, roughness: 0.5, ...extra });
+  if (kind === 'eye') return new T.MeshBasicMaterial({ color: c, ...extra });
   if (toon) return cel(kind, { color: c, ...extra });
   if (kind === 'metal') return new T.MeshStandardMaterial({ color: c, roughness: 0.28, metalness: 0.72, ...extra });
-  const P = { skin: 0.62, cloth: 0.84, hair: 0.5, gloss: 0.18, matte: 0.78 }[kind] || 0.8;
-  const m = new T.MeshStandardMaterial({ color: c, roughness: rough || P, metalness: 0, ...extra });
-  if (kind === 'skin' && style === 'soft') { m.emissive = new T.Color(mix(col, '#ff5a3c', 0.5)); m.emissiveIntensity = 0.07; }
-  return m;
+  return new T.MeshStandardMaterial({ color: c, roughness: style === 'clay' ? 0.95 : { skin: 0.62, face: 0.66, cloth: 0.84, hair: 0.5, gloss: 0.18, matte: 0.78 }[kind] || 0.8, metalness: 0, ...extra });
 }
 /* ---------- 부품 모양 (크기 1 기준, 위쪽 = +y) ---------- */
 const shapes = {};
@@ -87,80 +71,95 @@ function merge(gs) { const P = [], N = []; for (const g of gs) { const q = g.toN
 /* ---------- 사람 하나 ---------- */
 export class Person {
   constructor() {
-    this.b = new Builder(); this.group = new T.Group(); this.group.name = 'character';
-    this.bones = {}; const list = BONES.map(([n, p]) => { const b = new T.Bone(); b.name = n; this.bones[n] = b; if (p) this.bones[p].add(b); return b; });
-    this.group.add(this.bones.hips); this.list = list; this.skel = new T.Skeleton(list);
-    this.mesh = new Map(); this.parts = new Map(); this.off = {}; for (const [n] of BONES) { const o = new T.Group(); o.name = 'rest_' + n; this.bones[n].add(o); this.off[n] = o; }
-    this.cv = { face: canvas(1536), blink: canvas(1536), text: canvas(512), top: canvas(256), bot: canvas(256), out: canvas(256) };
-    this.tx = Object.fromEntries(Object.entries(this.cv).map(([k, v]) => [k, ctex(v)])); for (const k of ['top', 'bot', 'out']) this.tx[k].wrapS = this.tx[k].wrapT = T.RepeatWrapping;
-    this.blinking = false; this.hi = null;
+    this.group = new T.Group(); this.group.name = 'character'; this.bones = {}; this.lay = new Map(); this.parts = new Map(); this.tex = new Map(); this.ready = new Set(); this.hands = {}; this.springs = []; this.last = 0;
   }
-  build(c, fine = 1) {
-    this.c = c; const r = this.b.build(c, fine), D = r.D; this.D = D; this.headVol = r.headVol;
-    for (const [n, p] of BONES) { const a = D.J[n], b = p ? D.J[p] : [0, 0, 0]; this.bones[n].position.set(a[0] - b[0], a[1] - b[1], a[2] - b[2]); this.bones[n].quaternion.identity(); this.off[n].position.set(-a[0], -a[1], -a[2]); }
-    this.group.position.set(0, 0, 0); this.group.updateMatrixWorld(true);
-    // 쉬는 자세의 역행렬을 다시
-    const gi = new T.Matrix4().copy(this.group.matrixWorld).invert(); this.list.forEach((b, i) => this.skel.boneInverses[i].multiplyMatrices(gi, b.matrixWorld).invert());
-    const keep = new Set();
-    for (const p of r.parts) {
-      if (!p.geo.idx.length) continue; keep.add(p.key); let m = this.mesh.get(p.key); const sk = !p.bone;
-      if (m && m.isSkinnedMesh !== sk && !!m.isSkinnedMesh !== sk) { this.drop(p.key); m = null; }
-      if (!m) { m = sk ? new T.SkinnedMesh(new T.BufferGeometry(), cmat()) : new T.Mesh(new T.BufferGeometry(), cmat()); m.name = p.key; m.castShadow = m.receiveShadow = true; m.frustumCulled = false; this.mesh.set(p.key, m); }
-      const nr = c.view.style === 'toon' && p.geo.nor2 ? p.geo.nor2 : p.geo.nor;
-      if (m.userData.src !== p.geo || m.userData.nr !== nr) { m.userData.nr = nr;
-        m.geometry.dispose(); const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(p.geo.pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nr, 3)); if (p.geo.uv) g.setAttribute('uv', new T.BufferAttribute(p.geo.uv, 2));
-        if (sk) { g.setAttribute('skinIndex', new T.BufferAttribute(p.geo.si, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(p.geo.sw, 4)); }
-        g.setIndex(new T.BufferAttribute(p.geo.idx, 1)); m.geometry = g; m.userData.src = p.geo; m.userData.hk = null;
-      }
-      m.userData.mat = p.mat; m.userData.bone = p.bone || null;
-      if (sk) { if (m.parent !== this.group) this.group.add(m); m.bind(this.skel, new T.Matrix4()); } else if (m.parent !== this.off[p.bone]) this.off[p.bone].add(m);
-    }
-    for (const k of [...this.mesh.keys()]) if (!keep.has(k)) this.drop(k);
-    HEADU.c.value.set(0, D.chinY + D.hh * 0.56, -D.hh * 0.03); HEADU.h.value = D.hh;
+  get meshes() { const o = []; for (const l of this.lay.values()) o.push(...l.mesh); return o; }
+  // 필요한 파일이 모두 준비됐는지 / 준비하기
+  need(c) { const L = layers(c); return { L, parts: L.map((l) => l.part), img: [...new Set(['h_spe', ...L.flatMap((l) => l.img || [])])], px: [...new Set(L.flatMap((l) => l.px || []))] }; }
+  has(c) { if (!this.rigs) return false; const n = this.need(c); return n.parts.every((p) => this.ready.has('p' + p)) && n.img.every((p) => this.ready.has('i' + p)) && n.px.every((p) => this.ready.has('x' + p)); }
+  async prep(c) {
+    await K.manifest(); this.rigs = K.rigs(); const n = this.need(c), P = (this.P = this.P || {}), I = (this.I = this.I || {}), X = (this.X = this.X || {});
+    await Promise.all([...n.parts.map(async (p) => { P[p] = await K.part(p); this.ready.add('p' + p); }), ...n.img.map(async (p) => { I[p] = await K.image(p); this.ready.add('i' + p); }), ...n.px.map(async (p) => { X[p] = await K.pixels(p); this.ready.add('x' + p); })]);
+    if (!SPE.value) SPE.value = tset(new T.Texture(I.h_spe));
+  }
+  build(c) {
+    this.c = c; const L = layers(c), sh = L.find((l) => l.key === 'shoe'), D = (this.D = makeRig(this.rigs, { ...c.body, fh: this.rigs[this.P[sh.part].rig].leftFoot[2] }));
+    const H = D.J.head, f = this.P[L.find((l) => l.key === 'face').part]; f.info = f.info || faceInfo(f, this.rigs);
+    D.chin = (f.info.mouth[1] - 0.03) * D.head; D.hh = 0.222 * D.head - D.chin; D.chinY = H[1] + D.chin; D.H = H[1] + 0.222 * D.head; D.L = D.H - D.hh; D.eye = H[1] + f.info.eyes.l[1] * D.head;
+    for (const n of D.order) { let b = this.bones[n]; if (!b) { b = this.bones[n] = new T.Bone(); b.name = n; } const p = D.par[n], a = D.J[n], q = p ? D.J[p] : [0, 0, 0]; b.position.set(a[0] - q[0], a[1] - q[1], a[2] - q[2]); b.quaternion.identity(); const par = p ? this.bones[p] : this.group; if (b.parent !== par) par.add(b); }
+    for (const n in this.bones) if (!D.J[n]) { this.bones[n].removeFromParent(); delete this.bones[n]; }
+    const keep = new Set(); this.springs = []; this.skirt = [];
+    for (const l of L) { keep.add(l.key); this.layer(l, c, L); }
+    for (const k of [...this.lay.keys()]) if (!keep.has(k)) this.drop(k);
     this.paint(c); this.syncParts(c);
   }
-  drop(k) { const m = this.mesh.get(k); if (!m) return; m.removeFromParent(); if (m.userData.out) { m.userData.out.removeFromParent(); m.userData.out.material.dispose(); } m.geometry.dispose(); m.material.dispose(); this.mesh.delete(k); }
-  // 색·무늬·얼굴만 다시
+  drop(k) { const l = this.lay.get(k); if (!l) return; for (const m of l.mesh) this.kill(m); for (const b of l.ex) b.removeFromParent(); this.lay.delete(k); }
+  kill(m) { m.removeFromParent(); if (m.userData.out) { m.userData.out.removeFromParent(); m.userData.out.material.dispose(); } m.geometry.dispose(); m.material.dispose(); }
+  layer(l, c, L) {
+    const p = this.P[l.part], D = this.D, warp = l.key === 'face' ? faceWarp(c.face, p.info) : l.hair ? hairWarp(c.hair, l.hair === 'b') : null, r = refit(p, this.rigs, D, { grow: l.grow, skirt: l.skirt, warp }); if (l.tuck) this.tuck(r.pos, l.tuck);
+    let s = this.lay.get(l.key); if (s && s.part !== l.part) { this.drop(l.key); s = null; }
+    if (!s) {
+      s = { part: l.part, mesh: [], ex: [] }; this.lay.set(l.key, s);
+      s.ex = p.extra.map((e) => { const b = new T.Bone(); b.name = e[0].replace(/^HairJoint-([\w]+).*/, 'hair_' + l.key + '_$1'); return b; });
+      p.extra.forEach((e, i) => { const q = e[1], n = p.bones.length; s.ex[i].userData.up = typeof q === 'number' ? (q >= n ? s.ex[q - n] : p.bones[q]) : q || 'hips'; });
+      for (const [slot] of p.g) { if (s.mesh.some((m) => m.userData.slot === slot)) continue; const m = new T.SkinnedMesh(new T.BufferGeometry(), new T.MeshBasicMaterial()); m.name = l.key + '_' + slot; m.userData.slot = slot; m.frustumCulled = false; m.castShadow = m.receiveShadow = true; s.mesh.push(m); }
+    }
+    s.l = l;
+    p.extra.forEach((e, i) => { const b = s.ex[i], up = b.userData.up, par = up.isBone ? up : this.bones[up] || this.bones.head, q = up.isBone ? r.ex[s.ex.indexOf(up)] : D.J[up] || D.J.head, a = r.ex[i]; if (b.parent !== par) par.add(b); b.position.set(a[0] - q[0], a[1] - q[1], a[2] - q[2]); b.quaternion.identity(); b.userData.rest = a; });
+    const list = [...p.bones.map((n) => this.bones[n] || this.bones.head), ...s.ex], inv = list.map((b, i) => { const a = i < p.bones.length ? D.J[b.name] : r.ex[i - p.bones.length]; return new T.Matrix4().makeTranslation(-a[0], -a[1], -a[2]); });
+    const sk = new T.Skeleton(list, inv), at = { position: new T.BufferAttribute(r.pos, 3), normal: new T.BufferAttribute(p.nor, 3), uv: new T.BufferAttribute(p.uv, 2), skinIndex: new T.BufferAttribute(p.j, 4), skinWeight: new T.BufferAttribute(p.w, 4, true) };
+    if (l.hair && c.hair.grad > 0.01) at.color = this.hairGrad(r.pos, c, s);
+    let idx = p.idx; if (l.key === 'body') { const hide = {}; for (const q of L) for (const k in q.hide || {}) (hide[k] = hide[k] || []).push(...q.hide[k]); p.reg = p.reg || regions(p, this.rigs); idx = hideIdx(p, p.reg, hide); }
+    for (const m of s.mesh) {
+      const g = new T.BufferGeometry(); for (const k in at) g.setAttribute(k, at[k]);
+      let ix; if (l.key === 'body') ix = idx; else { const gs = p.g.filter((q) => q[0] === m.userData.slot); ix = gs.length === 1 ? idx.subarray(gs[0][1], gs[0][1] + gs[0][2]) : Uint16Array.from(gs.flatMap((q) => [...idx.subarray(q[1], q[1] + q[2])])); } g.setIndex(new T.BufferAttribute(ix.slice(), 1));
+      if (l.key === 'face') { const names = (this.morphs = Object.keys(p.mor)); g.morphAttributes.position = names.map((n) => { const a = new T.BufferAttribute(p.mor[n].map((v) => v * D.head), 3); a.name = n; return a; }); g.morphTargetsRelative = true; }
+      m.geometry.dispose(); m.geometry = g; m.userData.layer = l.key; if (l.key === 'face') m.updateMorphTargets(); if (m.parent !== this.group) this.group.add(m); m.bind(sk, new T.Matrix4());
+    }
+    if (l.hair) for (const b of s.ex) this.springs.push(b); if (l.skirt) for (const b of s.ex) { const q = /_([LR])_Skirt(Front|Back|Side)/.exec(b.name); if (q) this.skirt.push([b, q[1], q[2], l.part === 'pleat' ? 0.05 : 0.42]); }
+  }
+  // 헐렁한 윗옷 안으로 치마 윗부분을 모은다
+  tuck(pos, f) { const h = this.D.J.hips, k = this.D.k, y1 = h[1] - 0.10 * k, y0 = y1 - 0.11 * k; for (let i = 0; i < pos.length; i += 3) { const s = 1 - f * (pos[i + 2] < h[2] ? 0.35 : 1) * smooth(y0, y1, pos[i + 1]); pos[i] = h[0] + (pos[i] - h[0]) * s; pos[i + 2] = h[2] + (pos[i + 2] - h[2]) * s; } }
+  hairGrad(pos, c) { const D = this.D, a = new T.Color(c.hair.c), b = new T.Color(c.hair.c2), n = pos.length / 3, o = new Float32Array(n * 3), q = new T.Color(); let lo = 1e9; for (let i = 1; i < pos.length; i += 3) lo = Math.min(lo, pos[i]); this.hairLo = Math.min(lo, D.chinY - D.hh * 0.05); const y1 = D.chinY + D.hh * 0.85, y0 = this.hairLo, s = 0.95 + (0.2 - 0.95) * c.hair.grad; for (let i = 0; i < n; i++) { const t = (y1 - pos[i * 3 + 1]) / (y1 - y0), k = clamp((t - s + 0.15) / (1.05 - s + 0.15), 0, 1); q.copy(a).lerp(b, k * k * (3 - 2 * k)); o[i * 3] = q.r; o[i * 3 + 1] = q.g; o[i * 3 + 2] = q.b; } return new T.BufferAttribute(o, 3); }
+  // 그림 하나 (열쇠가 바뀌면 다시 그린다)
+  ctex(id, key, draw) { let t = this.tex.get(id); if (!t) { t = { cv: canvas(4), key: null }; this.tex.set(id, t); } if (t.key !== key) { const w = t.cv.width, h = t.cv.height; t.key = key; draw(t.cv); if (!t.t || w !== t.cv.width || h !== t.cv.height) { const o = t.t; t.t = tset(new T.CanvasTexture(t.cv)); if (o) o.dispose(); } t.t.needsUpdate = true; } return t.t; }
+  itex(n) { let t = this.tex.get('!' + n); if (!t) { t = { t: tset(new T.Texture(this.I[n])) }; this.tex.set('!' + n, t); } return t.t; }
   paint(c) {
-    this.c = c; const st = c.view.style;
-    const fk = JSON.stringify([c.face, c.hair.c, c.body.skin, c.body.r]); if (fk !== this.fk) { this.fk = fk; drawFace(this.cv.face, c); drawFace(this.cv.blink, c, true); this.tx.face.needsUpdate = this.tx.blink.needsUpdate = true; }
-    const pats = { top: [c.wear.topP, c.wear.topC, c.wear.topC2], bot: [c.wear.botP, c.wear.botC, c.wear.botC2], out: [c.wear.outP, c.wear.outC, c.wear.outC2] };
-    for (const k in pats) { const q = pats[k].join(); if (this['p' + k] !== q) { this['p' + k] = q; drawPattern(this.cv[k], ...pats[k]); this.tx[k].needsUpdate = true; } }
-    const tk = c.wear.txt + c.wear.topC2; if (tk !== this.tk) { this.tk = tk; drawText(this.cv.text, c.wear.txt, c.wear.topC2); this.tx.text.needsUpdate = true; }
-    for (const m of this.mesh.values()) {
-      const q = m.userData.mat, patOn = q.pat && pats[q.pat][0] !== 'plain', col = q.kind === 'face' || q.kind === 'text' || patOn ? '#ffffff' : get(c, q.tie ? 'acc.hatC' : q.c), ht = q.kind === 'hair' && !q.tie && !q.flat;
-      const grd = ht && c.hair.grad > 0.01, key = [q.kind, col, st, patOn && q.pat, grd].join();
-      if (m.userData.mk !== key) {
-        m.userData.mk = key; m.material.dispose();
-        if (q.kind === 'face' || q.kind === 'text') { const fo = { map: q.kind === 'face' ? this.tx.face : this.tx.text, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }; m.material = st === 'toon' ? cel(q.kind === 'face' ? 'face' : 'cloth', fo) : new T.MeshStandardMaterial({ ...fo, roughness: 0.55 }); m.castShadow = false; m.renderOrder = 1; }
-        else m.material = material(q.tie ? 'cloth' : q.kind, grd ? '#ffffff' : col, st, { ...(patOn ? { map: this.tx[q.pat] } : {}), ...(grd ? { vertexColors: true } : {}) });
-        if (q.kind === 'lens' || q.kind === 'sunlens') { m.castShadow = false; m.renderOrder = 3; }
-      }
-      if (ht) { const hk = grd ? [c.hair.c, c.hair.c2, c.hair.grad].join() : ''; if (m.userData.hk !== hk) { m.userData.hk = hk; if (grd) this.hairGrad(m, c); else m.geometry.deleteAttribute('color'); } }
+    this.c = c; const st = c.view.style, X = this.X;
+    for (const s of this.lay.values()) for (const m of s.mesh) {
+      const q = s.l.look(m.userData.slot, c); let map = null, key = q.kind + '|' + st + '|' + (q.c || '') + '|' + (q.vc ? 1 : 0);
+      if (q.img) map = this.itex(q.img); else if (q.cloth) map = this.ctex(s.l.key + m.userData.slot, JSON.stringify(q.cloth), (cv) => cloth(cv, X[q.cloth.tex], q.cloth.zone && X[q.cloth.zone], q.cloth));
+      else if (q.body) map = this.ctex('body', [c.hair.b === 'none' || c.hair.c, c.body.skin, c.wear.top, c.wear.topC, c.wear.sock, c.wear.sockC, c.wear.sockC2, c.wear.sockP].join(), (cv) => bodyTex(cv, X.skin_body, X.skin_body_z, c));
+      else if (q.face) map = this.ctex('face', [q.face, q.scalp, c.hair.c, c.body.skin, c.face.blush, c.face.blushC, c.face.frec].join(), (cv) => { cv.width = cv.height = 1024; faceTex(cv, this.I[q.face], c, q.face.endsWith('m'), q.scalp && this.I[q.scalp]); });
+      else if (q.iris) map = this.ctex('iris', [q.iris, c.face.eyeC, c.face.odd && c.face.eyeR].join(), (cv) => irisTex(cv, X[q.iris], c.face.eyeC, c.face.odd ? c.face.eyeR : c.face.eyeC));
+      m.visible = !q.none; m.renderOrder = q.order || 0; m.castShadow = !q.order; key += '|' + (map ? map.uuid : '');
+      if (m.userData.mk !== key) { m.userData.mk = key; m.material.dispose(); m.material = material(q.kind, q.vc ? '#ffffff' : q.c || '#ffffff', st, { map, ...(q.vc ? { vertexColors: true } : {}), ...(q.cut ? { alphaTest: 0.5 } : {}), ...(q.two ? { side: T.DoubleSide } : {}), ...(s.l.back ? { polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 600 } : {}), ...(q.order ? { transparent: true, depthWrite: false } : {}) }); m.userData.kind = q.kind; }
+      m.userData.line = q.order || q.kind === 'eye' ? null : q.line; m.userData.cut = q.cut;
     }
     this.outline(st === 'toon');
   }
-  hairGrad(m, c) { const p = m.geometry.attributes.position, a = new T.Color(c.hair.c), b = new T.Color(c.hair.c2), o = new Float32Array(p.count * 3), q = new T.Color(); m.geometry.computeBoundingBox(); const y1 = this.D.chinY + this.D.hh * 0.75, y0 = Math.min(m.geometry.boundingBox.min.y, this.D.chinY + this.D.hh * 0.25), s = lerp(0.95, 0.25, c.hair.grad); for (let i = 0; i < p.count; i++) { const t = (y1 - p.getY(i)) / (y1 - y0), k = Math.min(1, Math.max(0, (t - s + 0.15) / (1.05 - s + 0.15))); q.copy(a).lerp(b, k * k * (3 - 2 * k)); o[i * 3] = q.r; o[i * 3 + 1] = q.g; o[i * 3 + 2] = q.b; } m.geometry.setAttribute('color', new T.BufferAttribute(o, 3)); }
   outline(on) {
-    for (const m of this.mesh.values()) {
-      let o = m.userData.out; const q = m.userData.mat.kind, want = on && !['face', 'text', 'lens', 'sunlens', 'glass'].includes(q);
-      if (!want) { if (o) { o.removeFromParent(); m.userData.out = null; } continue; }
-      if (!o) { const mt = new T.MeshBasicMaterial({ side: T.BackSide }); mt.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `float od = distance(cameraPosition, (modelMatrix * vec4(position, 1.0)).xyz);\nvec3 transformed = position + normal * clamp(od * 0.00062, 0.0004, 0.0042);`); }; o = m.isSkinnedMesh ? new T.SkinnedMesh(m.geometry, mt) : new T.Mesh(m.geometry, mt); if (m.isSkinnedMesh) o.bind(this.skel, new T.Matrix4()); o.userData.outline = true; o.frustumCulled = false; o.raycast = () => {}; m.userData.out = o; }
-      o.geometry = m.geometry; { const k = m.userData.mat, col = m.material.map ? (k.pat ? this.c.wear[k.pat + 'C'] : '#806080') : '#' + m.material.color.getHexString(); o.material.color.set(k.kind === 'hair' && !k.tie ? mix(this.c.hair.c, '#1c0f24', 0.66) : k.kind === 'skin' ? mix(col, '#7a2c2c', 0.62) : mix(col, '#241838', 0.68)); } if (o.parent !== m.parent) m.parent.add(o);
+    for (const m of this.meshes) {
+      let o = m.userData.out; const want = on && m.userData.line && m.visible;
+      if (!want) { if (o) { o.removeFromParent(); o.material.dispose(); m.userData.out = null; } continue; }
+      if (!o) { const mt = new T.MeshBasicMaterial({ side: T.BackSide }); mt.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `float od = distance(cameraPosition, (modelMatrix * vec4(position, 1.0)).xyz);\nvec3 transformed = position + normal * clamp(od * 0.00045, 0.0003, 0.0032);`); }; o = new T.SkinnedMesh(m.geometry, mt); o.userData.outline = true; o.frustumCulled = false; o.raycast = () => {}; m.userData.out = o; }
+      if (m.userData.cut !== !!o.material.alphaTest || (m.userData.cut && o.material.map !== m.material.map)) { o.material.alphaTest = m.userData.cut ? 0.5 : 0; o.material.map = m.userData.cut ? m.material.map : null; o.material.needsUpdate = true; }
+      o.geometry = m.geometry; o.skeleton = m.skeleton; o.bindMatrix.copy(m.bindMatrix); o.bindMatrixInverse.copy(m.bindMatrixInverse); o.material.color.set(m.userData.line); if (m.geometry.morphAttributes.position) { o.updateMorphTargets(); o.morphTargetInfluences = m.morphTargetInfluences; } if (o.parent !== this.group) this.group.add(o);
     }
   }
   /* ---------- 조립 부품 ---------- */
+  bone(b) { return this.bones[ALIAS[b] || b]; }
   unit(b) { return b === 'head' ? this.D.hh : this.D.L * 0.26; }
-  center(b) { return b === 'head' ? [0, this.D.hh * 0.47, 0] : [0, 0, 0]; }
+  center(b) { return b === 'head' ? [0, this.D.hh * 0.47 + this.D.chin, this.D.hh * 0.06] : [0, 0, 0]; }
   syncParts(c) {
     const keep = new Set();
     for (const p of c.parts) for (const mir of p.mir ? [0, 1] : [0]) {
       const id = p.id + (mir ? '~' : ''); keep.add(id); let m = this.parts.get(id);
-      if (!m) { m = new T.Mesh(shapeGeo(p.s), cmat()); m.castShadow = m.receiveShadow = true; m.userData.part = p.id; m.userData.mir = !!mir; m.name = 'part'; this.parts.set(id, m); }
+      if (!m) { m = new T.Mesh(shapeGeo(p.s), new T.MeshBasicMaterial()); m.castShadow = m.receiveShadow = true; m.userData.part = p.id; m.userData.mir = !!mir; m.name = 'part'; this.parts.set(id, m); }
       if (m.geometry !== shapeGeo(p.s)) m.geometry = shapeGeo(p.s);
       const mk = [p.c, p.m, c.view.style].join(); if (m.userData.mk !== mk) { m.userData.mk = mk; m.material.dispose(); m.material = material(p.m, p.c, c.view.style); }
       const bn = mir ? p.b.replace(/[LR]$/, (x) => (x === 'L' ? 'R' : 'L')) : p.b, u = this.unit(p.b), o = this.center(p.b), q = mir ? -1 : 1;
-      if (m.parent !== this.bones[bn]) this.bones[bn].add(m);
+      if (m.parent !== this.bone(bn)) this.bone(bn).add(m);
       m.position.set(p.p[0] * u * q + o[0], p.p[1] * u + o[1], p.p[2] * u + o[2]); m.rotation.set(p.r[0] * Math.PI / 180, p.r[1] * q * Math.PI / 180, p.r[2] * q * Math.PI / 180); m.scale.set(p.z[0] * u, p.z[1] * u, p.z[2] * u); m.visible = !p.hide;
     }
     for (const [k, m] of this.parts) if (!keep.has(k)) { m.removeFromParent(); m.material.dispose(); this.parts.delete(k); }
@@ -169,17 +168,41 @@ export class Person {
   readPart(p) { const m = this.parts.get(p.id), u = this.unit(p.b), o = this.center(p.b), f = (v) => Math.round(v * 1000) / 1000, d = (v) => Math.round((v * 180) / Math.PI * 10) / 10; p.p = [f((m.position.x - o[0]) / u), f((m.position.y - o[1]) / u), f((m.position.z - o[2]) / u)]; p.r = [d(m.rotation.x), d(m.rotation.y), d(m.rotation.z)]; p.z = m.scale.toArray().map((v) => Math.max(0.01, f(Math.abs(v) / u))); }
   /* ---------- 자세 ---------- */
   pose(v, y = 0) {
-    const q = boneQuats(v), D = this.D; for (const n in q) this.bones[n].quaternion.set(...q[n]);
-    this.bones.hips.position.set(...D.J.hips); this.bones.hips.updateMatrixWorld(true);
+    // 몸이 넓으면 팔을 조금 벌려 옷에 파묻히지 않게
+    const b = this.c.body, fat = Math.max(0, b.w * (b.hi + b.wa) / 2 - 1) * 42; if (fat) { v = { ...v }; for (const k of ['auL', 'auR']) if (v[k] < 40) v[k] += fat * (1 - Math.max(0, v[k] - 10) / 30); }
+    const q = boneQuats(v, { L: this.c.pose.hl, R: this.c.pose.hr }), D = this.D, R = Math.PI / 180; for (const n in q) if (this.bones[n]) this.bones[n].quaternion.set(...q[n]);
+    // 치마는 다리를 따라 들린다
+    for (const [b, s, w, fl] of this.skirt) {
+      const g = s === 'L' ? 1 : -1, lf = (v['lf' + s] || 0) * R, lu = (v['lu' + s] || 0) * R, ot = (v['lf' + (s === 'L' ? 'R' : 'L')] || 0) * R;
+      if (w === 'Front') b.rotation.set(-Math.max(0.02, lf * 1.02 - fl * smooth(0.4, 1.4, lf), ot * 0.3), 0, g * Math.max(0, lu) * 0.9); else if (w === 'Back') b.rotation.set(Math.max(0.02, -lf * 1.02, -ot * 0.3), 0, g * Math.max(0, lu) * 0.6); else b.rotation.set(-lf * 0.55, 0, g * (Math.max(0, lu) + Math.min(0.14, Math.abs(lf) * 0.14)));
+    }
+    this.bones.hips.position.set(...D.J.hips); this.group.updateMatrixWorld(true);
     // 가장 낮은 곳이 바닥에 닿게
     const t = new T.Vector3(); let lo = 1e9; const gy = this.group.matrixWorld.elements[13], at = (b, x, yy, z) => { t.set(x, yy, z).applyMatrix4(this.bones[b].matrixWorld); lo = Math.min(lo, t.y - gy); };
-    for (const s of ['L', 'R']) { at('foot' + s, 0, -D.ay, -D.fs * 0.3); at('foot' + s, 0, -D.ay, D.fs * 0.66); at('shin' + s, 0, 0, D.lr2); at('shin' + s, 0, 0, -D.lr2); at('hand' + s, 0, -D.hs * 0.2, 0); } at('hips', 0, -D.T * 0.16, -D.hw * 0.3);
+    for (const s of ['left', 'right']) { at(s + 'Foot', 0, -D.ay, -0.05 * D.foot); at(s + 'Foot', 0, -D.ay, 0.15 * D.foot); at(s + 'LowerLeg', 0, 0, D.g.LowerLeg[1]); at(s + 'LowerLeg', 0, 0, -D.g.LowerLeg[1]); at(s + 'Hand', 0, 0, 0); } at('hips', 0, -D.g.hips[1] * 1.25, -D.g.hips[1] * 0.5);
     this.bones.hips.position.y += y * D.L - lo; this.bones.hips.updateMatrixWorld(true);
+  }
+  face(blink = 0) {
+    const s = this.lay.get('face'); if (!s) return; const f = this.c.face, E = { ...(EXPR[f.expr] || {}) }, k = f.ek, v = {}; for (const n in E) v[n] = E[n] * k;
+    if (f.mouth !== 'auto') { for (const n in v) if (n.startsWith('MTH')) delete v[n]; Object.assign(v, MOUTH[f.mouth]); }
+    const shut = Math.max(v.EYE_Close || 0, v.EYE_Joy || 0); if (blink && shut < 0.5 && !v.EYE_Close_L) v.EYE_Close = Math.max(v.EYE_Close || 0, blink * (1 - shut));
+    for (const m of s.mesh) for (let i = 0; i < this.morphs.length; i++) m.morphTargetInfluences[i] = v[this.morphs[i]] || 0;
+  }
+  // 머리카락 흔들림
+  sway(dt, on) {
+    if (!on || dt <= 0) { for (const b of this.springs) { b.quaternion.identity(); b.userData.tip = null; } return; }
+    const V = (this.V = this.V || [0, 1, 2, 3, 4].map(() => new T.Vector3())), Q = (this.Q = this.Q || [0, 1].map(() => new T.Quaternion())), D = this.D, n = Math.min(3, Math.max(1, Math.round(dt * 60))), hc = this.bones.head.localToWorld(new T.Vector3(0, 0.11 * D.head, 0.005 * D.head)), hr = 0.095 * D.head;
+    for (const b of this.springs) {
+      const u = b.userData, ch = b.children.find((x) => x.isBone); const ax = ch ? V[0].copy(ch.position) : V[0].copy(b.position).setLength(0.05 * D.head), len = ax.length() || 0.03; ax.divideScalar(len);
+      b.quaternion.identity(); b.updateWorldMatrix(false, false); const o = V[1].setFromMatrixPosition(b.matrixWorld), pq = b.parent.getWorldQuaternion(Q[0]), rest = V[2].copy(ax).applyQuaternion(pq);
+      if (!u.tip) { u.tip = rest.clone().multiplyScalar(len).add(o); u.old = u.tip.clone(); }
+      for (let i = 0; i < n; i++) { const nx = V[3].copy(u.tip).sub(u.old).multiplyScalar(0.72).add(u.tip).addScaledVector(rest, 0.13 * len); nx.y -= 0.01 * len; u.old.copy(u.tip); nx.sub(o).setLength(len).add(o); const d = nx.distanceTo(hc); if (d < hr) nx.sub(hc).setLength(hr).add(hc).sub(o).setLength(len).add(o); u.tip.copy(nx); }
+      const dir = V[4].copy(u.tip).sub(o).normalize().applyQuaternion(Q[1].copy(pq).invert()); b.quaternion.setFromUnitVectors(ax, dir); b.updateWorldMatrix(false, false);
+    }
   }
   tick(sec, still) {
     const c = this.c, p = still || c.pose.anim === 'none' ? c.pose.v : animPose(c.pose.anim, sec, c.pose.v); this.pose(p, p.y || 0);
-    const b = !still && c.face.expr !== 'sleep' && sec % 3.7 > 3.58, f = this.mesh.get('face'); if (f && b !== (f.material.map === this.tx.blink)) f.material.map = b ? this.tx.blink : this.tx.face;
+    const t = sec % 3.9, b = still ? 0 : t > 3.7 ? Math.sin(((t - 3.7) / 0.2) * Math.PI) : 0; this.face(b); this.sway(Math.min(0.06, sec - this.last), !still); this.last = sec;
   }
 }
-const lerp = (a, b, t) => a + (b - a) * t;
-export { T };
+export { T, mix };

@@ -123,7 +123,7 @@ window.CATALOG = {
       group: 'tools', keywords: '가챠 뽑기 천장 소프트천장 픽업 반천장 확률 기댓값 돌파 명함 10연 계산기 시뮬레이터 gacha pity soft pity banner rate simulator calculator' },
     { href: 'tools/pixel/', name: '케모미미 도트 그림판', desc: '한 칸씩 찍는 도트(픽셀 아트) 그림판. 레이어·애니메이션 프레임·양파 껍질·대칭 그리기·선택 돌리기, PNG·스프라이트 시트·GIF로 내보내기. 친구들 얼굴 예시 그림도', emoji: '🎨', color: 'g-pink',
       group: 'tools', keywords: '도트 픽셀 픽셀아트 그림판 그림 그리기 애니메이션 스프라이트 gif png 레이어 pixel art editor sprite animation drawing' },
-    { href: 'tools/char3d/', name: '3D 캐릭터 만들기', desc: '체형·얼굴·머리·옷·소품을 골라 3D 사람 캐릭터를 꾸미고, 공·뿔·별 같은 도형을 붙여 조립하는 도구. 자세와 걷기·춤 움직임, PNG 그림·GLB(블렌더·유니티)·STL(3D 프린터) 저장까지', emoji: '🧍', color: 'g-violet',
+    { href: 'tools/char3d/', name: '3D 캐릭터 만들기', desc: '체형·얼굴·머리·옷을 골라 애니풍 3D 사람 캐릭터를 꾸미고, 공·뿔·별 같은 도형을 붙여 조립하는 도구. 자세와 걷기·춤 움직임, PNG 그림·GLB(블렌더·유니티)·STL(3D 프린터) 저장까지', emoji: '🧍', color: 'g-violet',
       group: 'tools', keywords: '3d 캐릭터 만들기 사람 아바타 꾸미기 커스터마이징 조립 모델링 피규어 3d프린터 glb stl 블렌더 유니티 character creator avatar maker', updated: '2027-01-01' },
     { href: 'tools/typing/', name: '케모미미 타자 연습', desc: '한글 두벌식과 영어 자판 타자 연습. 자리 연습 단계, 낱말, 속담·짧은 글, 케모미미 친구 이야기 긴 글로 타수와 정확도를 기르고, 틀린 자모 순위와 약한 키 연습, 날짜별 기록 그래프까지', emoji: '⌨️', color: 'g-sky',
       group: 'tools', keywords: '타자 타자연습 한글 영어 두벌식 자판 키보드 타수 분당타수 정확도 자리연습 낱말 속담 긴글 typing keyboard wpm cpm practice korean', best: 'typing-best', fmt: 'cpm', updated: '2027-01-01' }

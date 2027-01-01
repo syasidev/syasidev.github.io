@@ -1,7 +1,6 @@
 // 자세 숫자 → 뼈 회전, 움직임(시간 → 자세 숫자)
 import { POSES } from './model.js';
-import { REST } from './body.js';
-import { clamp } from './sdf.js';
+import { clamp } from './rig.js';
 const D2R = Math.PI / 180, TAU = Math.PI * 2;
 
 // 사원수 [x,y,z,w]
@@ -9,22 +8,31 @@ export const qmul = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * 
 const rx = (a) => [Math.sin(a / 2), 0, 0, Math.cos(a / 2)], ry = (a) => [0, Math.sin(a / 2), 0, Math.cos(a / 2)], rz = (a) => [0, 0, Math.sin(a / 2), Math.cos(a / 2)];
 const M = (...q) => q.reduce(qmul);
 
-export function boneQuats(p) {
+// 쉬는 자세는 팔을 옆으로 뻗은 T자세. 팔 숫자는 '아래로 늘어뜨린 팔'을 기준으로 읽는다.
+const REST = Math.PI / 2;
+// 손 모양: [엄지, 검지, 중지, 약지, 새끼] 굽힘(도), 벌림
+const HANDS = { relax: [[12, 22, 26, 30, 34], 2], open: [[-8, 2, 1, 2, 3], 9], fist: [[38, 84, 86, 86, 84], 0], v: [[44, 2, 2, 84, 86], 11], point: [[40, 2, 84, 86, 86], 0], grip: [[26, 64, 68, 70, 70], 1] };
+const FING = ['Thumb', 'Index', 'Middle', 'Ring', 'Little'];
+export function boneQuats(p, hands = {}) {
   const d = (k) => (p[k] || 0) * D2R, o = {};
   o.hips = M(ry(d('turn') * 0.35), rz(-d('side') * 0.2));
-  o.spine = M(ry(d('turn') * 0.3), rx(d('lean') * 0.5), rz(-d('side') * 0.4));
-  o.chest = M(ry(d('turn') * 0.35), rx(d('lean') * 0.5), rz(-d('side') * 0.4));
+  o.spine = M(ry(d('turn') * 0.25), rx(d('lean') * 0.4), rz(-d('side') * 0.35));
+  o.chest = M(ry(d('turn') * 0.2), rx(d('lean') * 0.3), rz(-d('side') * 0.25));
+  o.upperChest = M(ry(d('turn') * 0.2), rx(d('lean') * 0.3), rz(-d('side') * 0.2));
   o.neck = M(ry(d('hr') * 0.35), rx(d('hd') * 0.35), rz(-d('ht') * 0.35));
   o.head = M(ry(d('hr') * 0.65), rx(d('hd') * 0.65), rz(-d('ht') * 0.65));
-  for (const [s, q] of [['L', 1], ['R', -1]]) {
-    const un = rz(-q * REST), re = rz(q * REST);
-    o['arm' + s] = M(rx(-d('af' + s)), rz(q * d('au' + s)), ry(q * d('at' + s)), un);
-    o['fore' + s] = M(re, rx(-d('ae' + s)), un);
-    o['hand' + s] = M(re, rx(d('wr' + s) || 0), un);
-    const lf = d('lf' + s), lk = d('lk' + s), lu = d('lu' + s);
-    o['leg' + s] = M(rx(-lf), rz(q * lu)); o['shin' + s] = rx(lk);
+  for (const [s, q, S] of [['left', 1, 'L'], ['right', -1, 'R']]) {
+    const un = rz(-q * REST), re = rz(q * REST), up = Math.max(d('au' + S), d('af' + S) * 0.7), sh = q * clamp(up - 1.0, 0, 1.6) * 0.3 - q * 0.05;
+    o[s + 'Shoulder'] = rz(sh);
+    o[s + 'UpperArm'] = M(rz(-sh), rx(-d('af' + S)), rz(q * d('au' + S)), ry(q * d('at' + S)), un);
+    o[s + 'LowerArm'] = M(re, rx(-d('ae' + S)), un);
+    o[s + 'Hand'] = M(re, rx(d('wr' + S) || 0), un);
+    const lf = d('lf' + S), lk = d('lk' + S), lu = d('lu' + S);
+    o[s + 'UpperLeg'] = M(rx(-lf), rz(q * lu)); o[s + 'LowerLeg'] = rx(lk);
     const fl = p.ft === undefined ? 1 : p.ft;
-    o['foot' + s] = M(rz(-q * lu * fl), rx(clamp((lf - lk) * fl, -0.9, 0.7)));
+    o[s + 'Foot'] = M(rz(-q * lu * fl), rx(clamp((lf - lk) * fl, -0.9, 0.7)));
+    const [c, sp] = HANDS[hands[S] || 'relax'] || HANDS.relax;
+    FING.forEach((f, i) => { const b = c[i] * D2R; if (i === 0) { o[s + 'ThumbProximal'] = M(ry(q * b * 0.5), rz(-q * b * 0.35)); o[s + 'ThumbIntermediate'] = ry(q * b * 0.7); o[s + 'ThumbDistal'] = ry(q * b * 0.7); return; } o[s + f + 'Proximal'] = M(rz(-q * b), ry(q * (i - 2.5) * sp * D2R)); o[s + f + 'Intermediate'] = rz(-q * b * 1.05); o[s + f + 'Distal'] = rz(-q * b * 0.7); });
   }
   return o;
 }

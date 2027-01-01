@@ -1,33 +1,45 @@
-// node tools/char3d/test/check.mjs — 모든 고르기가 멀쩡한 메시를 만드는지, 데이터 검사가 튼튼한지
-import { Builder } from '../js/build.js';
-import { OPT, NUM, PRESETS, KITS, POSES, ANIMS, norm, random } from '../js/model.js';
-import { ANIM, boneQuats } from '../js/anim.js';
-let bad = 0, n = 0; const fail = (m) => { bad++; console.log('✗', m); };
-function mesh(name, p) {
-  const g = p.geo, c = g.pos.length / 3, full = g.full || g.idx; n++;
-  for (const a of [g.pos, g.nor, g.uv, g.sw]) if (a) for (const v of a) if (!Number.isFinite(v)) return fail(`${name}/${p.key} 숫자 아님`);
-  if (!full.length) return fail(`${name}/${p.key} 빈 메시`);
-  for (const i of full) if (i >= c) return fail(`${name}/${p.key} 번호 벗어남`);
-  if (!p.bone && (!g.si || g.si.length !== c * 4)) return fail(`${name}/${p.key} 뼈 무게 없음`);
-  if (g.sw) for (let i = 0; i < c; i++) { const s = g.sw[i * 4] + g.sw[i * 4 + 1] + g.sw[i * 4 + 2] + g.sw[i * 4 + 3]; if (Math.abs(s - 1) > 1e-3) return fail(`${name}/${p.key} 무게 합 ${s}`); }
-  if (['face', 'text'].includes(p.mat.kind)) return;
-  // 닫힌 모양인지 (무늬 이음새는 자리로 합쳐서 본다)
-  const id = new Map(), q = new Int32Array(c); for (let i = 0; i < c; i++) { const k = `${g.pos[i * 3]},${g.pos[i * 3 + 1]},${g.pos[i * 3 + 2]}`; if (!id.has(k)) id.set(k, id.size); q[i] = id.get(k); }
-  const e = new Map(), N = id.size; for (let i = 0; i < full.length; i += 3) for (let k = 0; k < 3; k++) { const a = q[full[i + k]], b = q[full[i + (k + 1) % 3]]; if (a === b) continue; const K = a < b ? a * N + b : b * N + a; e.set(K, (e.get(K) || 0) + (a < b ? 1 : -1)); }
-  let o = 0; for (const v of e.values()) if (v) o++; if (o) fail(`${name}/${p.key} 열린 모서리 ${o}`);
+// node tools/char3d/test/check.mjs : 데이터·조각·뼈대 점검
+import fs from 'fs';
+import { OPT, PRESETS, KITS, POSES, ANIMS, NUM, norm, random, label } from '../js/model.js';
+import { boneQuats, animPose, ANIM } from '../js/anim.js';
+import { decode } from '../js/kit.js';
+import { makeRig, refit, regions, hideIdx, faceInfo, faceWarp, hairWarp, ALIAS } from '../js/rig.js';
+import { layers, EXPR, MOUTH } from '../js/wear.js';
+const dir = new URL('../parts/', import.meta.url), man = JSON.parse(fs.readFileSync(new URL('parts.json', dir))); let bad = 0, n = 0;
+const ok = (c, m) => { n++; if (!c) { bad++; if (bad < 30) console.log('✗', m); } };
+const file = (f) => fs.existsSync(new URL(f, dir)), cache = {}, get = (p) => (cache[p] ||= decode(man.part[p], new Uint8Array(fs.readFileSync(new URL(p + '.bin', dir))).buffer));
+const rng = (s) => () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+// 1. 데이터: 무엇이 들어와도 같은 모양, 두 번 다듬어도 그대로
+const same = (d, m) => { const a = norm(d); ok(JSON.stringify(norm(a)) === JSON.stringify(a), m); return a; };
+for (const d of [null, 3, 'x', [], {}, { body: 3, parts: 'a' }, { body: { h: 1e9 }, face: { base: '<b>' }, parts: [null, { s: 'zz', p: [NaN] }] }, { v: 1, hair: { f: 'long', len: 2 }, wear: { top: 'gown' } }]) same(d, 'norm ' + JSON.stringify(d));
+for (const p of PRESETS) { const a = same(p[1], p[0]); for (const s of ['body', 'face', 'hair', 'wear']) for (const k in p[1][s] || {}) ok(JSON.stringify(a[s][k]) === JSON.stringify(p[1][s][k]), `예시 ${p[0]} ${s}.${k}`); }
+for (let i = 0; i < 300; i++) same(random(rng(i + 1)), 'random ' + i);
+for (const k of KITS) for (const q of k[1]) { ok(label('shape', q.s) !== q.s && label('bone', q.b) !== q.b, k[0]); ok(ALIAS[q.b], k[0]); }
+
+// 2. 조각 파일
+for (const p in man.part) { const d = get(p), B = d.bones.length + d.extra.length; ok(d.pos.length === d.n * 3 && d.idx.every((i) => i < d.n), p + ' 번호'); ok(d.j.every((j) => j < B), p + ' 뼈 번호'); for (let i = 0; i < d.n; i++) { const w = d.w.subarray(i * 4, i * 4 + 4); if (w[0] + w[1] + w[2] + w[3] !== 255) { ok(false, p + ' 무게 합'); break; } } ok(d.bones.every((b) => man.rig[d.rig][b]), p + ' 뼈 이름'); ok(d.g.reduce((a, g) => a + g[2], 0) === d.idx.length, p + ' 묶음'); }
+
+// 3. 고를 수 있는 모든 것에 파일이 있는지, 재질이 나오는지
+const look = (c, m) => { for (const l of layers(c)) { ok(man.part[l.part], m + ' 조각 ' + l.part); for (const f of [...(l.img || []), ...(l.px || [])]) ok(file(f + '.webp'), m + ' 그림 ' + f); for (const g of man.part[l.part].g) { const q = l.look(g[0], c); ok(q && q.kind, m + ' 재질 ' + l.part + '/' + g[0]); if (q.img) ok(l.img.includes(q.img), m + ' 준비 안 한 그림 ' + q.img); } } };
+const where = { base: 'body.base', face: 'face.base', iris: 'face.iris', lash: 'face.lash', brow: 'face.brow', hf: 'hair.f', hb: 'hair.b', hx: 'hair.x', top: 'wear.top', bot: 'wear.bot', neck: 'wear.neck', shoe: 'wear.shoe', sock: 'wear.sock' };
+for (const sex of ['f', 'm']) for (const k in where) for (const [v] of OPT[k]) { const c = norm({ body: { base: sex } }), [a, b] = where[k].split('.'); c[a][b] = v; look(c, `${sex} ${k}=${v}`); }
+for (const [v] of OPT.expr) ok(v === 'none' || EXPR[v], '표정 ' + v); for (const [v] of OPT.mouth) ok(v === 'auto' || MOUTH[v], '입 ' + v);
+for (const [b] of OPT.face) { const m = get('face_' + b).mor; for (const E of [...Object.values(EXPR), ...Object.values(MOUTH)]) for (const k in E) ok(m[k], `${b} 얼굴에 ${k}`); }
+
+// 4. 뼈대 맞추기: 체형 끝값에서도 숫자가 멀쩡하고, 키가 맞고, 조각이 몸에서 멀리 벗어나지 않는지
+const ext = [{}, ...Object.entries(NUM.body).flatMap(([k, [a, b]]) => [{ [k]: a }, { [k]: b }])];
+for (const sex of ['f', 'm']) for (const e of ext) {
+  const c = norm({ body: { base: sex, ...e } }), D = makeRig(man.rig, { ...c.body, fh: man.rig.vic.leftFoot[2] }); ok(Math.abs(D.J.head[1] + 0.222 * D.head - c.body.h / 100) < 0.02, `키 ${sex} ${JSON.stringify(e)}`);
+  for (const p of Object.keys(e).length && !/^(h|w|head|limb)$/.test(Object.keys(e)[0]) ? ['body_' + sex, 'hoodie', 'pants'] : Object.keys(man.part)) { const r = refit(get(p), man.rig, D, {}); let fin = true, lo = 9, hi = -9; for (let i = 0; i < r.pos.length; i++) { const v = r.pos[i]; if (!isFinite(v)) fin = false; if (i % 3 === 1) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } ok(fin && lo > -0.12 && hi < D.J.head[1] + 0.45 * D.head, `${p} ${sex} ${JSON.stringify(e)} ${lo.toFixed(2)} ${hi.toFixed(2)}`); }
 }
-const B = new Builder(), run = (name, d) => { try { for (const p of B.build(norm(d), 1).parts) mesh(name, p); } catch (er) { fail(`${name}: ${er.stack}`); } };
-for (const [t, d] of PRESETS) run(t, d);
-const base = { hair: { b: 'bob' } };
-for (const k of ['top', 'bot', 'outer', 'shoe', 'sock']) for (const [v] of OPT[k]) run(`${k}:${v}`, { ...base, wear: { [k]: v, topP: 'check', botP: 'dot', outP: 'stripe' } });
-for (const k of ['hat', 'glass', 'neck', 'back']) for (const [v] of OPT[k]) run(`${k}:${v}`, { ...base, acc: { [k]: v } });
-for (const [v] of OPT.hf) run(`hf:${v}`, { hair: { f: v } }); for (const [v] of OPT.hb) run(`hb:${v}`, { hair: { b: v } }); for (const [v] of OPT.beard) run(`beard:${v}`, { face: { beard: v } }); for (const [v] of OPT.hand) run(`hand:${v}`, { pose: { hl: v, hr: v } });
-for (const s of ['body', 'face', 'hair']) for (const e of [0, 1]) run(`${s} ${e ? '최대' : '최소'}`, { [s]: Object.fromEntries(Object.entries(NUM[s]).map(([k, r]) => [k, r[e]])), face: s === 'face' ? Object.fromEntries(Object.entries(NUM.face).map(([k, r]) => [k, r[e]])) : { ear: 'elf' } });
-let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646; for (let i = 0; i < 12; i++) run(`무작위 ${i}`, random(rnd));
-// 데이터 검사
-for (const x of [null, 5, 'a', [], { body: 3, parts: [null, 1, { s: 'zzz', p: 'x', z: [NaN, -5, 1e9] }], pose: { v: { lean: 'a' }, anim: 'x' }, hair: { c: 'red' } }]) { const a = norm(x); if (JSON.stringify(norm(a)) !== JSON.stringify(a)) fail('norm이 두 번째에 달라짐'); }
-if (norm({ parts: Array(200).fill({ s: 'ball' }) }).parts.length !== 80) fail('부품 수 제한');
-if (new Set(norm({ parts: Array(9).fill({ id: 'a' }) }).parts.map((p) => p.id)).size !== 9) fail('부품 번호 겹침');
-for (const [name, ps] of KITS) { const a = norm({ parts: ps }).parts; ps.forEach((p, i) => { if (a[i].s !== p.s || a[i].b !== p.b || a[i].m !== p.m || a[i].z.join() !== p.z.join()) fail(`묶음 ${name} ${i}`); }); }
-for (const [k] of ANIMS) { if (k === 'none') continue; const [, f] = ANIM[k], v0 = f(0, POSES.stand[1]), v1 = f(0.99999, POSES.stand[1]); for (const q in v0) if (Math.abs(v0[q] - v1[q]) > 0.5) fail(`움직임 ${k} ${q} 이어지지 않음`); for (let t = 0; t < 1; t += 0.05) for (const q of Object.values(boneQuats(f(t, POSES.stand[1])))) if (Math.abs(Math.hypot(...q) - 1) > 1e-6) fail(`움직임 ${k} 회전`); }
-console.log(bad ? `문제 ${bad}개` : `모두 통과 (메시 ${n}개)`); process.exit(bad ? 1 : 0);
+const D0 = makeRig(man.rig, { ...norm({}).body, fh: 0.09 });
+for (const [b] of OPT.face) { const f = get('face_' + b), I = faceInfo(f, man.rig); for (const k in NUM.face) for (const e of NUM.face[k].slice(0, 2)) { const r = refit(f, man.rig, D0, { warp: faceWarp({ ...norm({}).face, [k]: e }, I) }); ok(r.pos.every(isFinite), `얼굴 ${b} ${k}`); } }
+for (const [b] of OPT.hb) if (b !== 'none') for (const len of [0.4, 2.6]) ok(refit(get('hb_' + b), man.rig, D0, { warp: hairWarp({ ...norm({}).hair, len }, true) }).pos.every(isFinite), '머리 ' + b);
+for (const s of ['f', 'm']) { const b = get('body_' + s), R = regions(b, man.rig); const all = hideIdx(b, R, {}).length; ok(all === b.idx.length, '안 가림'); for (const c of [norm({ body: { base: s }, wear: { top: 'hoodie', bot: 'pants' } })]) { const h = {}; for (const l of layers(c)) for (const k in l.hide || {}) (h[k] = h[k] || []).push(...l.hide[k]); const m = hideIdx(b, R, h).length; ok(m < all * 0.8 && m > 0, `가리기 ${s} ${m}/${all}`); } }
+
+// 5. 자세와 움직임
+const unit = (q, m) => { for (const k in q) ok(Math.abs(Math.hypot(...q[k]) - 1) < 1e-3, m + ' ' + k); for (const k in q) ok(D0.J[k], '뼈 이름 ' + k); };
+for (const k in POSES) unit(boneQuats(POSES[k][1], { L: POSES[k][2], R: POSES[k][3] }), k);
+for (const [id] of ANIMS) if (ANIM[id]) { const d = ANIM[id][0], a = animPose(id, 0, POSES.stand[1]), b = animPose(id, d * 0.9999, POSES.stand[1]); for (let i = 0; i < 20; i++) unit(boneQuats(animPose(id, (d * i) / 20, POSES.stand[1]), { L: 'relax', R: 'relax' }), id); for (const k in a) ok(Math.abs(a[k] - b[k]) < (k === 'y' ? 0.02 : 2), `${id} 이음새 ${k}`); }
+console.log(bad ? `✗ ${bad}건 실패 / ${n}` : `✓ ${n}건 모두 통과`); process.exit(bad ? 1 : 0);

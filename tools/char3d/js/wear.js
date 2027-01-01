@@ -1,0 +1,53 @@
+// 고른 것 → 조각 목록 (어느 파일, 어느 그림, 몸의 어디를 가리는지)
+import { mix } from './paint.js';
+import { DRESS } from './model.js';
+const INK = '#2a1a38', line = (c) => mix(c, INK, 0.62);
+// 머리: 모델마다 그림과 칸의 뜻 (main 머리색, acc 장식색)
+const HAIR = { shibu: { h1: 'shibu1' }, shino: { h1: 'shibu1' }, vic: { h1: 'vic1', h2: 'vic2', h3: 'vic2' }, vita: { h1: 'vita1', h2: 'vita1' }, hsf: { h1: 'hsf1', h2: 'hsf2' }, saku: { h1: 'shibu1', h2: 'shibu1' }, hsm: { h1: 'hsm1' } };
+const hair = (k, s) => ({ key: 'h' + s, hair: s, part: `h${s}_${k}`, img: [...(s === 'x' ? [] : ['h_cap']), ...Object.values((s === 'x' ? DECO : HAIR)[k]).map((v) => 'h_' + v.replace('!', ''))], look: (slot, c) => { const g = c.hair.grad > 0.01; if (slot === 'cap') return { kind: 'hair', img: 'h_cap', c: c.hair.c, vc: g, cut: true, line: null }; const q = (s === 'x' ? DECO : HAIR)[k], t = q[slot] || q.h1, acc = t[0] === '!'; return { kind: acc ? 'cloth' : 'hair', img: 'h_' + t.replace('!', ''), c: acc ? c.hair.c3 : c.hair.c, vc: g && !acc, line: line(acc ? c.hair.c3 : c.hair.c) }; } });
+
+export const TOP = {
+  hoodie: { part: 'hoodie', tex: 'c_hoodie', tile: [7, 7], at: [0.5, 0.7, 0.2, 0], hide: { t: [[-0.02, 0.97]], a: [[-1, 1.75]] } },
+  sweat: { part: 'sweat', tex: 'c_hoodie', tile: [7, 7], at: [0.5, 0.7, 0.2, 0], hide: { t: [[-0.02, 0.9]], a: [[-1, 1.75]] } },
+  tee: { part: 'tee', tex: 'c_hoodie', tile: [7, 7], at: [0.5, 0.7, 0.2, 0], hide: { t: [[-0.02, 0.9]], a: [[-1, 0.88]] } },
+  vest: { part: { f: 'vest_f', m: 'vest_m' }, tex: 'c_vest', zone: 'c_vest_z', tile: [7, 7], at: [0.5, 0.72, 0.16, 0], hide: { t: [[-0.02, 0.9]], a: [[-1, 0.4]] } },
+  blouse: { part: 'blouse', tex: 'c_onep', tile: [8, 8], at: [0.5, 0.42, 0.12, 0], hide: { t: [[0.42, 0.88]], m: [[0.42, 1.06]], a: [[-1, 1.6]] } },
+  dress: { part: 'blouse', tex: 'c_onep', tile: [8, 8], at: [0.5, 0.42, 0.12, 0], hide: { t: [[0.12, 0.88]], m: [[0.12, 1.06]], a: [[-1, 1.6]] } },
+  rose: { part: 'blouse', tex: 'c_onep_vic', hide: { t: [[0.12, 0.88]], m: [[0.12, 1.06]], a: [[-1, 1.3]] } },
+  night: { part: 'blouse', tex: 'c_onep_dark', hide: { t: [[0.12, 0.88]], m: [[0.12, 1.06]], a: [[-1, 1.3]] } }
+};
+export const BOT = {
+  pants: { part: 'pants', tex: 'c_pants', tile: [8, 8], hide: { t: [[-9, 0.02]], l: [[-1, 1.9]] } },
+  short: { part: 'short', tex: 'c_pants', tile: [8, 8], hide: { t: [[-9, 0.02]], l: [[-1, 0.6]] } },
+  pleat: { part: 'pleat', tex: 'c_pleat', tile: [10, 5], skirt: true, hide: {} },
+  skirt: { part: 'skirt', tex: 'c_onep', tile: [8, 8], skirt: true, hide: {} }
+};
+const SHOE = { sneaker: { part: 'pumps', tex: 'c_pumps', hide: { f: [[0, 9]] } }, loafer: { part: { f: 'loafer_f', m: 'loafer_m' }, tex: 'c_loafer', hide: { f: [[0, 9]] } }, ribbon: { part: 'pumps', tex: 'c_pumps_vic' }, strap: { part: 'pumps', tex: 'c_pumps_dark' } };
+const DECO = { cat: { h1: 'hsf1', h2: '!hsf2' }, horn: { h3: '!vita3' }, pin: { h2: '!shibu2' }, band: { h2: '!shino2' } };
+const hides = (h, sex) => { if (!h || !h.m) return h; const { m, ...q } = h; return sex === 'm' ? { ...q, t: m } : q; };
+const pick = (p, sex) => (typeof p === 'string' ? p : p[sex]);
+const fab = (key, t, sex, o, ext = {}) => ({ key, part: pick(t.part, sex), px: [t.tex, t.zone].filter(Boolean), hide: hides(t.hide, sex), skirt: t.skirt, ...ext, look: (slot, c) => { const q = o(c); return { kind: 'cloth', two: true, cut: true, line: q.cols ? line(q.cols[0]) : '#3a2448', cloth: { tex: t.tex, zone: t.zone, tile: t.tile, at: t.at, cut: t.cut, ...q } }; } });
+
+export function layers(c) {
+  const sex = c.body.base, w = c.wear, fb = c.face.base, man = ['saku', 'hsm'].includes(fb), o = [];
+  o.push({ key: 'body', part: 'body_' + sex, px: ['skin_body', 'skin_body_z'], look: () => ({ kind: 'skin', body: true, line: mix(c.body.skin, '#7a2c2c', 0.6) }) });
+  const sk = man ? 'skin_face_m' : 'skin_face_f', iris = 'e_iris_' + c.face.iris, lash = c.face.lash, brow = c.face.brow, shine = 'e_shine_' + (c.face.iris === 'vic' ? 'vic' : 'shibu'), ln = 'e_line_' + (lash === 'none' ? 'hsm' : lash);
+  o.push({ key: 'face', part: 'face_' + fb, img: [sk, man ? 'skin_scalp_m' : 'skin_scalp_f', 'e_white', 'e_mouth', shine, ln, ...(lash === 'none' ? [] : ['e_lash_' + lash]), ...(brow === 'none' ? [] : ['e_brow_' + brow])], px: [iris], look: (s, d) => {
+    const dark = mix(mix(d.hair.c, '#2a1424', 0.62), '#1a0c18', 0.15), bc = d.face.browOwn ? d.face.browC : mix(d.hair.c, '#4a2436', 0.35);
+    if (s === 'skin') return { kind: 'face', face: sk, scalp: d.hair.b === 'none' && d.hair.f === 'none' ? null : man ? 'skin_scalp_m' : 'skin_scalp_f', line: d.hair.b === 'none' ? null : mix(d.body.skin, '#7a2c2c', 0.6) }; if (s === 'white') return { kind: 'eye', img: 'e_white' }; if (s === 'mouth') return { kind: 'eye', img: 'e_mouth' };
+    if (s === 'iris') return { kind: 'eye', iris, order: 1 }; if (s === 'shine') return { kind: 'eye', img: shine, order: 2 }; if (s === 'line') return { kind: 'eye', img: ln, c: dark, order: 3 };
+    if (s === 'lash') return lash === 'none' ? { none: true, kind: 'eye' } : { kind: 'eye', img: 'e_lash_' + lash, c: dark, order: 4 }; return brow === 'none' ? { none: true, kind: 'eye' } : { kind: 'eye', img: 'e_brow_' + brow, c: bc, order: 5 };
+  } });
+  if (c.hair.f !== 'none') o.push(hair(c.hair.f, 'f')); if (c.hair.b !== 'none') o.push(hair(c.hair.b, 'b'));
+  if (c.hair.x !== 'none') o.push(hair(c.hair.x, 'x'));
+  const T = TOP[w.top], dress = DRESS.includes(w.top), full = ['rose', 'night'].includes(w.top), tc = (d) => (full ? { hue: d.wear.hue } : { cols: [d.wear.topC, d.wear.topC2, d.wear.topC3], pat: d.wear.topP, text: d.wear.txt });
+  o.push(fab('top', T, sex, tc, { grow: ['hoodie', 'sweat', 'tee'].includes(w.top) && sex === 'f' ? 1.1 : 1 }));
+  const B = dress ? { ...BOT.skirt, tex: T.tex } : BOT[w.bot]; o.push(fab('bot', B, sex, dress ? (d) => { const q = tc(d); delete q.text; return q; } : (d) => ({ cols: [d.wear.botC, d.wear.botC2, d.wear.botC2], pat: d.wear.botP }), { grow: dress ? 1 : w.bot === 'pants' ? (sex === 'f' ? 1.12 : 1) : w.bot === 'short' ? (1.14) : 1.06, back: true, tuck: !['pleat', 'skirt'].includes(w.bot) || dress || w.top === 'blouse' ? 0 : w.top === 'vest' && w.bot === 'pleat' ? 0.07 : 0.24 }));
+  if (w.neck !== 'none') o.push(fab('neck', { part: w.neck, tex: 'c_' + w.neck }, sex, (d) => ({ cols: [d.wear.neckC, '#ffffff', '#ffffff'] })));
+  if (['hoodie', 'sweat', 'tee'].includes(w.top) && ['pleat', 'skirt'].includes(w.bot)) o[o.length - (w.neck === 'none' ? 1 : 2)].hide = { t: [[-0.35, 0]], l: [[-1, 0.16]] };
+  const S = SHOE[w.shoe], sf = S.tex.includes('_pumps_'); o.push(fab('shoe', S, sex, (d) => (sf ? {} : { cols: [d.wear.shoeC, '#ffffff', '#ffffff'] })));
+  return o;
+}
+// 표정 → 얼굴 움직임
+export const EXPR = { smile: { MTH_Fun: 1, BRW_Fun: 0.6, EYE_Joy: 0.12 }, happy: { EYE_Joy: 1, MTH_Joy: 1, BRW_Joy: 1 }, wow: { EYE_Surprised: 1, MTH_Surprised: 1, BRW_Surprised: 1 }, angry: { EYE_Angry: 1, MTH_Angry: 1, BRW_Angry: 1 }, sad: { EYE_Sorrow: 1, MTH_Sorrow: 1, BRW_Sorrow: 1 }, wink: { EYE_Joy_L: 1, MTH_Fun: 1, BRW_Joy: 0.5 }, sleep: { EYE_Close: 1, BRW_Fun: 0.5 }, pout: { MTH_U: 0.35, MTH_Down: 0.8, BRW_Angry: 0.7, EYE_Angry: 0.4 } };
+export const MOUTH = { a: { MTH_A: 1 }, i: { MTH_I: 1 }, u: { MTH_U: 1 }, e: { MTH_E: 1 }, o: { MTH_O: 1 }, up: { MTH_Up: 1 }, down: { MTH_Down: 1 } };

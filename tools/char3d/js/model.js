@@ -1,55 +1,53 @@
 // 캐릭터 데이터: 기본값, 고를 수 있는 것, 검사, 무작위, 예시. 노드에서도 돌아감.
-import { clamp } from './sdf.js';
+import { clamp } from './rig.js';
 
 export const OPT = {
-  ear: [['human', '사람 귀'], ['elf', '요정 귀']],
-  eye: [['round', '동그란 눈'], ['almond', '또렷한 눈'], ['droop', '처진 눈'], ['sharp', '날카로운 눈'], ['sleepy', '졸린 눈'], ['star', '반짝이는 눈'], ['simple', '담백한 눈'], ['dot', '점 눈'], ['smile', '웃는 눈']],
-  brow: [['soft', '부드럽게'], ['flat', '일자'], ['arch', '둥글게'], ['thick', '진하게'], ['thin', '가늘게'], ['angry', '치켜올린'], ['sad', '처진'], ['none', '없음']],
-  mouth: [['smile', '미소'], ['grin', '활짝'], ['cat', '고양이 입'], ['small', '작은 입'], ['flat', '다문 입'], ['open', '벌린 입'], ['lips', '입술'], ['smirk', '씨익'], ['tongue', '메롱'], ['frown', '시무룩']],
-  beard: [['none', '없음'], ['mus', '콧수염'], ['goatee', '턱수염'], ['full', '덥수룩']],
-  expr: [['none', '기본'], ['happy', '기쁨'], ['laugh', '폭소'], ['wow', '놀람'], ['angry', '화남'], ['sad', '슬픔'], ['wink', '윙크'], ['sleep', '잠듦']],
-  hf: [['soft', '자연스럽게'], ['bang', '일자'], ['side', '옆으로'], ['mid', '가운데 가르마'], ['spike', '삐죽삐죽'], ['veil', '한쪽 눈 가림'], ['curtain', '길게 내린'], ['back', '올백']],
-  hb: [['short', '짧은 머리'], ['bob', '단발'], ['medium', '어깨까지'], ['long', '긴 생머리'], ['wave', '긴 물결머리'], ['pony', '포니테일'], ['twin', '양갈래'], ['braid', '땋은 머리'], ['bun', '올림머리'], ['buns', '양쪽 당고'], ['spiky', '삐죽 머리'], ['curl', '곱슬머리'], ['afro', '폭탄 머리'], ['buzz', '아주 짧게'], ['none', '민머리']],
-  hx: [['none', '없음'], ['ahoge', '더듬이 한 가닥'], ['ahoge2', '더듬이 두 가닥']],
-  top: [['tee', '반팔 티'], ['long', '긴팔 티'], ['tank', '민소매'], ['shirt', '셔츠'], ['hoodie', '후드티'], ['over', '오버핏 티'], ['crop', '크롭 티'], ['sailor', '세일러 교복'], ['sweater', '목폴라 스웨터'], ['dress', '원피스'], ['gown', '긴 드레스']],
-  bot: [['pants', '긴바지'], ['wide', '통 넓은 바지'], ['jogger', '조거 바지'], ['cargo', '카고 바지'], ['short', '반바지'], ['skirt', '주름치마'], ['lskirt', '긴 치마'], ['overall', '멜빵바지']],
-  outer: [['none', '없음'], ['jacket', '재킷'], ['vest', '조끼'], ['coat', '긴 코트'], ['blazer', '교복 재킷'], ['wind', '바람막이'], ['cardi', '가디건']],
-  shoe: [['sneaker', '운동화'], ['boots', '부츠'], ['long', '긴 부츠'], ['flat', '단화'], ['chunky', '통굽 운동화'], ['none', '맨발']],
-  sock: [['none', '없음'], ['ankle', '짧은 양말'], ['mid', '중간 양말'], ['knee', '무릎 양말'], ['tights', '타이츠']],
+  base: [['f', '여자 체형'], ['m', '남자 체형']],
+  face: [['shibu', '또렷한'], ['vic', '동그란'], ['shino', '차분한'], ['vita', '새침한'], ['dark', '도도한'], ['hsf', '순한'], ['saku', '날렵한'], ['hsm', '듬직한']],
+  iris: [['shibu', '깊은 눈동자'], ['vic', '맑은 눈동자'], ['saku', '은은한 눈동자'], ['dark', '반짝 눈동자'], ['vita', '고양이 눈동자']],
+  lash: [['shibu', '풍성하게'], ['vic', '깔끔하게'], ['vita', '끝만 길게'], ['saku', '짧게'], ['none', '눈매만']],
+  brow: [['shibu', '기본'], ['vic', '도톰한'], ['vita', '납작한'], ['saku', '날렵한'], ['hsm', '가는'], ['none', '없음']],
+  expr: [['none', '기본'], ['smile', '미소'], ['happy', '활짝 웃음'], ['wow', '놀람'], ['angry', '화남'], ['sad', '슬픔'], ['wink', '윙크'], ['sleep', '눈 감기'], ['pout', '뾰로통']],
+  mouth: [['auto', '표정대로'], ['a', '아'], ['i', '이'], ['u', '우'], ['e', '에'], ['o', '오'], ['up', '살짝 웃음'], ['down', '시무룩']],
+  hf: [['shibu', '단정한 앞머리'], ['shino', '옆으로 넘긴'], ['vic', '풍성한 앞머리'], ['vita', '가지런한'], ['hsf', '순한 앞머리'], ['saku', '흩날리는'], ['hsm', '짧은 앞머리'], ['none', '없음']],
+  hb: [['shibu', '단발'], ['shino', '긴 머리'], ['vic', '옆으로 묶은 머리'], ['vita', '보브컷'], ['hsf', '양갈래'], ['saku', '숏컷'], ['hsm', '짧은 머리'], ['none', '없음']],
+  hx: [['none', '없음'], ['cat', '고양이 귀'], ['horn', '작은 뿔'], ['pin', '머리핀'], ['band', '머리띠']],
+  top: [['hoodie', '후드티'], ['sweat', '맨투맨'], ['tee', '오버핏 반팔'], ['vest', '교복 조끼'], ['blouse', '블라우스'], ['dress', '원피스'], ['rose', '장미 드레스'], ['night', '밤꽃 드레스']],
+  bot: [['pants', '긴바지'], ['short', '반바지'], ['pleat', '주름치마'], ['skirt', '긴 치마']],
+  neck: [['none', '없음'], ['bow', '리본'], ['tie', '넥타이']],
+  sock: [['none', '없음'], ['ankle', '발목 양말'], ['mid', '중간 양말'], ['knee', '무릎 양말'], ['thigh', '긴 양말'], ['tights', '타이츠']],
+  shoe: [['sneaker', '앵클부츠'], ['loafer', '구두'], ['ribbon', '리본 구두'], ['strap', '끈 구두']],
   pat: [['plain', '무늬 없음'], ['stripe', '가로줄'], ['vline', '세로줄'], ['check', '체크'], ['dot', '물방울'], ['star', '별'], ['heart', '하트'], ['camo', '얼룩']],
-  hat: [['none', '없음'], ['cap', '야구 모자'], ['beanie', '비니'], ['beret', '베레모'], ['straw', '밀짚모자'], ['witch', '마법사 모자'], ['crown', '왕관'], ['band', '리본 머리띠'], ['cat', '고양이 귀'], ['bunny', '토끼 귀'], ['phones', '헤드폰']],
-  glass: [['none', '없음'], ['round', '동그란 안경'], ['square', '네모 안경'], ['sun', '선글라스'], ['patch', '안대']],
-  neck: [['none', '없음'], ['scarf', '목도리'], ['tie', '넥타이'], ['bow', '나비넥타이'], ['choker', '목걸이']],
-  back: [['none', '없음'], ['bag', '책가방'], ['cape', '망토'], ['wings', '날개'], ['tail', '꼬리']],
   hand: [['relax', '편하게'], ['open', '쫙 펴기'], ['fist', '주먹'], ['v', '브이'], ['point', '가리키기'], ['grip', '쥐기']],
   style: [['toon', '애니'], ['soft', '피규어'], ['clay', '찰흙']],
   bone: [['head', '머리'], ['neck', '목'], ['chest', '가슴·등'], ['spine', '배'], ['hips', '엉덩이'], ['armL', '왼팔 위'], ['foreL', '왼팔 아래'], ['handL', '왼손'], ['armR', '오른팔 위'], ['foreR', '오른팔 아래'], ['handR', '오른손'], ['legL', '왼쪽 허벅지'], ['shinL', '왼쪽 종아리'], ['footL', '왼발'], ['legR', '오른쪽 허벅지'], ['shinR', '오른쪽 종아리'], ['footR', '오른발']],
   shape: [['ball', '공'], ['box', '상자'], ['cyl', '원기둥'], ['cone', '원뿔'], ['cap', '캡슐'], ['ring', '고리'], ['half', '반구'], ['horn', '뿔'], ['heart', '하트'], ['star', '별'], ['gem', '보석'], ['pyr', '피라미드'], ['plate', '둥근 판'], ['feather', '깃털'], ['tube', '휜 관']],
   mat: [['matte', '보통'], ['gloss', '반짝'], ['metal', '금속'], ['glow', '빛남'], ['glass', '유리']]
 };
+export const DRESS = ['dress', 'rose', 'night'], FIXED = ['rose', 'night'];
 export const has = (k, v) => OPT[k].some((o) => o[0] === v);
 export const label = (k, v) => (OPT[k].find((o) => o[0] === v) || ['', v])[1];
 
 // 숫자 값: [최소, 최대, 기본]
 export const NUM = {
-  body: { h: [100, 200, 160], r: [2.4, 7.8, 6.6], w: [0.75, 1.5, 1], sh: [0.8, 1.3, 1], wa: [0.75, 1.35, 1], hi: [0.8, 1.3, 1], leg: [0.88, 1.12, 1], arm: [0.85, 1.15, 1], limb: [0.8, 1.4, 1], hand: [0.75, 1.5, 1], foot: [0.75, 1.5, 1] },
-  face: { wid: [0.88, 1.14, 1], jaw: [0.7, 1.35, 1], chin: [0.7, 1.4, 1], cheek: [0, 2, 1], nose: [0, 2.4, 1], ears: [0.6, 1.6, 1], es: [0.6, 1.5, 1], ew: [0.75, 1.3, 1], ey: [-1, 1, 0], ex: [-1, 1, 0], et: [-1, 1, 0], ir: [0.7, 1.25, 1], lash: [0, 2, 1], by: [-1, 1, 0], ms: [0.5, 1.7, 1], my: [-1, 1, 0], blush: [0, 1, 0.35], frec: [0, 1, 0] },
-  hair: { len: [0.5, 1.6, 1], vol: [0.7, 1.5, 1], grad: [0, 1, 0] }
+  body: { h: [120, 200, 162], head: [0.85, 1.45, 1], w: [0.82, 1.25, 1], sh: [0.88, 1.15, 1], wa: [0.85, 1.2, 1], hi: [0.9, 1.1, 1], torso: [0.9, 1.1, 1], nk: [0.7, 1.3, 1], leg: [0.82, 1.15, 1], arm: [0.9, 1.1, 1], limb: [0.85, 1.28, 1], hand: [0.85, 1.25, 1], foot: [0.9, 1.15, 1] },
+  face: { ek: [0, 1, 1], es: [0.8, 1.25, 1], ew: [0.85, 1.2, 1], ey: [-1, 1, 0], ex: [-1, 1, 0], et: [-1, 1, 0], ir: [0.8, 1.2, 1], by: [-1, 1, 0], ms: [0.7, 1.5, 1], my: [-1, 1, 0], nose: [0, 2, 1], wid: [0.9, 1.12, 1], jaw: [0.7, 1.25, 1], chin: [0.7, 1.4, 1], cheek: [0, 2, 1], blush: [0, 1, 0.35], frec: [0, 1, 0] },
+  hair: { len: [0.4, 2.6, 1], flen: [0.6, 1.5, 1], vol: [0.9, 1.35, 1], grad: [0, 1, 0] },
+  wear: { hue: [-180, 180, 0] }
 };
 const SEL = {
-  face: { ear: 'ear', eye: 'eye', brow: 'brow', mouth: 'mouth', beard: 'beard', expr: 'expr' },
+  body: { base: 'base' },
+  face: { base: 'face', iris: 'iris', lash: 'lash', brow: 'brow', expr: 'expr', mouth: 'mouth' },
   hair: { f: 'hf', b: 'hb', x: 'hx' },
-  wear: { top: 'top', topP: 'pat', bot: 'bot', botP: 'pat', outer: 'outer', outP: 'pat', shoe: 'shoe', sock: 'sock' },
-  acc: { hat: 'hat', glass: 'glass', neck: 'neck', back: 'back' },
+  wear: { top: 'top', topP: 'pat', bot: 'bot', botP: 'pat', neck: 'neck', sock: 'sock', sockP: 'pat', shoe: 'shoe' },
   pose: { hl: 'hand', hr: 'hand' },
   view: { style: 'style' }
 };
 const COL = {
-  body: { skin: '#f7d3b8' },
-  face: { eyeC: '#6b4a34', browC: '#4a3226', lipC: '#d4626a', blushC: '#ff8f8f' },
-  hair: { c: '#5a3a2a', c2: '#c98a5a' },
-  wear: { topC: '#f4f1ea', topC2: '#5c8fd6', botC: '#3d5a8c', botC2: '#2c426a', outC: '#d8a24a', outC2: '#8a5a2a', shoeC: '#f2f2f2', shoeC2: '#e2574c', sockC: '#ffffff' },
-  acc: { hatC: '#e0588a', hatC2: '#ffffff', glassC: '#2b2b33', neckC: '#d9483b', backC: '#8a5a3c', backC2: '#e8c07a' },
+  body: { skin: '#fbdcc8' },
+  face: { eyeC: '#5a7fd6', eyeR: '#5a7fd6', browC: '#4a3226', blushC: '#ff8f8f' },
+  hair: { c: '#6b4636', c2: '#e8a0b8', c3: '#e0588a' },
+  wear: { topC: '#f4f1ea', topC2: '#ffffff', topC3: '#5c6fd6', botC: '#3d4a6a', botC2: '#8a94b8', neckC: '#d9483b', sockC: '#2b2b33', sockC2: '#ffffff', shoeC: '#4a3530' },
   view: { bg: '#8f86d6' }
 };
 
@@ -83,10 +81,10 @@ export const POSES = {
 };
 export const ANIMS = [['none', '멈춤'], ['idle', '숨쉬기'], ['walk', '걷기'], ['run', '달리기'], ['hello', '인사'], ['jump', '점프'], ['dance', '춤'], ['clap', '박수']];
 
-export const SKINS = ['#fde3d0', '#f7d3b8', '#eebd98', '#d99f76', '#b97a50', '#8d5836', '#643c26', '#432818'];
-export const HAIRS = ['#1f1b24', '#3a2a24', '#5a3a2a', '#8a5a34', '#c98a4a', '#edc977', '#f3e9d8', '#b0b4c0', '#b5442e', '#e88aa8', '#a07ad6', '#5a7fd6', '#4fb3a5', '#7fbf6a'];
-export const EYES = ['#3a2a22', '#6b4a34', '#a8702c', '#4f8a4a', '#3a8fb0', '#3f63c8', '#7a55c0', '#c8506a', '#8a8f9a'];
-export const CLOTHS = ['#ffffff', '#f4f1ea', '#2b2b33', '#6a6f7c', '#d9483b', '#f08a4b', '#f2c94c', '#7fbf6a', '#3f8f74', '#5cb8d6', '#3d5a8c', '#5c6fd6', '#a07ad6', '#f29bb8', '#8a5a3c', '#d8b48a'];
+export const SKINS = ['#fff0e6', '#fbdcc8', '#f2c6a6', '#e0aa84', '#c98d64', '#a56b47', '#7d4c32', '#573424'];
+export const HAIRS = ['#2b2833', '#4a3a3c', '#6b4636', '#a06a44', '#d9a860', '#f2d99a', '#f6f0e6', '#b9c0d0', '#c2503a', '#f09ab4', '#b48ae0', '#6a8fe0', '#5cbcb0', '#8cc878'];
+export const EYES = ['#6b4a34', '#b87a34', '#c9a53a', '#5a9a50', '#3fa39a', '#3a9fc8', '#5a7fd6', '#8a62d0', '#d8607a', '#c23b3b', '#8a8f9a'];
+export const CLOTHS = ['#ffffff', '#f4f1ea', '#33323c', '#7a7f8c', '#d9483b', '#f08a4b', '#f2c94c', '#8cc878', '#3f8f74', '#7cc8e0', '#3d4a6a', '#5c6fd6', '#a98ae0', '#f4a8c0', '#8a5a3c', '#dcbc94'];
 
 export const MAX_PARTS = 80;
 const hex = (v, d) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : d);
@@ -105,21 +103,22 @@ export function normPart(p, i = 0) {
 // 무엇이 들어와도 쓸 수 있는 캐릭터로
 export function norm(d) {
   d = d && typeof d === 'object' ? d : {};
-  const c = { v: 1, name: String(d.name || '이름 없는 친구').slice(0, 24) };
-  for (const s of ['body', 'face', 'hair', 'wear', 'acc', 'pose', 'view']) {
+  const old = d.v === 1, c = { v: 2, name: String(d.name || '이름 없는 친구').slice(0, 24) };
+  for (const s of ['body', 'face', 'hair', 'wear', 'pose', 'view']) {
     const q = d[s] && typeof d[s] === 'object' ? d[s] : {}; c[s] = {};
-    for (const k in NUM[s] || {}) c[s][k] = num(q[k], NUM[s][k]);
-    for (const k in COL[s] || {}) c[s][k] = hex(q[k], COL[s][k]);
+    for (const k in NUM[s] || {}) c[s][k] = old && ['face', 'hair'].includes(s) && k !== 'blush' ? NUM[s][k][2] : num(q[k], NUM[s][k]);
+    for (const k in COL[s] || {}) c[s][k] = hex(q[k], k === 'eyeR' ? c[s].eyeC : COL[s][k]);
     for (const k in SEL[s] || {}) c[s][k] = has(SEL[s][k], q[k]) ? q[k] : OPT[SEL[s][k]][0][0];
   }
-  const dw = d.wear || {};
-  if (!has('sock', dw.sock)) c.wear.sock = 'ankle';
+  const dw = d.wear || {}, df = d.face || {};
+  if (!has('sock', dw.sock)) c.wear.sock = 'mid';
+  if (!has('face', df.base) && c.body.base === 'm') c.face.base = 'saku';
   c.wear.txt = String(dw.txt || '').slice(0, 6);
+  c.face.browOwn = !!df.browOwn; c.face.odd = !!df.odd;
   const pv = (d.pose && d.pose.v) || {};
   c.pose.v = {};
   for (const k in POSE) c.pose.v[k] = num(pv[k], [POSE[k][1], POSE[k][2], B[k]]);
   c.pose.anim = ANIMS.some((a) => a[0] === (d.pose && d.pose.anim)) ? d.pose.anim : 'idle';
-  c.face.browOwn = !!(d.face && d.face.browOwn);
   const seen = new Set();
   c.parts = (Array.isArray(d.parts) ? d.parts : []).slice(0, MAX_PARTS).map(normPart).map((p, i) => { if (seen.has(p.id)) p.id = 'q' + i + Date.now().toString(36).slice(-6); seen.add(p.id); return p; });
   return c;
@@ -128,29 +127,26 @@ export const clone = (o) => JSON.parse(JSON.stringify(o));
 
 /* ---------- 예시 사람 ---------- */
 export const PRESETS = [
-  ['동네 친구', { name: '하루', body: { r: 6.5, h: 168 }, face: { eyeC: '#a8702c' }, hair: { f: 'soft', b: 'short', c: '#5a3a2a' }, wear: { top: 'hoodie', topC: '#f4f1ea', topC2: '#f08a4b', bot: 'cargo', botC: '#4a4f5e', botC2: '#2b2b33', shoe: 'chunky', shoeC: '#ffffff', shoeC2: '#f08a4b' } }],
-  ['학생', { name: '서연', body: { r: 6.7, h: 162, sh: 0.92, wa: 0.94 }, face: { eye: 'almond', eyeC: '#7a55c0', lash: 1.4 }, hair: { f: 'bang', b: 'long', c: '#2b2440' }, wear: { top: 'shirt', topC: '#ffffff', topC2: '#ffffff', bot: 'skirt', botC: '#3d4a6a', botC2: '#8a94b8', botP: 'check', outer: 'blazer', outC: '#2f3a5a', outC2: '#4a5a8a', sock: 'knee', sockC: '#2b2b33', shoe: 'flat', shoeC: '#5a3a2a', shoeC2: '#2b1a14' }, acc: { neck: 'bow', neckC: '#d9483b' } }],
-  ['스트리트', { name: '미나', body: { r: 6.6, h: 164, sh: 0.94 }, face: { eye: 'sharp', eyeC: '#3a8fb0', lash: 1.5, mouth: 'smirk' }, hair: { f: 'side', b: 'bob', c: '#b0b4c0', c2: '#5cb8d6', grad: 0.8 }, wear: { top: 'crop', topC: '#2b2b33', topC2: '#5cb8d6', bot: 'wide', botC: '#3a3f52', botC2: '#2b2b33', outer: 'wind', outC: '#5cb8d6', outC2: '#ffffff', shoe: 'chunky', shoeC: '#ffffff', shoeC2: '#2b2b33' }, acc: { neck: 'choker', neckC: '#dfe6f2' } }],
-  ['아이돌', { name: '지우', body: { r: 6.8, h: 163, sh: 0.92, wa: 0.92 }, face: { eye: 'star', eyeC: '#c8506a', lash: 1.7, mouth: 'grin', blush: 0.55 }, hair: { f: 'curtain', b: 'twin', c: '#e88aa8', c2: '#a07ad6', grad: 0.7, len: 1.15 }, wear: { top: 'sailor', topC: '#ffffff', topC2: '#5c6fd6', bot: 'skirt', botC: '#5c6fd6', botC2: '#ffffff', sock: 'mid', sockC: '#ffffff', shoe: 'chunky', shoeC: '#ffffff', shoeC2: '#f29bb8' }, acc: { neck: 'bow', neckC: '#f29bb8' }, pose: { hr: 'v' } }],
-  ['꼬마', { name: '콩콩이', body: { r: 3.4, h: 110 }, face: { es: 1.05, eye: 'round', mouth: 'grin', blush: 0.7, eyeC: '#4f8a4a' }, hair: { f: 'soft', b: 'twin', c: '#c98a4a', len: 0.7 }, wear: { top: 'tee', topC: '#ffffff', topC2: '#f08a4b', topP: 'stripe', bot: 'overall', botC: '#5c8fd6', botC2: '#f2c94c', shoe: 'sneaker', shoeC: '#f2c94c', shoeC2: '#ffffff' } }],
-  ['마법사', { name: '루나', body: { r: 6.2, h: 158, sh: 0.92 }, face: { eye: 'star', eyeC: '#7a55c0', lash: 1.5, mouth: 'cat' }, hair: { f: 'curtain', b: 'wave', c: '#a07ad6', c2: '#f29bb8', grad: 0.9 }, wear: { top: 'dress', topC: '#3b2f6b', topC2: '#f2c94c', topP: 'star', bot: 'short', shoe: 'boots', shoeC: '#4a3226', shoeC2: '#2b1a14', sock: 'tights', sockC: '#2b2440' }, acc: { hat: 'witch', hatC: '#3b2f6b', hatC2: '#f2c94c', back: 'cape', backC: '#5a3f9a', backC2: '#f2c94c' }, pose: { hr: 'grip' } }],
-  ['회사원', { name: '민준', body: { r: 7.1, h: 180, sh: 1.1 }, face: { eye: 'simple', eyeC: '#3a2a22', mouth: 'flat', jaw: 1.1, blush: 0.05, lash: 0.4 }, hair: { f: 'side', b: 'short', c: '#1f1b24' }, wear: { top: 'shirt', topC: '#ffffff', topC2: '#ffffff', bot: 'pants', botC: '#2f3446', outer: 'blazer', outC: '#3a4058', outC2: '#2b3044', shoe: 'flat', shoeC: '#3a2a24', shoeC2: '#1f1b24' }, acc: { glass: 'square', neck: 'tie', neckC: '#5c6fd6' } }],
-  ['공주', { name: '로즈', body: { r: 6.7, h: 162, sh: 0.9, wa: 0.88 }, face: { eye: 'round', eyeC: '#3a8fb0', lash: 2, mouth: 'smile', blush: 0.6 }, hair: { f: 'mid', b: 'wave', c: '#edc977' }, wear: { top: 'gown', topC: '#f29bb8', topC2: '#ffffff', bot: 'short', shoe: 'flat', shoeC: '#ffffff', shoeC2: '#f2c94c', sock: 'none' }, acc: { hat: 'crown', hatC: '#f2c94c', hatC2: '#d9483b' } }],
-  ['모험가', { name: '카이', body: { r: 6.8, h: 174, sh: 1.06 }, face: { eye: 'sharp', eyeC: '#4f8a4a', mouth: 'smirk', brow: 'angry', lash: 0.7 }, hair: { f: 'spike', b: 'spiky', c: '#b5442e' }, wear: { top: 'long', topC: '#2b2b33', topC2: '#2b2b33', bot: 'pants', botC: '#6a5a4c', outer: 'coat', outC: '#3f6f74', outC2: '#f2c94c', shoe: 'long', shoeC: '#4a3226', shoeC2: '#f2c94c' }, acc: { neck: 'scarf', neckC: '#d9483b' } }],
-  ['래퍼', { name: '제이', body: { r: 6.7, h: 176, skin: '#b97a50', sh: 1.08 }, face: { eye: 'sleepy', eyeC: '#a8702c', mouth: 'smirk', lash: 0.6, blush: 0 }, hair: { f: 'back', b: 'curl', c: '#1f1b24' }, wear: { top: 'over', topC: '#2b2b33', topC2: '#f2c94c', txt: 'YO!', bot: 'wide', botC: '#8a8f9a', shoe: 'chunky', shoeC: '#ffffff', shoeC2: '#d9483b' }, acc: { hat: 'phones', hatC: '#d9483b', neck: 'choker', neckC: '#f2c94c' } }],
-  ['할아버지', { name: '박 할아버지', body: { r: 6, h: 165, w: 1.15, wa: 1.2 }, face: { eye: 'smile', beard: 'full', browC: '#f3f0ea', browOwn: true, brow: 'thick', blush: 0.5 }, hair: { f: 'back', b: 'short', c: '#e8e6ea' }, wear: { top: 'shirt', topC: '#d8b48a', topC2: '#8a5a3c', topP: 'check', bot: 'wide', botC: '#6a5a48', outer: 'cardi', outC: '#3f8f74', outC2: '#2c6a54', shoe: 'flat', shoeC: '#5a3a2a', shoeC2: '#2b1a14' }, acc: { glass: 'round', glassC: '#8a6a3a' } }]
-].map(([n, d]) => [n, d]);
+  ['학생', { name: '서연', body: { h: 160 }, face: { base: 'shibu', iris: 'shibu', eyeC: '#8a62d0', expr: 'smile', ek: 0.5 }, hair: { f: 'shibu', b: 'shino', x: 'pin', c: '#4a3a3c', c3: '#e0588a' }, wear: { top: 'vest', topC: '#3d4a6a', topC2: '#ffffff', topC3: '#5c6fd6', bot: 'pleat', botC: '#3d4a6a', neck: 'bow', neckC: '#d9483b', sock: 'knee', sockC: '#33323c', shoe: 'loafer', shoeC: '#6b4636' } }],
+  ['후드 소년', { name: '하루', body: { base: 'm', h: 174 }, face: { base: 'saku', iris: 'saku', lash: 'saku', brow: 'saku', eyeC: '#3a9fc8' }, hair: { f: 'hsm', b: 'hsm', c: '#a06a44' }, wear: { top: 'hoodie', topC: '#f4f1ea', bot: 'pants', botC: '#4a4f5e', shoe: 'sneaker', shoeC: '#ffffff', sock: 'ankle', sockC: '#ffffff' } }],
+  ['은발 소녀', { name: '루나', body: { h: 163 }, face: { base: 'vita', iris: 'vita', lash: 'vita', eyeC: '#3a9fc8' }, hair: { f: 'vita', b: 'vita', c: '#f6f0e6', c2: '#7cc8e0', grad: 0.7, len: 1.5, x: 'horn' }, wear: { top: 'tee', topC: '#33323c', topC2: '#7cc8e0', txt: 'LUNA', bot: 'short', botC: '#4a4f5e', shoe: 'sneaker', shoeC: '#ffffff', sock: 'thigh', sockC: '#33323c' } }],
+  ['장미 아가씨', { name: '로즈', body: { h: 162 }, face: { base: 'vic', iris: 'vic', lash: 'vic', brow: 'vic', eyeC: '#3a9fc8', blush: 0.7 }, hair: { f: 'vic', b: 'vic', c: '#f2d99a', c2: '#f4a8c0', grad: 0.5, len: 1.4 }, wear: { top: 'rose', shoe: 'ribbon', sock: 'tights', sockC: '#ffffff' } }],
+  ['밤의 아가씨', { name: '다크', body: { h: 166 }, face: { base: 'dark', iris: 'dark', eyeC: '#c23b3b' }, hair: { f: 'shibu', b: 'shibu', c: '#8a62d0', c2: '#3d4a9a', grad: 0.8, x: 'pin', c3: '#33323c' }, wear: { top: 'night', shoe: 'strap', sock: 'tights', sockC: '#33323c' } }],
+  ['교복 소년', { name: '민준', body: { base: 'm', h: 178 }, face: { base: 'saku', iris: 'shibu', lash: 'saku', brow: 'saku', eyeC: '#5a9a50' }, hair: { f: 'saku', b: 'saku', c: '#2b2833' }, wear: { top: 'vest', topC: '#7a7f8c', topC2: '#ffffff', topC3: '#33323c', bot: 'pants', botC: '#3d4a6a', neck: 'tie', neckC: '#3d4a6a', shoe: 'loafer', shoeC: '#33323c', sock: 'mid', sockC: '#33323c' } }],
+  ['나들이', { name: '유나', body: { h: 159 }, face: { base: 'hsf', iris: 'vic', lash: 'vic', eyeC: '#b87a34', blush: 0.6, expr: 'smile' }, hair: { f: 'hsf', b: 'hsf', x: 'cat', c: '#c98a5a', c3: '#f6d8c8' }, wear: { top: 'blouse', topC: '#fff6ec', bot: 'skirt', botC: '#8cc878', botP: 'dot', botC2: '#ffffff', shoe: 'sneaker', shoeC: '#dcbc94', sock: 'mid', sockC: '#ffffff', neck: 'bow', neckC: '#f08a4b' } }],
+  ['분홍 머리', { name: '지우', body: { h: 161 }, face: { base: 'shino', iris: 'dark', eyeC: '#d8607a', blush: 0.5, expr: 'wink' }, hair: { f: 'shino', b: 'shino', c: '#f09ab4', c2: '#b48ae0', grad: 0.8, len: 1.5 }, wear: { top: 'sweat', topC: '#a98ae0', topC2: '#ffffff', txt: '♥', bot: 'pleat', botC: '#ffffff', botP: 'check', botC2: '#a98ae0', sock: 'mid', sockC: '#ffffff', shoe: 'sneaker', shoeC: '#f4a8c0' }, pose: { hr: 'v' } }],
+  ['스포츠', { name: '레오', body: { base: 'm', h: 176, skin: '#c98d64', w: 1.05 }, face: { base: 'hsm', iris: 'saku', lash: 'none', brow: 'vic', eyeC: '#b87a34', blush: 0 }, hair: { f: 'hsm', b: 'saku', c: '#2b2833' }, wear: { top: 'tee', topC: '#d9483b', topC2: '#ffffff', txt: '7', bot: 'short', botC: '#ffffff', sock: 'mid', sockC: '#ffffff', sockP: 'stripe', sockC2: '#d9483b', shoe: 'sneaker', shoeC: '#33323c' } }]
+];
 
 export function random(rnd = Math.random) {
-  const pick = (a) => a[(rnd() * a.length) | 0], o = (k, skip = []) => pick(OPT[k].filter((x) => !skip.includes(x[0])))[0], r = (a, b) => a + (b - a) * rnd(), ch = (p) => rnd() < p;
-  const hc = pick(HAIRS), a = pick(CLOTHS), b = pick(CLOTHS), c = pick(CLOTHS);
+  const pick = (a) => a[(rnd() * a.length) | 0], o = (k, skip = []) => pick(OPT[k].filter((x) => !skip.includes(x[0])))[0], r = (a, b) => a + (b - a) * rnd(), ch = (p) => rnd() < p, m = ch(0.4);
+  const a = pick(CLOTHS), b = pick(CLOTHS), e = pick(EYES), top = m ? pick(['hoodie', 'sweat', 'tee', 'vest']) : o('top');
   return norm({
-    name: pick(['도윤', '하준', '이안', '서아', '지우', '유나', '레오', '미나', '준', '소라', '나래', '가온', '다온', '로이', '엘라']),
-    body: { h: r(145, 185), r: r(5.4, 7.2), w: r(0.9, 1.2), sh: r(0.9, 1.15), wa: r(0.88, 1.12), hi: r(0.92, 1.12), skin: pick(SKINS) },
-    face: { wid: r(0.94, 1.06), jaw: r(0.85, 1.15), chin: r(0.85, 1.15), cheek: r(0.5, 1.5), nose: r(0.5, 1.6), ear: ch(0.12) ? 'elf' : 'human', eye: o('eye'), eyeC: pick(EYES), es: r(0.85, 1.15), ex: r(-0.3, 0.3), et: r(-0.5, 0.5), lash: r(0.3, 1.8), brow: o('brow', ['none']), mouth: o('mouth'), blush: r(0, 0.8), frec: ch(0.15) ? 0.8 : 0, beard: ch(0.08) ? o('beard', ['none']) : 'none' },
-    hair: { f: o('hf'), b: o('hb', ['none']), x: ch(0.2) ? 'ahoge' : 'none', c: hc, c2: pick(HAIRS), grad: ch(0.25) ? r(0.5, 1) : 0, len: r(0.7, 1.2), vol: r(0.9, 1.15) },
-    wear: { top: o('top'), topC: a, topC2: b, topP: ch(0.4) ? o('pat') : 'plain', bot: o('bot'), botC: c, botC2: a, botP: ch(0.2) ? o('pat') : 'plain', outer: ch(0.35) ? o('outer', ['none']) : 'none', outC: b, outC2: c, shoe: o('shoe', ['none']), shoeC: pick(CLOTHS), shoeC2: pick(CLOTHS), sock: o('sock'), sockC: pick(CLOTHS) },
-    acc: { hat: ch(0.4) ? o('hat', ['none']) : 'none', hatC: b, hatC2: pick(CLOTHS), glass: ch(0.25) ? o('glass', ['none']) : 'none', neck: ch(0.25) ? o('neck', ['none']) : 'none', neckC: pick(CLOTHS), back: ch(0.25) ? o('back', ['none']) : 'none', backC: pick(CLOTHS) }
+    v: 2, name: pick(['도윤', '하준', '이안', '서아', '지우', '유나', '레오', '미나', '준', '소라', '나래', '가온', '다온', '로이', '엘라']),
+    body: { base: m ? 'm' : 'f', h: m ? r(165, 185) : r(152, 172), w: r(0.95, 1.08), leg: r(0.95, 1.06), skin: pick(SKINS.slice(0, 7)) },
+    face: { base: m ? pick(['saku', 'hsm', 'saku', 'shino']) : pick(['shibu', 'vic', 'shino', 'vita', 'dark', 'hsf']), iris: o('iris'), lash: m ? pick(['saku', 'none']) : pick(['shibu', 'vic', 'vita']), brow: o('brow', ['none']), eyeC: e, odd: ch(0.06), eyeR: pick(EYES), es: r(0.94, 1.1), et: r(-0.4, 0.4), ex: r(-0.3, 0.3), jaw: r(0.85, 1.1), chin: r(0.8, 1.2), blush: r(0, 0.7), expr: pick(['none', 'none', 'smile', 'smile', 'happy', 'wink']) },
+    hair: { f: o('hf', ['none']), b: m ? pick(['saku', 'hsm', 'vita']) : pick(['shibu', 'shino', 'vic', 'vita', 'hsf']), c: pick(HAIRS), c2: pick(HAIRS), c3: pick(CLOTHS), grad: ch(0.35) ? r(0.5, 1) : 0, len: m ? 1 : r(0.8, 1.9), vol: r(1, 1.1) },
+    wear: { top, topC: a, topC2: b, topC3: pick(CLOTHS), topP: ch(0.3) ? o('pat') : 'plain', hue: r(-180, 180), bot: m ? pick(['pants', 'pants', 'short']) : o('bot'), botC: pick(CLOTHS), botC2: b, botP: ch(0.25) ? o('pat') : 'plain', neck: top === 'vest' ? (m ? 'tie' : 'bow') : 'none', neckC: pick(CLOTHS), sock: m ? pick(['ankle', 'mid']) : o('sock', ['none']), sockC: pick(CLOTHS), shoe: m ? pick(['sneaker', 'loafer']) : o('shoe'), shoeC: pick(CLOTHS) }
   });
 }
 
@@ -158,12 +154,12 @@ export function random(rnd = Math.random) {
 const P = (s, b, p, r, z, c, m = 'matte', mir = false) => ({ s, b, p, r, z, c, m, mir });
 export const KITS = [
   ['뿔', [P('horn', 'head', [0.25, 0.46, 0.14], [0, 0, -24], [0.16, 0.34, 0.16], '#f3e6cf', 'gloss', true)]],
-  ['검', [P('box', 'handR', [0, -0.3, 0.75], [90, 0, 0], [0.14, 1.5, 0.04], '#dfe6f2', 'metal'), P('pyr', 'handR', [0, -0.3, 1.6], [90, 0, 0], [0.14, 0.24, 0.04], '#dfe6f2', 'metal'), P('box', 'handR', [0, -0.3, 0.02], [90, 0, 0], [0.5, 0.09, 0.14], '#f2c94c', 'metal'), P('cyl', 'handR', [0, -0.3, -0.16], [90, 0, 0], [0.1, 0.34, 0.1], '#6a4a34'), P('ball', 'handR', [0, -0.3, -0.36], [0, 0, 0], [0.15, 0.15, 0.15], '#d9483b', 'gloss')]],
-  ['방패', [P('plate', 'foreL', [0.3, -0.5, 0], [0, 0, 90], [1, 0.1, 1], '#5c6fd6', 'gloss'), P('ring', 'foreL', [0.33, -0.5, 0], [0, 0, 90], [1, 1, 1], '#f2c94c', 'metal'), P('star', 'foreL', [0.4, -0.5, 0], [0, 90, 0], [0.5, 0.5, 0.2], '#f2c94c', 'metal')]],
-  ['마법봉', [P('cyl', 'handR', [0, -0.3, 0.3], [90, 0, 0], [0.08, 1.3, 0.08], '#8a5a3c'), P('star', 'handR', [0, -0.3, 1.15], [0, 0, 0], [0.45, 0.45, 0.2], '#ffd95c', 'glow'), P('ring', 'handR', [0, -0.3, 0.88], [90, 0, 0], [0.2, 0.2, 0.2], '#ff9fc0', 'gloss')]],
-  ['풍선', [P('cyl', 'handL', [0, 0.9, 0], [0, 0, 0], [0.02, 2.6, 0.02], '#ffffff'), P('ball', 'handL', [0, 2.5, 0], [0, 0, 0], [0.9, 1.05, 0.9], '#ff6b81', 'gloss')]],
+  ['검', [P('box', 'handR', [-0.3, -0.1, 0.75], [90, 0, 0], [0.14, 1.5, 0.04], '#dfe6f2', 'metal'), P('pyr', 'handR', [-0.3, -0.1, 1.6], [90, 0, 0], [0.14, 0.24, 0.04], '#dfe6f2', 'metal'), P('box', 'handR', [-0.3, -0.1, 0.1], [90, 0, 0], [0.5, 0.09, 0.14], '#f2c94c', 'metal'), P('cyl', 'handR', [-0.3, -0.1, -0.12], [90, 0, 0], [0.1, 0.4, 0.1], '#6a4a34'), P('ball', 'handR', [-0.3, -0.1, -0.36], [0, 0, 0], [0.15, 0.15, 0.15], '#d9483b', 'gloss')]],
+  ['방패', [P('plate', 'foreL', [0.45, 0.24, 0], [0, 0, 0], [1, 0.1, 1], '#5c6fd6', 'gloss'), P('ring', 'foreL', [0.45, 0.27, 0], [0, 0, 0], [1, 1, 1], '#f2c94c', 'metal'), P('star', 'foreL', [0.45, 0.34, 0], [-90, 0, 0], [0.5, 0.5, 0.2], '#f2c94c', 'metal')]],
+  ['마법봉', [P('cyl', 'handR', [-0.3, -0.1, 0.3], [90, 0, 0], [0.08, 1.3, 0.08], '#8a5a3c'), P('star', 'handR', [-0.3, -0.1, 1.15], [0, 90, 0], [0.45, 0.45, 0.2], '#ffd95c', 'glow'), P('ring', 'handR', [-0.3, -0.1, 0.88], [90, 0, 0], [0.2, 0.2, 0.2], '#ff9fc0', 'gloss')]],
+  ['풍선', [P('cyl', 'handL', [-0.92, 0.36, 0], [0, 0, 70], [0.02, 2.6, 0.02], '#ffffff'), P('ball', 'handL', [-2.5, 0.92, 0], [0, 0, 70], [0.9, 1.05, 0.9], '#ff6b81', 'gloss')]],
   ['요정 날개', [P('feather', 'chest', [0.42, 0.5, -0.45], [0, 24, -58], [0.7, 1.5, 0.12], '#bfe8ff', 'glass', true), P('feather', 'chest', [0.36, 0.05, -0.45], [0, 24, -118], [0.5, 1.05, 0.12], '#ffd0ea', 'glass', true)]],
-  ['로봇 팔', [P('cyl', 'foreL', [0, 0, 0], [0, 0, 34], [0.34, 0.16, 0.34], '#8a8f9a', 'metal', true), P('ring', 'foreL', [0.19, -0.28, 0], [0, 0, 34], [0.4, 0.4, 0.4], '#5cf0e0', 'glow', true)]],
+  ['로봇 팔', [P('cyl', 'foreL', [0, 0, 0], [0, 0, 90], [0.3, 0.16, 0.3], '#8a8f9a', 'metal', true), P('ring', 'foreL', [0.34, 0, 0], [0, 0, 90], [0.36, 0.36, 0.36], '#5cf0e0', 'glow', true)]],
   ['머리 위 하트', [P('heart', 'head', [0, 0.85, 0], [0, 0, 0], [0.3, 0.3, 0.14], '#ff5c7f', 'gloss')]],
   ['천사 고리', [P('ring', 'head', [0, 0.72, 0], [0, 0, 0], [0.6, 0.6, 0.6], '#ffe89a', 'glow')]]
 ];
