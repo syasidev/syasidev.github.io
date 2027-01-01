@@ -107,7 +107,7 @@ export class Person {
     s.l = l;
     p.extra.forEach((e, i) => { const b = s.ex[i], up = b.userData.up, par = up.isBone ? up : this.bones[up] || this.bones.head, q = up.isBone ? r.ex[s.ex.indexOf(up)] : D.J[up] || D.J.head, a = r.ex[i]; if (b.parent !== par) par.add(b); b.position.set(a[0] - q[0], a[1] - q[1], a[2] - q[2]); b.quaternion.identity(); b.userData.rest = a; });
     const list = [...p.bones.map((n) => this.bones[n] || this.bones.head), ...s.ex], inv = list.map((b, i) => { const a = i < p.bones.length ? D.J[b.name] : r.ex[i - p.bones.length]; return new T.Matrix4().makeTranslation(-a[0], -a[1], -a[2]); });
-    const sk = new T.Skeleton(list, inv), at = { position: new T.BufferAttribute(r.pos, 3), normal: new T.BufferAttribute(p.nor, 3), uv: new T.BufferAttribute(p.uv, 2), skinIndex: new T.BufferAttribute(p.j, 4), skinWeight: new T.BufferAttribute(p.w, 4, true) };
+    const sk = new T.Skeleton(list, inv), at = { position: new T.BufferAttribute(r.pos, 3), normal: new T.BufferAttribute(r.nor, 3), uv: new T.BufferAttribute(p.uv, 2), skinIndex: new T.BufferAttribute(p.j, 4), skinWeight: new T.BufferAttribute(p.w, 4, true) };
     if (l.hair && c.hair.grad > 0.01) at.color = this.hairGrad(r.pos, c, s);
     let idx = p.idx; if (l.key === 'body') { const hide = {}; for (const q of L) for (const k in q.hide || {}) (hide[k] = hide[k] || []).push(...q.hide[k]); p.reg = p.reg || regions(p, this.rigs); idx = hideIdx(p, p.reg, hide); }
     for (const m of s.mesh) {

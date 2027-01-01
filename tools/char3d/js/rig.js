@@ -31,7 +31,7 @@ export function makeRig(rigs, b) {
   const ay = (b.fh || 0.13) * b.foot, k = (b.h / 100) / (J.head[1] + 0.222 * b.head - (J.leftFoot[1] - ay));
   for (const n in J) J[n] = J[n].map((v) => v * k); for (const n in g) g[n] = g[n].map((v) => v * k);
   const dy = J.leftFoot[1] - ay * k; for (const n in J) J[n][1] -= dy;
-  return { sex, J, par, g, order, head: b.head * k, foot: b.foot * k, ay: ay * k, k };
+  return { sex, bu: sex === 'f' ? b.bu || 1 : 1, J, par, g, order, head: b.head * k, foot: b.foot * k, ay: ay * k, k };
 }
 
 /* ---------- 한 뼈의 옮김: p → T + s(p − S) + t·(남는 어긋남) ---------- */
@@ -50,6 +50,17 @@ const srcCache = new Map();
 export function srcRig(rigs, key) { if (srcCache.has(key)) return srcCache.get(key); const J = {}; for (const n in rigs[key]) J[n] = rigs[key][n].slice(1); const r = { J, sex: SEX[key], hl: J.leftMiddleProximal ? Math.hypot(...J.leftMiddleProximal.map((v, i) => v - J.leftHand[i])) : 0 }; srcCache.set(key, r); return r; }
 function apply(m, p, o, f) { let x = m.T[0] + m.s[0] * (p[0] - m.S[0]), y = m.T[1] + m.s[1] * (p[1] - m.S[1]), z = m.T[2] + m.s[2] * (p[2] - m.S[2]); if (m.ax >= 0) { const t = clamp((p[m.ax] - m.S[m.ax]) / m.len, 0, 1); x += m.e[0] * t; y += m.e[1] * t; z += m.e[2] * t; } o[0] += x * f; o[1] += y * f; o[2] += z * f; }
 
+// 가슴 크기 (여자 체형): 몸과 옷을 같은 만큼 앞뒤로 밀어 서로 뚫지 않게 한다. 법선은 기울기의 절반만 돌린다 (애니 그림자가 얼룩지지 않게)
+function bust(pos, nor, D) {
+  const U = D.J.upperChest, L = D.J.neck[1] - U[1], R = D.g.upperChest[0], cx = R * 0.7, sx = R * 0.62, cy = U[1] - L * 0.24, sy = L * 0.52, A = (D.bu - 1) * 0.056 * D.k, o = Float32Array.from(nor);
+  for (let i = 0; i < pos.length; i += 3) {
+    const x = pos[i] - U[0], dy = pos[i + 1] - cy, f = smooth(U[2], U[2] + 0.07 * D.k, pos[i + 2]); if (!f || Math.abs(dy) > sy * 3.5) continue;
+    const a = Math.exp(-(((x - cx) / sx) ** 2)), b = Math.exp(-(((x + cx) / sx) ** 2)), v = Math.exp(-((dy / sy) ** 2)) * f * A; pos[i + 2] += (a + b) * v;
+    const gx = ((a * (x - cx) + b * (x + cx)) * -2 * v) / (sx * sx), gy = (-2 * dy * (a + b) * v) / (sy * sy), z = nor[i + 2], p = nor[i] - gx * z * 0.5, q = nor[i + 1] - gy * z * 0.5, l = Math.hypot(p, q, z) || 1; o[i] = p / l; o[i + 1] = q / l; o[i + 2] = z / l;
+  }
+  return o;
+}
+
 // 조각 p를 뼈대 D에 맞춘 새 좌표. opt: grow 넉넉함, skirt 치마(세로는 다리 길이를 따름), warp(머리 기준 좌표를 바꾸는 함수)
 export function refit(p, rigs, D, opt = {}) {
   const src = srcRig(rigs, p.rig); if (!D.hl) D.hl = Math.hypot(...D.J.leftMiddleProximal.map((v, i) => v - D.J.leftHand[i]));
@@ -65,7 +76,8 @@ export function refit(p, rigs, D, opt = {}) {
     o[0] = o[1] = o[2] = 0; for (let k = 0; k < 4; k++) { const w = p.w[i * 4 + k]; if (w) apply(all[p.j[i * 4 + k]], v, o, w / 255); } out[i * 3] = o[0]; out[i * 3 + 1] = o[1]; out[i * 3 + 2] = o[2];
   }
   p.extra.forEach((e, i) => { const q = [e[2], e[3], e[4]], r = [0, 0, 0]; if (warp) { for (let k = 0; k < 3; k++) q[k] -= S0[k]; warp(q, -1); for (let k = 0; k < 3; k++) q[k] += S0[k]; } apply(ex[i], q, r, 1); own.push(r); });
-  return { pos: out, ex: own, s: maps.length ? maps[0].s[0] : 1 };
+  const nor = D.bu !== 1 && !warp ? bust(out, p.nor, D) : p.nor;
+  return { pos: out, nor, ex: own, s: maps.length ? maps[0].s[0] : 1 };
 }
 
 /* ---------- 몸에서 옷에 가려지는 세모 지우기 ---------- */
