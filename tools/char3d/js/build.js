@@ -13,11 +13,11 @@ const along = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2],
 export function torso(D, o, from = -0.2, to = 1.3, k = 0.012) {
   const { hipY: y, T, hw, ww, cw, sw, nr } = D, d = lerp(0.8, 0.72, D.t);
   const P = [
-    [-0.2, hw * 0.62, hw * 0.56, -0.02], [-0.04, hw * 0.97, hw * d, -0.03], [0.14, hw * 0.98, hw * d * 0.98, -0.02], [0.46, ww, ww * 0.8, 0.0],
+    [-0.3, hw * 0.3, hw * 0.3, 0], [-0.2, hw * 0.66, hw * 0.54, -0.012], [-0.04, hw * 0.97, hw * d, -0.03], [0.14, hw * 0.98, hw * d * 0.98, -0.02], [0.46, ww, ww * 0.8, 0.0],
     [0.76, cw * 0.99, cw * 0.72, 0.005], [0.94, sw * 0.86, cw * 0.62, 0], [1.03, sw * 0.62, cw * 0.5, -0.005], [1.1, nr * 1.5, nr * 1.3, -0.01], [1.3, nr, nr, -0.012]
   ].map(([h, w, dd, zc]) => [y + h * T, w, dd, zc * D.L * 0.5]);
-  const l = loft(P, k, null, o), a = y + from * T, b = y + to * T;
-  if (from <= -0.2 && to >= 1.3) return l;
+  const l = loft(P, k, null, o), a = y + (from <= -0.2 ? -0.3 : from) * T, b = y + to * T;
+  if (from <= -0.2) { from = -0.3; if (to >= 1.3) return l; }
   const g = l.f;
   return { bb: [l.bb[0], a, l.bb[2], l.bb[3], b, l.bb[5]], f: (x, Y, z) => smax(g(x, Y, z), Math.max(a - Y, Y - b), k) };
 }
@@ -46,14 +46,14 @@ function legBand(D, s, y0, y1, o, k) {
 
 function bodyVol(D, cell) {
   const L = D.L, k = 0.03 * L;
-  const list = [torso(D, 0), ...traps(D, 0), cone([0, D.nb, -0.012 * L], [0, D.chinY + D.hh * 0.14, -D.hh * 0.05], D.nr, D.nr * 0.94)].map((p) => [p, k * 0.6]);
+  const list = [torso(D, 0), ...traps(D, 0), cone([0, D.nb, -0.012 * L], [0, D.chinY + D.hh * 0.14, -D.hh * 0.05], D.nr * 1.04, D.nr * 0.92)].map((p) => [p, k * 0.6]);
   for (const s of [1, -1]) {
     for (const p of arm(D, s, 0)) list.push([p, k]);
-    list.push([cone([D.lx * s, D.hipY - D.T * 0.02, 0], [D.lx * s, D.ky, 0.004 * L], D.lr1, D.lr2), k * 0.5]);
-    list.push([cone([D.lx * s, D.ky, 0.004 * L], [D.lx * s, D.ay, -0.006 * L], D.lr2, D.lr3), k * 0.4]);
+    list.push([cone([D.lx * s, D.hipY - D.T * 0.02, 0], [D.lx * s, D.ky, 0], D.lr1, D.lr2), k * 0.2]);
+    list.push([cone([D.lx * s, D.ky, 0], [D.lx * s, D.ay, 0], D.lr2, D.lr3), k * 0.1]);
     list.push([cone([D.lx * s, lerp(D.ky, D.ay, 0.28), -0.01 * L], [D.lx * s, lerp(D.ky, D.ay, 0.5), -0.008 * L], D.lr2 * 0.86, D.lr2 * 0.7), k * 0.5]); // 종아리
-    const fr = D.fs * 0.19, z0 = -D.fs * 0.2, z1 = D.fs * 0.56, x = D.lx * s;
-    list.push([cone([x, fr, z0], [x + s * D.fs * 0.03, fr * 0.72, z1], fr, fr * 0.92), k * 0.7]);
+    const fr = D.fs * 0.14, z0 = -D.fs * 0.12, z1 = D.fs * 0.56, x = D.lx * s;
+    list.push([cone([x, fr, z0], [x + s * D.fs * 0.02, fr * 0.7, D.fs * 0.3], fr, fr * 0.66), k * 0.7]); for (const e of [1, -1]) list.push([cone([x + e * D.fs * 0.02, fr * 0.7, D.fs * 0.1], [x + s * D.fs * 0.03 + e * D.fs * 0.055, D.fs * 0.06, z1], D.fs * 0.08, D.fs * 0.062), k * 0.5]);
     list.push([ball([x, D.ay * 0.9, 0], D.lr3 * 1.02), k * 0.6]);
   }
   const v = fuse(list, cell); v.and(fn((x, y) => 0.002 - y), 0.006);
@@ -87,23 +87,26 @@ function handVol(D, s, pose, cell) {
 /* ---------- 머리 ---------- */
 // 머리 단위(머리 높이 = 1, 턱 끝이 원점)로 만들고 키운다
 export function headVol(f, t, cell, beard) {
-  const w = f.wid, C = HEAD.C, R = HEAD.R, jw = f.jaw, ch = f.chin;
+  const w = f.wid, C = HEAD.C, R = HEAD.R, jw = f.jaw, ch = f.chin, ck = (f.cheek - 1) * 0.012, kid = (1 - t) * 0.02;
+  // 얼굴: 높이마다 [너비, 앞뒤, 가운데]. 이마는 둥글고 턱은 갸름하게
+  const J = (v, k) => v * w * lerp(1, jw, k), y0 = -0.03 * (ch - 1);
   const list = [[ellipsoid(C, [R[0] * w, R[1], R[2]]), 0],
-    [ellipsoid([0, 0.3, 0.06], [0.335 * w * lerp(1, jw, 0.6), 0.25, 0.345]), 0.16],
-    [ellipsoid([0, 0.135 - (ch - 1) * 0.07, 0.17], [0.175 * w * jw, 0.11 + (ch - 1) * 0.04, 0.2]), 0.15]];
-  for (const s of [1, -1]) list.push([ball([0.19 * s * w, 0.25, 0.24], 0.085 + 0.045 * f.cheek), 0.13]);
-  if (f.nose > 0.02) { const n = f.nose; list.push([cone([0, 0.36 + 0.03 * n, 0.4], [0, 0.315, 0.418 + 0.022 * n], 0.012 + 0.006 * n, 0.018 + 0.011 * n), 0.03 + 0.008 * n]); }
+    [loft([[y0, J(0.042, 1) + kid, 0.05, 0.262], [0.035, J(0.105, 1) + kid, 0.115, 0.232], [0.1, J(0.187, 0.9) + kid, 0.205, 0.165], [0.18, J(0.262, 0.6) + ck + kid, 0.29, 0.098], [0.28, J(0.322, 0.3) + ck + kid * 0.6, 0.352, 0.05], [0.4, J(0.358, 0.1), 0.392, 0.014], [0.54, 0.378 * w, 0.412, -0.008], [0.66, 0.35 * w, 0.385, -0.02]], 0.03), 0.05]];
+  if (f.nose > 0.02) { const n = f.nose; list.push([cone([0, 0.315, 0.392], [0, 0.245, 0.402 + 0.02 * n], 0.006, 0.008 + 0.005 * n), 0.028 + 0.006 * n]); }
   for (const s of [1, -1]) {
-    const e = f.ears, x = R[0] * w * s * 0.985;
+    const e = f.ears, x = R[0] * w * s * 0.94;
     if (f.ear === 'elf') list.push([cone([x * 0.97, 0.38, -0.02], [x * (1 + 0.5 * e), 0.5 + 0.12 * e, -0.16 - 0.06 * e], 0.07 * lerp(1, e, 0.4), 0.012, 0.55), 0.03]);
     else list.push([ellipsoid([x * 1.03, 0.4, -0.015], [0.045, 0.098 * e, 0.062 * e]), 0.025], [ellipsoid([x * 1.0, 0.33, 0.0], [0.035, 0.04 * e, 0.032 * e]), 0.02]);
   }
   const v = fuse(list, cell);
+  for (const s of [1, -1]) v.sub(ellipsoid([FACE.ex * s * w, FACE.ey + 0.01, 0.452], [0.125, 0.11, 0.085]), 0.07); // 눈자리는 살짝 들어가게
   for (const s of [1, -1]) if (f.ear !== 'elf') v.sub(ellipsoid([R[0] * w * s * 1.13, 0.405, 0.008], [0.035, 0.06 * f.ears, 0.034 * f.ears]), 0.018);
   return v;
 }
+// 만화 그림자용 매끈한 얼굴 법선 (코·눈자리의 잔그림자를 없앤다)
+function faceNor(g) { const o = new Float32Array(g.nor.length); for (let i = 0; i < o.length; i += 3) { const x = g.pos[i], y = g.pos[i + 1], z = g.pos[i + 2], k = Math.abs(x) > 0.36 && z < 0.12 ? 0.2 : 0.9 * smooth(-0.15, 0.05, z); const a = [x / 0.17, (y - 0.46) / 0.3, (z + 0.06) / 0.17], l = Math.hypot(...a) || 1; let m = 0; for (let j = 0; j < 3; j++) { o[i + j] = lerp(g.nor[i + j], a[j] / l, k); m += o[i + j] ** 2; } m = Math.sqrt(m) || 1; for (let j = 0; j < 3; j++) o[i + j] /= m; } return o; }
 const sphereDir = (a) => [Math.sin(a), 0, Math.cos(a)];
-export const FACE = { A: 1.15, y0: 0.0, y1: 0.96 }; // 얼굴 그림이 덮는 각도(±)와 높이
+export const FACE = { A: 1.15, y0: -0.04, y1: 0.92, ex: 0.176, ey: 0.375, my: 0.137, R: 0.405 }; // 얼굴 그림이 덮는 각도(±)와 높이
 // 얼굴 그림판: 머리 둘레를 따라 감긴 얇은 판
 export function facePatch(v, n = 72, off = 0.0035) {
   return patch(n, n, (u, w) => { const d = sphereDir(lerp(-FACE.A, FACE.A, u)), y = lerp(FACE.y0, FACE.y1, w); return [[d[0] * 0.62, y, d[2] * 0.62], [-d[0], 0, -d[2]], 0.6]; }, v, off);
@@ -137,6 +140,10 @@ function hatVols(id, D, cell) {
     add(fuse([dome(D, o, B - 0.04), [ellipsoid([0, C[1] + R[1] + o * 0.8, C[2] - 0.03], [0.3, 0.1, 0.3]), 0.1]], cell), 1);
     const b = loft([[B - 0.07, (R[0] + o + 0.035) * w, R[2] + o + 0.035, C[2]], [B + 0.08, (R[0] + o + 0.025) * w, R[2] + o + 0.025, C[2]]], 0.03, (a) => 1 + 0.012 * Math.cos(a * 34));
     add(fuse([b], cell), 2); add(fuse([ball([0, C[1] + R[1] + o + 0.14, C[2] - 0.03], 0.13)], cell), 2);
+  } else if (id === 'beret') {
+    const e = ellipsoid([0.06, B + 0.24, C[2] - 0.05], [0.56 * w, 0.2, 0.55]), t = 0.16;
+    add(fuse([{ bb: [e.bb[0], e.bb[1] - 0.12, e.bb[2], e.bb[3], e.bb[4] + 0.12, e.bb[5]], f: (x, y, z) => e.f(x, y + x * t, z) }, [dome(D, 0.1, B + 0.06), 0.06], [cone([0.06, B + 0.42, C[2] - 0.05], [0.09, B + 0.5, C[2] - 0.05], 0.022, 0.016), 0.01]], cell), 1);
+    add(fuse([loft([[B + 0.03, (R[0] + 0.105) * w, R[2] + 0.105, C[2]], [B + 0.1, (R[0] + 0.1) * w, R[2] + 0.1, C[2]]], 0.02)], cell), 2);
   } else if (id === 'straw') {
     const br = ellipsoid([0, B + 0.02, C[2]], [0.98 * w, 0.045, 0.98]);
     add(fuse([dome(D, o, B), [br, 0.05]], cell), 1);
@@ -165,10 +172,10 @@ function hatVols(id, D, cell) {
   }
   return out;
 }
-const HAT_CUT = { cap: 1, beanie: 1, straw: 1, witch: 1 };
+const HAT_CUT = { cap: 1, beanie: 1, beret: 1, straw: 1, witch: 1 };
 
 function glassVols(id, f, cell, hv) {
-  const ex = (0.19 + f.ex * 0.035) * f.wid, ey = 0.415 + f.ey * 0.05, out = [], zf = (x) => 0.62 - Math.max(0, hv.ray([x, ey, 0.62], [0, 0, -1], 0.6));
+  const ex = (FACE.ex + f.ex * 0.03) * f.wid, ey = FACE.ey + f.ey * 0.045, out = [], zf = (x) => 0.62 - Math.max(0, hv.ray([x, ey, 0.62], [0, 0, -1], 0.6));
   const ze = Math.max(zf(0), zf(ex)) + 0.03, r = id === 'round' ? [0.15, 0.15] : [0.155, 0.118], list = [];
   const rim = (s) => {
     const c = [ex * s, ey, ze - 0.012], tilt = 0.1 * s;
@@ -227,19 +234,34 @@ function patUV(D, g, mode) { // 무늬 좌표. 팔은 팔 방향, 몸은 세로 
   }
   return { pos: new Float32Array(pos), nor: new Float32Array(nor), idx: new Uint32Array(idx), uv: new Float32Array(uv) };
 }
+const pleatW = (q) => { const u = q / (2 * Math.PI), f = u - Math.floor(u); return f < 0.78 ? 1 - 1.6 * (f / 0.78) : -0.6 + 1.6 * ((f - 0.78) / 0.22); };
 // 치마: 위에서 아래로 퍼지는 통 + 안쪽 비우기
 function skirt(D, yTop, yHem, flare, pleat, o, cell, waveN = 18) {
   const h = yTop - yHem, rw = D.ww + o, rh = D.hk + o * 1.1, hipT = clamp((yTop - D.hipY) / h, 0.05, 0.7);
   const e = rh * flare + h * 0.12;
   const pr = (q) => [[yHem, e + q, e * 0.94 + q, 0], [lerp(yHem, yTop, 0.45 * (1 - hipT)), lerp(e, rh, 0.42) + q, lerp(e * 0.94, rh * 0.82, 0.42) + q, -0.005 * D.L], [yTop - h * hipT, rh * 1.04 + q, rh * 0.86 + q, -0.01 * D.L], [yTop, rw + q, rw * 0.84 + q, 0]];
-  const wob = pleat ? (a, t) => 1 + pleat * (1 - smooth(0.35, 1, t)) * Math.cos(a * waveN) : null;
+  const wob = pleat ? (a, t) => 1 + pleat * (1 - smooth(0.35, 1, t)) * pleatW(a * waveN) : null;
   const v = fuse([loft(pr(0), 0.008 * D.L, wob)], cell);
   // 안쪽은 바깥 모양을 두께만큼 줄여 아래에서부터 비운다
-  const low = pr(0); low[0] = [yHem - 0.1 * D.L, ...low[0].slice(1)]; const inn = loft(low, 0.001, pleat ? (a, t) => 1 + pleat * (1 - smooth(0.35, 1, t)) * Math.cos(a * waveN) : null), th = 0.032 * D.L, yi = yHem + h * Math.min(0.62, 1 - hipT);
+  const low = pr(0); low[0] = [yHem - 0.1 * D.L, ...low[0].slice(1)]; const inn = loft(low, 0.001, pleat ? (a, t) => 1 + pleat * (1 - smooth(0.35, 1, t)) * pleatW(a * waveN) : null), th = 0.032 * D.L, yi = yHem + h * Math.min(0.62, 1 - hipT);
   v.sub({ bb: inn.bb, f: (x, y, z) => smax(inn.f(x, y, z) + th, y - yi, 0.02 * D.L) }, 0.005 * D.L);
   return v;
 }
 
+// 옷 주름: 팔꿈치·겨드랑이·허리·무릎·발목에 비스듬한 골을 낸다
+function folds(v, D, amp, { arm = 1, body = 1, leg = 1 } = {}) {
+  const L = D.L, sn = Math.sin, e = D.armL * 0.52;
+  v.each(null, 0, (d, x, y, z) => {
+    if (d > 0.03 * L || d < -0.05 * L) return d;
+    const ax = Math.abs(x), dx = ax - D.S[0], dy = y - D.S[1], t = dx * D.ad[0] + dy * D.ad[1], q = -dx * D.ad[1] + dy * D.ad[0]; let m = 0, s = 0;
+    if (arm && t > D.ar1 * 0.8 && D.fA(ax, y, z) < D.fT(ax, y, z)) { const k = 0.8 * smooth(0.12 * L, 0.01 * L, Math.abs(t - e)) + 0.7 * smooth(0.08 * L, 0.0, Math.abs(t - D.armL * 0.88)); m = k * arm; s = sn((t + q * 0.55 + z * 0.4) / L * 84 + 1.6 * sn(z / L * 40 + x * 9)); }
+    else if (y > D.hipY + D.T * 0.1) { if (body) { const h = (y - D.hipY) / D.T; m = body * (0.9 * smooth(0.34, 0.06, Math.abs(h - 0.34)) + 0.7 * smooth(0.5, 1, ax / D.sw) * smooth(0.3, 0.05, Math.abs(h - 0.78))); s = sn((y + ax * 0.75 * (h > 0.55 ? -1 : 1)) / L * 82 + 1.4 * sn(x / L * 31 + z * 24)); } }
+    else if (leg) { m = leg * (0.75 * smooth(0.1 * L, 0.01 * L, Math.abs(y - D.ky)) + 1.1 * smooth(0.13 * L, 0.01 * L, y - D.ay) + 0.6 * smooth(0.1 * L, 0, Math.abs(y - D.hipY + D.T * 0.08))); s = sn((y + (ax - D.lx) * 0.6 + z * 0.35) / L * 92 + 1.5 * sn(z / L * 36 + x * 21)); }
+    const irr = 0.55 + 0.45 * sn(y / L * 27 + z / L * 19 + x / L * 23);
+    return d + amp * L * Math.min(1, m) * irr * (Math.pow(0.5 + 0.5 * s, 3) - 0.22);
+  });
+  return v;
+}
 const thick = (D) => D.L * lerp(1.04, 0.72, D.t); // 키 큰 어른은 옷을 얇게
 function clothes(w, D, q) {
   const L = thick(D), k = 0.008 * L, out = [], cell = q * D.L, ky = D.ky;
@@ -250,29 +272,31 @@ function clothes(w, D, q) {
   const bootY = w.shoe === 'boots' ? lerp(D.ay, D.ky, 0.42) : w.shoe === 'long' ? lerp(D.ay, D.ky, 0.86) : 0;
   /* 양말 */
   if (w.sock !== 'none') {
-    const y1 = { ankle: D.ay + L * 0.05, mid: lerp(D.ay, ky, 0.55), knee: ky + L * 0.035, tights: D.hipY + D.T * 0.3 }[w.sock], o = 0.008 * L, l = [];
+    const y1 = { ankle: D.ay + L * 0.05, mid: lerp(D.ay, ky, 0.55), knee: ky + L * 0.035, tights: D.hipY + D.T * 0.3 }[w.sock], o = 0.0095 * L, l = [];
     for (const s of [1, -1]) {
       l.push(...legTube(D, s, D.ay * 0.9, o, o, 0.002));
       l.push([cone([D.lx * s, lerp(ky, D.ay, 0.28), -0.01 * L], [D.lx * s, lerp(ky, D.ay, 0.5), -0.008 * L], D.lr2 * 0.86 + o, D.lr2 * 0.7 + o), 0.015 * L]);
-      const fr = D.fs * 0.19 + o, x = D.lx * s; l.push([cone([x, fr, -D.fs * 0.2], [x + s * D.fs * 0.03, fr * 0.74, D.fs * 0.56], fr, fr * 0.93), 0.02 * L], [ball([x, D.ay * 0.9, 0], D.lr3 * 1.02 + o), 0.018 * L]);
+      const fr = D.fs * 0.14 + o, x = D.lx * s; for (const e of [1, -1]) l.push([cone([x + e * D.fs * 0.02, D.fs * 0.1, D.fs * 0.1], [x + s * D.fs * 0.03 + e * D.fs * 0.055, D.fs * 0.06, D.fs * 0.56], D.fs * 0.08 + o, D.fs * 0.062 + o), 0.012 * L]); l.push([cone([x, fr, -D.fs * 0.12], [x + s * D.fs * 0.02, fr * 0.7, D.fs * 0.3], fr, fr * 0.66 + o * 0.5), 0.02 * L], [ball([x, D.ay * 0.9, 0], D.lr3 * 1.02 + o), 0.018 * L]);
     }
     if (w.sock === 'tights') l.push([torso(D, o, -0.2, 0.32), 0.015 * L]);
-    const v = fuse(l, cell); v.and(fn((x, y) => y - y1), k * 0.15); v.and(fn((x, y) => 0.002 - y), k * 0.5);
+    if ((w.sock === 'mid' || w.sock === 'knee') && (dress || skirty || w.bot === 'short')) for (const s of [1, -1]) l.push([legBand(D, s, y1 - 0.022 * L, y1 + 0.02 * L, o + 0.004 * L, 0.002), 0]);
+    const v = fuse(l, cell * 0.8); v.and(fn((x, y) => y - y1), k * 0.15); v.and(fn((x, y) => 0.002 - y), k * 0.5);
     add(v, 1, 'sockC', { key: 'sock' });
   }
   /* 아래옷 */
-  const pants = (y1, o1, o2, top = 0.5) => { const l = [[torso(D, 0.008 * L, -0.2, top, k), 0]]; for (const s of [1, -1]) for (const p of legTube(D, s, y1, o1, o2, k)) l.push([p, 0.014 * L]); return fuse(l, cell); };
-  const legBands = (y0, y1, o) => fuse(both((s) => [legBand(D, s, y0, y1, o, k)]), cell);
+  const crotch = [ellipsoid([0, D.hipY - 0.1 * D.T, -0.01 * L], [D.lx * 0.95, 0.16 * D.T, D.hw * 0.56]), 0.04 * L];
+  const pants = (y1, o1, o2, top = 0.5) => { const l = [crotch, [torso(D, 0.008 * L, -0.2, top, k), 0]]; for (const s of [1, -1]) for (const p of legTube(D, s, y1, o1, o2, k)) l.push([p, 0.012 * L]); return fuse(l, cell); };
+  const legBands = (y0, y1, o) => fuse(both((s) => [legBand(D, s, y0, y1, o, k)]), cell * 0.7);
   const belt = (t0, t1, o) => fuse([torso(D, o, t0, t1, k)], cell);
   const hemF = bootY ? bootY - 0.02 * L : D.ay + L * 0.004, oh = (v) => (bootY ? 0.011 * L : v * L), Belt = (o) => { if (tuck) add(belt(0.37, 0.5, o * L), 2.9, 'botC2'); };
   if (!gownLong || true) {
     const b = dress ? 'short' : w.bot;
-    if (b === 'pants') { add(pants(hemF, 0.01 * L, oh(0.015)), 2, 'botC', { pat: 'bot', mode: 'pants' }); Belt(0.018); }
-    if (b === 'wide') { add(pants(D.ay - L * 0.006, 0.012 * L, 0.03 * L), 2, 'botC', { pat: 'bot', mode: 'pants', slack: 0.03 * L }); Belt(0.018); }
-    if (b === 'jogger') { add(pants(bootY ? hemF : D.ay + L * 0.035, 0.015 * L, oh(0.024)), 2, 'botC', { pat: 'bot', mode: 'pants' }); if (!bootY) add(legBands(D.ay + L * 0.006, D.ay + L * 0.045, 0.014 * L), 2, 'botC2'); Belt(0.018); }
+    if (b === 'pants') { add(folds(pants(hemF, 0.008 * L, oh(0.014)), D, 0.0055), 2, 'botC', { pat: 'bot', mode: 'pants' }); Belt(0.018); }
+    if (b === 'wide') { add(folds(pants(D.ay - L * 0.012, 0.014 * L, 0.042 * L), D, 0.009), 2, 'botC', { pat: 'bot', mode: 'pants', slack: 0.03 * L }); Belt(0.018); }
+    if (b === 'jogger' || b === 'cargo') { const cg = b === 'cargo'; if (cg) { const l = []; for (const s of [1, -1]) { const y = lerp(D.ky, D.hipY, 0.3), x = (D.lx + D.lr1 * 0.9 + 0.006 * L) * s; l.push([box([x, y, 0], [0.017 * L, 0.062 * L, 0.042 * L], 0.01 * L, s * 0.06), 0], [box([x + s * 0.004 * L, y + 0.046 * L, 0], [0.019 * L, 0.02 * L, 0.046 * L], 0.007 * L, s * 0.06), 0]); } add(fuse(l, cell), 2.2, 'botC'); } add(folds(pants(bootY ? hemF : D.ay + L * 0.035, (cg ? 0.022 : 0.016) * L, oh(cg ? 0.036 : 0.028)), D, cg ? 0.01 : 0.008), 2, 'botC', { pat: 'bot', mode: 'pants' }); if (!bootY) add(legBands(D.ay + L * 0.006, D.ay + L * 0.045, 0.014 * L), 2, 'botC2'); Belt(0.018); }
     if (b === 'short') { const y = lerp(ky, D.hipY, dress ? 0.62 : 0.3); add(pants(y, (dress ? 0.005 : 0.013) * L, (dress ? 0.005 : 0.024) * L, dress ? 0.3 : 0.5), 2, dress ? 'topC' : 'botC', dress ? {} : { pat: 'bot', mode: 'pants' }); if (!dress) { add(legBands(y - L * 0.006, y + L * 0.016, 0.031 * L), 2, 'botC2'); Belt(0.018); } }
     if (b === 'overall') {
-      const bib = torso(D, SO + 0.008 * L, 0.3, 0.86, k), bw = D.cw * 0.62, l = [[torso(D, 0.008 * L, -0.2, 0.5, k), 0], [torso(D, SO + 0.005 * L, 0.1, 0.52, k), 0.006 * L]];
+      const bib = torso(D, SO + 0.008 * L, 0.3, 0.86, k), bw = D.cw * 0.62, l = [crotch, [torso(D, 0.008 * L, -0.2, 0.5, k), 0], [torso(D, SO + 0.005 * L, 0.1, 0.52, k), 0.006 * L]];
       for (const s of [1, -1]) for (const p of legTube(D, s, hemF, 0.013 * L, oh(0.02), k)) l.push([p, 0.014 * L]);
       l.push([{ bb: [-bw, bib.bb[1], 0, bw, bib.bb[4], bib.bb[5]], f: (x, y, z) => smax(bib.f(x, y, z), Math.max(Math.abs(x) - bw, D.cw * 0.2 - z), k) }, 0.004 * L]);
       const st = torso(D, SO + 0.0095 * L, 0.3, 1.14, k), sx0 = bw * 0.78, sr = 0.02 * L;
@@ -284,66 +308,86 @@ function clothes(w, D, q) {
     }
     if (b === 'skirt' || b === 'lskirt') {
       add(pants(lerp(ky, D.hipY, 0.66), 0.008 * L, 0.006 * L), 1.5, 'botC2');
-      const long = b === 'lskirt', y = long ? lerp(D.ay, ky, 0.45) : lerp(ky, D.hipY, 0.28);
-      add(skirt(D, D.hipY + 0.48 * D.T, y, long ? 1.28 : 1.22, long ? 0.02 : 0.035, 0.014 * L, cell, long ? 14 : 20), 2, 'botC', { pat: 'bot', mode: 'skirt', kind: 'skirt' });
-      add(belt(0.38, 0.51, 0.021 * L), 2.9, 'botC2');
+      const long = b === 'lskirt', y = long ? lerp(D.ay, ky, 0.45) : lerp(ky, D.hipY, 0.44);
+      add(skirt(D, D.hipY + 0.48 * D.T, y, long ? 1.3 : 1.3, long ? 0.035 : 0.075, 0.014 * L, cell * 0.85, 16), 2, 'botC', { pat: 'bot', mode: 'skirt', kind: 'skirt' });
+      add(belt(0.42, 0.535, 0.0255 * L), 2.9, 'botC2');
     }
   }
   /* 윗옷 */
   const t = w.top, N = (from, to, o, sl) => { const l = [[torso(D, o, from, to, k), 0.012 * L]]; if (sl.length) for (const p of traps(D, o)) l.push([p, 0.025 * D.L]); for (const p of sl) l.push([p, 0.03 * D.L]); return fuse(l, cell); };
+  // 엉덩이까지 덮는 넉넉한 몸판
+  const loose = (y0, e, y1 = 0.85) => loft([[D.hipY + y0 * D.T, D.hk + 0.012 * L + e, D.hk * 0.8 + 0.018 * L + e, 0], [D.hipY + 0.4 * D.T, D.ww + 0.03 * L + e, D.ww * 0.8 + 0.024 * L + e, 0], [D.hipY + y1 * D.T, D.cw + 0.006 * L + e, D.cw * 0.7 + 0.006 * L + e, 0]], k);
   const neckCut = (v, y, r, dz = 0.3) => v.sub(ellipsoid([0, D.hipY + y * D.T, D.nr * dz], [r, r * 0.8, r * 1.05]), k);
   const neckBand = (r, h0, h1, o) => fuse([loft([[D.hipY + h0 * D.T, D.nr + r + o * 1.3, D.nr + r + o, -0.008 * L], [D.hipY + h1 * D.T, D.nr + r * 0.5, D.nr + r * 0.5, -0.012 * L]], 0.012 * L)], cell);
-  const neckRing = () => collarRing(1.13, D.nr * 1.16 + 0.01 * L, 0.0125 * L, 0.2);
+  const NE = (k1 = 1) => ellipsoid([0, D.hipY + 1.15 * D.T, D.nr * 0.5], [(D.nr * 1.28 + 0.012 * L) * k1, 0.115 * D.T * k1 + 0.02 * L, (D.nr * 1.5 + 0.014 * L) * k1]);
+  const openNeck = (v, k1) => { v.sub(NE(k1), k * 0.4); return v; };
+  const neckRing = (o = SO, k1 = 1) => { const e = NE(k1), g = torso(D, o + 0.0045 * L, 0.7, 1.3, k), tr = traps(D, o + 0.0045 * L), m = 0.02 * L; return { bb: [e.bb[0] - m, e.bb[1] - m, e.bb[2] - m, e.bb[3] + m, e.bb[4], e.bb[5] + m], f: (x, y, z) => { const d = e.f(x, y, z); return smax(smin(g.f(x, y, z), Math.min(tr[0].f(x, y, z), tr[1].f(x, y, z)), 0.025 * L), Math.max(d - 0.0098 * L, -d - 0.001 * L), k * 0.5); } }; };
   const collarRing = (y, r, th, tilt = 0.25) => ({ bb: [-r - th, D.hipY + y * D.T - r * tilt - th, -r - th - 0.02 * L, r + th, D.hipY + y * D.T + r * tilt + th, r + th], f: (() => { const g = ring([0, 0, 0], [r, r], th); return (x, yy, z) => g.f(x, yy - (D.hipY + y * D.T) + z * tilt, z + 0.006 * L); })() });
   const topO = { pat: 'top', mode: 'top', slack: 0.01 * L };
   if (t === 'tee') {
-    add(N(hem(0.02), 1.09, SO, both((s) => sleeve(D, s, 0.34, SO, 0.022 * L, k))), 3, 'topC', topO);
-    add(fuse([neckRing(), ...both((s) => [band(D, s, 0.305, 0.345, 0.0255 * L, k)])], cell), 3.1, 'topC2');
+    add(folds(openNeck(N(hem(0.02), 1.09, SO, both((s) => sleeve(D, s, 0.32, SO, 0.022 * L, k)))), D, 0.005), 3, 'topC', topO);
+    add(fuse([neckRing(), ...both((s) => [band(D, s, 0.288, 0.325, 0.025 * L, k)])], cell * 0.62), 3.1, 'topC2');
+  } else if (t === 'over') {
+    const o = 0.021 * L, l = [[torso(D, o, hem(-0.02), 1.09, k), 0.012 * L], ...(tuck ? [] : [[loose(-0.08, 0.016 * L), 0.02 * L]])];
+    for (const p of traps(D, o)) l.push([p, 0.025 * D.L]); for (const s of [1, -1]) for (const p of sleeve(D, s, 0.46, o, 0.044 * L, k)) l.push([p, 0.03 * D.L]);
+    add(folds(openNeck(fuse(l, cell), 1.1), D, 0.009), 3, 'topC', { ...topO, slack: 0.03 * L }); add(fuse([neckRing(o, 1.1)], cell * 0.62), 3.1, 'topC2');
+  } else if (t === 'crop') {
+    add(folds(openNeck(N(0.46, 1.09, SO, both((s) => sleeve(D, s, 0.3, SO, 0.026 * L, k)))), D, 0.005, { leg: 0 }), 3, 'topC', topO);
+    add(fuse([neckRing(), torso(D, SO + 0.005 * L, 0.44, 0.49, k), ...both((s) => [band(D, s, 0.275, 0.305, 0.029 * L, k)])], cell * 0.62), 3.1, 'topC2');
+  } else if (t === 'sailor') {
+    add(folds(N(tuck ? 0.4 : 0.24, 1.07, SO, both((s) => sleeve(D, s, 0.36, SO + 0.003 * L, 0.032 * L, k))), D, 0.005), 3, 'topC', topO);
+    add(fuse(both((s) => [band(D, s, 0.31, 0.37, 0.036 * L, k)]), cell * 0.62), 3.1, 'topC2');
+    // 세일러 깃: 앞은 V, 뒤는 네모
+    const sc = torso(D, SO + 0.009 * L, 0.5, 1.1, k), st = traps(D, SO + 0.009 * L), vy = D.hipY + 0.62 * D.T, top = D.hipY + 1.06 * D.T, g = (x, y, z) => smin(sc.f(x, y, z), Math.min(st[0].f(x, y, z), st[1].f(x, y, z)), 0.02 * L), cw = D.cw * 0.92;
+    const shp = (x, y, z, e) => { const ax = Math.abs(x), u = clamp((y - vy) / (top - vy), 0, 1); return z > -0.004 * L ? Math.max((ax - lerp(0.012 * L, cw, Math.pow(u, 0.75)) + e), lerp(-0.004 * L, D.nr * 1.35 + 0.01 * L, u) - ax + e * 0.2, vy - y) * 0.75 : Math.max(ax - cw + e, D.hipY + 0.66 * D.T - y + e); };
+    const col = (o, e0, e1) => ({ bb: [-D.sw - 0.05 * L, vy - 0.02 * L, sc.bb[2] - 0.02 * L, D.sw + 0.05 * L, D.hipY + 1.18 * D.T, sc.bb[5] + 0.02 * L], f: (x, y, z) => smax(g(x, y, z) - o, Math.max(shp(x, y, z, e0), e1 === null ? -9 : -shp(x, y, z, e1)), k * 0.5) });
+    add(fuse([col(0, 0, null)], cell * 0.8), 3.2, 'topC2', { kind: 'torso' });
+    add(fuse([col(0.0065 * L, 0.012 * L, 0.023 * L)], cell * 0.48), 3.3, 'topC', { kind: 'torso' });
   } else if (t === 'tank') {
     const v = N(hem(0.02), 1.06, SO, []); for (const s of [1, -1]) v.sub(ball([D.S[0] * 1.12 * s, D.S[1] + 0.01 * L, 0], D.ar1 * 1.5), k);
-    add(v, 3, 'topC', topO); if (!tuck) add(fuse([torso(D, SO + 0.006 * L, 0.0, 0.08, k)], cell), 3.1, 'topC2');
-    add(fuse([collarRing(1.055, D.nr * 1.7 + 0.008 * L, 0.01 * L, 0.3)], cell), 3.1, 'topC2');
+    add(v, 3, 'topC', topO); if (!tuck) add(fuse([torso(D, SO + 0.006 * L, 0.0, 0.08, k)], cell * 0.62), 3.1, 'topC2');
+    add(fuse([collarRing(1.055, D.nr * 1.7 + 0.008 * L, 0.01 * L, 0.3)], cell * 0.62), 3.1, 'topC2');
   } else if (t === 'long' || t === 'sweater') {
     const o = t === 'long' ? SO : 0.019 * L;
-    add(N(hem(0.0), 1.09, o, both((s) => sleeve(D, s, 0.95, o, o + 0.004 * L, k))), 3, 'topC', topO);
-    add(fuse([...both((s) => [band(D, s, 0.9, 0.98, o + 0.0085 * L, k)]), ...(tuck ? [] : [torso(D, o + 0.006 * L, -0.03, 0.07, k)])], cell), 3.1, 'topC2');
-    if (t === 'long') add(fuse([neckRing()], cell), 3.1, 'topC2'); else add(neckBand(0.014 * L, 1.03, 1.03 + (D.chinY + 0.012 * L - D.hipY) / D.T - 1.03, 0.012 * L), 3.1, 'topC2');
+    const lo2 = (v) => { if (!tuck) v.add(loose(0.0, -0.002 * L), 0.02 * L); return v; }; const lv = N(hem(0.0), 1.09, o, both((s) => sleeve(D, s, 0.95, o, o + 0.005 * L, k))); if (t === 'long') openNeck(lv); add(folds(lo2(lv), D, 0.006), 3, 'topC', topO);
+    add(fuse([...both((s) => [band(D, s, 0.9, 0.98, o + 0.0085 * L, k)]), ...(tuck ? [] : [(() => { const q = loose(-0.3, 0.008 * L); return { bb: [q.bb[0], D.hipY - 0.03 * D.T, q.bb[2], q.bb[3], D.hipY + 0.07 * D.T, q.bb[5]], f: (x, y, z) => smax(q.f(x, y, z), Math.abs(y - D.hipY - 0.02 * D.T) - 0.05 * D.T, k) }; })()])], cell * 0.62), 3.1, 'topC2');
+    if (t === 'long') add(fuse([neckRing()], cell * 0.62), 3.1, 'topC2'); else add(neckBand(0.014 * L, 1.03, 1.03 + (D.chinY + 0.012 * L - D.hipY) / D.T - 1.03, 0.012 * L), 3.1, 'topC2');
   } else if (t === 'shirt') {
-    add(N(hem(-0.02), 1.09, SO, both((s) => sleeve(D, s, 0.95, SO + 0.003 * L, 0.018 * L, k))), 3, 'topC', topO);
-    add(fuse(both((s) => [band(D, s, 0.88, 0.97, 0.022 * L, k)]), cell), 3.1, 'topC2');
-    const c = fuse([loft([[D.hipY + 1.05 * D.T, D.nr * 1.62 + 0.012 * L, D.nr * 1.6 + 0.014 * L, 0], [D.hipY + 1.19 * D.T, D.nr + 0.016 * L, D.nr + 0.016 * L, -0.01 * L]], 0.01 * L)], cell);
+    add(folds(N(hem(-0.02), 1.09, SO, both((s) => sleeve(D, s, 0.93, SO + 0.004 * L, 0.016 * L, k))), D, 0.0065), 3, 'topC', topO);
+    add(fuse(both((s) => [band(D, s, 0.88, 0.97, 0.022 * L, k)]), cell * 0.62), 3.1, 'topC2');
+    const c = fuse([loft([[D.hipY + 1.02 * D.T, D.nr * 1.75 + 0.03 * L, D.nr * 1.7 + 0.034 * L, 0.002 * L], [D.hipY + 1.19 * D.T, D.nr + 0.014 * L, D.nr + 0.014 * L, -0.01 * L]], 0.006 * L)], cell * 0.6);
     c.sub({ bb: [-0.1, 0, 0, 0.1, 3, 1], f: (x, y, z) => smax(Math.abs(x) - (y - (D.hipY + 1.04 * D.T)) * 0.5 - 0.002, -z, 0.004) }, k * 0.6);
     add(c, 3.1, 'topC2');
     const ts = torso(D, SO, 0, 1.1, k), bt = [0.16, 0.36, 0.56, 0.76, 0.93].map((h) => surfDot(ts, 0, D.hipY + h * D.T, 0.0095 * L)); add(fuse(bt, cell * 0.7), 3.15, 'btn', { m: 'gloss' });
   } else if (t === 'hoodie') {
     const o = 0.024 * L;
-    add(N(tuck ? 0.2 : -0.06, 1.09, o, both((s) => sleeve(D, s, 0.93, o, o + 0.004 * L, k))), 3, 'topC', { ...topO, slack: 0.018 * L });
-    const tt = torso(D, o + 0.01 * L, 0.12, 0.44, 0.014 * L), pw = D.ww * 0.72;
+    const hv = N(tuck ? 0.4 : -0.06, 1.09, o, both((s) => sleeve(D, s, 0.93, o * 0.92, o + 0.014 * L, k))); if (!tuck) hv.add(loose(-0.06, 0.012 * L), 0.02 * L); add(folds(hv, D, 0.0095), 3, 'topC', { ...topO, slack: 0.018 * L });
+    const tt = (() => { const a = torso(D, o + 0.01 * L, 0.06, 0.42, 0.014 * L), q = loose(-0.3, 0.02 * L), y0 = D.hipY + 0.06 * D.T, y1 = D.hipY + 0.42 * D.T; return { bb: [a.bb[0] - 0.03, y0, 0, a.bb[3] + 0.03, y1, a.bb[5] + 0.05 * L], f: (x, y, z) => smax(Math.min(a.f(x, y, z), q.f(x, y, z)), Math.max(y0 - y, y - y1), 0.014 * L) }; })(), pw = D.ww * 0.72;
     const hd = [], r = D.nr * 1.5 + 0.03 * L, y0 = D.hipY + 1.06 * D.T;
     for (let i = 0; i <= 12; i++) { const a = -2.75 + (5.5 * i) / 12, b = Math.cos(a), back = smooth(0.9, -1, b); hd.push([Math.sin(a) * r * (1 + 0.1 * back), y0 - b * 0.02 * L - back * 0.012 * L, -0.008 * L + (b > 0 ? b * r * 0.95 : b * r * 1.25), 0.026 * L + back * 0.03 * L]); }
     const hl = []; for (let i = 0; i < 12; i++) hl.push([cone(hd[i].slice(0, 3), hd[i + 1].slice(0, 3), hd[i][3], hd[i + 1][3]), 0.012 * L]);
     // 시작 각도는 뒤쪽: 앞에서 벌어지도록 뒤집는다
     add(fuse(hl, cell), 3.1, 'topC', { kind: 'torso' });
     add(fuse([{ bb: [-pw, tt.bb[1], 0, pw, tt.bb[4], tt.bb[5]], f: (x, y, z) => smax(tt.f(x, y, z), Math.max(Math.abs(x) - pw + Math.max(0, y - (D.hipY + 0.27 * D.T)) * 0.6, -z + 0.02 * L), 0.01 * L) }], cell), 3.1, 'topC');
-    add(fuse([...both((s) => [band(D, s, 0.89, 0.975, o + 0.009 * L, k)]), ...(tuck ? [] : [torso(D, o + 0.006 * L, -0.1, 0.0, k)])], cell), 3.1, 'topC2');
+    add(fuse([...both((s) => [band(D, s, 0.89, 0.975, o + 0.009 * L, k)]), ...(tuck ? [] : [(() => { const q = loose(-0.16, 0.013 * L); return { bb: q.bb, f: (x, y, z) => smax(q.f(x, y, z), y - D.hipY + 0.01 * D.T, k) }; })()])], cell * 0.62), 3.1, 'topC2');
     const ft = torso(D, o + 0.006 * L, 0.5, 1.09, k), zs = (x, y) => surfZ(ft, x, y), sg = []; for (const s of [1, -1]) { const x = s * 0.034 * L; const ya = D.hipY + 0.98 * D.T, yb = D.hipY + 0.72 * D.T; sg.push(cone([x, ya, zs(x, ya)], [x * 1.1, yb, zs(x, yb)], 0.0065 * L, 0.0065 * L), ball([x * 1.1, yb, zs(x, yb)], 0.011 * L)); }
     add(fuse(sg, cell * 0.8), 3.2, 'topC2');
   } else if (dress) {
     const puff = both((s) => (gownLong ? [ball(along(sx(D.S, s), sx(D.E, s), 0.2), D.ar1 + 0.035 * L)] : sleeve(D, s, 0.3, SO + 0.006 * L, 0.03 * L, k)));
-    add(N(0.3, 1.08, SO, puff), 3, 'topC', topO);
+    add(openNeck(N(0.3, 1.08, SO, puff)), 3, 'topC', topO);
     const y = gownLong ? L * 0.035 : lerp(ky, D.hipY, 0.1);
     add(skirt(D, D.hipY + 0.44 * D.T, y, gownLong ? 1.75 : 1.4, gownLong ? 0.03 : 0.035, SO, cell, gownLong ? 11 : 12), 3, 'topC', { pat: 'top', mode: 'skirt', kind: 'skirt', key: 'dsk' });
-    add(fuse([torso(D, SO + 0.008 * L, 0.38, 0.5, k)], cell), 3.2, 'topC2');
-    add(fuse([neckRing(), ...both((s) => (gownLong ? [band(D, s, 0.2, 0.25, 0.022 * L, k)] : [band(D, s, 0.27, 0.31, 0.034 * L, k)]))], cell), 3.1, 'topC2');
+    add(fuse([torso(D, SO + 0.008 * L, 0.38, 0.5, k)], cell * 0.62), 3.2, 'topC2');
+    add(fuse([neckRing(), ...both((s) => (gownLong ? [band(D, s, 0.2, 0.25, 0.022 * L, k)] : [band(D, s, 0.27, 0.31, 0.034 * L, k)]))], cell * 0.62), 3.1, 'topC2');
     const by = D.hipY + 0.44 * D.T, bt = torso(D, SO + 0.014 * L, 0.3, 0.6, k), zb = -bt.bb[2] * 0 + backZ(bt, by);
-    add(fuse([...both((s) => [[ellipsoid([s * 0.05 * L, by + 0.008 * L, zb], [0.048 * L, 0.032 * L, 0.018 * L]), 0.008 * L], [cone([s * 0.012 * L, by, zb - 0.004 * L], [s * 0.04 * L, by - 0.1 * L, zb - 0.022 * L], 0.012 * L, 0.018 * L, 0.6), 0.006 * L]]), ball([0, by, zb - 0.006 * L], 0.018 * L)], cell), 3.3, 'topC2');
+    add(fuse([...both((s) => [[ellipsoid([s * 0.05 * L, by + 0.008 * L, zb], [0.048 * L, 0.032 * L, 0.018 * L]), 0.008 * L], [cone([s * 0.012 * L, by, zb - 0.004 * L], [s * 0.04 * L, by - 0.1 * L, zb - 0.022 * L], 0.012 * L, 0.018 * L, 0.6), 0.006 * L]]), ball([0, by, zb - 0.006 * L], 0.018 * L)], cell * 0.62), 3.3, 'topC2');
   }
   /* 겉옷 */
   const oo = w.outer;
   if (oo !== 'none') {
-    const o = (t === 'hoodie' ? 0.037 : t === 'sweater' ? 0.032 : 0.028) * L, vest = oo === 'vest', coat = oo === 'coat', lo = coat ? 0.1 : skirty ? 0.22 : oo === 'jacket' ? 0.06 : -0.02;
-    const sl = vest ? [] : both((s) => sleeve(D, s, oo === 'jacket' ? 0.9 : 0.93, o, o + 0.004 * L, k));
-    const v = N(coat ? 0.34 : lo, 1.07, o, sl), tail = coat ? skirt(D, D.hipY + 0.5 * D.T, lerp(ky, D.hipY, 0.05), 1.36, 0, o, cell) : null;
+    const o = ((t === 'hoodie' ? 0.037 : t === 'sweater' || t === 'over' ? 0.032 : 0.026) + (oo === 'wind' ? 0.008 : 0)) * L, vest = oo === 'vest', coat = oo === 'coat' || oo === 'cardi', wind = oo === 'wind', lo = coat ? 0.1 : oo === 'jacket' ? 0.3 : wind ? 0.06 : skirty ? 0.22 : -0.02;
+    const sl = vest ? [] : both((s) => sleeve(D, s, oo === 'jacket' || wind ? 0.9 : 0.93, o * (wind ? 0.9 : 0.94), o + (wind ? 0.022 : 0.007) * L, k));
+    const v = folds(N(coat ? 0.34 : lo, 1.07, o, sl), D, wind ? 0.012 : oo === 'blazer' ? 0.004 : 0.007, { leg: 0 }), tail = coat ? skirt(D, D.hipY + 0.5 * D.T, lerp(ky, D.hipY, oo === 'cardi' ? 0.3 : -0.12), (oo === 'cardi' ? 1.06 : 1.16) + (skirty || dress ? 0.42 : 0), 0, o + (skirty || dress ? 0.016 * L : 0), cell) : null;
     if (vest) for (const s of [1, -1]) v.sub(ball([D.S[0] * 1.16 * s, D.S[1] + 0.004 * L, 0], D.ar1 * 1.75), k);
     // 앞섶: 위는 벌어지고 아래는 좁게
     const yb = D.hipY + (oo === 'blazer' ? 0.34 : 0.05) * D.T, yt = D.hipY + 1.08 * D.T, g0 = (oo === 'blazer' ? 0.002 : 0.03) * L, g1 = D.nr * 1.35 + 0.012 * L;
@@ -352,25 +396,34 @@ function clothes(w, D, q) {
     v.sub(cut, k * 0.7); if (tail) { tail.sub(cut, k * 0.7); add(tail, 4, 'outC', { pat: 'out', mode: 'skirt', kind: 'skirt', key: 'tail' }); } v.sub(ellipsoid([0, D.hipY + 1.1 * D.T, 0.0], [D.nr + 0.02 * L, 0.05 * L, D.nr + 0.02 * L]), k);
     add(v, 4, 'outC', { pat: 'out', mode: 'out', slack: 0.022 * L });
     // 깃
-    const ot = torso(D, o + 0.008 * L, oo === 'blazer' ? 0.36 : 0.5, 1.07, k), lw = (oo === 'blazer' || coat ? 0.036 : 0.024) * L;
-    const lap = fuse([{ bb: ot.bb, f: (x, y, z) => { const e = open(y), tt = clamp((y - yb) / (yt - yb), 0, 1), ww = oo === 'blazer' || coat ? lw * smooth(0, 0.55, tt) * (1 - 0.25 * smooth(0.75, 1, tt)) : lw * 0.6; return smax(ot.f(x, y, z), Math.max(Math.abs(x) - e - ww, e - Math.abs(x), 0.004 * L - z), k); } },
-      { bb: [-0.2 * L, D.hipY + 1.0 * D.T, -0.2 * L, 0.2 * L, D.hipY + 1.25 * D.T, 0.1 * L], f: (() => { const c = loft([[D.hipY + 1.02 * D.T, D.nr * 1.55 + 0.026 * L, D.nr * 1.5 + 0.03 * L, 0], [D.hipY + 1.17 * D.T, D.nr + 0.03 * L, D.nr + 0.03 * L, -0.012 * L]], k), i = loft([[D.hipY + 0.9 * D.T, D.nr * 1.5 + 0.012 * L, D.nr * 1.4 + 0.016 * L, 0], [D.hipY + 1.3 * D.T, D.nr + 0.014 * L, D.nr + 0.014 * L, -0.012 * L]], k); return (x, y, z) => smax(smax(c.f(x, y, z), -i.f(x, y, z), k * 0.5), z - 0.03 * L, k); })() }], cell);
+    const ot = torso(D, o + 0.008 * L, oo === 'blazer' ? 0.36 : 0.5, 1.07, k), lw = (oo === 'blazer' || oo === 'coat' ? 0.05 : 0.026) * L;
+    const lap = fuse([{ bb: ot.bb, f: (x, y, z) => { const e = open(y), tt = clamp((y - yb) / (yt - yb), 0, 1), ww = oo === 'blazer' || oo === 'coat' ? lw * smooth(0.02, 0.6, tt) * (tt > 0.72 && tt < 0.76 ? 0.72 : 1) + 0.004 * L : lw * 0.6; return smax(ot.f(x, y, z), Math.max(Math.abs(x) - e - ww, e - Math.abs(x), 0.004 * L - z), k); } },
+      ...(wind ? [] : [{ bb: [-0.2 * L, D.hipY + 1.0 * D.T, -0.2 * L, 0.2 * L, D.hipY + 1.25 * D.T, 0.1 * L], f: (() => { const c = loft([[D.hipY + 1.02 * D.T, D.nr * 1.55 + 0.026 * L, D.nr * 1.5 + 0.03 * L, 0], [D.hipY + 1.17 * D.T, D.nr + 0.03 * L, D.nr + 0.03 * L, -0.012 * L]], k), i = loft([[D.hipY + 0.9 * D.T, D.nr * 1.5 + 0.012 * L, D.nr * 1.4 + 0.016 * L, 0], [D.hipY + 1.3 * D.T, D.nr + 0.014 * L, D.nr + 0.014 * L, -0.012 * L]], k); return (x, y, z) => smax(smax(c.f(x, y, z), -i.f(x, y, z), k * 0.5), z - 0.03 * L, k); })() }])], cell * 0.72);
     add(lap, 4.1, 'outC2');
-    if (oo === 'jacket') add(fuse([...both((s) => [band(D, s, 0.86, 0.94, o + 0.009 * L, k)]), { bb: torso(D, o + 0.006 * L, lo - 0.02, lo + 0.08, k).bb, f: (() => { const b = torso(D, o + 0.006 * L, lo - 0.02, lo + 0.08, k); return (x, y, z) => smax(b.f(x, y, z), -cut.f(x, y, z), k); })() }], cell), 4.1, 'outC2');
+    if (wind) {
+      // 높은 깃과 색 띠
+      const c0 = loft([[D.hipY + 1.0 * D.T, D.nr * 1.7 + 0.03 * L, D.nr * 1.6 + 0.034 * L, 0.004 * L], [D.nb + 0.035 * L, D.nr + 0.045 * L, D.nr + 0.05 * L, 0.0]], k), c1 = loft([[D.hipY + 0.9 * D.T, D.nr * 1.6 + 0.008 * L, D.nr * 1.5 + 0.012 * L, 0.004 * L], [D.chinY + 0.1 * L, D.nr + 0.026 * L, D.nr + 0.028 * L, 0]], k);
+      add(fuse([{ bb: c0.bb, f: (x, y, z) => smax(smax(c0.f(x, y, z), -c1.f(x, y, z), k * 0.5), 0.02 * L + Math.max(0, y - D.nb) * 0.35 - Math.abs(x) - Math.max(0, -z) * 9, k * 0.5) }], cell * 0.8), 4.1, 'outC');
+      const yk = torso(D, o + 0.005 * L, 0.66, 0.78, k); add(fuse([{ bb: yk.bb, f: (x, y, z) => smax(yk.f(x, y, z), -cut.f(x, y, z), k) }, ...both((s) => [band(D, s, 0.2, 0.3, o + 0.008 * L, k)])], cell * 0.62), 4.05, 'outC2');
+    }
+    if (oo === 'jacket' || wind) add(fuse([...both((s) => [band(D, s, 0.86, 0.94, o + 0.009 * L, k)]), { bb: torso(D, o + 0.006 * L, lo - 0.02, lo + 0.08, k).bb, f: (() => { const b = torso(D, o + 0.006 * L, lo - 0.02, lo + 0.08, k); return (x, y, z) => smax(b.f(x, y, z), -cut.f(x, y, z), k); })() }], cell * 0.62), 4.1, 'outC2');
     if (oo === 'blazer') { const ts = torso(D, o, 0, 1.1, k); add(fuse([0.16, 0.29].map((h) => surfDot(ts, 0.022 * L, D.hipY + h * D.T, 0.012 * L)), cell * 0.7), 4.2, 'btn2', { m: 'metal' }); }
   }
   /* 신발 */
   if (w.shoe !== 'none') {
-    const f = D.fs, o = 0.01 * L, fr = f * 0.19 + o, l = [], so = [], tr = [], sole = (w.shoe === 'flat' ? 0.012 : 0.02) * L;
-    const top = { sneaker: D.ay + 0.012 * L, flat: D.ay * 0.82, boots: lerp(D.ay, ky, 0.42), long: lerp(D.ay, ky, 0.86) }[w.shoe], oB = 0.018 * L;
+    const f = D.fs, o = 0.01 * L, fr = f * (w.shoe === 'chunky' ? 0.215 : 0.185) + o, l = [], so = [], tr = [], chunk = w.shoe === 'chunky', sole = (w.shoe === 'flat' ? 0.011 : chunk ? 0.038 : 0.018) * L;
+    const top = { sneaker: D.ay + 0.012 * L, chunky: D.ay + 0.022 * L, flat: D.ay * 0.82, boots: lerp(D.ay, ky, 0.42), long: lerp(D.ay, ky, 0.86) }[w.shoe], oB = 0.018 * L;
+    const z0 = -f * 0.26, z1 = f * 0.76, ank = D.lr3 + o * 1.25, big = chunk ? 1.14 : 1;
+    // u = 뒤꿈치 0 → 발끝 1. 너비와 높이를 따로 준다
+    const wd = (u) => f * big * (lerp(lerp(0.15, 0.142, smooth(0, 0.4, u)), 0.184, smooth(0.35, 0.7, u)) * Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (u - 0.7) / 0.3), 2.4))) * Math.sqrt(Math.max(0, 1 - Math.pow(Math.max(0, (0.16 - u) / 0.16), 2.4)))), ht = (u) => sole + f * big * lerp(lerp(0.36, 0.4, smooth(0, 0.25, u)), 0.165, smooth(0.3, 0.78, u)) * lerp(1, 0.72, smooth(0.8, 1, u));
     for (const s of [1, -1]) {
-      const x = D.lx * s, hx = x + s * f * 0.03;
-      l.push([cone([x, fr, -f * 0.2], [hx, fr * 0.86, f * 0.56], fr, fr * 1.04), 0.02 * L], [cone([x, D.ay * 0.8, f * 0.02], [hx, fr * 0.9, f * 0.45], D.lr3 * 0.95 + o, fr * 0.8), 0.02 * L]);
-      if (w.shoe === 'boots' || w.shoe === 'long') l.push([legBand(D, s, D.ay * 0.7, top, oB, k), 0.022 * L]); else l.push([tube([x, D.ay * 0.5, -0.004 * L], [x, top, -0.006 * L], D.lr3 + o * 1.3, D.lr3 + o * 1.25, k, false), 0.02 * L]);
-      const R = fr * 1.1; so.push({ bb: [x - R * 1.3, 0, -f * 0.2 - R, x + R * 1.3, sole, f * 0.56 + R], f: (X, y, z) => { const tt = clamp((z + f * 0.2) / (f * 0.76), 0, 1); return smax(Math.hypot(X - lerp(x, hx, tt), z - lerp(-f * 0.2, f * 0.56, tt)) - R * lerp(0.98, 1.06, tt), Math.max(-y, y - sole), k * 0.7); } });
+      const x = D.lx * s, hx = x + s * f * 0.05, X0 = (u) => x + s * f * (0.055 * u + 0.02 * Math.sin(u * Math.PI));
+      l.push([{ bb: [Math.min(x, hx) - f * 0.26, 0, z0, Math.max(x, hx) + f * 0.26, sole + f * 0.5, z1], f: (X, y, z) => { const u = clamp((z - z0) / (z1 - z0), 0, 1), h = ht(u), q = (y - sole * 0.5) / h; return smax(Math.abs(X - X0(u)) - wd(u) * (1 - 0.42 * clamp(q, 0, 1) ** 2), Math.max(y - h, z0 - z, z - z1), 0.055 * f) * 0.85; } }, 0.015 * L]);
+      if (w.shoe === 'boots' || w.shoe === 'long') l.push([legBand(D, s, D.ay * 0.7, top, oB, k), 0.022 * L]); else l.push([tube([x, D.ay * 0.5, -0.004 * L], [x, top, -0.006 * L], ank, ank, k, false), 0.018 * L]);
+      so.push({ bb: [x - f * 0.3, 0, z0 - f * 0.03, x + f * 0.3, sole, z1 + f * 0.03], f: (X, y, z) => { const u = clamp((z - z0 + f * 0.02) / (z1 - z0 + f * 0.04), 0, 1); return smax((Math.abs(X - X0(u)) - wd(u) - f * 0.016) * 0.85, Math.max(-y, y - sole, z0 - f * 0.02 - z, z - z1 - f * 0.02), k * 0.6); } });
       if (w.shoe === 'boots' || w.shoe === 'long') tr.push(legBand(D, s, top - 0.022 * L, top + 0.006 * L, oB + 0.006 * L, k));
-      if (w.shoe === 'sneaker') { for (let i = 0; i < 3; i++) { const u = 0.34 + i * 0.2, z = lerp(f * 0.02, f * 0.45, u), yy = lerp(D.ay * 0.8 + D.lr3 * 0.95 + o, fr * 0.9 + fr * 0.8, u), rr = f * 0.075; tr.push(cone([lerp(x, hx, u) - rr, yy, z], [lerp(x, hx, u) + rr, yy, z], 0.0062 * L, 0.0062 * L)); } tr.push([tube([x, top - 0.012 * L, -0.006 * L], [x, top + 0.006 * L, -0.006 * L], D.lr3 + o * 1.7, D.lr3 + o * 1.7, k, false), 0]); }
-      if (w.shoe === 'flat') tr.push(ball([lerp(x, hx, 0.5), fr * 1.72, f * 0.34], 0.012 * L));
+      if (w.shoe === 'sneaker' || chunk) { for (let i = 0; i < 4; i++) { const u = 0.4 + i * 0.085, rr = f * 0.062; tr.push(rope([[X0(u) - rr, ht(u) + f * 0.0, lerp(z0, z1, u)], [X0(u), ht(u) + f * 0.018, lerp(z0, z1, u)], [X0(u) + rr, ht(u) + f * 0.0, lerp(z0, z1, u)]], () => 0.0062 * L)); } tr.push([tube([x, top - 0.012 * L, -0.006 * L], [x, top + 0.006 * L, -0.006 * L], D.lr3 + o * 1.7, D.lr3 + o * 1.7, k, false), 0]); }
+      if (w.shoe === 'flat') tr.push(ellipsoid([X0(0.66), ht(0.62) - f * 0.01, lerp(z0, z1, 0.64)], [f * 0.085, f * 0.03, f * 0.035]));
     }
     const v = fuse(l, cell); v.and(fn((x, y) => sole * 0.6 - y), k * 0.5); add(v, 1.8, 'shoeC'); add(fuse(so, cell * 0.85), 1.9, 'shoeC2', { key: 'sole' }); add(fuse(tr, cell * 0.8), 1.9, 'shoeC2', { key: 'lace' });
   }
@@ -381,7 +434,7 @@ function backZ(p, y) { let a = 0, b = p.bb[2] - 0.1; for (let i = 0; i < 24; i++
 function surfDot(p, x, y, r) { return ellipsoid([x, y, surfZ(p, x, y)], [r, r, r * 0.55]); }
 
 function neckBack(a, w, D, q) {
-  const L = thick(D), k = 0.008 * L, out = [], cell = q * D.L, o = { none: 0.016, jacket: 0.03, vest: 0.03, coat: 0.03, blazer: 0.03 }[w.outer] * L + (w.top === 'hoodie' ? 0.012 * L : 0);
+  const L = thick(D), k = 0.008 * L, out = [], cell = q * D.L, o = { none: 0.016, wind: 0.04, cardi: 0.03, jacket: 0.03, vest: 0.03, coat: 0.03, blazer: 0.03 }[w.outer] * L + (w.top === 'hoodie' ? 0.012 * L : 0);
   const add = (v, col, e = {}) => out.push({ v, layer: 5, col, ...e }), Y = (h) => D.hipY + h * D.T, ny = Y(1.12);
   const front = torso(D, w.top === 'hoodie' ? 0.024 * L : 0.013 * L, 0, 1.3, k);
   if (a.neck === 'scarf') {
@@ -394,9 +447,9 @@ function neckBack(a, w, D, q) {
     if (a.neck === 'bow') for (const s of [1, -1]) l.push([cone([0.008 * L * s, y, z], [0.05 * L * s, y, z - 0.006 * L], 0.011 * L, 0.028 * L, 0.6), 0.006 * L]), l.push(0);
     else { const zz = (h) => surfZ(front, 0, Y(h)) + 0.006 * L, W = [[1.0, 0.012], [0.8, 0.018], [0.55, 0.025], [0.38, 0.029], [0.29, 0.006]]; for (let i = 0; i < 4; i++) l.push([cone([0, Y(W[i][0]), zz(W[i][0])], [0, Y(W[i + 1][0]), zz(W[i + 1][0])], W[i][1] * L, W[i + 1][1] * L, 0.38), 0.004 * L]); }
     l.push([ellipsoid([0, y, z], [0.017 * L, 0.018 * L, 0.014 * L]), 0.003 * L]);
-    add(fuse(l.filter(Boolean), cell * 0.8), 'neckC', { kind: 'torso', layer: 3.6 });
+    add(fuse(l.filter(Boolean), cell * 0.5), 'neckC', { kind: 'torso', layer: 3.6 });
   } else if (a.neck === 'choker') {
-    const b = torso(D, 0.016 * L + (w.top === 'hoodie' ? 0.012 * L : 0), 0, 1.3, k), tr = traps(D, 0.016 * L), pts = [], f = (x, y, z) => Math.min(b.f(x, y, z), tr[0].f(x, y, z), tr[1].f(x, y, z));
+    const b = torso(D, 0.018 * L + (w.top === 'hoodie' || w.top === 'over' ? 0.014 * L : 0), 0, 1.3, k), tr = traps(D, 0.018 * L + (w.top === 'hoodie' || w.top === 'over' ? 0.012 * L : 0)), pts = [], f = (x, y, z) => Math.min(b.f(x, y, z), tr[0].f(x, y, z), tr[1].f(x, y, z));
     for (let i = 0; i <= 28; i++) { const g = (i / 28) * Math.PI * 2 - Math.PI, y = Y(1.17) - Math.pow((Math.cos(g) + 1) / 2, 1.5) * 0.34 * D.T, x = Math.sin(g), z = Math.cos(g); let r0 = D.sw; while (r0 > 0.01 && f(x * r0, y, z * r0) > 0) r0 -= 0.002; pts.push([x * r0, y, z * r0]); }
     const m = pts[14], l = [rope(pts, () => 0.0075 * L), ellipsoid([m[0], m[1] - 0.014 * L, m[2] + 0.003 * L], [0.021 * L, 0.021 * L, 0.01 * L])]; add(fuse(l, cell * 0.8), 'neckC', { kind: 'torso', m: 'metal' });
   }
@@ -438,7 +491,7 @@ export class Builder {
   // fine = 1 곱게, 1.8쯤이면 끌면서 미리 보기용
   build(c, fine = 1) {
     this.fine = fine;
-    const D = this.memo('D', JSON.stringify(c.body), () => dims(c.body)), q = 0.0105 * fine, qh = (0.0215 * fine) / 1, parts = [];
+    const D = this.memo('D', JSON.stringify(c.body), () => dims(c.body)), q = 0.0092 * fine, qh = (0.0215 * fine) / 1, parts = [];
     if (!D.fT) { D.fT = torso(D, 0).f; const A = arm(D, 1, 0); D.fA = (x, y, z) => Math.min(A[0].f(x, y, z), A[1].f(x, y, z)); }
     D.wid = c.face.wid; D.hc = [0, D.chinY + D.hh * 0.5, 0];
     const { skin: _s, ...bk } = c.body, B = JSON.stringify(bk) + fine, f = c.face, hh = D.hh, y0 = D.chinY, L = D.L;
@@ -456,12 +509,12 @@ export class Builder {
     for (const s of ['L', 'R']) { const p = c.pose['h' + s.toLowerCase()], h = this.memo('hand' + s, B + p, () => handVol(D, s === 'L' ? 1 : -1, p, D.hs * 0.034 * fine).mesh()); parts.push({ key: 'hand' + s, geo: h, bone: 'hand' + s, mat: { c: 'body.skin', kind: 'skin' } }); }
     /* 머리 */
     const fk = JSON.stringify([f.wid, f.jaw, f.chin, f.cheek, f.nose, f.ears, f.ear]) + fine;
-    const head = this.memo('head', fk, () => { const v = headVol(f, D.t, qh * 0.72); return { v, g: v.mesh(), p: facePatch(v) }; });
+    const head = this.memo('head', fk, () => { const v = headVol(f, D.t, qh * 0.72); const g = v.mesh(), p = facePatch(v, 84); return { v, g: { ...g, nor2: faceNor(g) }, p: { ...p, nor2: faceNor(p) } }; });
     const S = (name, g) => this.memo('s' + name, fk + B + name + (g.tag || (g.tag = ++tag)), () => scaleGeo(g, hh, y0));
     parts.push({ key: 'head', geo: S('head', head.g), bone: 'head', mat: { c: 'body.skin', kind: 'skin' } });
     parts.push({ key: 'face', geo: S('face', head.p), bone: 'head', mat: { kind: 'face' } });
     const hat = c.acc.hat, hk = JSON.stringify([c.hair.f, c.hair.b, c.hair.x, c.hair.len, c.hair.vol, HAT_CUT[hat] ? 1 : 0, f.ear === 'elf', f.wid, c.hair.b === 'long' || c.hair.b === 'wave' || c.hair.b === 'medium' ? [D.t, c.body.sh, c.body.w, c.acc.back === 'bag'] : 0]) + fine;
-    const hair = this.memo('hair', hk, () => hairVols(c.hair, { wid: f.wid, t: D.t, D, hat: HAT_CUT[hat], cell: qh, bag: c.acc.back === 'bag' }).map(([v, col]) => [v.mesh(), col]));
+    const hair = this.memo('hair', hk, () => hairVols(c.hair, { wid: f.wid, t: D.t, D, hat: HAT_CUT[hat], cell: qh, bag: c.acc.back === 'bag' }).map(([v, col]) => [v, col]));
     hair.forEach(([g, col], i) => parts.push({ key: 'hair' + i, geo: S('hair' + i, g), bone: 'head', mat: { c: 'hair.c', kind: 'hair', tie: col } }));
     if (f.beard !== 'none') { const b = this.memo('beard', fk + f.beard, () => beardVol(f, head.v, qh * 0.8).mesh()); parts.push({ key: 'beard', geo: S('beard', b), bone: 'head', mat: { c: f.browOwn ? 'face.browC' : 'hair.c', kind: 'hair', flat: true } }); }
     if (hat !== 'none') this.memo('hat', hat + f.wid + fine, () => hatVols(hat, D, qh).map(([v, a, m]) => [v.mesh(), a, m])).forEach(([g, a, m], i) => parts.push({ key: 'hat' + i, geo: S('hat' + i, g), bone: 'head', mat: { c: a === 1 ? 'acc.hatC' : 'acc.hatC2', kind: m } }));
@@ -481,7 +534,7 @@ function skinOf(D, pos, kind, slack) {
   return skin(D, pos, kind, slack);
 }
 function beardVol(f, hv, cell) {
-  const id = f.beard, v = new Vol([-0.42, -0.2, -0.05, 0.42, 0.45, 0.6], cell), my = 0.215 + f.my * 0.03;
+  const id = f.beard, v = new Vol([-0.42, -0.2, -0.05, 0.42, 0.45, 0.6], cell), my = FACE.my + 0.008 + f.my * 0.025;
   const zf = (x, y) => 0.7 - Math.max(0, hv.ray([x, y, 0.7], [0, 0, -1], 0.7));
   if (id === 'mus' || id === 'full') for (const s of [1, -1]) { const p = [[0.012, my + 0.062], [0.075, my + 0.058], [0.15, my + 0.02], [0.185, my + 0.03]].map(([x, y]) => [x * s, y, zf(x * s, y)]); v.add(cone(p[0], p[1], 0.022, 0.03), 0.01); v.add(cone(p[1], p[2], 0.03, 0.018), 0.01); v.add(cone(p[2], p[3], 0.018, 0.005), 0.01); }
   if (id === 'goatee') { v.add(ellipsoid([0, 0.045, zf(0, 0.09) - 0.02], [0.085, 0.1, 0.055]), 0.02); v.add(cone([0, 0.02, zf(0, 0.09) - 0.02], [0, -0.09, zf(0, 0.09)], 0.05, 0.012), 0.03); }

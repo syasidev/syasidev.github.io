@@ -62,7 +62,7 @@ export function stl(P, still, mm = 100, stand = true) {
   let n = 0; for (const t of tris) n += t[1].length / 3;
   const buf = new ArrayBuffer(84 + n * 50), d = new DataView(buf); d.setUint32(80, n, true); let o = 84;
   for (const [w, ix] of tris) for (let i = 0; i < ix.length; i += 3) {
-    const p = [0, 1, 2].map((j) => { const q = ix[i + j] * 3; return [(w[q] - cx) * k, -(w[q + 2] - cz) * k, (w[q + 1] - lo[1]) * k]; });
+    const p = [0, 1, 2].map((j) => { const q = ix[i + j] * 3; return [(w[q] - cx) * k, -(w[q + 2] - cz) * k, (w[q + 1] - lo[1]) * k].map((v) => Math.round(v * 1e4) / 1e4 + 0); }); // 이음새의 아주 작은 차이를 없앰
     const a = p[1].map((v, j) => v - p[0][j]), b = p[2].map((v, j) => v - p[0][j]), m = [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], l = Math.hypot(...m) || 1;
     for (const v of m) { d.setFloat32(o, v / l, true); o += 4; } for (const q of p) for (const v of q) { d.setFloat32(o, v, true); o += 4; } o += 2;
   }

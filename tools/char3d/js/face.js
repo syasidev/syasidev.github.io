@@ -4,17 +4,19 @@ import { lerp, clamp } from './sdf.js';
 
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 export const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return '#' + x.map((v, i) => Math.round(lerp(v, y[i], t)).toString(16).padStart(2, '0')).join(''); };
+// 같은 색상으로 더 밝고 진하게 (눈동자 빛)
+const vivid = (h, l, sat) => { const [r, g, b] = rgb(h).map((v) => v / 255), M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m; if (d < 0.04) return mix(h, '#ffffff', l * 0.7); const H = (M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4) * 60, c = (1 - Math.abs(2 * l - 1)) * sat, x = (q) => { const k = (q + H / 30) % 12; return Math.round(255 * (l - (c / 2) * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + x(0) + x(8) + x(4); };
 const alpha = (h, a) => `rgba(${rgb(h).join(',')},${a})`;
 
 // 눈 모양: 안쪽 끝·바깥 끝 높이, 위·아래 부풀기(눈 높이 비율), 가로·세로 배율
 const EYE = {
-  round: { w: 1, h: 1.12, i: 0.08, o: 0.12, u: 1, d: 0.86, iw: 0.7 },
-  almond: { w: 1.1, h: 0.94, i: -0.1, o: 0.24, u: 0.96, d: 0.8, iw: 0.62 },
-  droop: { w: 1.05, h: 1.0, i: 0.2, o: -0.14, u: 0.95, d: 0.82, iw: 0.66 },
-  sharp: { w: 1.14, h: 0.76, i: -0.16, o: 0.42, u: 0.8, d: 0.76, iw: 0.56 },
-  sleepy: { w: 1.06, h: 0.9, i: 0.16, o: 0.12, u: 0.42, d: 0.86, iw: 0.66 },
-  star: { w: 1.08, h: 1.2, i: 0.02, o: 0.2, u: 1, d: 0.88, iw: 0.74, star: true },
-  simple: { w: 0.92, h: 0.74, i: 0, o: 0.1, u: 0.82, d: 0.66, iw: 0.56, plain: true }
+  round: { w: 1, h: 1.08, i: -0.06, o: 0.12, u: 1, d: 0.9, iw: 0.66 },
+  almond: { w: 1.06, h: 0.96, i: -0.2, o: 0.3, u: 0.96, d: 0.86, iw: 0.62 },
+  droop: { w: 1.03, h: 0.98, i: 0.14, o: -0.16, u: 0.95, d: 0.84, iw: 0.64 },
+  sharp: { w: 1.1, h: 0.76, i: -0.34, o: 0.5, u: 0.84, d: 0.8, iw: 0.52 },
+  sleepy: { w: 1.03, h: 0.9, i: 0.04, o: 0.06, u: 0.5, d: 0.9, iw: 0.64 },
+  star: { w: 1.03, h: 1.12, i: -0.04, o: 0.2, u: 1, d: 0.9, iw: 0.68, star: true },
+  simple: { w: 0.94, h: 0.7, i: -0.1, o: 0.2, u: 0.84, d: 0.74, iw: 0.5, plain: true }
 };
 const EXPR = {
   none: {}, happy: { eye: 'smile', mouth: 'grin', by: 0.35 }, laugh: { eye: 'squeeze', mouth: 'laugh', by: 0.5 }, wow: { open: 1.16, ir: 0.8, mouth: 'o', by: 1 },
@@ -24,13 +26,13 @@ const EXPR = {
 export function drawFace(cv, c, blink = false) {
   const S = cv.width, x = cv.getContext('2d'), f = c.face, E = EXPR[f.expr] || {};
   x.clearRect(0, 0, S, S);
-  const U = S / (FACE.y1 - FACE.y0), X = (v) => S / 2 + (v / (0.44 * FACE.A * 2)) * S, Y = (v) => S - (v - FACE.y0) * U; // v = 머리 단위
+  const U = S / (FACE.y1 - FACE.y0), X = (v) => S / 2 + (v / (FACE.R * FACE.A * 2)) * S, Y = (v) => S - (v - FACE.y0) * U; // v = 머리 단위
   x.lineCap = x.lineJoin = 'round';
   const t = clamp((c.body.r - 2.5) / 5, 0, 1), skinD = mix(c.body.skin, '#6a2418', 0.42), ink = mix(mix(c.hair.c, '#20141c', 0.72), '#20141c', 0.2);
-  const ex = 0.19 + f.ex * 0.035, ey = 0.415 + f.ey * 0.05 + 0.02 * t, ew = 0.172 * f.es * f.ew * lerp(1.06, 0.86, t), eh = 0.2 * f.es * lerp(1.08, 0.72, t);
+  const ex = FACE.ex + f.ex * 0.03, ey = FACE.ey + f.ey * 0.045, ew = 0.212 * f.es * f.ew * lerp(1.06, 0.97, t), eh = 0.222 * f.es * lerp(1.1, 0.92, t);
   /* 볼 */
-  if (f.blush > 0) for (const s of [1, -1]) { const cx = X(s * (ex + 0.075)), cy = Y(ey - eh * 0.5 - 0.065), r = 0.088 * U, g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, alpha(f.blushC, 0.62 * f.blush)); g.addColorStop(0.5, alpha(f.blushC, 0.4 * f.blush)); g.addColorStop(1, alpha(f.blushC, 0)); x.save(); x.translate(cx, cy); x.scale(1.15, 0.72); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.restore(); }
-  if (f.frec > 0) { x.fillStyle = alpha(skinD, 0.5 * f.frec); for (const s of [1, -1]) for (const [a, b, r] of [[0.07, 0.3, 1], [0.1, 0.283, 0.8], [0.125, 0.306, 1.1], [0.155, 0.286, 0.9], [0.18, 0.304, 1], [0.095, 0.318, 0.7]]) { x.beginPath(); x.arc(X(s * (a + (s > 0 ? 0.006 : 0))), Y(b + (s > 0 ? 0.004 : 0)), r * 0.0062 * U, 0, 7); x.fill(); } }
+  if (f.blush > 0) for (const s of [1, -1]) { const cx = X(s * (ex + 0.075)), cy = Y(ey - eh * 0.5 - 0.045), r = 0.078 * U, g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, alpha(f.blushC, 0.55 * f.blush)); g.addColorStop(0.5, alpha(f.blushC, 0.32 * f.blush)); g.addColorStop(1, alpha(f.blushC, 0)); x.save(); x.translate(cx, cy); x.scale(1.15, 0.72); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.restore(); }
+  if (f.frec > 0) { x.fillStyle = alpha(skinD, 0.5 * f.frec); for (const s of [1, -1]) for (const [a, b, r] of [[0.07, 0.245, 1], [0.1, 0.23, 0.8], [0.125, 0.25, 1.1], [0.155, 0.232, 0.9], [0.18, 0.248, 1], [0.095, 0.262, 0.7]]) { x.beginPath(); x.arc(X(s * (a + (s > 0 ? 0.006 : 0))), Y(b + (s > 0 ? 0.004 : 0)), r * 0.0062 * U, 0, 7); x.fill(); } }
   /* 눈 */
   const style = f.eye;
   for (const s of [1, -1]) {
@@ -53,39 +55,52 @@ export function drawFace(cv, c, blink = false) {
     const shape = () => { x.beginPath(); x.moveTo(-W, iy); top(); bot(); x.closePath(); };
     x.save(); shape(); x.clip();
     x.fillStyle = '#fff'; x.fillRect(-W * 2, -H * 2, W * 4, H * 4);
-    /* 눈동자 */
-    const ih = H * 0.98 * f.ir * (E.ir || 1), iw = Math.min(W * e.iw * 1.02 * f.ir * (E.ir || 1), ih), ic = f.eyeC, icy = H * 0.02, icx = -W * 0.05;
-    const g = x.createLinearGradient(0, icy - ih, 0, icy + ih); g.addColorStop(0, mix(ic, '#120a14', 0.72)); g.addColorStop(0.42, mix(ic, '#1c1020', 0.22)); g.addColorStop(0.72, ic); g.addColorStop(1, mix(ic, '#ffffff', 0.5));
-    x.fillStyle = mix(ic, '#120a14', 0.78); x.beginPath(); x.ellipse(icx, icy, iw, ih, 0, 0, 7); x.fill();
-    x.fillStyle = g; x.beginPath(); x.ellipse(icx, icy, iw * 0.9, ih * 0.93, 0, 0, 7); x.fill();
-    if (!e.plain) { x.save(); x.beginPath(); x.ellipse(icx, icy, iw * 0.9, ih * 0.93, 0, 0, 7); x.clip(); const g2 = x.createRadialGradient(icx, icy + ih * 0.72, 0, icx, icy + ih * 0.72, iw * 1.1); g2.addColorStop(0, alpha(mix(ic, '#ffffff', 0.7), 0.85)); g2.addColorStop(1, alpha(mix(ic, '#ffffff', 0.7), 0)); x.fillStyle = g2; x.fillRect(-W * 2, -H * 2, W * 4, H * 4); x.restore(); }
-    x.fillStyle = mix(ic, '#0c0610', 0.88); x.beginPath(); x.ellipse(icx, icy - ih * 0.04, iw * 0.42, ih * 0.44, 0, 0, 7); x.fill();
+    /* 눈동자: 위는 어둡고 아래는 환하게 */
+    const ih = H * 0.97 * f.ir * (E.ir || 1), iw = Math.min(W * e.iw * 1.04 * f.ir * (E.ir || 1), ih), ic = f.eyeC, icy = H * 0.0, icx = -W * 0.03, dark = mix(ic, '#1a0c22', 0.72), glow = vivid(ic, 0.74, 0.85), mid = mix(ic, vivid(ic, 0.5, 0.7), 0.55);
+    const disk = (k, q = 0) => { x.beginPath(); x.ellipse(icx, icy + q, iw * k, ih * k, 0, 0, 7); };
+    x.fillStyle = dark; disk(1); x.fill();
+    const g = x.createLinearGradient(0, icy - ih, 0, icy + ih); g.addColorStop(0, mix(ic, '#1a0c22', 0.78)); g.addColorStop(0.38, mix(ic, '#1a0c22', 0.34)); g.addColorStop(0.66, mid); g.addColorStop(1, mix(mid, glow, 0.7));
+    x.fillStyle = g; disk(0.91); x.fill();
+    if (!e.plain) {
+      x.save(); disk(0.91); x.clip();
+      // 아래쪽 반달 빛
+      const g2 = x.createRadialGradient(icx, icy + ih * 0.95, 0, icx, icy + ih * 0.95, ih * 0.95); g2.addColorStop(0, alpha(glow, 0.95)); g2.addColorStop(0.45, alpha(glow, 0.6)); g2.addColorStop(1, alpha(glow, 0)); x.fillStyle = g2; x.fillRect(-W * 2, 0, W * 4, H * 2);
+      // 홍채 결
+      x.strokeStyle = alpha(mix(ic, '#1a0c22', 0.5), 0.28); x.lineWidth = lw * 0.3; for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2; x.beginPath(); x.moveTo(icx + Math.cos(a) * iw * 0.5, icy + Math.sin(a) * ih * 0.5); x.lineTo(icx + Math.cos(a) * iw * 0.82, icy + Math.sin(a) * ih * 0.82); x.stroke(); }
+      x.restore();
+    }
+    x.fillStyle = mix(ic, '#12061a', 0.86); x.beginPath(); x.ellipse(icx, icy - ih * 0.03, iw * 0.38, ih * 0.42, 0, 0, 7); x.fill();
     /* 윗그늘 */
-    const g3 = x.createLinearGradient(0, -H * u, 0, -H * u * 0.1); g3.addColorStop(0, 'rgba(60,40,80,.5)'); g3.addColorStop(1, 'rgba(60,40,80,0)'); x.fillStyle = g3; x.fillRect(-W * 2, -H * 2, W * 4, H * 2.2);
+    const g3 = x.createLinearGradient(0, -H * u, 0, H * 0.1); g3.addColorStop(0, 'rgba(62,38,92,.62)'); g3.addColorStop(0.42, 'rgba(62,38,92,.3)'); g3.addColorStop(0.5, 'rgba(62,38,92,0)'); x.fillStyle = g3; x.fillRect(-W * 2, -H * 2, W * 4, H * 2.4);
     /* 반짝임 (두 눈 모두 같은 쪽) */
-    x.fillStyle = '#fff'; const hx = icx - iw * 0.34 * s;
-    if (e.star) { const r = iw * 0.44; x.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4 - Math.PI / 2, q = i % 2 ? r * 0.3 : r; x.lineTo(hx + Math.cos(a) * q, icy - ih * 0.36 + Math.sin(a) * q * 1.15); } x.fill(); }
-    else { x.beginPath(); x.ellipse(hx, icy - ih * 0.4, iw * 0.28, ih * 0.22, 0, 0, 7); x.fill(); }
-    if (!e.plain) { x.globalAlpha = 0.9; x.beginPath(); x.ellipse(icx + iw * 0.4 * s, icy + ih * 0.42, iw * 0.13, ih * 0.1, 0, 0, 7); x.fill(); x.globalAlpha = 1; }
+    x.fillStyle = '#fff'; const hx = icx - iw * 0.4 * s;
+    if (e.star) { const r = iw * 0.46; x.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4 - Math.PI / 2, q = i % 2 ? r * 0.3 : r; x.lineTo(hx + Math.cos(a) * q, icy - ih * 0.36 + Math.sin(a) * q * 1.15); } x.fill(); }
+    else { x.beginPath(); x.ellipse(hx, icy - ih * 0.42, iw * 0.27, ih * 0.2, -0.3 * s, 0, 7); x.fill(); }
+    if (!e.plain) { x.beginPath(); x.ellipse(icx + iw * 0.44 * s, icy + ih * 0.36, iw * 0.14, ih * 0.1, 0, 0, 7); x.fill(); x.fillStyle = alpha(glow, 0.95); x.beginPath(); x.ellipse(icx, icy + ih * 0.66, iw * 0.42, ih * 0.1, 0, 0, 7); x.fill(); }
     x.restore();
-    /* 속눈썹 줄: 바깥으로 갈수록 두껍게 */
-    x.fillStyle = ink; x.beginPath(); x.moveTo(-W * 1.03, iy + lw * 0.25); top(); const wx = W * (1.06 + 0.07 * f.lash), wy = oy - H * 0.12 * f.lash;
-    x.lineTo(wx, wy); x.bezierCurveTo(W * 0.62, -H * u * 1.36 - lw * 2.0, -W * 0.72, -H * u * 1.28 - lw * 1.5, -W * 1.03, iy + lw * 0.25); x.fill();
-    if (f.lash > 1) { x.strokeStyle = ink; x.lineWidth = lw * 0.62; x.beginPath(); for (const [a, b] of [[0.84, 0.5], [0.66, 0.78]]) { x.moveTo(W * a, lerp(oy, -H * u, b) ); x.lineTo(W * (a + 0.24), lerp(oy, -H * u, b) - H * 0.24 * (f.lash - 0.5)); } x.stroke(); }
-    x.strokeStyle = alpha(ink, 0.55); x.lineWidth = lw * 0.5; x.beginPath(); x.moveTo(W, oy); x.bezierCurveTo(W * 0.72, H * e.d * 1.22, W * 0.1, H * e.d * 1.1, -W * 0.25, H * e.d * 0.93); x.stroke();
-    if (!e.plain) { x.strokeStyle = alpha(skinD, 0.6); x.lineWidth = lw * 0.42; x.beginPath(); x.moveTo(-W * 0.7, -H * u * 0.86 - lw * 2.6); x.bezierCurveTo(-W * 0.3, -H * u * 1.16 - lw * 2.8, W * 0.5, -H * u * 1.2 - lw * 2.8, W * 1.0, oy - lw * 3.1); x.stroke(); }
+    /* 윗속눈썹: 안쪽은 가늘게, 바깥으로 갈수록 두껍고 끝이 살짝 들림 */
+    const lk = lerp(0.75, 1.3, f.lash / 2), out = W * (1.1 + 0.06 * f.lash), oyy = oy - H * (0.04 + 0.1 * f.lash);
+    const g4 = x.createLinearGradient(-W, 0, W * 1.1, 0); g4.addColorStop(0, mix(ink, '#a0463c', 0.3)); g4.addColorStop(0.35, ink); g4.addColorStop(1, ink);
+    x.fillStyle = g4; x.beginPath(); x.moveTo(-W * 1.05, iy + lw * 0.5); top(); x.lineTo(W * 0.97, oy + H * 0.16 * lk); x.quadraticCurveTo(W * 1.06, oy + H * 0.02, out, oyy); x.bezierCurveTo(W * 0.72, -H * u * 1.3 - lw * 2.7 * lk, -W * 0.66, -H * u * 1.3 - lw * 2.1 * lk, -W * 1.05, iy + lw * 0.5); x.fill();
+    if (f.lash > 0.9) { x.beginPath(); for (const [a, b] of f.lash > 1.4 ? [[0.72, 0.62], [0.9, 0.28]] : [[0.86, 0.4]]) { const px = W * a, py = lerp(oy, -H * u, b), q = H * 0.2 * f.lash; x.moveTo(px - lw * 0.9, py - lw * 0.6); x.quadraticCurveTo(px + W * 0.12, py - q * 0.5, px + W * 0.25, py - q); x.quadraticCurveTo(px + W * 0.16, py - q * 0.2, px + lw * 0.8, py + lw * 0.8); } x.fill(); }
+    /* 아랫줄: 바깥쪽만 가늘게 */
+    x.strokeStyle = alpha(mix(ink, '#a0463c', 0.35), 0.85); x.lineWidth = lw * 0.5; x.beginPath(); x.moveTo(W * 0.94, oy + H * 0.34); x.bezierCurveTo(W * 0.72, H * e.d * 1.0, W * 0.3, H * e.d * 1.04, -W * 0.1, H * e.d * 0.97); x.stroke();
+    /* 쌍꺼풀 */
+    if (!e.plain) { x.strokeStyle = alpha(skinD, 0.75); x.lineWidth = lw * 0.42; x.beginPath(); x.moveTo(-W * 0.5, -H * u * 1.02 - lw * 2.7 * lk); x.bezierCurveTo(-W * 0.15, -H * u * 1.16 - lw * 2.9 * lk, W * 0.45, -H * u * 1.16 - lw * 2.9 * lk, W * 0.92, -H * u * 0.62 - lw * 2.4 * lk); x.stroke(); }
     x.restore();
     if (E.tear) { x.fillStyle = 'rgba(140,205,255,.9)'; x.beginPath(); const tx = cx + s * w * 0.3, ty = cy + h * 0.5; x.moveTo(tx, ty); x.quadraticCurveTo(tx + w * 0.14, ty + h * 0.34, tx, ty + h * 0.38); x.quadraticCurveTo(tx - w * 0.14, ty + h * 0.34, tx, ty); x.fill(); }
   }
   /* 눈썹 */
   const br = E.brow || f.brow;
   if (br !== 'none') {
-    const col = f.browOwn ? f.browC : mix(c.hair.c, '#1a1016', 0.35), by = ey + eh * 0.5 + 0.062 + f.by * 0.035 + (E.by || 0) * 0.03, bw = 0.092 * lerp(1, f.es, 0.5);
+    const col = f.browOwn ? f.browC : mix(c.hair.c, '#1a1016', 0.35), by = ey + eh * 0.5 + 0.058 + f.by * 0.032 + (E.by || 0) * 0.03, bw = 0.084 * lerp(1, f.es, 0.5);
     const T = { soft: [0, 0.2, 0, 1], flat: [0, 0.02, 0, 1.1], arch: [-0.1, 0.62, -0.1, 0.9], thick: [-0.05, 0.16, 0.1, 1.9], thin: [0, 0.3, 0, 0.55], angry: [-0.5, 0.1, 0.4, 1.25], sad: [0.42, 0.12, -0.34, 1] }[br];
-    for (const s of [1, -1]) { const q = bw * U, th = 0.0135 * U * T[3]; x.save(); x.translate(X(s * (ex + 0.006)), Y(by)); x.scale(s, 1); x.fillStyle = col; const a = -T[0] * q * 0.62, b = -T[2] * q * 0.62, m = -T[1] * q * 0.95; x.beginPath(); x.moveTo(-q, a + th * 0.7); x.quadraticCurveTo(-q * 1.08, a - th * 0.6, -q * 0.9, a - th * 0.8); x.quadraticCurveTo(q * 0.1, m + (a + b) / 2 - th * 1.2, q, b); x.quadraticCurveTo(q * 0.1, m + (a + b) / 2 + th * 0.9, -q, a + th * 0.7); x.fill(); x.restore(); }
+    for (const s of [1, -1]) { const q = bw * U, th = 0.0098 * U * T[3]; x.save(); x.translate(X(s * (ex + 0.006)), Y(by)); x.scale(s, 1); x.fillStyle = col; const a = -T[0] * q * 0.62, b = -T[2] * q * 0.62, m = -T[1] * q * 0.95; x.beginPath(); x.moveTo(-q, a + th * 0.7); x.quadraticCurveTo(-q * 1.08, a - th * 0.6, -q * 0.9, a - th * 0.8); x.quadraticCurveTo(q * 0.1, m + (a + b) / 2 - th * 1.2, q, b); x.quadraticCurveTo(q * 0.1, m + (a + b) / 2 + th * 0.9, -q, a + th * 0.7); x.fill(); x.restore(); }
   }
+  /* 코: 작은 그늘 하나 */
+  { const ny = Y(0.235), q = 0.011 * U; x.fillStyle = alpha(mix(c.body.skin, '#b0483c', 0.55), 0.8); x.beginPath(); x.moveTo(S / 2 - q * 0.9, ny); x.quadraticCurveTo(S / 2 + q * 0.1, ny + q * 1.0, S / 2 + q * 1.0, ny - q * 0.3); x.quadraticCurveTo(S / 2 + q * 0.1, ny + q * 0.35, S / 2 - q * 0.9, ny); x.fill(); }
   /* 입 */
-  const m = E.mouth || f.mouth, my = Y(0.205 + f.my * 0.03), q = 0.062 * f.ms * U * lerp(1, 1.15, t), ln = 0.0115 * U, inkM = mix(skinD, '#3a1018', 0.45);
+  const m = E.mouth || f.mouth, my = Y(FACE.my + f.my * 0.025), q = 0.05 * f.ms * U, ln = 0.0074 * U, inkM = mix(skinD, '#3a1018', 0.45);
   x.save(); x.translate(S / 2, my); x.strokeStyle = inkM; x.lineWidth = ln; x.fillStyle = '#8a2f3c'; const P = new Path2D();
   const openMouth = (w, top, d, teeth = true) => { P.moveTo(-w, top); P.quadraticCurveTo(0, top + d * 0.22, w, top); P.bezierCurveTo(w * 0.92, d * 1.28, -w * 0.92, d * 1.28, -w, top); P.closePath(); x.fill(P); x.save(); x.clip(P); x.fillStyle = f.lipC; x.beginPath(); x.ellipse(0, d * 1.08, w * 0.72, d * 0.5, 0, 0, 7); x.fill(); if (teeth) { x.fillStyle = '#fff'; x.fillRect(-w, top - d, w * 2, d * 1.28); } x.restore(); x.stroke(P); };
   const line = (fn) => { x.beginPath(); fn(); x.stroke(); };

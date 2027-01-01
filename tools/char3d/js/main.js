@@ -39,7 +39,7 @@ ctl.enableDamping = true; ctl.dampingFactor = 0.12; ctl.minDistance = 0.5; ctl.m
 const hemi = new T.HemisphereLight(0xffffff, 0xd9c8e8, 1.85), sun = new T.DirectionalLight(0xfff4e6, 1.75), rim = new T.DirectionalLight(0xc9d4ff, 1.1), fill = new T.DirectionalLight(0xffffff, 0.7);
 sun.position.set(1.6, 3.4, 3.2); rim.position.set(-2.4, 2.6, -3); fill.position.set(-2.6, 1, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = sun.shadow.camera.bottom = -1.6; sun.shadow.camera.right = sun.shadow.camera.top = 1.9; sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 9; sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.018; sun.shadow.radius = 5;
 scene.add(hemi, sun, sun.target, rim, fill);
-const floor = new T.Group(), disc = new T.Mesh(new T.CylinderGeometry(0.34, 0.355, 0.02, 72).translate(0, -0.011, 0), new T.MeshStandardMaterial({ color: 0x8a78c0, roughness: 0.9 })); disc.receiveShadow = true; floor.add(disc); scene.add(floor);
+const floor = new T.Group(), disc = new T.Mesh(new T.CylinderGeometry(0.3, 0.303, 0.006, 96).translate(0, -0.0035, 0), new T.MeshStandardMaterial({ color: 0x8a78c0, roughness: 0.9 })); disc.receiveShadow = true; floor.add(disc); scene.add(floor);
 const P = new Person(); scene.add(P.group);
 const tc = new T.TransformControls(cam, cv), tch = tc.getHelper(); tc.setSpace('local'); tc.size = 0.85; scene.add(tch);
 const selBox = new T.BoxHelper(new T.Object3D(), 0xffd27a); selBox.visible = false; scene.add(selBox);
@@ -63,8 +63,10 @@ const bgCss = () => `radial-gradient(circle at 50% 38%, color-mix(in srgb, ${c.v
 
 let pend = 0, pendFine = 1;
 function rebuild(fine = 1) { pendFine = fine; if (pend) return; pend = requestAnimationFrame(() => { pend = 0; doBuild(pendFine); }); }
-const light = () => { const t = c.view.style === 'toon'; hemi.intensity = t ? 1.5 : 1.85; sun.intensity = t ? 1.55 : 1.75; rim.intensity = t ? 0 : 1.1; fill.intensity = t ? 0 : 0.7; };
-function doBuild(fine) { P.build(c, fine); light(); stage.style.background = bgCss(); floor.scale.setScalar(P.D.H); disc.material.color.set(c.view.bg).lerp(new T.Color('#ffffff'), 0.1); attach(); }
+const light = () => { const t = c.view.style === 'toon'; hemi.intensity = t ? 1.5 : 1.85; sun.intensity = t ? 1.6 : 1.75; rim.intensity = t ? 0 : 1.1; fill.intensity = t ? 0 : 0.7; sun.shadow.radius = t ? 2 : 5; aim(); };
+// 해는 늘 보는 쪽 왼쪽 위에서: 어느 방향에서 봐도 얼굴이 밝다
+const aim = () => { const a = Math.atan2(cam.position.x - ctl.target.x, cam.position.z - ctl.target.z) + 0.78; sun.position.set(Math.sin(a) * 3, 2.9, Math.cos(a) * 3); };
+function doBuild(fine) { P.build(c, fine); light(); stage.style.background = bgCss(); floor.scale.setScalar(P.D.H); disc.material.color.set(c.view.bg).lerp(new T.Color('#ffffff'), 0.28); attach(); }
 const t0 = performance.now(); let playing = true;
 const clock = () => (performance.now() - t0) / 1000, still = () => tab === 'parts' || !playing;
 function frame() {
@@ -73,14 +75,14 @@ function frame() {
   if (want) { ctl.target.lerp(want.t, 0.16); cam.position.lerp(want.p, 0.16); if (cam.position.distanceTo(want.p) < 0.004) want = null; }
   ctl.update(); sun.target.position.set(0, P.D.H * 0.5, 0);
   const m = sel && tab === 'parts' ? P.parts.get(sel) : null; selBox.visible = !!m && m.visible; if (selBox.visible) { selBox.setFromObject(m); }
-  R.render(scene, cam);
+  aim(); R.render(scene, cam);
 }
 /* ---------- 사진 ---------- */
 function shoot(w, h, { clear = true, view = 'now' } = {}) {
   const os = new T.Vector2(); R.getSize(os); const pr = R.getPixelRatio(), vis = [tch.visible, selBox.visible, floor.visible, cam.aspect]; tch.visible = selBox.visible = false; floor.visible = !clear;
   const cp = cam.position.clone(), ct = ctl.target.clone(), w0 = want, lf = lastFocus; R.setPixelRatio(1); R.setSize(w, h, false); cam.aspect = w / h; if (view === 'front') focus('front', true); want = w0; lastFocus = lf; cam.lookAt(ctl.target); cam.updateProjectionMatrix();
-  R.render(scene, cam); const o = el('canvas', { width: w, height: h }), x = o.getContext('2d'); if (!clear) { const g = x.createRadialGradient(w / 2, h * 0.38, 0, w / 2, h * 0.38, Math.max(w, h) * 0.75); const a = new T.Color(c.view.bg); g.addColorStop(0, '#' + a.clone().lerp(new T.Color('#fff'), 0.24).getHexString()); g.addColorStop(1, c.view.bg); x.fillStyle = g; x.fillRect(0, 0, w, h); } x.drawImage(cv, 0, 0);
-  R.setPixelRatio(pr); R.setSize(os.x, os.y, false); cam.aspect = vis[3]; cam.position.copy(cp); ctl.target.copy(ct); cam.lookAt(ct); cam.updateProjectionMatrix();[tch.visible, selBox.visible, floor.visible] = vis; R.render(scene, cam); return o;
+  aim(); R.render(scene, cam); const o = el('canvas', { width: w, height: h }), x = o.getContext('2d'); if (!clear) { const g = x.createRadialGradient(w / 2, h * 0.38, 0, w / 2, h * 0.38, Math.max(w, h) * 0.75); const a = new T.Color(c.view.bg); g.addColorStop(0, '#' + a.clone().lerp(new T.Color('#fff'), 0.24).getHexString()); g.addColorStop(1, c.view.bg); x.fillStyle = g; x.fillRect(0, 0, w, h); } x.drawImage(cv, 0, 0);
+  R.setPixelRatio(pr); R.setSize(os.x, os.y, false); cam.aspect = vis[3]; cam.position.copy(cp); ctl.target.copy(ct); cam.lookAt(ct); cam.updateProjectionMatrix();[tch.visible, selBox.visible, floor.visible] = vis; aim(); R.render(scene, cam); return o;
 }
 function snapshot() { try { if (!P.D) return ''; P.tick(0, true); return shoot(150, 190, { clear: false, view: 'front' }).toDataURL('image/jpeg', 0.72); } catch (e) { return ''; } }
 
@@ -148,7 +150,7 @@ const TABS = {
     return [group('예시에서 시작', el('p', { class: 'muted', text: '고르면 새 캐릭터로 시작해요. 지금 캐릭터는 저장돼 있어요.' }), chips(PRESETS.map((p, i) => [i, p[0]]), null, (i) => { load(PRESETS[i][1]); focus('front'); toast(`'${PRESETS[i][0]}'로 시작했어요`); })),
       group('', el('button', { type: 'button', class: 'btn block', onclick: () => { const nm = c.name, v = c.view, ps = c.pose; c = random(); c.name = nm; c.view = v; c.pose = { ...ps }; rebuild(1); commit(); panel(); }, text: '🎲 아무렇게나 만들기' }), el('p', { class: 'muted', text: '마음에 안 들면 되돌리기(↶)로 돌아갈 수 있어요.' })),
       group('이름', (() => { const i = el('input', { class: 'input', maxlength: 24, value: c.name, 'aria-label': '이름', oninput: () => { c.name = i.value || '이름 없는 친구'; nameUI(); }, onchange: commit }); return i; })()),
-      group('보이는 느낌', chips(OPT.style, c.view.style, (v) => { change('view.style', v); panel(); })), group('배경', color('배경색', 'view.bg', ['#2a2147', '#1a1430', '#ffffff', '#cfe8f7', '#ffe0ea', '#fdf0cf', '#d6efdc', '#6a6f7c', '#e0588a', '#5c8fd6']))];
+      group('보이는 느낌', chips(OPT.style, c.view.style, (v) => { change('view.style', v); panel(); })), group('배경', color('배경색', 'view.bg', ['#8f86d6', '#2a2147', '#1a1430', '#ffffff', '#cfe8f7', '#ffe0ea', '#fdf0cf', '#d6efdc', '#6a6f7c', '#e0588a', '#5c8fd6']))];
   },
   body: () => [group('피부', color('피부색', 'body.skin', SKINS)), group('체형', slider('키', 'body.h', 'body', 'h', (v) => Math.round(v) + 'cm'), slider('머리 비율', 'body.r', 'body', 'r', (v) => v.toFixed(1) + '등신'), slider('살집', 'body.w', 'body', 'w'), slider('어깨', 'body.sh', 'body', 'sh'), slider('허리', 'body.wa', 'body', 'wa'), slider('골반', 'body.hi', 'body', 'hi')),
     group('팔다리', slider('다리 길이', 'body.leg', 'body', 'leg'), slider('팔 길이', 'body.arm', 'body', 'arm'), slider('팔다리 굵기', 'body.limb', 'body', 'limb'), slider('손 크기', 'body.hand', 'body', 'hand'), slider('발 크기', 'body.foot', 'body', 'foot'))],
@@ -234,5 +236,5 @@ addEventListener('keydown', (e) => {
 import('./scene.js').then(({ shapeGeo }) => {
   P.shape = shapeGeo; const it = db.list.find((x) => x.id === db.cur) || db.list[0];
   c = norm(it ? it.d : PRESETS[0][1]); curId = it ? it.id : uid(); hist = [JSON.stringify(c)]; hi = 0; doBuild(1); size(); focus('front', true); nameUI(); undoUI(); tabTo('start'); $('#busy').hidden = true; frame();
-  window.__c3 = { P, get c() { return c; }, load, tabTo, focus, R, glb, stl, select, addKit, KITS, cam, ctl, setPlaying: (v) => { playing = v; }, doBuild, norm };
+  window.__c3 = { P, aim, get c() { return c; }, load, tabTo, focus, R, glb, stl, select, addKit, KITS, cam, ctl, setPlaying: (v) => { playing = v; }, doBuild, norm };
 });
