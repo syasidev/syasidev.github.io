@@ -1,0 +1,69 @@
+/* 3D 캐릭터 만들기 */
+.c3-page { max-width: 1280px; }
+.c3-page .page-head { margin: 14px 0 12px; padding-bottom: 12px; }
+.c3-app { display: grid; grid-template-columns: minmax(0, 1fr) 400px; grid-template-rows: auto minmax(0, 1fr); gap: 10px; height: max(560px, calc(100dvh - 176px)); }
+.c3-bar { grid-column: 1; display: flex; align-items: center; gap: 8px; min-width: 0; }
+.c3-name { border: 0; background: none; font-weight: 700; font-size: 16px; cursor: pointer; padding: 6px 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c3-name:hover { text-decoration: underline; }
+.c3-save { font-size: 12px; color: var(--muted); white-space: nowrap; } .c3-save.bad { color: var(--bad); }
+.c3-bar .sp { flex: 1; }
+.c3-ib { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; font-size: 16px; display: grid; place-items: center; flex: none; padding: 0; }
+.c3-ib:hover { background: var(--surface-3); } .c3-ib:disabled { opacity: .4; cursor: default; }
+.c3-stage { grid-column: 1; position: relative; border-radius: 14px; border: 1px solid var(--line); overflow: hidden; min-height: 0; background: #2a2147; }
+.c3-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.c3-views { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 6px; }
+.c3-views button { height: 36px; min-width: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.22); background: rgba(26,20,48,.66); color: #f3efff; font-size: 13px; cursor: pointer; }
+.c3-views button:hover { background: rgba(26,20,48,.9); }
+.c3-hint, .c3-busy { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); background: #ffd27a; color: #2a1a10; font-weight: 600; font-size: 14px; border-radius: 12px; padding: 8px 8px 8px 14px; display: flex; align-items: center; gap: 8px; max-width: calc(100% - 20px); }
+.c3-hint[hidden], .c3-busy[hidden] { display: none; }
+.c3-hint button { border: 0; background: rgba(0,0,0,.12); border-radius: 8px; height: 30px; padding: 0 10px; cursor: pointer; white-space: nowrap; }
+.c3-busy { top: 50%; padding: 12px 18px; background: rgba(26,20,48,.92); color: #f3efff; }
+.c3-side { grid-column: 2; grid-row: 1 / 3; display: flex; flex-direction: column; min-height: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.c3-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; padding: 6px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.c3-tabs button { border: 0; background: none; border-radius: 9px; padding: 5px 4px; font-size: 13px; color: var(--muted); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px; white-space: nowrap; min-height: 34px; }
+.c3-tabs button:hover { color: var(--text); background: var(--surface-3); }
+.c3-tabs button[aria-selected="true"] { background: var(--primary); color: #fff; font-weight: 700; }
+.c3-panel { overflow-y: auto; padding: 14px; min-height: 0; flex: 1; overscroll-behavior: contain; }
+.c3-g { margin: 0 0 18px; } .c3-g:last-child { margin-bottom: 4px; }
+.c3-g h3, .c3-g > summary { font-size: 14px; font-weight: 700; margin: 0 0 8px; }
+.c3-g summary { cursor: pointer; padding: 4px 0; }
+.c3-g p { margin: 0 0 8px; font-size: 13px; } .c3-g .row { align-items: center; margin-top: 8px; } .c3-g .btn.block + p { margin-top: 6px; }
+.c3-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.c3-chip { border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; min-height: 36px; padding: 6px 12px; font-size: 13px; cursor: pointer; }
+.c3-chip:hover { background: var(--surface-3); }
+.c3-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+.c3-chips.sm { margin-top: 10px; } .c3-chips.sm .c3-chip { min-height: 32px; padding: 4px 10px; }
+.c3-chips.seg { flex-wrap: nowrap; margin-bottom: 8px; } .c3-chips.seg .c3-chip { flex: 1; }
+.c3-sl { display: grid; grid-template-columns: 92px 1fr 54px; align-items: center; gap: 8px; min-height: 36px; font-size: 13px; }
+.c3-sl input { width: 100%; accent-color: var(--primary); min-width: 0; height: 28px; touch-action: pan-y; }
+.c3-sl output { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.c3-col { margin-bottom: 10px; } .c3-col .lb { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+.c3-sw { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-bottom: 8px; }
+.c3-sw button { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); background: var(--c); cursor: pointer; padding: 0; }
+.c3-sw button[aria-pressed="true"] { border-color: var(--surface); box-shadow: 0 0 0 2px var(--accent); }
+.c3-sw input[type=color] { width: 42px; height: 32px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-2); padding: 3px; cursor: pointer; }
+.c3-ck { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; min-height: 36px; } .c3-ck input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--primary); }
+.c3-shapes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.c3-shapes button { border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 4px 2px 6px; cursor: pointer; font-size: 12px; display: grid; justify-items: center; gap: 1px; }
+.c3-shapes button:hover { background: var(--surface-3); } .c3-shapes button[aria-pressed="true"] { border-color: #ffd27a; box-shadow: 0 0 0 1px #ffd27a; }
+.c3-sel { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface-2); }
+.c3-sel .c3-chip { background: var(--surface); } .c3-sel .c3-chip[aria-pressed="true"] { background: var(--primary); } .c3-two { flex-wrap: nowrap !important; margin: 0 0 10px !important; }
+.c3-nums { display: grid; grid-template-columns: 40px repeat(3, 1fr); gap: 6px; align-items: end; font-size: 12px; } .c3-nums b { padding-bottom: 7px; }
+.c3-nums label { display: grid; gap: 2px; color: var(--muted); } .c3-nums input { width: 100%; min-width: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 4px 6px; color: var(--text); }
+.c3-list { display: grid; gap: 4px; } .c3-list .it { display: flex; gap: 2px; border-radius: 10px; border: 1px solid transparent; } .c3-list .it.on { border-color: var(--accent); background: var(--surface-2); }
+.c3-list .nm { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; border: 0; background: none; text-align: left; cursor: pointer; min-height: 38px; padding: 0 8px; } .c3-list i { width: 16px; height: 16px; border-radius: 5px; flex: none; border: 1px solid var(--line); } .c3-list small { color: var(--muted); margin-left: auto; white-space: nowrap; }
+.c3-list .px { border: 0; background: none; width: 36px; cursor: pointer; border-radius: 8px; } .c3-list .px:hover { background: var(--surface-3); }
+.c3-gal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.c3-gal .new { border: 1px dashed var(--line); border-radius: 12px; background: none; cursor: pointer; display: grid; place-content: center; justify-items: center; min-height: 130px; font-size: 13px; } .c3-gal .new b { font-size: 26px; font-weight: 400; }
+.c3-gal .cd { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface-2); min-width: 0; } .c3-gal .cd.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.c3-gal .op { display: block; width: 100%; border: 0; background: none; padding: 0; cursor: pointer; } .c3-gal img { width: 100%; aspect-ratio: 150/170; object-fit: cover; display: block; } .c3-gal .op span { display: block; padding: 5px 6px 0; font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c3-gal .bt { display: flex; justify-content: flex-end; } .c3-gal .bt button { border: 0; background: none; width: 34px; height: 30px; cursor: pointer; border-radius: 8px; } .c3-gal .bt button:hover { background: var(--surface-3); }
+.c3-nogl { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 20px; color: #f3efff; } .c3-nogl[hidden] { display: none; }
+.c3-help dt { font-weight: 700; margin-top: 8px; } .c3-help dd { margin: 2px 0 0; color: var(--muted); }
+@media (max-width: 859px) {
+  .c3-page { padding: 0 12px 40px; } .c3-page .page-head { margin: 10px 0 6px; padding-bottom: 8px; } .c3-page .page-desc { display: none; } .c3-page .page-icon { width: 36px; height: 36px; font-size: 18px; grid-row: span 1; } .c3-page .page-head h1 { font-size: 18px; }
+  .c3-app { display: flex; flex-direction: column; height: calc(100dvh - 64px); min-height: 520px; gap: 6px; }
+  .c3-stage { flex: 0 0 46%; } .c3-side { flex: 1; }
+  .c3-tabs { display: flex; overflow-x: auto; scrollbar-width: none; flex: none; } .c3-tabs::-webkit-scrollbar { display: none; } .c3-tabs button { flex: none; padding: 6px 12px; min-height: 38px; font-size: 14px; }
+  .c3-chip { min-height: 40px; } .c3-sw button { width: 34px; height: 34px; } .c3-views { flex-direction: column; bottom: 8px; right: 8px; } .c3-views button { min-height: 38px; } .c3-panel { padding: 12px; }
+}
