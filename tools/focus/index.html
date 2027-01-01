@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1430">
+  <title>케모미미 집중 타이머 · 케모미미 프렌즈</title>
+  <!-- seo -->
+  <meta name="description" content="케모미미 친구와 같이 공부하는 뽀모도로 타이머. 할 일 목록, 날마다 집중한 시간 달력, 빗소리·모닥불·카페 배경 소리, 집중 모드.">
+  <link rel="canonical" href="https://syasidev.github.io/tools/focus/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="케모미미 프렌즈">
+  <meta property="og:title" content="케모미미 집중 타이머 - 케모미미 프렌즈">
+  <meta property="og:description" content="케모미미 친구와 같이 공부하는 뽀모도로 타이머. 할 일 목록, 날마다 집중한 시간 달력, 빗소리·모닥불·카페 배경 소리, 집중 모드.">
+  <meta property="og:url" content="https://syasidev.github.io/tools/focus/">
+  <meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
+  <!-- pwa -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="케모미미">
+  <!-- /pwa -->
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="../../assets/js/common.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../"><span class="brand-mark">S</span><span class="brand-name">케모미미 프렌즈</span><span class="crumb-sep">/</span><span class="crumb">집중 타이머</span></a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-rose">🍅</div>
+      <h1>케모미미 집중 타이머</h1>
+      <p class="page-desc">친구와 같이 25분 집중하고 5분 쉬어요. 창을 닫아도 시계는 계속 가요.</p>
+    </div>
+
+    <section class="card timer" id="timer" data-ph="focus">
+      <div class="segmented" id="phase" role="group" aria-label="단계">
+        <button type="button" data-ph="focus">집중</button>
+        <button type="button" data-ph="short">짧은 휴식</button>
+        <button type="button" data-ph="long">긴 휴식</button>
+      </div>
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ring-bg" cx="120" cy="120" r="104"></circle>
+          <circle class="ring-fg" id="ringFg" cx="120" cy="120" r="104"></circle>
+        </svg>
+        <div class="ring-in">
+          <div class="ph-label" id="phLabel">집중</div>
+          <div class="clock" id="clock" role="timer" aria-live="off">25:00</div>
+          <div class="dots" id="dots" aria-label="긴 휴식까지"></div>
+        </div>
+      </div>
+      <button class="cur-task" id="curTask" type="button"></button>
+      <div class="controls">
+        <button class="btn ghost round" id="resetBtn" type="button" title="처음으로 (R)" aria-label="처음으로">↺</button>
+        <button class="btn go" id="goBtn" type="button">▶ 시작</button>
+        <button class="btn ghost round" id="skipBtn" type="button" title="건너뛰기 (S)" aria-label="건너뛰기">⏭</button>
+        <button class="btn ghost round" id="zenBtn" type="button" title="집중 모드 (F)" aria-label="집중 모드">⛶</button>
+      </div>
+      <div class="scene-wrap">
+        <canvas id="scene" class="scene" aria-label="같이 공부하는 친구"></canvas>
+        <div class="bubble" id="bubble" hidden></div>
+        <button class="btn ghost small buddy-btn" id="buddyBtn" type="button">친구 바꾸기</button>
+      </div>
+      <div class="friends" id="friends" hidden></div>
+      <div class="todayline" id="todayLine"></div>
+    </section>
+
+    <section class="card sound">
+      <div class="sound-head"><b>배경 소리</b><label class="vol"><span aria-hidden="true">🔉</span><input type="range" id="ambVol" min="0" max="1" step="0.05" aria-label="배경 소리 크기"></label></div>
+      <div class="chips" id="amb"></div>
+      <label class="check small"><input type="checkbox" id="ambFocus"> 집중할 때만 틀기</label>
+    </section>
+
+    <div class="segmented tabs" id="tabs" role="tablist">
+      <button type="button" data-tab="tasks" aria-pressed="true">할 일</button>
+      <button type="button" data-tab="stats" aria-pressed="false">통계</button>
+      <button type="button" data-tab="set" aria-pressed="false">설정</button>
+    </div>
+
+    <section id="pTasks" class="card">
+      <form class="add" id="addForm" autocomplete="off">
+        <input class="input" id="addTitle" maxlength="80" placeholder="할 일 더하기 (예: 영어 단어 외우기)" aria-label="할 일">
+        <div class="est" title="예상 뽀모도로 수">
+          <button type="button" class="btn ghost small" data-est="-1" aria-label="예상 수 줄이기">−</button>
+          <span id="addEst">🍅1</span>
+          <button type="button" class="btn ghost small" data-est="1" aria-label="예상 수 늘리기">+</button>
+        </div>
+        <button class="btn" type="submit">더하기</button>
+      </form>
+      <ul class="tasks" id="tasks"></ul>
+      <div class="tasks-foot" id="tasksFoot"></div>
+    </section>
+
+    <section id="pStats" hidden>
+      <div class="stats" id="sumBox"></div>
+      <div class="card" style="margin-top:12px">
+        <div class="sec-head"><b>이번 주</b><span class="muted small" id="weekSum"></span></div>
+        <div class="week" id="week"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="sec-head">
+          <button class="btn ghost small" id="calPrev" type="button" aria-label="지난달">‹</button>
+          <b id="calTitle"></b>
+          <button class="btn ghost small" id="calNext" type="button" aria-label="다음 달">›</button>
+        </div>
+        <div class="cal" id="cal"></div>
+        <div class="cal-legend"><span>적게</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>많이</span></div>
+        <div class="cal-detail" id="calDetail"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="sec-head"><b>할 일별 시간</b>
+          <div class="segmented mini" id="byPeriod">
+            <button type="button" data-p="day">오늘</button><button type="button" data-p="week">이번 주</button><button type="button" data-p="month">이번 달</button><button type="button" data-p="all">전체</button>
+          </div>
+        </div>
+        <div id="byTask"></div>
+      </div>
+      <div class="card" style="margin-top:12px">
+        <div class="sec-head"><b>최근 집중</b></div>
+        <ul class="recent" id="recent"></ul>
+      </div>
+    </section>
+
+    <section id="pSet" class="card stack" hidden>
+      <div class="set-grid">
+        <label class="num"><span>집중</span><span class="nbox"><button type="button" data-k="focus" data-d="-5">−</button><input type="number" id="sFocus" data-k="focus" min="1" max="180"><button type="button" data-k="focus" data-d="5">+</button></span><small>분</small></label>
+        <label class="num"><span>짧은 휴식</span><span class="nbox"><button type="button" data-k="short" data-d="-1">−</button><input type="number" id="sShort" data-k="short" min="1" max="60"><button type="button" data-k="short" data-d="1">+</button></span><small>분</small></label>
+        <label class="num"><span>긴 휴식</span><span class="nbox"><button type="button" data-k="long" data-d="-5">−</button><input type="number" id="sLong" data-k="long" min="1" max="90"><button type="button" data-k="long" data-d="5">+</button></span><small>분</small></label>
+        <label class="num"><span>긴 휴식 간격</span><span class="nbox"><button type="button" data-k="every" data-d="-1">−</button><input type="number" id="sEvery" data-k="every" min="1" max="12"><button type="button" data-k="every" data-d="1">+</button></span><small>번마다</small></label>
+        <label class="num"><span>하루 목표</span><span class="nbox"><button type="button" data-k="goal" data-d="-1">−</button><input type="number" id="sGoal" data-k="goal" min="1" max="30"><button type="button" data-k="goal" data-d="1">+</button></span><small>🍅</small></label>
+      </div>
+      <div class="presets" id="presets"></div>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="sAutoBreak"> 집중이 끝나면 휴식 바로 시작</label>
+        <label class="check"><input type="checkbox" id="sAutoFocus"> 휴식이 끝나면 집중 바로 시작</label>
+        <label class="check"><input type="checkbox" id="sWake"> 도는 동안 화면 안 꺼지게 (되는 기기만)</label>
+        <label class="check"><input type="checkbox" id="sTitle"> 탭 제목에 남은 시간 보이기</label>
+      </div>
+      <div class="row">
+        <div class="field"><span class="label-text">끝날 때 소리</span><select class="input" id="sAlarm"></select></div>
+        <div class="field"><span class="label-text">소리 크기</span><input type="range" id="sAlarmVol" min="0" max="1" step="0.05"></div>
+        <button class="btn ghost" id="sTest" type="button">들어 보기</button>
+      </div>
+      <div class="row notify-row">
+        <button class="btn ghost" id="sNotify" type="button">🔔 끝나면 알림 받기</button>
+        <span class="muted small" id="notifyState"></span>
+      </div>
+      <hr>
+      <div class="sec-head"><b>내 기록</b></div>
+      <p class="muted small" style="margin:0">기록은 이 브라우저에 저장돼요. 홈에서 로그인하면 다른 기기와도 맞춰져요.</p>
+      <div class="row">
+        <button class="btn ghost small" id="exportBtn" type="button">파일로 내보내기</button>
+        <button class="btn ghost small" id="importBtn" type="button">파일 가져오기</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+        <button class="btn ghost small danger" id="wipeBtn" type="button">기록 모두 지우기</button>
+      </div>
+    </section>
+
+    <div class="card help" style="margin-top:16px">
+      <dl style="margin:0">
+        <dt>뽀모도로</dt><dd>25분 집중하고 5분 쉬기를 되풀이하고, 4번마다 15분 길게 쉬어요. 시간은 설정에서 바꿀 수 있어요.</dd>
+        <dt>창을 닫아도</dt><dd>시계는 실제 시각으로 가요. 다시 열면 그사이 끝난 집중도 기록돼요. 중간에 그만둔 집중도 1분이 넘으면 시간으로 남지만, 뽀모도로(🍅)는 끝까지 해야 하나 세요.</dd>
+        <dt>지금 하는 일</dt><dd>할 일을 누르면 '지금 하는 일'이 돼요. 그동안 집중한 시간이 그 일에 쌓여요.</dd>
+        <dt>단축키</dt><dd><kbd>Space</kbd> 시작·멈춤 · <kbd>S</kbd> 건너뛰기 · <kbd>R</kbd> 처음으로 · <kbd>F</kbd> 집중 모드 · <kbd>N</kbd> 할 일 더하기 · <kbd>Esc</kbd> 집중 모드 닫기</dd>
+      </dl>
+    </div>
+  </main>
+
+  <div class="zen" id="zen" hidden data-ph="focus">
+    <div class="zen-in">
+      <div class="zen-ph" id="zPh">집중</div>
+      <div class="zen-clock" id="zClock">25:00</div>
+      <div class="zen-task" id="zTask"></div>
+      <div class="zen-bar"><i id="zBar"></i></div>
+      <div class="scene-wrap zen-scene">
+        <canvas id="zScene" class="scene"></canvas>
+        <div class="bubble" id="zBubble" hidden></div>
+      </div>
+      <div class="controls">
+        <button class="btn ghost round" id="zReset" type="button" aria-label="처음으로">↺</button>
+        <button class="btn go" id="zGo" type="button">▶ 시작</button>
+        <button class="btn ghost round" id="zSkip" type="button" aria-label="건너뛰기">⏭</button>
+        <button class="btn ghost round" id="zClose" type="button" aria-label="집중 모드 닫기">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
