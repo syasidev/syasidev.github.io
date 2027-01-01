@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from PIL import Image,ImageFilter,ImageDraw
 T,MD,O=sys.argv[1:4]; os.makedirs(O,exist_ok=True)
-D=dict(shibu='Sendagaya_Shibu',shino='Sendagaya_Shino',dark='Darkness_Shibu',vic='Victoria_Rubin',vita='Vita',hsf='HairSample_Female',saku='Sakurada_Fumiriya',hsm='HairSample_Male')
+D=dict(shibu='Sendagaya_Shibu',shino='Sendagaya_Shino',dark='Darkness_Shibu',vic='Victoria_Rubin',vita='Vita',hsf='HairSample_Female',saku='Sakurada_Fumiriya',hsm='HairSample_Male',vivi='Vivi')
 def op(k,pat):
     d=T+'/'+D[k]; f=[x for x in sorted(os.listdir(d)) if pat in x and not x.endswith('_out.png') and '_spe' not in x][0]; return np.asarray(Image.open(d+'/'+f).convert('RGBA')).astype(float)/255
 def sv(a,n,size,q=86):
@@ -88,3 +88,20 @@ for n,k in(('f','shibu'),('m','saku')):
         line=.155-.02*(x/.06)**2-np.clip((.045-z)/.05,0,1)*.075; c=np.clip((y-line)/.012,-3,3); c=np.where((z<-.02),np.clip((y-.035)/.012,-3,3),c); ear=(x>.073)&(y<.1)&(z>-.045); c=np.where(ear,-3,c)
         for f in m.acc(p['indices']).ravel().astype(int).reshape(-1,3): ras(uv[f],c[f],K)
     sv(np.asarray(Image.fromarray((np.clip(K+.5,0,1)*255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(1.5))).astype(float)/255,'skin_scalp_'+n,(512,512),88)
+
+# 더한 옷·머리 (2027-01-01)
+def extra():
+    sv(op('vivi','Onepiece'),'c_onep_vivi',(1024,1024))
+    for p in('_01','_02','_03'): hair('vivi','Hair_00'+p,'h_vivi'+p[-1])
+    v=op('shibu','Accessory'); l=lum(v); sv(ga(norm(l,l>.2,.97,85,.45,4),v[...,3]),'h_bow',(256,256))
+    b=op('vivi','Body')[int(.79*2048):]; s=op('vivi','Shoes'); R=lambda a,w,h:np.asarray(Image.fromarray((a*255).astype(np.uint8)).resize((w,h),Image.LANCZOS)).astype(float)/255
+    A=np.zeros((1024,1024,4)); n=int(.24*2048)
+    for x,c in((0,b[:,:n]),(512,b[:,-n:])): A[:512,x:x+512]=R(c,512,512)
+    sk=(lum(A)>.62)&(A[...,0]-A[...,2]<.32); sk=np.asarray(Image.fromarray((sk*255).astype(np.uint8)).filter(ImageFilter.MedianFilter(5)))>128
+    A[...,3]=np.where(sk,0,A[...,3]); cut=np.argmax((A[:512,:,3]>.5),axis=0)
+    A[512:,:512]=R(s,512,512); A[512:,512:]=0
+    l=lum(A); z=(A[...,0]>.72)&(A[...,0]-A[...,2]>.2)&(A[...,3]>.5); z=np.asarray(Image.fromarray((z*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1))).astype(float)/255
+    g=norm(l,(z<.1)&(A[...,3]>.5),.9,90,.4,4)*(1-z)+norm(l,z>.9,.97,70,.6,5)*z; sv(ga(g,A[...,3]),'c_boots',(1024,1024)); sv(np.dstack([z,0*z,0*z]),'c_boots_z',(512,512),90)
+    # 골지 (목폴라·민소매·레깅스): 세로 골 + 느린 얼룩
+    N=1024; y,x=np.mgrid[0:N,0:N]/N; r=np.random.default_rng(3).random((10,10)); f=np.asarray(Image.fromarray((r*255).astype(np.uint8)).resize((N,N),Image.BICUBIC)).astype(float)/255; sv(.9+.035*np.sin(x*2*np.pi*170)+.05*(f-.5),'c_knit',(1024,1024),80)
+extra()

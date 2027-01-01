@@ -4,7 +4,7 @@ export const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); r
 // 부품이 쓰는 짧은 이름 → 뼈
 export const ALIAS = { hips: 'hips', spine: 'spine', chest: 'upperChest', neck: 'neck', head: 'head', armL: 'leftUpperArm', foreL: 'leftLowerArm', handL: 'leftHand', armR: 'rightUpperArm', foreR: 'rightLowerArm', handR: 'rightHand', legL: 'leftUpperLeg', shinL: 'leftLowerLeg', footL: 'leftFoot', legR: 'rightUpperLeg', shinR: 'rightLowerLeg', footR: 'rightFoot' };
 export const UNALIAS = Object.fromEntries(Object.entries(ALIAS).map(([a, b]) => [b, a]));
-export const SEX = { vic: 'f', shibu: 'f', shino: 'f', dark: 'f', vita: 'f', hsf: 'f', saku: 'm', hsm: 'm' };
+export const SEX = { vic: 'f', shibu: 'f', shino: 'f', dark: 'f', vita: 'f', hsf: 'f', vivi: 'f', saku: 'm', hsm: 'm' };
 const bare = (n) => n.replace(/^(left|right)/, '');
 // 몸 굵기 (반지름, 미터): [옆, 앞뒤]
 const G = {

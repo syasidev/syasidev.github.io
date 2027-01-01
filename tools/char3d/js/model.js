@@ -9,14 +9,14 @@ export const OPT = {
   brow: [['shibu', '기본'], ['vic', '도톰한'], ['vita', '납작한'], ['saku', '날렵한'], ['hsm', '가는'], ['none', '없음']],
   expr: [['none', '기본'], ['smile', '미소'], ['happy', '활짝 웃음'], ['wow', '놀람'], ['angry', '화남'], ['sad', '슬픔'], ['wink', '윙크'], ['sleep', '눈 감기'], ['pout', '뾰로통']],
   mouth: [['auto', '표정대로'], ['a', '아'], ['i', '이'], ['u', '우'], ['e', '에'], ['o', '오'], ['up', '살짝 웃음'], ['down', '시무룩']],
-  hf: [['shibu', '단정한 앞머리'], ['shino', '옆으로 넘긴'], ['vic', '풍성한 앞머리'], ['vita', '가지런한'], ['hsf', '순한 앞머리'], ['saku', '흩날리는'], ['hsm', '짧은 앞머리'], ['none', '없음']],
-  hb: [['shibu', '단발'], ['shino', '긴 머리'], ['vic', '옆으로 묶은 머리'], ['vita', '보브컷'], ['hsf', '양갈래'], ['saku', '숏컷'], ['hsm', '짧은 머리'], ['none', '없음']],
-  hx: [['none', '없음'], ['cat', '고양이 귀'], ['horn', '작은 뿔'], ['pin', '머리핀'], ['band', '머리띠']],
-  top: [['hoodie', '후드티'], ['sweat', '맨투맨'], ['tee', '오버핏 반팔'], ['vest', '교복 조끼'], ['blouse', '블라우스'], ['dress', '원피스'], ['rose', '장미 드레스'], ['night', '밤꽃 드레스']],
-  bot: [['pants', '긴바지'], ['short', '반바지'], ['pleat', '주름치마'], ['skirt', '긴 치마']],
+  hf: [['shibu', '단정한 앞머리'], ['shino', '옆으로 넘긴'], ['vic', '풍성한 앞머리'], ['vita', '가지런한'], ['hsf', '순한 앞머리'], ['saku', '흩날리는'], ['hsm', '짧은 앞머리'], ['bang', '일자 앞머리'], ['vivi', '둥근 앞머리'], ['open', '이마 보이는'], ['none', '없음']],
+  hb: [['shibu', '단발'], ['shino', '긴 머리'], ['vic', '옆으로 묶은 머리'], ['vita', '보브컷'], ['hsf', '양갈래'], ['saku', '숏컷'], ['hsm', '짧은 머리'], ['pony', '포니테일'], ['low', '낮게 묶은 머리'], ['half', '긴 반묶음'], ['twin', '낮은 양갈래'], ['vtwin', '물결 양갈래'], ['vivi', '둥근 단발'], ['none', '없음']],
+  hx: [['none', '없음'], ['cat', '고양이 귀'], ['horn', '작은 뿔'], ['pin', '머리핀'], ['band', '머리띠'], ['bow', '뒤쪽 큰 리본'], ['bun', '양쪽 당고']],
+  top: [['hoodie', '후드티'], ['sweat', '맨투맨'], ['tee', '오버핏 반팔'], ['vest', '교복 조끼'], ['blouse', '블라우스'], ['hoodie_s', '반팔 후드'], ['poly', '목폴라'], ['tank', '민소매'], ['blouse_s', '반팔 블라우스'], ['blouse_n', '민소매 블라우스'], ['dress', '원피스'], ['dress_s', '반팔 원피스'], ['dress_n', '민소매 원피스'], ['rose', '장미 드레스'], ['night', '밤꽃 드레스'], ['folk', '앞치마 드레스']],
+  bot: [['pants', '긴바지'], ['short', '반바지'], ['pleat', '주름치마'], ['skirt', '퍼지는 치마'], ['crop', '칠부바지'], ['slim', '레깅스'], ['pleatl', '긴 주름치마'], ['skirtl', '발목 치마']],
   neck: [['none', '없음'], ['bow', '리본'], ['tie', '넥타이']],
   sock: [['none', '없음'], ['ankle', '발목 양말'], ['mid', '중간 양말'], ['knee', '무릎 양말'], ['thigh', '긴 양말'], ['tights', '타이츠']],
-  shoe: [['sneaker', '앵클부츠'], ['loafer', '구두'], ['ribbon', '리본 구두'], ['strap', '끈 구두']],
+  shoe: [['sneaker', '앵클부츠'], ['loafer', '구두'], ['ribbon', '리본 구두'], ['strap', '끈 구두'], ['boots', '끈 부츠']],
   pat: [['plain', '무늬 없음'], ['stripe', '가로줄'], ['vline', '세로줄'], ['check', '체크'], ['dot', '물방울'], ['star', '별'], ['heart', '하트'], ['camo', '얼룩']],
   hand: [['relax', '편하게'], ['open', '쫙 펴기'], ['fist', '주먹'], ['v', '브이'], ['point', '가리키기'], ['grip', '쥐기']],
   style: [['toon', '애니'], ['soft', '피규어'], ['clay', '찰흙']],
@@ -24,7 +24,7 @@ export const OPT = {
   shape: [['ball', '공'], ['box', '상자'], ['cyl', '원기둥'], ['cone', '원뿔'], ['cap', '캡슐'], ['ring', '고리'], ['half', '반구'], ['horn', '뿔'], ['heart', '하트'], ['star', '별'], ['gem', '보석'], ['pyr', '피라미드'], ['plate', '둥근 판'], ['feather', '깃털'], ['tube', '휜 관']],
   mat: [['matte', '보통'], ['gloss', '반짝'], ['metal', '금속'], ['glow', '빛남'], ['glass', '유리']]
 };
-export const DRESS = ['dress', 'rose', 'night'], FIXED = ['rose', 'night'];
+export const DRESS = ['dress', 'dress_s', 'dress_n', 'rose', 'night', 'folk'], FIXED = ['rose', 'night', 'folk'];
 export const has = (k, v) => OPT[k].some((o) => o[0] === v);
 export const label = (k, v) => (OPT[k].find((o) => o[0] === v) || ['', v])[1];
 
@@ -135,7 +135,9 @@ export const PRESETS = [
   ['교복 소년', { name: '민준', body: { base: 'm', h: 178 }, face: { base: 'saku', iris: 'shibu', lash: 'saku', brow: 'saku', eyeC: '#5a9a50' }, hair: { f: 'saku', b: 'saku', c: '#2b2833' }, wear: { top: 'vest', topC: '#7a7f8c', topC2: '#ffffff', topC3: '#33323c', bot: 'pants', botC: '#3d4a6a', neck: 'tie', neckC: '#3d4a6a', shoe: 'loafer', shoeC: '#33323c', sock: 'mid', sockC: '#33323c' } }],
   ['나들이', { name: '유나', body: { h: 159 }, face: { base: 'hsf', iris: 'vic', lash: 'vic', eyeC: '#b87a34', blush: 0.6, expr: 'smile' }, hair: { f: 'hsf', b: 'hsf', x: 'cat', c: '#c98a5a', c3: '#f6d8c8' }, wear: { top: 'blouse', topC: '#fff6ec', bot: 'skirt', botC: '#8cc878', botP: 'dot', botC2: '#ffffff', shoe: 'sneaker', shoeC: '#dcbc94', sock: 'mid', sockC: '#ffffff', neck: 'bow', neckC: '#f08a4b' } }],
   ['분홍 머리', { name: '지우', body: { h: 161 }, face: { base: 'shino', iris: 'dark', eyeC: '#d8607a', blush: 0.5, expr: 'wink' }, hair: { f: 'shino', b: 'shino', c: '#f09ab4', c2: '#b48ae0', grad: 0.8, len: 1.5 }, wear: { top: 'sweat', topC: '#a98ae0', topC2: '#ffffff', txt: '♥', bot: 'pleat', botC: '#ffffff', botP: 'check', botC2: '#a98ae0', sock: 'mid', sockC: '#ffffff', shoe: 'sneaker', shoeC: '#f4a8c0' }, pose: { hr: 'v' } }],
-  ['스포츠', { name: '레오', body: { base: 'm', h: 176, skin: '#c98d64', w: 1.05 }, face: { base: 'hsm', iris: 'saku', lash: 'none', brow: 'vic', eyeC: '#b87a34', blush: 0 }, hair: { f: 'hsm', b: 'saku', c: '#2b2833' }, wear: { top: 'tee', topC: '#d9483b', topC2: '#ffffff', txt: '7', bot: 'short', botC: '#ffffff', sock: 'mid', sockC: '#ffffff', sockP: 'stripe', sockC2: '#d9483b', shoe: 'sneaker', shoeC: '#33323c' } }]
+  ['스포츠', { name: '레오', body: { base: 'm', h: 176, skin: '#c98d64', w: 1.05 }, face: { base: 'hsm', iris: 'saku', lash: 'none', brow: 'vic', eyeC: '#b87a34', blush: 0 }, hair: { f: 'hsm', b: 'saku', c: '#2b2833' }, wear: { top: 'tee', topC: '#d9483b', topC2: '#ffffff', txt: '7', bot: 'short', botC: '#ffffff', sock: 'mid', sockC: '#ffffff', sockP: 'stripe', sockC2: '#d9483b', shoe: 'sneaker', shoeC: '#33323c' } }],
+  ['숲속 가게', { name: '나래', body: { h: 158 }, face: { base: 'vita', iris: 'shibu', lash: 'vic', eyeC: '#3a9fc8', blush: 0.6, expr: 'smile' }, hair: { f: 'vivi', b: 'vivi', x: 'bun', c: '#f6f0e6', c2: '#b48ae0', c3: '#e0588a', grad: 0.5 }, wear: { top: 'folk', shoe: 'boots', shoeC: '#8a6650', sock: 'none' } }],
+  ['포니테일', { name: '소라', body: { h: 167 }, face: { base: 'shibu', iris: 'vic', eyeC: '#b87a34' }, hair: { f: 'bang', b: 'pony', x: 'bow', c: '#4a3a3c', c3: '#d9483b', len: 1.5 }, wear: { top: 'poly', topC: '#d9a441', bot: 'skirtl', botC: '#6b4636', shoe: 'boots', shoeC: '#4a3530', sock: 'none' } }]
 ];
 
 export function random(rnd = Math.random) {

@@ -4,7 +4,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 from PIL import Image,ImageFilter
 SRC,OUT=sys.argv[1],sys.argv[2]; os.makedirs(OUT,exist_ok=True)
-L={k:M('%s/%s.vrm'%(SRC,v)) for k,v in dict(shibu='Sendagaya_Shibu',shino='Sendagaya_Shino',dark='Darkness_Shibu',vic='Victoria_Rubin',vita='Vita',hsf='HairSample_Female',saku='Sakurada_Fumiriya',hsm='HairSample_Male').items()}
+L={k:M('%s/%s.vrm'%(SRC,v)) for k,v in dict(shibu='Sendagaya_Shibu',shino='Sendagaya_Shino',dark='Darkness_Shibu',vic='Victoria_Rubin',vita='Vita',hsf='HairSample_Female',saku='Sakurada_Fumiriya',hsm='HairSample_Male',vivi='Vivi').items()}
 MAN={'rig':{},'part':{}}
 def rig(m):
     return {h:[m.nh.get(next_h(m,n)),*[round(float(x),4) for x in m.wp(n)]] for h,n in m.hb.items() if not h.endswith('Eye')}
@@ -33,15 +33,50 @@ def clip(P,N,U,J,W,IX,d):
             if (D[a]>=0)!=(D[b]>=0): q.append(mid(a,b))
         for i in range(1,len(q)-1): out+= [q[0],q[i],q[i+1]]
     u,inv=np.unique(np.array(out),return_inverse=True); return [np.array(x)[u] for x in(P,N,U,J,W)]+[inv.ravel()]
-CUT={'tee':lambda p:.405-abs(p[:,0]),'short':lambda p:p[:,1]-.62}
+CUT={'tee':lambda p:.405-abs(p[:,0]),'short':lambda p:p[:,1]-.62,'hoodie_s':lambda p:.405-abs(p[:,0]),'crop':lambda p:p[:,1]-.405,'blouse_s':lambda p:.25-abs(p[:,0]),'blouse_n':lambda p:.118-abs(p[:,0])+.12*(p[:,1]-1.38)}
+# 조각 옮기기: 머리뼈 기준으로 pos → f(pos), 딸린 뼈도 새로 만들어 같이 옮긴다
+class XF:
+    def __init__(s,R,t,k,m,tag,key,to=None): s.R,s.t,s.k,s.tag,s.to=np.array(R,float),np.array(t,float),k,tag,to; s.h=m.wp(m.hb['head']) if to is None else to[0]; s.o=m.wp(m.hb['head']); s.mir=np.linalg.det(s.R)<0; s.c={}
+    def f(s,p): return (p-s.h)@s.R.T*s.k+s.t+s.o
+    def g(s,n): return n@s.R.T
+    def jn(s,m,jn):
+        def c(b):
+            if b in m.nh or b is None: return m.hb['head']
+            if b not in s.c:
+                up=c(m.par.get(b)); i=len(m.j['nodes']); w=s.f(m.wp(b)); nm=m.j['nodes'][b]['name'].split('-'); nm[min(1,len(nm)-1)]+=s.tag; m.j['nodes'].append({'name':'-'.join(nm)}); m.par[i]=up; m.ov[i]=w; s.c[b]=i
+            return s.c[b]
+        return [c(b) for b in jn]
+# 몸을 부풀려 만든 붙는 옷: 법선으로 밀고 고르게 편 다음, 몸 안으로 들어간 점은 다시 뺀다
+def inflate(d,it=6,mn=.005):
+    def f(m,P,N,U,J,W,IX):
+        _,v=np.unique(np.round(P,4),axis=0,return_inverse=True); v=v.ravel(); n=v.max()+1; c=np.bincount(v,minlength=n)
+        av=lambda A:np.stack([np.bincount(v,A[:,k],n)/c for k in range(3)],1)
+        P0,N0=av(P),av(N); N0/=np.maximum(np.linalg.norm(N0,axis=1,keepdims=True),1e-9); T=v[IX.reshape(-1,3)]; E=np.concatenate([T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]]); E=np.concatenate([E,E[:,::-1]]); Q=P0+N0*d; M=N0.copy(); dg=np.maximum(np.bincount(E[:,0],minlength=n),1)
+        lap=lambda A:np.stack([np.bincount(E[:,0],A[E[:,1],k],n)/dg for k in range(3)],1)
+        for _ in range(it):
+            Q=Q*.5+lap(Q)*.5; M=M*.5+lap(M)*.5; e=((Q-P0)*N0).sum(1); Q+=N0*np.maximum(mn-e,0)[:,None]
+        M/=np.maximum(np.linalg.norm(M,axis=1,keepdims=True),1e-9); return Q[v],M[v],U,J,W,IX
+    return f
+# 치마를 길게: 허리 아래를 늘리고 밑은 덜 퍼지게
+def longer(y0,k,fl,ex=1.2):
+    def f(m,P,N,U,J,W,IX):
+        P=P.copy(); d=np.maximum(y0-P[:,1],0); D=d.max(); hz=m.wp(m.hb['hips'])[2]
+        if ex<1: # 밑단을 반듯하게: 방향마다 가장 낮은 곳을 맞춘다
+            a=np.arctan2(P[:,0],P[:,2]-hz); e=np.array([d[np.abs((a-q+np.pi)%(2*np.pi)-np.pi)<.3].max() for q in a]); t=np.clip(d/e,0,1); d=d*(1+(D/e-1)*t**2)
+        z0=m.wp(m.hb['hips'])[2]; q=1-fl*(d/D)**ex; P[:,1]-=d*(k-1); P[:,0]*=q; P[:,2]=z0+(P[:,2]-z0)*q; return P,N,U,J,W,IX
+    return f
+POST={}
 def pack(name,key,prims,morph=None,skirt=False):
     """prims: [(슬롯, 프리미티브, 메시 뼈 목록, 세모 거르개)]"""
     m=L[key]; P,N,U,J,W,IX,G=[],[],[],[],[],[],[]; base=0; mor={}; ix0=0
-    for slot,p,jn,keep in prims:
-        a=p['attributes']; pos=m.acc(a['POSITION'])*m.flip; ix=m.acc(p['indices']).ravel().astype(int)
+    for slot,p,jn,keep,*xf in prims:
+        a=p['attributes']; pos=m.acc(a['POSITION'])*m.flip; nor=m.acc(a['NORMAL'])*m.flip; xf=xf[0] if xf else None
+        if xf: pos,nor=xf.f(pos),xf.g(nor); jn=xf.jn(m,jn)
+        ix=m.acc(p['indices']).ravel().astype(int)
         if keep is not None: ix=ix.reshape(-1,3)[keep(m,p,pos,ix)].ravel()
         if not len(ix): continue
-        u,inv=np.unique(ix,return_inverse=True); P.append(pos[u]); N.append(m.acc(a['NORMAL'])[u]*m.flip); U.append(m.acc(a['TEXCOORD_0'])[u]); J.append(np.array(jn)[m.acc(a['JOINTS_0'])[u].astype(int)]); W.append(m.acc(a['WEIGHTS_0'])[u].astype(float))
+        if xf and xf.mir: ix=ix.reshape(-1,3)[:,::-1].ravel()
+        u,inv=np.unique(ix,return_inverse=True); P.append(pos[u]); N.append(nor[u]); U.append(m.acc(a['TEXCOORD_0'])[u]); J.append(np.array(jn)[m.acc(a['JOINTS_0'])[u].astype(int)]); W.append(m.acc(a['WEIGHTS_0'])[u].astype(float))
         if morph:
             names=p['extras']['targetNames'] if 'extras' in p else m.mesh('Face')[0]['extras']['targetNames']
             for nm,t in zip(names,p['targets']):
@@ -51,6 +86,7 @@ def pack(name,key,prims,morph=None,skirt=False):
         else: G.append([slot,ix0,len(ix)])
         ix0+=len(ix); IX.append(inv.ravel()+base); base+=len(u)
     P,N,U,J,W,IX=[np.concatenate(x) for x in(P,N,U,J,W,IX)]; W=W/np.maximum(W.sum(1,keepdims=True),1e-9); J=np.where(W>0,J,J[:,:1])
+    if name in POST: P,N,U,J,W,IX=POST[name](m,P,N,U,J,W,IX); G[0][2]=len(IX) if len(G)==1 else G[0][2]
     if name in CUT: P,N,U,J,W,IX=clip(P,N,U,J,W,IX,CUT[name]); assert len(G)==1; G[0][2]=len(IX)
     if name=='pants': # 바짓단을 조금 넓힌다 (부츠 목이 뚫고 나오지 않게)
         kn=m.wp(m.hb['leftFoot']); t=np.clip((.42-P[:,1])/.2,0,1); t=t*t*(3-2*t); c=np.where(P[:,0]>0,kn[0],-kn[0]); P=P.copy(); P[:,0]=c+(P[:,0]-c)*(1+.38*t); P[:,2]=kn[2]+(P[:,2]-kn[2])*(1+.38*t)
@@ -114,6 +150,7 @@ def mname(n):
     q=n.split('Fcl_')[1]
     return q if not q.startswith('ALL') and not q.startswith('HA') else None
 for k,m in L.items():
+    if k=='vivi': continue
     me,jn=m.mesh('Face'); ps=[]
     for p in me['primitives']:
         s=next((v for q,v in SL.items() if q in m.mat(p)),None)
@@ -128,6 +165,7 @@ def side(P):
     c=P.mean(0); lo=P[P[:,1]<P[:,1].min()+.04].mean(0)
     return 'f' if lo[2]>.035 and c[2]>.02 else 'b'
 for k,m in L.items():
+    if k=='vivi': continue
     me,jn=m.mesh('Hair'); F,B=[],[]; X=globals().setdefault('X',{}); bm,bj=m.mesh('Body')
     for p in bm['primitives']:
         if 'HairBack' in m.mat(p): B.append(('cap',p,bj,None))
@@ -154,5 +192,76 @@ body('blouse','vic','Tops',uvc(lambda u,p:u[:,1]<.515)); body('skirt','vic','Top
 body('hoodie','hsm','Tops')
 nohood=lambda u,p:~(((u[:,1]<.415)&(u[:,0]>.2)&(u[:,0]<.8)&((u[:,1]<.3)|((u[:,0]>.28)&(u[:,0]<.72)&(u[:,1]<.415)&(p[:,1]>1.40))))|(((u[:,0]>.345)&(u[:,0]<.365)|(u[:,0]>.635)&(u[:,0]<.655))&(u[:,1]>.42)&(u[:,1]<.63)&(p[:,2]>.07)&(abs(p[:,0])<.07)))
 body('sweat','hsm','Tops',uvc(nohood)); body('tee','hsm','Tops',uvc(nohood)); body('pants','hsm','Bottoms'); body('short','hsm','Bottoms'); body('loafer_f','shibu','Shoes'); body('loafer_m','hsm','Shoes'); body('pumps','vic','Shoes')
+
+# ---- 2027-01-01 더한 것 ----
+V=L['vivi']; me,jn=V.mesh('Hair'); bm,bj=V.mesh('Body')
+def chain(m,p): a=p['attributes']; u=np.unique(m.acc(p['indices'])); q=m.acc(a['JOINTS_0'])[u]; w=m.acc(a['WEIGHTS_0'])[u]; j=m.mesh('Hair')[1]; return {int(j[k]) for k in np.unique(q[w>.01])}-set(m.nh)
+def hs(m): r,j=m.mesh('Hair'); return [(m.mat(p)[-2:],p,j,chain(m,p)) for p in r['primitives']]
+BUN={34,35,37,38,40,41,43,44}; SIDE={25,26,28,29,46,47,49,50}; BK={52,54,56,58,60}; h=hs(V)
+bang=[('h2',p,j,None) for t,p,j,c in h if t=='02' and not c&BUN]; side_=[('h1',p,j,None) for t,p,j,c in h if t=='01' and c&SIDE]
+pack('hf_vivi','vivi',side_+bang); pack('hf_bang','vivi',bang)
+pack('hb_vivi','vivi',[('cap',p,bj,None) for p in bm['primitives'] if 'HairBack' in V.mat(p)]+[('h1',p,j,None) for t,p,j,c in h if t=='01' and c&BK])
+pack('hx_bun','vivi',[('h2',p,j,None) for t,p,j,c in h if c&BUN]+[('h3',p,j,None) for t,p,j,c in h if t=='03'])
+HF=L['hsf']; h=hs(HF); scalp=[('h1',p,j,None) for t,p,j,c in h if t=='01' and not c]; TL=[(p,j) for t,p,j,c in h if c&{23,24}]; TR=[(p,j) for t,p,j,c in h if c&{34,35}]
+back=[[0,0,1],[0,1,0],[-1,0,0]]; I3=np.eye(3)
+def tail(m,ps,R,t,k,tag,slot='h1'): x=XF(R,t,k,m,tag,'hsf'); return [(slot,p,j,None,x) for p,j in ps]
+pack('hb_pony','hsf',scalp+tail(HF,TL,back,(.03,-.005,-.02),1.12,'p'))
+pack('hb_low','hsf',scalp+tail(HF,TL,back,(.03,-.15,-.0),1.05,'q'))
+pack('hb_twin','hsf',scalp+tail(HF,TL,I3,(-.025,-.14,-.015),1.0,'l')+tail(HF,TR,I3,(.025,-.14,-.015),1.0,'r'))
+pack('hf_open','hsf',[('h1',p,j,None) for t,p,j,c in h if c&{30,32}])
+SN=L['shino']; B=[]; r0,j0=SN.mesh('Hair'); bm,bj=SN.mesh('Body')
+for p in r0['primitives']:
+    if not(SN.mat(p).endswith('02')) and side(strandinfo(SN,p))=='b': B.append(('h1',p,j0,None))
+# 반묶음: 긴 머리 + 작은 묶음 (다른 모델의 가닥은 이 모델에 프리미티브째 옮겨 심는다)
+def graft(m,src,ps,R,t,k,tag,slot,key):
+    hd=src.wp(src.hb['head']); out=[]
+    for p,j in ps:
+        a=p['attributes']; c={}
+        def put(arr): m.ex.append(arr); return -len(m.ex)
+        mp=[]
+        for b in j:
+            if b in src.nh: mp.append(m.hb['head']); continue
+            def mk(b):
+                if b is None or b in src.nh: return m.hb['head']
+                kk=(tag,b)
+                if kk not in m.gr: up=mk(src.par.get(b)); i=len(m.j['nodes']); nm=src.j['nodes'][b]['name'].split('-'); nm[min(1,len(nm)-1)]+=tag; m.j['nodes'].append({'name':'-'.join(nm)}); m.par[i]=up; m.ov[i]=(src.wp(b)-hd)@np.array(R,float).T*k+np.array(t)+m.wp(m.hb['head']); m.gr[kk]=i
+                return m.gr[kk]
+            mp.append(mk(b))
+        P=((src.acc(a['POSITION'])*src.flip-hd)@np.array(R,float).T*k+np.array(t)+m.wp(m.hb['head']))*m.flip; N=(src.acc(a['NORMAL'])*src.flip)@np.array(R,float).T*m.flip
+        out.append((slot,{'attributes':{'POSITION':put(P),'NORMAL':put(N),'TEXCOORD_0':put(src.acc(a['TEXCOORD_0'])),'JOINTS_0':put(src.acc(a['JOINTS_0'])),'WEIGHTS_0':put(src.acc(a['WEIGHTS_0']))},'indices':put(src.acc(p['indices'])[::-1] if np.linalg.det(R)<0 else src.acc(p['indices'])),'material':0},mp,None))
+    return out
+pack('hb_half','shino',[('cap',p,bj,None) for p in bm['primitives'] if 'HairBack' in SN.mat(p)]+B+graft(SN,HF,TL,back,(.022,.04,-.045),.8,'h','h2','shino'))
+VC=L['vic']; h=hs(VC); rest=[('h1' if t=='01' else 'h3',p,j,None) for t,p,j,c in h if t!='02' and side(strandinfo(VC,p))=='b' and not(c&{33,34,35})]; st=[(p,j) for t,p,j,c in h if c&{33,34,35}]; bm,bj=VC.mesh('Body')
+mi=np.diag([-1.,1,1]); pack('hb_vtwin','vic',sorted([('cap',p,bj,None) for p in bm['primitives'] if 'HairBack' in VC.mat(p)]+rest+[('h1',p,j,None) for p,j in st]+tail(VC,st,mi,(0,0,0),1,'m'),key=lambda x:x[0]))
+SB=L['shibu']; r1,j1=SB.mesh('Body'); q=[p for p in r1['primitives'] if 'Accessory' in SB.mat(p)]; ps=np.concatenate([SB.acc(p['attributes']['POSITION'])[np.unique(SB.acc(p['indices']))]*SB.flip for p in q]); ce=(ps.min(0)+ps.max(0))/2
+pack('hx_bow','shibu',[('h2',p,j1,None,XF(np.diag([-1.,1,-1]),(0,.185,-.125),1.9,SB,'b','shibu',(ce,))) for p in q])
+# 옷
+def hem(y0,y1,k): # 바짓단 넓히기: y0 위는 그대로, y1부터 k배
+    def f(m,P,N,U,J,W,IX):
+        a,b=m.wp(m.hb['leftLowerLeg']),m.wp(m.hb['leftFoot']); t=np.clip((y0-P[:,1])/(y0-y1),0,1); t=t*t*(3-2*t); f=np.clip((a[1]-P[:,1])/(a[1]-b[1]),0,1); P=P.copy(); sg=np.sign(P[:,0]); cx=sg*(a[0]+(b[0]-a[0])*f); cz=a[2]+(b[2]-a[2])*f; P[:,0]=cx+(P[:,0]-cx)*(1+k*t); P[:,0]=np.where(P[:,0]*sg<.003,sg*.003,P[:,0]); P[:,2]=cz+(P[:,2]-cz)*(1+k*t); return P,N,U,J,W,IX
+    return f
+POST['crop']=hem(.72,.42,.2)
+body('hoodie_s','hsm','Tops'); body('crop','hsm','Bottoms'); body('blouse_s','vic','Tops',uvc(lambda u,p:u[:,1]<.515)); body('blouse_n','vic','Tops',uvc(lambda u,p:u[:,1]<.515))
+POST['pleatl']=longer(.86,2.1,.12); POST['skirtl']=longer(1.0,1.62,.46,.55)
+def body2(name,key,sel,keep=None): m=L[key]; me,jn=m.mesh('Body'); pack(name,key,[(s2(m.mat(p)),p,jn,keep) for p in me['primitives'] if sel in m.mat(p)],skirt=True)
+body2('pleatl','shibu','Bottoms'); body2('skirtl','vic','Tops',uvc(lambda u,p:u[:,1]>=.515))
+for sx,k in(('f','vic'),('m','hsm')):
+    m=L[k]; hy=m.wp(m.hb['hips'])[1]; ny=m.wp(m.hb['neck'])[1]; hdy=m.wp(m.hb['head'])[1]; wr=m.wp(m.hb['leftHand'])[0]; sh=m.wp(m.hb['leftUpperArm'])[0]; ll=m.wp(m.hb['leftUpperLeg'])[1]; an=m.wp(m.hb['leftFoot'])[1]
+    U0=uvc(lambda u,p:(p[:,1]>hy-.06)&(u[:,1]<.495)); 
+    for nm,cf in(('poly',lambda p:np.minimum(np.minimum(wr-.012-abs(p[:,0]),p[:,1]-hy+.03),hdy-.032-p[:,1])),('tank',lambda p:np.minimum(np.minimum(sh-.004-abs(p[:,0])+.9*np.maximum(ny-.085-p[:,1],0),p[:,1]-hy+.03),ny-.045+np.clip(abs(p[:,0])-.045,0,.05)*1.6-p[:,1]-np.where(p[:,2]>m.wp(m.hb['neck'])[2],.02,0)))):
+        POST[nm+'_'+sx]=inflate(.009,8,.006); CUT[nm+'_'+sx]=cf; body(nm+'_'+sx,k,'SKIN',U0,'tops')
+    POST['slim_'+sx]=inflate(.008,5,.006); CUT['slim_'+sx]=lambda p:np.minimum(hy+.045-p[:,1],p[:,1]-an-.02); body('slim_'+sx,k,'SKIN',uvc(lambda u,p:(p[:,1]<hy+.09)&(p[:,1]>an-.03)&(abs(p[:,0])<.3)),'bottoms')
+# 끈 부츠: 종아리를 부풀린 목 + 신발. 그림은 c_boots 한 장 (왼쪽 위·오른쪽 위 = 목, 왼쪽 아래 = 신발)
+m=VC; r2,j2=m.mesh('Body'); an=m.wp(m.hb['leftFoot'])[1]
+def bootpost(m,P,N,U,J,W,IX):
+    sh_=U[:,0]>=10; U=U.copy(); u,v=U[:,0]-np.where(sh_,10,0),U[:,1]
+    q=inflate(.008,3,.006)(m,P[~sh_],N[~sh_],U[~sh_],J[~sh_],W[~sh_],IX[:0]) if 0 else None
+    P=P+N*np.where(sh_,0,.0085)[:,None]; U=np.stack([np.where(sh_,u*.5,np.where(u<.5,u/.24*.5,.5+(u-.76)/.24*.5)),np.where(sh_,.5+v*.5,(v-.79)/.21*.5)],1); return P,N,U,J,W,IX
+POST['boots']=bootpost; pr=[]
+for p in r2['primitives']:
+    if 'SKIN' in m.mat(p): pr.append(('shoes',p,j2,uvc(lambda u,p:(u[:,1]>.79)&((u[:,0]<.24)|(u[:,0]>.76))&(p[:,1]<.55)&(p[:,1]>.02)&(abs(p[:,0])<.25))))
+    if 'Shoes' in m.mat(p):
+        a=dict(p['attributes']); m.ex.append(m.acc(a['TEXCOORD_0'])+np.array([10,0])); a['TEXCOORD_0']=-len(m.ex); pr.append(('shoes',{**p,'attributes':a},j2,None))
+pack('boots','vic',pr)
 json.dump(MAN,open(OUT+'/parts.json','w'),separators=(',',':'))
 print(sum(os.path.getsize(OUT+'/'+f) for f in os.listdir(OUT))//1024,'KB')

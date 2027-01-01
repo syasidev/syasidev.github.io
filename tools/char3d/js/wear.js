@@ -1,9 +1,10 @@
 // 고른 것 → 조각 목록 (어느 파일, 어느 그림, 몸의 어디를 가리는지)
 import { mix } from './paint.js';
-import { DRESS } from './model.js';
+import { DRESS, FIXED } from './model.js';
+const LOOSE = ['hoodie', 'hoodie_s', 'sweat', 'tee'], LONGS = ['pleat', 'pleatl', 'skirt', 'skirtl'];
 const INK = '#2a1a38', line = (c) => mix(c, INK, 0.62);
 // 머리: 모델마다 그림과 칸의 뜻 (main 머리색, acc 장식색)
-const HAIR = { shibu: { h1: 'shibu1' }, shino: { h1: 'shibu1' }, vic: { h1: 'vic1', h2: 'vic2', h3: 'vic2' }, vita: { h1: 'vita1', h2: 'vita1' }, hsf: { h1: 'hsf1', h2: 'hsf2' }, saku: { h1: 'shibu1', h2: 'shibu1' }, hsm: { h1: 'hsm1' } };
+const HAIR = { shibu: { h1: 'shibu1' }, shino: { h1: 'shibu1' }, vic: { h1: 'vic1', h2: 'vic2', h3: 'vic2' }, vita: { h1: 'vita1', h2: 'vita1' }, hsf: { h1: 'hsf1', h2: 'hsf2' }, saku: { h1: 'shibu1', h2: 'shibu1' }, hsm: { h1: 'hsm1' }, bang: { h2: 'vivi2' }, vivi: { h1: 'vivi1', h2: 'vivi2' }, open: { h1: 'hsf1' }, pony: { h1: 'hsf1' }, low: { h1: 'hsf1' }, twin: { h1: 'hsf1' }, half: { h1: 'shibu1', h2: 'hsf1' }, vtwin: { h1: 'vic1', h3: 'vic2' } };
 const hair = (k, s) => ({ key: 'h' + s, hair: s, part: `h${s}_${k}`, img: [...(s === 'x' ? [] : ['h_cap']), ...Object.values((s === 'x' ? DECO : HAIR)[k]).map((v) => 'h_' + v.replace('!', ''))], look: (slot, c) => { const g = c.hair.grad > 0.01; if (slot === 'cap') return { kind: 'hair', img: 'h_cap', c: c.hair.c, vc: g, cut: true, line: null }; const q = (s === 'x' ? DECO : HAIR)[k], t = q[slot] || q.h1, acc = t[0] === '!'; return { kind: acc ? 'cloth' : 'hair', img: 'h_' + t.replace('!', ''), c: acc ? c.hair.c3 : c.hair.c, vc: g && !acc, line: line(acc ? c.hair.c3 : c.hair.c) }; } });
 
 export const TOP = {
@@ -12,18 +13,30 @@ export const TOP = {
   tee: { part: 'tee', tex: 'c_hoodie', tile: [7, 7], at: [0.5, 0.7, 0.2, 0], hide: { t: [[-0.02, 0.9]], a: [[-1, 0.88]] } },
   vest: { part: { f: 'vest_f', m: 'vest_m' }, tex: 'c_vest', zone: 'c_vest_z', tile: [7, 7], at: [0.5, 0.72, 0.16, 0], hide: { t: [[-0.02, 0.9]], a: [[-1, 0.4]] } },
   blouse: { part: 'blouse', tex: 'c_onep', tile: [8, 8], at: [0.5, 0.42, 0.12, 0], hide: { t: [[0.42, 0.88]], m: [[0.42, 1.06]], a: [[-1, 1.6]] } },
-  dress: { part: 'blouse', tex: 'c_onep', tile: [8, 8], at: [0.5, 0.42, 0.12, 0], hide: { t: [[0.12, 0.88]], m: [[0.12, 1.06]], a: [[-1, 1.6]] } },
-  rose: { part: 'blouse', tex: 'c_onep_vic', hide: { t: [[0.12, 0.88]], m: [[0.12, 1.06]], a: [[-1, 1.3]] } },
-  night: { part: 'blouse', tex: 'c_onep_dark', hide: { t: [[0.12, 0.88]], m: [[0.12, 1.06]], a: [[-1, 1.3]] } }
+  dress: { part: 'blouse', tex: 'c_onep', tile: [8, 8], at: [0.5, 0.42, 0.12, 0], hide: { t: [[0.12, 0.88]], m: [[0.12, 0.2], [0.42, 1.06]], a: [[-1, 1.6]] } },
+  rose: { part: 'blouse', tex: 'c_onep_vic', hide: { t: [[0.12, 0.88]], m: [[0.12, 0.2], [0.42, 1.06]], a: [[-1, 1.3]] } },
+  hoodie_s: { part: 'hoodie_s', tex: 'c_hoodie', tile: [7, 7], at: [0.5, 0.7, 0.2, 0], hide: { t: [[-0.02, 0.97]], a: [[-1, 0.88]] } },
+  poly: { part: { f: 'poly_f', m: 'poly_m' }, tex: 'c_knit', tile: [9, 9], at: [0.5, 0.2, 0.14, 0], hide: { t: [[-0.06, 1]], a: [[-1, 1.85]] } },
+  tank: { part: { f: 'tank_f', m: 'tank_m' }, tex: 'c_knit', tile: [9, 9], at: [0.5, 0.2, 0.14, 0], hide: { t: [[-0.06, 0.6]] } },
+  blouse_s: { part: 'blouse_s', tex: 'c_onep', tile: [8, 8], at: [0.5, 0.42, 0.12, 0], hide: { t: [[0.42, 0.88]], m: [[0.42, 1.06]], a: [[-1, 0.5]] } },
+  blouse_n: { part: 'blouse_n', tex: 'c_onep', tile: [8, 8], at: [0.5, 0.42, 0.12, 0], hide: { t: [[0.42, 0.8]], m: [[0.42, 0.9]] } },
+  dress_s: { part: 'blouse_s', tex: 'c_onep', tile: [8, 8], at: [0.5, 0.42, 0.12, 0], hide: { t: [[0.12, 0.88]], m: [[0.12, 0.2], [0.42, 1.06]], a: [[-1, 0.5]] } },
+  dress_n: { part: 'blouse_n', tex: 'c_onep', tile: [8, 8], at: [0.5, 0.42, 0.12, 0], hide: { t: [[0.12, 0.8]], m: [[0.12, 0.2], [0.42, 0.9]] } },
+  folk: { part: 'blouse', tex: 'c_onep_vivi', hide: { t: [[0.12, 0.88]], m: [[0.12, 0.2], [0.42, 1.06]], a: [[-1, 1.3]] } },
+  night: { part: 'blouse', tex: 'c_onep_dark', hide: { t: [[0.12, 0.88]], m: [[0.12, 0.2], [0.42, 1.06]], a: [[-1, 1.3]] } }
 };
 export const BOT = {
   pants: { part: 'pants', tex: 'c_pants', tile: [8, 8], hide: { t: [[-9, 0.02]], l: [[-1, 1.9]] } },
   short: { part: 'short', tex: 'c_pants', tile: [8, 8], hide: { t: [[-9, 0.02]], l: [[-1, 0.6]] } },
   pleat: { part: 'pleat', tex: 'c_pleat', tile: [10, 5], skirt: true, hide: {} },
-  skirt: { part: 'skirt', tex: 'c_onep', tile: [8, 8], skirt: true, hide: {} }
+  skirt: { part: 'skirt', tex: 'c_onep', tile: [8, 8], skirt: true, hide: {} },
+  crop: { part: 'crop', tex: 'c_pants', tile: [8, 8], hide: { t: [[-9, 0.02]], l: [[-1, 1.33]] } },
+  slim: { part: { f: 'slim_f', m: 'slim_m' }, tex: 'c_knit', tile: [9, 9], hide: { t: [[-9, 0.02]], l: [[-1, 1.85]] } },
+  pleatl: { part: 'pleatl', tex: 'c_pleat', tile: [10, 10], skirt: true, hide: { t: [[-0.35, 0.16]], l: [[-1, 0.55]] } },
+  skirtl: { part: 'skirtl', tex: 'c_onep', tile: [8, 12], skirt: true, hide: { t: [[-0.35, 0.12]], l: [[-1, 0.95]] } }
 };
-const SHOE = { sneaker: { part: 'pumps', tex: 'c_pumps', hide: { f: [[0, 9]] } }, loafer: { part: { f: 'loafer_f', m: 'loafer_m' }, tex: 'c_loafer', hide: { f: [[0, 9]] } }, ribbon: { part: 'pumps', tex: 'c_pumps_vic' }, strap: { part: 'pumps', tex: 'c_pumps_dark' } };
-const DECO = { cat: { h1: 'hsf1', h2: '!hsf2' }, horn: { h3: '!vita3' }, pin: { h2: '!shibu2' }, band: { h2: '!shino2' } };
+const SHOE = { sneaker: { part: 'pumps', tex: 'c_pumps', hide: { f: [[0, 9]] } }, loafer: { part: { f: 'loafer_f', m: 'loafer_m' }, tex: 'c_loafer', hide: { f: [[0, 9]] } }, ribbon: { part: 'pumps', tex: 'c_pumps_vic' }, strap: { part: 'pumps', tex: 'c_pumps_dark' }, boots: { part: 'boots', tex: 'c_boots', zone: 'c_boots_z', hide: { l: [[1.2, 9]], f: [[0, 9]] } } };
+const DECO = { cat: { h1: 'hsf1', h2: '!hsf2' }, horn: { h3: '!vita3' }, pin: { h2: '!shibu2' }, band: { h2: '!shino2' }, bow: { h2: '!bow' }, bun: { h2: 'vivi2', h3: '!vivi3' } };
 const hides = (h, sex) => { if (!h || !h.m) return h; const { m, ...q } = h; return sex === 'm' ? { ...q, t: m } : q; };
 const pick = (p, sex) => (typeof p === 'string' ? p : p[sex]);
 const fab = (key, t, sex, o, ext = {}) => ({ key, part: pick(t.part, sex), px: [t.tex, t.zone].filter(Boolean), hide: hides(t.hide, sex), skirt: t.skirt, ...ext, look: (slot, c) => { const q = o(c); return { kind: 'cloth', two: true, cut: true, line: q.cols ? line(q.cols[0]) : '#3a2448', cloth: { tex: t.tex, zone: t.zone, tile: t.tile, at: t.at, cut: t.cut, ...q } }; } });
@@ -40,12 +53,12 @@ export function layers(c) {
   } });
   if (c.hair.f !== 'none') o.push(hair(c.hair.f, 'f')); if (c.hair.b !== 'none') o.push(hair(c.hair.b, 'b'));
   if (c.hair.x !== 'none') o.push(hair(c.hair.x, 'x'));
-  const T = TOP[w.top], dress = DRESS.includes(w.top), full = ['rose', 'night'].includes(w.top), tc = (d) => (full ? { hue: d.wear.hue } : { cols: [d.wear.topC, d.wear.topC2, d.wear.topC3], pat: d.wear.topP, text: d.wear.txt });
-  o.push(fab('top', T, sex, tc, { grow: ['hoodie', 'sweat', 'tee'].includes(w.top) && sex === 'f' ? 1.1 : 1 }));
-  const B = dress ? { ...BOT.skirt, tex: T.tex } : BOT[w.bot]; o.push(fab('bot', B, sex, dress ? (d) => { const q = tc(d); delete q.text; return q; } : (d) => ({ cols: [d.wear.botC, d.wear.botC2, d.wear.botC2], pat: d.wear.botP }), { grow: dress ? 1 : w.bot === 'pants' ? (sex === 'f' ? 1.12 : 1) : w.bot === 'short' ? (1.14) : 1.06, back: true, tuck: !['pleat', 'skirt'].includes(w.bot) || dress || w.top === 'blouse' ? 0 : w.top === 'vest' && w.bot === 'pleat' ? 0.07 : 0.24 }));
+  const T = TOP[w.top], dress = DRESS.includes(w.top), full = FIXED.includes(w.top), tc = (d) => (full ? { hue: d.wear.hue } : { cols: [d.wear.topC, d.wear.topC2, d.wear.topC3], pat: d.wear.topP, text: d.wear.txt });
+  o.push(fab('top', T, sex, tc, { grow: LOOSE.includes(w.top) && sex === 'f' ? 1.1 : 1 }));
+  const B = dress ? { ...BOT.skirt, tex: T.tex } : BOT[w.bot]; o.push(fab('bot', B, sex, dress ? (d) => { const q = tc(d); delete q.text; return q; } : (d) => ({ cols: [d.wear.botC, d.wear.botC2, d.wear.botC2], pat: d.wear.botP }), { grow: dress ? 1 : ['pants', 'crop'].includes(w.bot) ? (sex === 'f' ? 1.12 : 1) : w.bot === 'short' ? 1.14 : w.bot === 'slim' ? 1 : w.bot === 'pleatl' ? 1.12 : 1.06, back: true, tuck: !LONGS.includes(w.bot) || dress || !(LOOSE.includes(w.top) || w.top === 'vest') ? 0 : w.top === 'vest' && w.bot.startsWith('pleat') ? 0.07 : 0.24 }));
   if (w.neck !== 'none') o.push(fab('neck', { part: w.neck, tex: 'c_' + w.neck }, sex, (d) => ({ cols: [d.wear.neckC, '#ffffff', '#ffffff'] })));
-  if (['hoodie', 'sweat', 'tee'].includes(w.top) && ['pleat', 'skirt'].includes(w.bot)) o[o.length - (w.neck === 'none' ? 1 : 2)].hide = { t: [[-0.35, 0]], l: [[-1, 0.16]] };
-  const S = SHOE[w.shoe], sf = S.tex.includes('_pumps_'); o.push(fab('shoe', S, sex, (d) => (sf ? {} : { cols: [d.wear.shoeC, '#ffffff', '#ffffff'] })));
+  if (LOOSE.includes(w.top) && ['pleat', 'skirt'].includes(w.bot)) o[o.length - (w.neck === 'none' ? 1 : 2)].hide = { t: [[-0.35, 0]], l: [[-1, 0.16]] };
+  const S = SHOE[w.shoe], sf = S.tex.includes('_pumps_'); o.push(fab('shoe', S, sex, (d) => (sf ? {} : { cols: [d.wear.shoeC, w.shoe === 'boots' ? mix(d.wear.shoeC, '#ffc890', 0.75) : '#ffffff', '#ffffff'] })));
   return o;
 }
 // 표정 → 얼굴 움직임

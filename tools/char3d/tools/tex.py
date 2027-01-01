@@ -1,7 +1,7 @@
 import struct,json,glob,io,os
 from PIL import Image,ImageDraw
 os.makedirs('t',exist_ok=True)
-S=['Sendagaya_Shibu','Sendagaya_Shino','Darkness_Shibu','Victoria_Rubin','Vita','HairSample_Female','Sakurada_Fumiriya','HairSample_Male']
+S=['Sendagaya_Shibu','Sendagaya_Shino','Darkness_Shibu','Victoria_Rubin','Vita','HairSample_Female','Sakurada_Fumiriya','HairSample_Male','Vivi']
 rows=[]
 for s in S:
     b=open('m/%s.vrm'%s,'rb').read(); n=struct.unpack_from('<I',b,12)[0]; j=json.loads(b[20:20+n]); o=20+n+8

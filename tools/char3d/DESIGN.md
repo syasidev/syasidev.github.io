@@ -5,11 +5,13 @@
 처음에는 모양을 모두 코드(거리 함수)로 만들었는데 사용자가 "전혀 요즘 풍이 아니다"라고 해서, 사람이 만든 공개 모델을 조각내어 섞는 방식으로 다시 만들었다 (2027-01-01). 코드로 만든 얼굴·머리로 돌아가지 않는다.
 
 ## 재료
-pixiv VRoid Studio의 샘플 모델 8개(VRM 0.x, 파일 안 표시: CC0, 상업 이용 가능)를 `madjin/vrm-samples`에서 받아 조각으로 나눴다. 열쇠: shibu, shino, dark, vic, vita, hsf(여자), saku, hsm(남자).
+pixiv VRoid Studio의 샘플 모델 9개(VRM 0.x, 파일 안 표시: CC0, 상업 이용 가능)를 `madjin/vrm-samples`에서 받아 조각으로 나눴다. 열쇠: shibu, shino, dark, vic, vita, hsf(여자), saku, hsm(남자), vivi(여자, 머리와 옷만 씀).
 
 - `tools/build.py <모델 폴더> <나갈 폴더>` → `parts/*.bin`(정수로 줄인 점·법선·UV·뼈 무게·세모·표정)과 `parts.json`. 반팔·반바지는 평면으로 자르고(`clip`), 치마는 엉덩이 둘레 뼈 6개로 무게를 새로 준다(`packskirt`).
 - `tools/tex.py`(원래 그림 꺼내기) → `tools/tex2.py <그림> <모델 폴더> <나갈 폴더>` → `parts/*.webp`. 색을 입힐 수 있게 밝기만 남긴 회색 그림, 구역 그림(`*_z`), 머리색을 칠할 곳(`skin_scalp_*`).
 - 몸 그림(`skin_body`)의 몸통에는 불투명한 속옷(민소매·반바지)이 그려져 있고, 윗옷·아래옷에는 '없음'을 두지 않는다.
+- 머리·옷 늘리기 (2027-01-01 사용자 요청): `build.py` 끝의 '더한 것'. 머리는 가닥을 뼈대별로 골라 옮겨 심고(`XF`: 포니테일·낮은 묶음·양갈래, `graft`: 다른 모델의 가닥으로 반묶음), 옷은 평면으로 자르거나(`CUT`) 늘리고(`longer`, `hem`), 붙는 옷(목폴라·민소매·레깅스)은 몸을 부풀려(`inflate`) 만든다. 끈 부츠는 종아리를 부풀린 목 + 신발, 그림은 `c_boots` 한 장.
+- 같은 저장소의 `clothes/*.glb`, `fem_vroid`, `masc_vroid`, `AvatarSample_A/B/C`는 CC0 표시가 없어서 쓰지 않는다.
 - 조각 파일을 바꾸면 `kit.js`의 `VER`를 올린다.
 
 ## 흐름

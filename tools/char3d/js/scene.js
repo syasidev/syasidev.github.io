@@ -116,7 +116,7 @@ export class Person {
       if (l.key === 'face') { const names = (this.morphs = Object.keys(p.mor)); g.morphAttributes.position = names.map((n) => { const a = new T.BufferAttribute(p.mor[n].map((v) => v * D.head), 3); a.name = n; return a; }); g.morphTargetsRelative = true; }
       m.geometry.dispose(); m.geometry = g; m.userData.layer = l.key; if (l.key === 'face') m.updateMorphTargets(); if (m.parent !== this.group) this.group.add(m); m.bind(sk, new T.Matrix4());
     }
-    if (l.hair) for (const b of s.ex) this.springs.push(b); if (l.skirt) for (const b of s.ex) { const q = /_([LR])_Skirt(Front|Back|Side)/.exec(b.name); if (q) this.skirt.push([b, q[1], q[2], l.part === 'pleat' ? 0.05 : 0.42]); }
+    if (l.hair) for (const b of s.ex) this.springs.push(b); if (l.skirt) for (const b of s.ex) { const q = /_([LR])_Skirt(Front|Back|Side)/.exec(b.name); if (q) this.skirt.push([b, q[1], q[2], { pleat: 0.05, pleatl: 0.1, skirtl: 0.25 }[l.part] || 0.42]); }
   }
   // 헐렁한 윗옷 안으로 치마 윗부분을 모은다
   tuck(pos, f) { const h = this.D.J.hips, k = this.D.k, y1 = h[1] - 0.10 * k, y0 = y1 - 0.11 * k; for (let i = 0; i < pos.length; i += 3) { const s = 1 - f * (pos[i + 2] < h[2] ? 0.35 : 1) * smooth(y0, y1, pos[i + 1]); pos[i] = h[0] + (pos[i] - h[0]) * s; pos[i + 2] = h[2] + (pos[i + 2] - h[2]) * s; } }

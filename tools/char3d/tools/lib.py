@@ -7,12 +7,14 @@ class M:
         for i,x in enumerate(s.j['nodes']):
             for c in x.get('children',[]): s.par[c]=i
         s.hb={x['bone']:x['node'] for x in s.v['humanoid']['humanBones']}; s.nh={v:k for k,v in s.hb.items()}
-        s.flip=np.array([-1,1,-1],float)
+        s.flip=np.array([-1,1,-1],float); s.ov={}; s.ex=[]; s.gr={}
     def wp(s,i):
+        if i in s.ov: return s.ov[i]
         p=np.zeros(3)
         while i is not None: p=p+np.array(s.j['nodes'][i].get('translation',[0,0,0])); i=s.par.get(i)
         return p*s.flip
     def acc(s,i):
+        if i<0: return s.ex[-i-1]
         a=s.j['accessors'][i]; n=NC[a['type']]; t=CT[a['componentType']]
         if 'bufferView' not in a: o=np.zeros((a['count'],n),t)
         else:

@@ -184,7 +184,7 @@ const TABS = {
     if (!dress) o.push(group('', color('아래옷 색', 'wear.botC', CLOTHS), color('무늬 색', 'wear.botC2', CLOTHS), pat('wear.botP')));
     o.push(choose('목 장식', 'wear.neck', 'neck')); if (c.wear.neck !== 'none') o.push(group('', color('목 장식 색', 'wear.neckC', CLOTHS)));
     o.push(choose('양말', 'wear.sock', 'sock')); if (c.wear.sock !== 'none') o.push(group('', color('양말 색', 'wear.sockC', CLOTHS), color('무늬 색', 'wear.sockC2', CLOTHS), pat('wear.sockP')));
-    o.push(choose('신발', 'wear.shoe', 'shoe')); if (['sneaker', 'loafer'].includes(c.wear.shoe)) o.push(group('', color('신발 색', 'wear.shoeC', CLOTHS))); return o;
+    o.push(choose('신발', 'wear.shoe', 'shoe')); if (['sneaker', 'loafer', 'boots'].includes(c.wear.shoe)) o.push(group('', color('신발 색', 'wear.shoeC', CLOTHS))); return o;
   },
   parts() {
     const p = part(), o = [group('도형 붙이기', el('p', { class: 'muted', text: '도형을 고르고 캐릭터에서 붙일 곳을 톡 누르세요.' }), el('div', { class: 'c3-shapes' }, ...OPT.shape.map(([k, t]) => el('button', { type: 'button', 'aria-pressed': String(place === k), onclick: () => startPlace(k), title: t }, el('img', { src: icon(k), alt: '', width: 44, height: 44 }), el('span', { text: t })))))];
