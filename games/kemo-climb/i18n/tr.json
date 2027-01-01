@@ -1,112 +1,557 @@
 {
-"토토의 구름 탑 - 케모미미 프렌즈": ["Toto's Cloud Tower - Kemomimi Friends", "トトの雲の塔 - ケモミミフレンズ", "兔兔的云之塔 - 兽耳朋友"],
-"구름": ["Cloud", "雲の", "云之"],
-"탑": ["Tower", "塔", "塔"],
-"뿌리 동굴": ["Root Cave", "根っこの洞窟", "树根洞窟"],
-"버섯 숲": ["Mushroom Forest", "きのこの森", "蘑菇森林"],
-"바람 절벽": ["Windy Cliffs", "風の崖", "大风悬崖"],
-"얼음 층": ["Ice Floors", "氷の階", "冰之层"],
-"구름 다리": ["Cloud Bridges", "雲の橋", "云桥"],
-"별 천문대": ["Star Observatory", "星の天文台", "星星天文台"],
-"달 꼭대기": ["Moon Summit", "月のてっぺん", "月之顶"],
-"벽에 부딪히면 튕겨 나와요. 튕김을 이용해 보세요.": ["Hitting a wall bounces you back. Try using the bounce!", "壁にぶつかると跳ね返ります。跳ね返りをうまく使ってみよう。", "撞到墙会被弹回来。试着利用反弹吧。"],
-"버섯에 닿으면 높이 튀어 올라요. 버섯 위에서 누르고 있으면 멈춰요.": ["Mushrooms bounce you up high. Hold the button as you land on one to stop.", "きのこに乗ると高く跳ね上がります。着地のときに押しっぱなしにすると止まれます。", "碰到蘑菇会高高弹起。落在蘑菇上时按住按钮就能停下。"],
-"공중에 있는 동안 바람이 토토를 밀어요. 깃발을 보고 바람 방향을 읽으세요.": ["The wind pushes Toto while in the air. Read the wind from the little flags.", "空中にいる間、風がトトを押します。旗を見て風向きを読もう。", "在空中时风会推着兔兔。看小旗子判断风向吧。"],
-"얼음 위에 내리면 주르륵 미끄러져요. 벽이나 끝을 조심하세요.": ["Landing on ice makes you slide. Watch out for edges!", "氷に着地するとつるーっと滑ります。端に気をつけて。", "落在冰上会哧溜滑出去。小心边缘!"],
-"하얀 구름은 아래에서 뚫고 올라갈 수 있어요. 분홍 구름은 밟고 잠시 뒤 사라져요.": ["You can jump up through white clouds from below. Pink clouds vanish shortly after you step on them.", "白い雲は下から通り抜けられます。ピンクの雲は乗ると少しして消えます。", "白云可以从下面穿过去。粉色的云踩上去一会儿就会消失。"],
-"별빛 속에서는 몸이 가벼워져 더 높이, 더 멀리 날아요.": ["In the starlight you feel light, flying higher and farther.", "星明かりの中では体が軽くなって、もっと高く遠くまで飛びます。", "在星光里身体变轻,跳得更高更远。"],
-"아리의 장난 조심! 흐릿하게 어른거리는 발판은 가짜예요.": ["Beware of Ari's tricks! Shimmering platforms are fake.", "アリのいたずらに注意!ゆらゆら揺れる足場はニセモノです。", "小心阿狸的恶作剧!朦胧晃动的平台是假的。"],
-"토토, 정말 꼭대기까지 갈 거야?": ["Toto, are you really going all the way to the top?", "トト、本当にてっぺんまで行くの?", "兔兔,你真的要爬到顶吗?"],
-"누르고 있으면 힘이 모이고, 떼면 뛰어! 공중에서는 방향을 못 바꾸니까 잘 보고 뛰어.": ["Hold to build power, release to jump! You can't steer in the air, so look before you leap.", "押してる間に力がたまって、離すとジャンプ!空中では向きを変えられないから、よく見て跳んでね。", "按住蓄力,松开就跳!在空中不能转向,看准了再跳。"],
-"뿌리 사이에 반짝이는 게 숨어 있대.": ["They say something shiny is hidden among the roots.", "根っこの間に、キラキラしたものが隠れてるんだって。", "听说树根之间藏着亮晶晶的东西。"],
-"바위처럼 보여도 지나갈 수 있는 곳이 있을지도 몰라~": ["Some places that look like rock might let you through~", "岩に見えても通り抜けられる場所があるかも~", "有些看起来像岩石的地方,说不定能穿过去哦~"],
-"이 버섯 말랑말랑해! 먹으면 안 되는 버섯이야…": ["This mushroom is so squishy! But you're not supposed to eat it…", "このきのこ、ぷにぷに!食べちゃダメなきのこだよ…", "这蘑菇软乎乎的!不过这个不能吃哦……"],
-"튀어 오르기 싫으면 내려앉을 때 꾹 누르고 있어!": ["If you don't want to bounce, hold the button as you land!", "跳ねたくなかったら、着地するときにぎゅっと押してて!", "不想弹起来的话,落下时按住按钮!"],
-"으아, 귀가 날아갈 것 같아!": ["Whoa, my ears are about to blow away!", "うわぁ、耳が飛ばされそう!", "哇,耳朵都要被吹跑了!"],
-"작은 깃발이 휘날리는 쪽으로 바람이 불어. 바람을 타 봐!": ["The wind blows the way the little flags point. Ride it!", "小さな旗がなびく方へ風が吹いてるよ。風に乗ってみて!", "小旗飘向哪边,风就往哪边吹。乘着风跳吧!"],
-"여우불로 손을 녹이는 중이야.": ["I'm warming my hands with foxfire.", "狐火で手をあたためてるところ。", "我在用狐火暖手呢。"],
-"얼음 위에 내리면 한참 미끄러지니까, 벽 쪽으로 뛰면 멈추기 쉬워.": ["You slide a long way on ice, so jumping toward a wall helps you stop.", "氷の上だとずっと滑るから、壁の方へ跳ぶと止まりやすいよ。", "在冰上会滑很远,往墙那边跳比较容易停下。"],
-"구름 위에서 낮잠 자기 딱 좋아… 냥.": ["Perfect for a nap on the clouds… nya.", "雲の上でお昼寝にぴったり…にゃ。", "在云上睡午觉最舒服了……喵。"],
-"분홍 구름은 금방 꺼져. 내리자마자 뛰어!": ["Pink clouds disappear fast. Jump as soon as you land!", "ピンクの雲はすぐ消えちゃう。着地したらすぐ跳んで!", "粉色的云很快就会消失。一落地就跳!"],
-"천문대 망원경으로 달이 아주 가깝게 보여.": ["Through the observatory telescope, the moon looks so close.", "天文台の望遠鏡だと、月がすごく近くに見えるよ。", "用天文台的望远镜看,月亮好近啊。"],
-"여기는 몸이 가벼워. 살짝만 눌러도 높이 뜬다구.": ["You're light here. Even a short press sends you high.", "ここは体が軽いんだ。ちょっと押すだけで高く浮くよ。", "这里身体很轻。轻轻一按就能跳很高。"],
-"쉿… 누가 발판에 여우 장난을 쳐 놨어.": ["Shh… someone played a fox trick on the platforms.", "しーっ…誰かが足場にキツネのいたずらをしたみたい。", "嘘……有人在平台上施了狐狸的恶作剧。"],
-"어른거리는 발판은 밟으면 쑥 빠져. 진짜 바위만 믿어.": ["You'll fall right through shimmering platforms. Trust only real rock.", "ゆらゆらする足場は乗るとスポッと抜けるよ。本物の岩だけ信じて。", "晃动的平台一踩就会掉下去。只相信真正的岩石。"],
-"후후, 가짜 발판에 안 속았구나?": ["Hehe, so the fake platforms didn't fool you?", "ふふ、ニセの足場にだまされなかったんだ?", "呵呵,假平台没骗到你呀?"],
-"달 당근은 혼자 먹으면 맛없어. …같이 먹을래?": ["A moon carrot is no fun to eat alone. …Want to share it?", "月のにんじんは一人で食べてもおいしくないの。…一緒に食べる?", "月亮胡萝卜一个人吃不香。……要一起吃吗?"],
-"일 년에 한 번, 보름달이 가장 큰 밤에": ["Once a year, on the night the full moon is biggest,", "一年に一度、満月がいちばん大きな夜に", "每年一次,在满月最大的那个夜晚,"],
-"구름 탑 꼭대기에서 달 당근이 빛난대요.": ["a moon carrot shines at the top of the Cloud Tower.", "雲の塔のてっぺんで月のにんじんが光るんだって。", "云之塔顶上会有月亮胡萝卜发光。"],
-"토끼귀 토토는 그 당근을 친구들과 나눠 먹고 싶어서": ["Bunny-eared Toto wants to share it with friends,", "ウサギ耳のトトは、そのにんじんを友だちと分けて食べたくて", "兔耳朵的兔兔想和朋友们分着吃,"],
-"가장 높은 곳까지 뛰어오르기로 했어요.": ["so Toto decides to jump all the way to the top.", "いちばん高いところまで跳んでいくことにしました。", "于是决定一路跳到最高处。"],
-"드디어 탑 꼭대기! 달 당근이 환하게 빛나요.": ["At last, the top of the tower! The moon carrot glows brightly.", "ついに塔のてっぺん!月のにんじんがまぶしく光っています。", "终于到塔顶了!月亮胡萝卜闪闪发光。"],
-"장난을 치던 아리도 사실은 같이 먹고 싶었대요.": ["Turns out prankster Ari wanted to share it too.", "いたずらしていたアリも、本当は一緒に食べたかったんだって。", "原来恶作剧的阿狸其实也想一起吃。"],
-"탑 곳곳에서 만난 친구들이 하나둘 올라와": ["One by one, the friends from all over the tower climbed up,", "塔のあちこちで会った友だちが一人ずつ登ってきて", "在塔里遇到的朋友们一个接一个爬了上来,"],
-"모두 함께 달 당근 파티를 열었답니다.": ["and everyone had a moon carrot party together.", "みんなで月のにんじんパーティーを開きました。", "大家一起开了月亮胡萝卜派对。"],
-"진짜 모드": ["True mode", "本番モード", "真正模式"],
-"쉬운 모드": ["Easy mode", "かんたんモード", "简单模式"],
-"누르고 있다가 떼면 폴짝! 공중에서는 방향을 못 바꿔요.": ["Hold, then release to hop! You can't steer in the air.", "押して離すとピョン!空中では向きを変えられません。", "按住再松开就蹦!在空中不能转向。"],
-"토끼귀 토토와 {}층 구름 탑 꼭대기의 달 당근까지.": ["Help bunny-eared Toto reach the moon carrot atop the {}-floor Cloud Tower.", "ウサギ耳のトトと、{}階建ての雲の塔のてっぺんにある月のにんじんまで。", "和兔耳朵的兔兔一起登上{}层云之塔顶上的月亮胡萝卜。"],
-"최고 높이": ["Best height", "最高の高さ", "最高高度"],
-"별 조각": ["Star pieces", "星のかけら", "星星碎片"],
-"꼭대기 도착": ["Reached top", "てっぺん到着", "到达塔顶"],
-"새로 오르기": ["New climb", "新しく登る", "重新攀登"],
-"이어 오르기": ["Continue climb", "続きから登る", "继续攀登"],
-"기록": ["Records", "記録", "记录"],
-"아래 큰 버튼(또는 화면 왼쪽·오른쪽 절반)을 누르고 있으면 힘이 모이고, 떼는 순간 그쪽으로 뛰어요. 두 버튼을 같이 누르면 위로 똑바로 뛰어요. 가운데 작은 버튼은 걷기.": ["Hold a big button at the bottom (or the left/right half of the screen) to build power, and release to jump that way. Hold both to jump straight up. The small middle buttons walk.", "下の大きなボタン(または画面の左右半分)を押しっぱなしで力がたまり、離した瞬間その方向へ跳びます。両方押すとまっすぐ上へ。真ん中の小さいボタンで歩きます。", "按住下方的大按钮(或屏幕左右半边)蓄力,松开的瞬间往那边跳。两个一起按就笔直往上跳。中间的小按钮是走路。"],
-"스페이스(↑, W)를 누르고 있으면 힘이 모이고, 떼는 순간 뛰어요. 뗄 때 ← → 를 누르고 있던 쪽으로 뛰고, 아무것도 안 누르면 위로. ← → 만 누르면 걸어요. 마우스는 화면 왼쪽·가운데·오른쪽을 누르고 있다 떼기. P·Esc 는 쉬기.": ["Hold Space (↑, W) to build power and release to jump. You jump toward whichever of ← → you're holding on release, or straight up if neither. ← → alone walks. With a mouse, hold and release on the left, middle or right of the screen. P or Esc pauses.", "スペース(↑、W)を押しっぱなしで力がたまり、離すとジャンプ。離すときに押していた← →の方向へ、何も押していなければ真上へ。← →だけなら歩きます。マウスは画面の左・真ん中・右を押して離す。P・Escで休憩。", "按住空格(↑、W)蓄力,松开就跳。松开时按着← →就往那边跳,什么都不按就往上。只按← →是走路。用鼠标就在屏幕左、中、右按住再松开。P或Esc暂停。"],
-"모아 뛰기": ["Charge jump", "ためジャンプ", "蓄力跳"],
-"오래 누를수록 높이 뛰어요. 옆으로 가는 빠르기는 늘 같아요.": ["The longer you hold, the higher you jump. Sideways speed is always the same.", "長く押すほど高く跳びます。横に進む速さはいつも同じ。", "按得越久跳得越高。横向速度总是一样的。"],
-"공중에서는 방향을 못 바꿔요.": ["You can't change direction in the air.", "空中では向きを変えられません。", "在空中不能改变方向。"],
-"벽에 부딪히면 튕겨 나와요.": ["You bounce off walls.", "壁にぶつかると跳ね返ります。", "撞到墙会弹回来。"],
-"발을 헛디디면 아래층까지 한참 떨어질 수 있어요. 그게 이 탑의 무서움이에요.": ["One misstep can send you falling floors below. That's what makes this tower scary.", "足を踏み外すと下の階までずーっと落ちることも。それがこの塔のこわさです。", "一脚踩空可能会一路掉到下面好几层。这就是这座塔可怕的地方。"],
-"모드": ["Modes", "モード", "模式"],
-"깃발이 없어요. 떨어지면 떨어진 곳에서 다시 올라가요. 최고 높이는 순위에 올라가요.": ["No flags. If you fall, you climb again from where you landed. Your best height goes on the leaderboard.", "旗はありません。落ちたら落ちた場所からまた登ります。最高の高さがランキングに載ります。", "没有旗子。掉下去就从掉落的地方重新爬。最高高度会计入排行榜。"],
-"층마다 깃발이 있어서, 아래층으로 떨어지면 마지막 깃발로 돌아가요. 기록은 따로.": ["There's a flag on every floor; if you fall to a lower floor you return to the last flag. Records are kept separately.", "階ごとに旗があり、下の階に落ちると最後の旗に戻ります。記録は別。", "每层都有旗子,掉到下层就回到最后的旗子。记录分开。"],
-"어느 모드든 그 자리에서 자동으로 저장돼요. 탑 곳곳에 별 조각 {}개가 숨어 있어요. 바위처럼 보여도 지나갈 수 있는 곳이 있대요.": ["Both modes save automatically right where you are. {} star pieces are hidden around the tower, and some rock might let you pass.", "どちらのモードもその場で自動保存されます。塔のあちこちに星のかけらが{}個隠れています。岩に見えても通れる場所があるとか。", "两种模式都会在原地自动保存。塔里各处藏着{}个星星碎片。听说有些看起来像岩石的地方能穿过去。"],
-"어떻게 오를까요?": ["How will you climb?", "どうやって登る?", "要怎么爬?"],
-"깃발 없음. 떨어지면 떨어진 곳에서 다시. 최고 높이가 순위에 올라가요.": ["No flags. Fall and you continue from where you land. Best height goes on the leaderboard.", "旗なし。落ちたら落ちた場所から。最高の高さがランキングに載ります。", "没有旗子。掉下去就从落点继续。最高高度计入排行榜。"],
-"시작": ["Start", "スタート", "开始"],
-"층마다 깃발. 아래층으로 떨어지면 마지막 깃발로 돌아가요.": ["A flag on every floor. Fall to a lower floor and you return to the last flag.", "階ごとに旗。下の階に落ちると最後の旗に戻ります。", "每层一面旗。掉到下层就回到最后的旗子。"],
-"하던 오르기가 있으면 그 모드는 처음부터 다시 시작해요.": ["If you have a climb in progress in that mode, it starts over from the beginning.", "そのモードで途中の登りがあると、最初からやり直しになります。", "如果那个模式有进行中的攀登,会从头开始。"],
-"{}로 하던 오르기({})가 지워져요. 처음부터 다시 할까요?": ["Your {} climb in progress ({}) will be erased. Start over?", "{}の途中の登り({})が消えます。最初からやり直しますか?", "{}进行中的攀登({})会被清除。要从头开始吗?"],
-"오르기 시작!": ["Start climbing!", "登りはじめ!", "开始攀登!"],
-"{}층": ["Floor {}", "{}階", "{}层"],
-"{}층 · {}": ["Floor {} · {}", "{}階 · {}", "{}层 · {}"],
-"걸린 시간": ["Time", "かかった時間", "用时"],
-"점프": ["Jumps", "ジャンプ", "跳跃"],
-"떨어짐": ["Falls", "落下", "掉落"],
-"계속 오르기": ["Keep climbing", "登り続ける", "继续攀登"],
-"처음 화면 (저장됨)": ["Title screen (saved)", "タイトル画面(保存済み)", "标题画面(已保存)"],
-"최고 높이 {}": ["Best height {}", "最高の高さ {}", "最高高度 {}"],
-"지금 {}": ["Now {}", "いま {}", "现在 {}"],
-"꼭대기 도착 {}번": ["Reached the top {} times", "てっぺん到着 {}回", "到达塔顶 {}次"],
-"가장 빠른 도착 {}": ["Fastest {}", "最速到着 {}", "最快到达 {}"],
-"점프 {}": ["Jumps {}", "ジャンプ {}", "跳跃 {}"],
-"떨어짐 {}": ["Falls {}", "落下 {}", "掉落 {}"],
-"아직 꼭대기에 못 갔어요": ["Haven't reached the top yet", "まだてっぺんに着いていません", "还没到过塔顶"],
-"모두 합쳐서": ["All time", "ぜんぶ合わせて", "总计"],
-"오른 시간": ["Time climbing", "登った時間", "攀登时间"],
-"떨어진 거리": ["Distance fallen", "落ちた距離", "掉落距离"],
-"가장 크게 떨어짐": ["Biggest fall", "いちばん大きな落下", "最大一次掉落"],
-"별 조각 {}/{}": ["Star pieces {}/{}", "星のかけら {}/{}", "星星碎片 {}/{}"],
-"꼭대기 도착! · {}": ["Reached the top! · {}", "てっぺん到着! · {}", "到达塔顶! · {}"],
-"꼭대기 도착!": ["Reached the top!", "てっぺん到着!", "到达塔顶!"],
-"가장 빨라요!": ["Fastest ever!", "最速です!", "最快纪录!"],
-"이번 별 조각": ["Star pieces this run", "今回の星のかけら", "本次星星碎片"],
-"탑 높이": ["Tower height", "塔の高さ", "塔高"],
-"다시 오르기": ["Climb again", "もう一度登る", "再爬一次"],
-"으앗! {}m 떨어졌어요": ["Yikes! Fell {}m", "うわっ!{}m落ちちゃった", "哎呀!掉了{}m"],
-"{}층에서 다시 힘내요": ["Let's try again from floor {}", "{}階からまたがんばろう", "从{}层再加油吧"],
-"숨은 방을 찾았어요!": ["You found a secret room!", "かくし部屋を見つけた!", "找到了秘密房间!"],
-"반짝!": ["Sparkle!", "キラッ!", "闪闪!"],
-"숨은 길!": ["Secret path!", "かくし通路!", "秘密通道!"],
-"깃발!": ["Flag!", "旗!", "旗子!"],
-"깃발로!": ["Back to the flag!", "旗へ!", "回到旗子!"],
-"최고 {}m": ["Best {}m", "最高 {}m", "最高 {}m"],
-"바람 →": ["Wind →", "風 →", "风 →"],
-"← 바람": ["← Wind", "← 風", "← 风"],
-"↖ 뛰기": ["↖ Jump", "↖ ジャンプ", "↖ 跳"],
-"뛰기 ↗": ["Jump ↗", "ジャンプ ↗", "跳 ↗"],
-"둘 다 누르면 ↑ · 가운데는 걷기": ["Both = ↑ · middle = walk", "両方で ↑ · 真ん中は歩く", "两个一起 = ↑ · 中间是走路"],
-"그 자리에서 저장돼요. 나갈까요?": ["Your spot is saved. Leave now?", "その場で保存されます。出ますか?", "会在原地保存。要离开吗?"]
+"토토의 구름 탑 - 케모미미 프렌즈": [
+"Toto's Cloud Tower - Kemomimi Friends",
+"トトの雲の塔 - ケモミミフレンズ",
+"兔兔的云之塔 - 兽耳朋友"
+],
+"구름": [
+"Cloud",
+"雲の",
+"云之"
+],
+"탑": [
+"Tower",
+"塔",
+"塔"
+],
+"뿌리 동굴": [
+"Root Cave",
+"根っこの洞窟",
+"树根洞窟"
+],
+"버섯 숲": [
+"Mushroom Forest",
+"きのこの森",
+"蘑菇森林"
+],
+"바람 절벽": [
+"Windy Cliffs",
+"風の崖",
+"大风悬崖"
+],
+"얼음 궁전": [
+"Ice Palace",
+"氷の宮殿",
+"冰之宫殿"
+],
+"구름 다리": [
+"Cloud Bridges",
+"雲の橋",
+"云桥"
+],
+"별 천문대": [
+"Star Observatory",
+"星の天文台",
+"星星天文台"
+],
+"달 꼭대기": [
+"Moon Summit",
+"月のてっぺん",
+"月之顶"
+],
+"벽에 부딪히면 튕겨 나와요. 튕김을 이용해 보세요.": [
+"Hitting a wall bounces you back. Try using the bounce!",
+"壁にぶつかると跳ね返ります。跳ね返りをうまく使ってみよう。",
+"撞到墙会被弹回来。试着利用反弹吧。"
+],
+"버섯에 닿으면 높이 튀어 올라요. 버섯 위에서 누르고 있으면 멈춰요.": [
+"Mushrooms bounce you up high. Hold the button as you land on one to stop.",
+"きのこに乗ると高く跳ね上がります。着地のときに押しっぱなしにすると止まれます。",
+"碰到蘑菇会高高弹起。落在蘑菇上时按住按钮就能停下。"
+],
+"공중에 있는 동안 바람이 토토를 밀어요. 깃발을 보고 바람 방향을 읽으세요.": [
+"The wind pushes Toto while in the air. Read the wind from the little flags.",
+"空中にいる間、風がトトを押します。旗を見て風向きを読もう。",
+"在空中时风会推着兔兔。看小旗子判断风向吧。"
+],
+"얼음 위에 내리면 주르륵 미끄러져요. 벽이나 끝을 조심하세요.": [
+"Landing on ice makes you slide. Watch out for edges!",
+"氷に着地するとつるーっと滑ります。端に気をつけて。",
+"落在冰上会哧溜滑出去。小心边缘!"
+],
+"하얀 구름은 아래에서 뚫고 올라갈 수 있어요. 분홍 구름은 밟고 잠시 뒤 사라져요.": [
+"You can jump up through white clouds from below. Pink clouds vanish shortly after you step on them.",
+"白い雲は下から通り抜けられます。ピンクの雲は乗ると少しして消えます。",
+"白云可以从下面穿过去。粉色的云踩上去一会儿就会消失。"
+],
+"별빛 속에서는 몸이 가벼워져 더 높이, 더 멀리 날아요.": [
+"In the starlight you feel light, flying higher and farther.",
+"星明かりの中では体が軽くなって、もっと高く遠くまで飛びます。",
+"在星光里身体变轻,跳得更高更远。"
+],
+"아리의 장난 조심! 흐릿하게 어른거리는 발판은 가짜예요.": [
+"Beware of Ari's tricks! Shimmering platforms are fake.",
+"アリのいたずらに注意!ゆらゆら揺れる足場はニセモノです。",
+"小心阿狸的恶作剧!朦胧晃动的平台是假的。"
+],
+"토토, 정말 꼭대기까지 갈 거야?": [
+"Toto, are you really going all the way to the top?",
+"トト、本当にてっぺんまで行くの?",
+"兔兔,你真的要爬到顶吗?"
+],
+"누르고 있으면 힘이 모이고, 떼면 뛰어! 공중에서는 방향을 못 바꾸니까 잘 보고 뛰어.": [
+"Hold to build power, release to jump! You can't steer in the air, so look before you leap.",
+"押してる間に力がたまって、離すとジャンプ!空中では向きを変えられないから、よく見て跳んでね。",
+"按住蓄力,松开就跳!在空中不能转向,看准了再跳。"
+],
+"뿌리 사이에 반짝이는 게 숨어 있대.": [
+"They say something shiny is hidden among the roots.",
+"根っこの間に、キラキラしたものが隠れてるんだって。",
+"听说树根之间藏着亮晶晶的东西。"
+],
+"바위처럼 보여도 지나갈 수 있는 곳이 있을지도 몰라~": [
+"Some places that look like rock might let you through~",
+"岩に見えても通り抜けられる場所があるかも~",
+"有些看起来像岩石的地方,说不定能穿过去哦~"
+],
+"이 버섯 말랑말랑해! 먹으면 안 되는 버섯이야…": [
+"This mushroom is so squishy! But you're not supposed to eat it…",
+"このきのこ、ぷにぷに!食べちゃダメなきのこだよ…",
+"这蘑菇软乎乎的!不过这个不能吃哦……"
+],
+"튀어 오르기 싫으면 내려앉을 때 꾹 누르고 있어!": [
+"If you don't want to bounce, hold the button as you land!",
+"跳ねたくなかったら、着地するときにぎゅっと押してて!",
+"不想弹起来的话,落下时按住按钮!"
+],
+"으아, 귀가 날아갈 것 같아!": [
+"Whoa, my ears are about to blow away!",
+"うわぁ、耳が飛ばされそう!",
+"哇,耳朵都要被吹跑了!"
+],
+"작은 깃발이 휘날리는 쪽으로 바람이 불어. 바람을 타 봐!": [
+"The wind blows the way the little flags point. Ride it!",
+"小さな旗がなびく方へ風が吹いてるよ。風に乗ってみて!",
+"小旗飘向哪边,风就往哪边吹。乘着风跳吧!"
+],
+"여우불로 손을 녹이는 중이야.": [
+"I'm warming my hands with foxfire.",
+"狐火で手をあたためてるところ。",
+"我在用狐火暖手呢。"
+],
+"얼음 위에 내리면 한참 미끄러지니까, 벽 쪽으로 뛰면 멈추기 쉬워.": [
+"You slide a long way on ice, so jumping toward a wall helps you stop.",
+"氷の上だとずっと滑るから、壁の方へ跳ぶと止まりやすいよ。",
+"在冰上会滑很远,往墙那边跳比较容易停下。"
+],
+"구름 위에서 낮잠 자기 딱 좋아… 냥.": [
+"Perfect for a nap on the clouds… nya.",
+"雲の上でお昼寝にぴったり…にゃ。",
+"在云上睡午觉最舒服了……喵。"
+],
+"분홍 구름은 금방 꺼져. 내리자마자 뛰어!": [
+"Pink clouds disappear fast. Jump as soon as you land!",
+"ピンクの雲はすぐ消えちゃう。着地したらすぐ跳んで!",
+"粉色的云很快就会消失。一落地就跳!"
+],
+"천문대 망원경으로 달이 아주 가깝게 보여.": [
+"Through the observatory telescope, the moon looks so close.",
+"天文台の望遠鏡だと、月がすごく近くに見えるよ。",
+"用天文台的望远镜看,月亮好近啊。"
+],
+"여기는 몸이 가벼워. 살짝만 눌러도 높이 뜬다구.": [
+"You're light here. Even a short press sends you high.",
+"ここは体が軽いんだ。ちょっと押すだけで高く浮くよ。",
+"这里身体很轻。轻轻一按就能跳很高。"
+],
+"쉿… 누가 발판에 여우 장난을 쳐 놨어.": [
+"Shh… someone played a fox trick on the platforms.",
+"しーっ…誰かが足場にキツネのいたずらをしたみたい。",
+"嘘……有人在平台上施了狐狸的恶作剧。"
+],
+"어른거리는 발판은 밟으면 쑥 빠져. 진짜 바위만 믿어.": [
+"You'll fall right through shimmering platforms. Trust only real rock.",
+"ゆらゆらする足場は乗るとスポッと抜けるよ。本物の岩だけ信じて。",
+"晃动的平台一踩就会掉下去。只相信真正的岩石。"
+],
+"후후, 가짜 발판에 안 속았구나?": [
+"Hehe, so the fake platforms didn't fool you?",
+"ふふ、ニセの足場にだまされなかったんだ?",
+"呵呵,假平台没骗到你呀?"
+],
+"달 당근은 혼자 먹으면 맛없어. …같이 먹을래?": [
+"A moon carrot is no fun to eat alone. …Want to share it?",
+"月のにんじんは一人で食べてもおいしくないの。…一緒に食べる?",
+"月亮胡萝卜一个人吃不香。……要一起吃吗?"
+],
+"일 년에 한 번, 보름달이 가장 큰 밤에": [
+"Once a year, on the night the full moon is biggest,",
+"一年に一度、満月がいちばん大きな夜に",
+"每年一次,在满月最大的那个夜晚,"
+],
+"구름 탑 꼭대기에서 달 당근이 빛난대요.": [
+"a moon carrot shines at the top of the Cloud Tower.",
+"雲の塔のてっぺんで月のにんじんが光るんだって。",
+"云之塔顶上会有月亮胡萝卜发光。"
+],
+"토끼귀 토토는 그 당근을 친구들과 나눠 먹고 싶어서": [
+"Bunny-eared Toto wants to share it with friends,",
+"ウサギ耳のトトは、そのにんじんを友だちと分けて食べたくて",
+"兔耳朵的兔兔想和朋友们分着吃,"
+],
+"가장 높은 곳까지 뛰어오르기로 했어요.": [
+"so Toto decides to jump all the way to the top.",
+"いちばん高いところまで跳んでいくことにしました。",
+"于是决定一路跳到最高处。"
+],
+"드디어 탑 꼭대기! 달 당근이 환하게 빛나요.": [
+"At last, the top of the tower! The moon carrot glows brightly.",
+"ついに塔のてっぺん!月のにんじんがまぶしく光っています。",
+"终于到塔顶了!月亮胡萝卜闪闪发光。"
+],
+"장난을 치던 아리도 사실은 같이 먹고 싶었대요.": [
+"Turns out prankster Ari wanted to share it too.",
+"いたずらしていたアリも、本当は一緒に食べたかったんだって。",
+"原来恶作剧的阿狸其实也想一起吃。"
+],
+"탑 곳곳에서 만난 친구들이 하나둘 올라와": [
+"One by one, the friends from all over the tower climbed up,",
+"塔のあちこちで会った友だちが一人ずつ登ってきて",
+"在塔里遇到的朋友们一个接一个爬了上来,"
+],
+"모두 함께 달 당근 파티를 열었답니다.": [
+"and everyone had a moon carrot party together.",
+"みんなで月のにんじんパーティーを開きました。",
+"大家一起开了月亮胡萝卜派对。"
+],
+"진짜 모드": [
+"True mode",
+"本番モード",
+"真正模式"
+],
+"쉬운 모드": [
+"Easy mode",
+"かんたんモード",
+"简单模式"
+],
+"누르고 있다가 떼면 폴짝! 공중에서는 방향을 못 바꿔요.": [
+"Hold, then release to hop! You can't steer in the air.",
+"押して離すとピョン!空中では向きを変えられません。",
+"按住再松开就蹦!在空中不能转向。"
+],
+"토끼귀 토토와 {}층 구름 탑 꼭대기의 달 당근까지.": [
+"Help bunny-eared Toto reach the moon carrot atop the {}-floor Cloud Tower.",
+"ウサギ耳のトトと、{}階建ての雲の塔のてっぺんにある月のにんじんまで。",
+"和兔耳朵的兔兔一起登上{}层云之塔顶上的月亮胡萝卜。"
+],
+"최고 높이": [
+"Best height",
+"最高の高さ",
+"最高高度"
+],
+"별 조각": [
+"Star pieces",
+"星のかけら",
+"星星碎片"
+],
+"꼭대기 도착": [
+"Reached top",
+"てっぺん到着",
+"到达塔顶"
+],
+"새로 오르기": [
+"New climb",
+"新しく登る",
+"重新攀登"
+],
+"이어 오르기": [
+"Continue climb",
+"続きから登る",
+"继续攀登"
+],
+"기록": [
+"Records",
+"記録",
+"记录"
+],
+"아래 큰 버튼(또는 화면 왼쪽·오른쪽 절반)을 누르고 있으면 힘이 모이고, 떼는 순간 그쪽으로 뛰어요. 두 버튼을 같이 누르면 위로 똑바로 뛰어요. 가운데 작은 버튼은 걷기.": [
+"Hold a big button at the bottom (or the left/right half of the screen) to build power, and release to jump that way. Hold both to jump straight up. The small middle buttons walk.",
+"下の大きなボタン(または画面の左右半分)を押しっぱなしで力がたまり、離した瞬間その方向へ跳びます。両方押すとまっすぐ上へ。真ん中の小さいボタンで歩きます。",
+"按住下方的大按钮(或屏幕左右半边)蓄力,松开的瞬间往那边跳。两个一起按就笔直往上跳。中间的小按钮是走路。"
+],
+"스페이스(↑, W)를 누르고 있으면 힘이 모이고, 떼는 순간 뛰어요. 뗄 때 ← → 를 누르고 있던 쪽으로 뛰고, 아무것도 안 누르면 위로. ← → 만 누르면 걸어요. 마우스는 화면 왼쪽·가운데·오른쪽을 누르고 있다 떼기. P·Esc 는 쉬기.": [
+"Hold Space (↑, W) to build power and release to jump. You jump toward whichever of ← → you're holding on release, or straight up if neither. ← → alone walks. With a mouse, hold and release on the left, middle or right of the screen. P or Esc pauses.",
+"スペース(↑、W)を押しっぱなしで力がたまり、離すとジャンプ。離すときに押していた← →の方向へ、何も押していなければ真上へ。← →だけなら歩きます。マウスは画面の左・真ん中・右を押して離す。P・Escで休憩。",
+"按住空格(↑、W)蓄力,松开就跳。松开时按着← →就往那边跳,什么都不按就往上。只按← →是走路。用鼠标就在屏幕左、中、右按住再松开。P或Esc暂停。"
+],
+"모아 뛰기": [
+"Charge jump",
+"ためジャンプ",
+"蓄力跳"
+],
+"오래 누를수록 높이 뛰어요. 옆으로 가는 빠르기는 늘 같아요.": [
+"The longer you hold, the higher you jump. Sideways speed is always the same.",
+"長く押すほど高く跳びます。横に進む速さはいつも同じ。",
+"按得越久跳得越高。横向速度总是一样的。"
+],
+"공중에서는 방향을 못 바꿔요.": [
+"You can't change direction in the air.",
+"空中では向きを変えられません。",
+"在空中不能改变方向。"
+],
+"벽에 부딪히면 튕겨 나와요.": [
+"You bounce off walls.",
+"壁にぶつかると跳ね返ります。",
+"撞到墙会弹回来。"
+],
+"발을 헛디디면 아래층까지 한참 떨어질 수 있어요. 그게 이 탑의 무서움이에요.": [
+"One misstep can send you falling floors below. That's what makes this tower scary.",
+"足を踏み外すと下の階までずーっと落ちることも。それがこの塔のこわさです。",
+"一脚踩空可能会一路掉到下面好几层。这就是这座塔可怕的地方。"
+],
+"모드": [
+"Modes",
+"モード",
+"模式"
+],
+"깃발이 없어요. 떨어지면 떨어진 곳에서 다시 올라가요. 최고 높이는 순위에 올라가요.": [
+"No flags. If you fall, you climb again from where you landed. Your best height goes on the leaderboard.",
+"旗はありません。落ちたら落ちた場所からまた登ります。最高の高さがランキングに載ります。",
+"没有旗子。掉下去就从掉落的地方重新爬。最高高度会计入排行榜。"
+],
+"층마다 깃발이 있어서, 아래층으로 떨어지면 마지막 깃발로 돌아가요. 기록은 따로.": [
+"There's a flag on every floor; if you fall to a lower floor you return to the last flag. Records are kept separately.",
+"階ごとに旗があり、下の階に落ちると最後の旗に戻ります。記録は別。",
+"每层都有旗子,掉到下层就回到最后的旗子。记录分开。"
+],
+"어느 모드든 그 자리에서 자동으로 저장돼요. 탑 곳곳에 별 조각 {}개가 숨어 있어요. 바위처럼 보여도 지나갈 수 있는 곳이 있대요.": [
+"Both modes save automatically right where you are. {} star pieces are hidden around the tower, and some rock might let you pass.",
+"どちらのモードもその場で自動保存されます。塔のあちこちに星のかけらが{}個隠れています。岩に見えても通れる場所があるとか。",
+"两种模式都会在原地自动保存。塔里各处藏着{}个星星碎片。听说有些看起来像岩石的地方能穿过去。"
+],
+"어떻게 오를까요?": [
+"How will you climb?",
+"どうやって登る?",
+"要怎么爬?"
+],
+"깃발 없음. 떨어지면 떨어진 곳에서 다시. 최고 높이가 순위에 올라가요.": [
+"No flags. Fall and you continue from where you land. Best height goes on the leaderboard.",
+"旗なし。落ちたら落ちた場所から。最高の高さがランキングに載ります。",
+"没有旗子。掉下去就从落点继续。最高高度计入排行榜。"
+],
+"시작": [
+"Start",
+"スタート",
+"开始"
+],
+"층마다 깃발. 아래층으로 떨어지면 마지막 깃발로 돌아가요.": [
+"A flag on every floor. Fall to a lower floor and you return to the last flag.",
+"階ごとに旗。下の階に落ちると最後の旗に戻ります。",
+"每层一面旗。掉到下层就回到最后的旗子。"
+],
+"하던 오르기가 있으면 그 모드는 처음부터 다시 시작해요.": [
+"If you have a climb in progress in that mode, it starts over from the beginning.",
+"そのモードで途中の登りがあると、最初からやり直しになります。",
+"如果那个模式有进行中的攀登,会从头开始。"
+],
+"{}로 하던 오르기({})가 지워져요. 처음부터 다시 할까요?": [
+"Your {} climb in progress ({}) will be erased. Start over?",
+"{}の途中の登り({})が消えます。最初からやり直しますか?",
+"{}进行中的攀登({})会被清除。要从头开始吗?"
+],
+"오르기 시작!": [
+"Start climbing!",
+"登りはじめ!",
+"开始攀登!"
+],
+"{}층": [
+"Floor {}",
+"{}階",
+"{}层"
+],
+"{}층 · {}": [
+"Floor {} · {}",
+"{}階 · {}",
+"{}层 · {}"
+],
+"걸린 시간": [
+"Time",
+"かかった時間",
+"用时"
+],
+"점프": [
+"Jumps",
+"ジャンプ",
+"跳跃"
+],
+"떨어짐": [
+"Falls",
+"落下",
+"掉落"
+],
+"계속 오르기": [
+"Keep climbing",
+"登り続ける",
+"继续攀登"
+],
+"처음 화면 (저장됨)": [
+"Title screen (saved)",
+"タイトル画面(保存済み)",
+"标题画面(已保存)"
+],
+"최고 높이 {}": [
+"Best height {}",
+"最高の高さ {}",
+"最高高度 {}"
+],
+"지금 {}": [
+"Now {}",
+"いま {}",
+"现在 {}"
+],
+"꼭대기 도착 {}번": [
+"Reached the top {} times",
+"てっぺん到着 {}回",
+"到达塔顶 {}次"
+],
+"가장 빠른 도착 {}": [
+"Fastest {}",
+"最速到着 {}",
+"最快到达 {}"
+],
+"점프 {}": [
+"Jumps {}",
+"ジャンプ {}",
+"跳跃 {}"
+],
+"떨어짐 {}": [
+"Falls {}",
+"落下 {}",
+"掉落 {}"
+],
+"아직 꼭대기에 못 갔어요": [
+"Haven't reached the top yet",
+"まだてっぺんに着いていません",
+"还没到过塔顶"
+],
+"모두 합쳐서": [
+"All time",
+"ぜんぶ合わせて",
+"总计"
+],
+"오른 시간": [
+"Time climbing",
+"登った時間",
+"攀登时间"
+],
+"떨어진 거리": [
+"Distance fallen",
+"落ちた距離",
+"掉落距离"
+],
+"가장 크게 떨어짐": [
+"Biggest fall",
+"いちばん大きな落下",
+"最大一次掉落"
+],
+"별 조각 {}/{}": [
+"Star pieces {}/{}",
+"星のかけら {}/{}",
+"星星碎片 {}/{}"
+],
+"꼭대기 도착! · {}": [
+"Reached the top! · {}",
+"てっぺん到着! · {}",
+"到达塔顶! · {}"
+],
+"꼭대기 도착!": [
+"Reached the top!",
+"てっぺん到着!",
+"到达塔顶!"
+],
+"가장 빨라요!": [
+"Fastest ever!",
+"最速です!",
+"最快纪录!"
+],
+"이번 별 조각": [
+"Star pieces this run",
+"今回の星のかけら",
+"本次星星碎片"
+],
+"탑 높이": [
+"Tower height",
+"塔の高さ",
+"塔高"
+],
+"다시 오르기": [
+"Climb again",
+"もう一度登る",
+"再爬一次"
+],
+"으앗! {}m 떨어졌어요": [
+"Yikes! Fell {}m",
+"うわっ!{}m落ちちゃった",
+"哎呀!掉了{}m"
+],
+"{}층에서 다시 힘내요": [
+"Let's try again from floor {}",
+"{}階からまたがんばろう",
+"从{}层再加油吧"
+],
+"숨은 방을 찾았어요!": [
+"You found a secret room!",
+"かくし部屋を見つけた!",
+"找到了秘密房间!"
+],
+"반짝!": [
+"Sparkle!",
+"キラッ!",
+"闪闪!"
+],
+"숨은 길!": [
+"Secret path!",
+"かくし通路!",
+"秘密通道!"
+],
+"깃발!": [
+"Flag!",
+"旗!",
+"旗子!"
+],
+"깃발로!": [
+"Back to the flag!",
+"旗へ!",
+"回到旗子!"
+],
+"최고 {}m": [
+"Best {}m",
+"最高 {}m",
+"最高 {}m"
+],
+"바람 →": [
+"Wind →",
+"風 →",
+"风 →"
+],
+"← 바람": [
+"← Wind",
+"← 風",
+"← 风"
+],
+"↖ 뛰기": [
+"↖ Jump",
+"↖ ジャンプ",
+"↖ 跳"
+],
+"뛰기 ↗": [
+"Jump ↗",
+"ジャンプ ↗",
+"跳 ↗"
+],
+"둘 다 누르면 ↑ · 가운데는 걷기": [
+"Both = ↑ · middle = walk",
+"両方で ↑ · 真ん中は歩く",
+"两个一起 = ↑ · 中间是走路"
+],
+"그 자리에서 저장돼요. 나갈까요?": [
+"Your spot is saved. Leave now?",
+"その場で保存されます。出ますか?",
+"会在原地保存。要离开吗?"
+],
+"공중에서 누르고 있던 채로 내려앉으면, 한 번 떼었다가 다시 눌러야 힘이 모여요.": [
+"If you land while still holding the button, release it once and press again to build power.",
+"押したまま着地したら、一度離してからもう一度押すと力がたまります。",
+"如果按着按钮落地,要先松开一次再按才会蓄力。"
+]
 }

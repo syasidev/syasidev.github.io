@@ -66,11 +66,14 @@ const keys = { l: false, r: false, c: false };
 const KEY = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', Space: 'c', ArrowUp: 'c', KeyW: 'c', KeyK: 'c', KeyZ: 'c' };
 window.addEventListener('keydown', (e) => {
   const k = KEY[e.code];
-  if (k && app.mode === 'play') { e.preventDefault(); keys[k] = true; }
+  if (k && app.mode === 'play') { e.preventDefault(); if (k === 'c' && !keys.c) keyTap = true; keys[k] = true; }
   if ((e.code === 'Escape' || e.code === 'KeyP') && app.mode === 'play') pauseScreen();
 });
 window.addEventListener('keyup', (e) => { const k = KEY[e.code]; if (k) keys[k] = false; });
 const ptrs = new Map();
+// 한 프레임 안에 눌렀다 뗀 짧은 톡도 한 번은 보이게
+const fresh = new Set(), lateUp = new Set();
+let keyTap = false;
 function zoneAt(x, y, mouse) {
   for (const b of V.btns) if (Math.hypot(x - b.x, y - b.y) < b.r * 1.25) return b.k;
   if (V.touch && V.portrait && y > V.ctrlTop) return x < cvs.W / 2 ? 'jl' : 'jr';
@@ -81,8 +84,8 @@ function onPtr(e) {
   if (app.mode !== 'play') return;
   if (e.pointerType === 'mouse' && e.button > 0) return;
   e.preventDefault();
-  if (e.type === 'pointerup' || e.type === 'pointercancel') ptrs.delete(e.pointerId);
-  else if (e.type === 'pointerdown') ptrs.set(e.pointerId, zoneAt(e.clientX, e.clientY, e.pointerType === 'mouse'));
+  if (e.type === 'pointerup' || e.type === 'pointercancel') { if (fresh.has(e.pointerId)) lateUp.add(e.pointerId); else ptrs.delete(e.pointerId); }
+  else if (e.type === 'pointerdown') { ptrs.set(e.pointerId, zoneAt(e.clientX, e.clientY, e.pointerType === 'mouse')); fresh.add(e.pointerId); }
   else if (ptrs.has(e.pointerId)) {
     // 걷기 버튼에서 밀려 나가면 걷기만 갱신 (뛰기 쪽은 누른 곳 그대로)
     const z = ptrs.get(e.pointerId);
@@ -93,9 +96,12 @@ function onPtr(e) {
 let bothAt = -1e9, lastSide = 0, wasC = false, relDir = 0;
 function input() {
   const held = new Set(ptrs.values());
+  for (const id of lateUp) ptrs.delete(id);
+  lateUp.clear(); fresh.clear();
   const L = held.has('jl'), R = held.has('jr'), U = held.has('ju');
   const now = performance.now();
-  const c = keys.c || L || R || U;
+  const c = keys.c || keyTap || L || R || U;
+  keyTap = false;
   let dir;
   if (keys.c) dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
   else {
@@ -108,7 +114,7 @@ function input() {
   wasC = c;
   return out;
 }
-function clearInput() { keys.l = keys.r = keys.c = false; ptrs.clear(); bothAt = -1e9; relDir = 0; }
+function clearInput() { keys.l = keys.r = keys.c = false; keyTap = false; ptrs.clear(); fresh.clear(); lateUp.clear(); bothAt = -1e9; relDir = 0; }
 
 // ───────────── 창 ─────────────
 const fmtT = (t) => { t = Math.floor(t); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
@@ -158,6 +164,7 @@ function helpScreen(back) {
         <li>오래 누를수록 높이 뛰어요. 옆으로 가는 빠르기는 늘 같아요.</li>
         <li><b>공중에서는 방향을 못 바꿔요.</b> 벽에 부딪히면 튕겨 나와요.</li>
         <li>발을 헛디디면 아래층까지 한참 떨어질 수 있어요. 그게 이 탑의 무서움이에요.</li>
+        <li>공중에서 누르고 있던 채로 내려앉으면, 한 번 떼었다가 다시 눌러야 힘이 모여요.</li>
       </ul>
       <h3>탑</h3>
       <ul>${ZONES.map((z) => `<li><b>${z.name}</b><br>${z.tip}</li>`).join('')}</ul>

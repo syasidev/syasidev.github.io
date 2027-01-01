@@ -69,7 +69,6 @@ if (ex.goal) {
       settle();
     } else {
       walkTo(how.x);
-if (Math.abs(p.x - how.x) > 1) console.log(`    (걷기 어긋남 ${i}: ${p.x.toFixed(2)} → ${how.x.toFixed(2)}, vx ${p.vx.toFixed(1)}, 땅 ${support(G.W, p)})`);
       run({ walk: 0, c: true, dir: how.dir }, how.k);
       // 버섯에 붙잡기: held번째로 버섯에 닿을 때 누르고 있기
       let nm = 0;

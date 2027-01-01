@@ -99,7 +99,7 @@ window.KEMO_TR = {
 "뿌리 동굴": "Root Cave",
 "버섯 숲": "Mushroom Forest",
 "바람 절벽": "Windy Cliffs",
-"얼음 층": "Ice Floors",
+"얼음 궁전": "Ice Palace",
 "구름 다리": "Cloud Bridges",
 "별 천문대": "Star Observatory",
 "달 꼭대기": "Moon Summit",
@@ -202,5 +202,6 @@ window.KEMO_TR = {
 "↖ 뛰기": "↖ Jump",
 "뛰기 ↗": "Jump ↗",
 "둘 다 누르면 ↑ · 가운데는 걷기": "Both = ↑ · middle = walk",
-"그 자리에서 저장돼요. 나갈까요?": "Your spot is saved. Leave now?"
+"그 자리에서 저장돼요. 나갈까요?": "Your spot is saved. Leave now?",
+"공중에서 누르고 있던 채로 내려앉으면, 한 번 떼었다가 다시 눌러야 힘이 모여요.": "If you land while still holding the button, release it once and press again to build power."
 };

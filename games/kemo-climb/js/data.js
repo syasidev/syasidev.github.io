@@ -8,7 +8,7 @@ export const ZONES = [
     sky: ['#1f2a3f', '#2d3f4a'], rock: ['#6fae6a', '#3f6a4a', '#2f523a'], far: '#1a2a33' },
   { id: 'wind', name: '바람 절벽', floors: 7, tip: '공중에 있는 동안 바람이 토토를 밀어요. 깃발을 보고 바람 방향을 읽으세요.',
     sky: ['#2b2f5a', '#5a6a9a'], rock: ['#b0a6c8', '#6f6890', '#5a5478'], far: '#3a3f6a' },
-  { id: 'ice', name: '얼음 층', floors: 6, tip: '얼음 위에 내리면 주르륵 미끄러져요. 벽이나 끝을 조심하세요.',
+  { id: 'ice', name: '얼음 궁전', floors: 6, tip: '얼음 위에 내리면 주르륵 미끄러져요. 벽이나 끝을 조심하세요.',
     sky: ['#1d2f4f', '#3a5a86'], rock: ['#cfeaff', '#7fb0d8', '#5f8fb8'], far: '#223a5a' },
   { id: 'cloud', name: '구름 다리', floors: 7, tip: '하얀 구름은 아래에서 뚫고 올라갈 수 있어요. 분홍 구름은 밟고 잠시 뒤 사라져요.',
     sky: ['#3a3a78', '#8a7ac0'], rock: ['#f3efff', '#c9bce8', '#a898d0'], far: '#5a4f96' },
