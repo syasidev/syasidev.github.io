@@ -112,7 +112,9 @@ window.CATALOG = {
     { href: 'tools/encoder.html', name: '인코더 / 디코더', desc: 'URL 인코딩과 Base64 변환', emoji: '🔐', color: 'g-mint',
       group: 'tools', keywords: 'url uri base64 인코딩 디코딩 encode decode' },
     { href: 'tools/nanikiru/', name: '나니키루 연습', desc: "리치마작 '무엇을 버릴까(何切る)' 문제를 끝없이 풀고, 샹텐 수와 유효패로 정답과 해설을 보는 학습 도구. 내 손패를 넣으면 버림패마다 계산해 주는 분석기도", emoji: '🀄', color: 'g-green',
-      group: 'tools', keywords: '마작 리치마작 나니키루 何切る 샹텐 유효패 우케이레 패효율 연습 mahjong riichi nanikiru shanten' }
+      group: 'tools', keywords: '마작 리치마작 나니키루 何切る 샹텐 유효패 우케이레 패효율 연습 mahjong riichi nanikiru shanten' },
+    { href: 'tools/mahjong-score/', name: '마작 점수 계산기', desc: '리치마작 화료 손패의 역·판수·부수·점수를 계산하는 학습 도구. 손패 나누기를 모두 해 보고 가장 높은 점수를 고르고, 부수 내역·점수표·점수 맞히기 연습까지', emoji: '🀄', color: 'g-orange',
+      group: 'tools', keywords: '마작 리치마작 점수 계산 점수계산기 부수 판수 역 역만 만관 점수표 부계산 mahjong riichi score calculator fu han yaku' }
   ]
 };
 
@@ -163,5 +165,6 @@ window.CATALOG_EN = {
   "tools/pickup.html": ["Gacha Odds Calculator", "Work out the chance of getting what you want within N pulls."],
   "tools/qrcode.html": ["QR Code Maker", "Turn a link or text into a QR code."],
   "tools/encoder.html": ["Encoder / Decoder", "Encode and decode URL and Base64 text."],
-  "tools/nanikiru/": ["Nanikiru Practice", "Endless riichi mahjong \"what to discard\" problems with answers and explanations by shanten and tile acceptance, plus a hand analyzer. (Korean only)"]
+  "tools/nanikiru/": ["Nanikiru Practice", "Endless riichi mahjong \"what to discard\" problems with answers and explanations by shanten and tile acceptance, plus a hand analyzer. (Korean only)"],
+  "tools/mahjong-score/": ["Mahjong Score Calculator", "Calculate yaku, han, fu and points of a winning riichi mahjong hand, trying every way to split the hand. With a fu breakdown, score table and scoring practice. (Korean only)"]
 };

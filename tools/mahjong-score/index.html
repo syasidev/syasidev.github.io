@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1430">
+  <title>마작 점수 계산기 · 케모미미 프렌즈</title>
+  <!-- seo -->
+  <meta name="description" content="리치마작 화료 손패의 역·판수·부수·점수를 계산해요. 손패 나누기를 모두 해 보고 가장 높은 점수를 고르고, 점수표와 점수 맞히기 연습도 있어요.">
+  <link rel="canonical" href="https://syasidev.github.io/tools/mahjong-score/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="케모미미 프렌즈">
+  <meta property="og:title" content="마작 점수 계산기 - 케모미미 프렌즈">
+  <meta property="og:description" content="리치마작 화료 손패의 역·판수·부수·점수를 계산해요. 손패 나누기를 모두 해 보고 가장 높은 점수를 고르고, 점수표와 점수 맞히기 연습도 있어요.">
+  <meta property="og:url" content="https://syasidev.github.io/tools/mahjong-score/">
+  <meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
+  <!-- pwa -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="케모미미">
+  <!-- /pwa -->
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="../../assets/js/common.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../"><span class="brand-mark">S</span><span class="brand-name">케모미미 프렌즈</span><span class="crumb-sep">/</span><span class="crumb">마작 점수 계산기</span></a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head">
+      <div class="page-icon g-orange">🀄</div>
+      <h1>마작 점수 계산기</h1>
+      <p class="page-desc">리치마작 화료 손패의 역·판수·부수·점수를 계산해요. 손패 나누기를 모두 해 보고 가장 높은 점수를 골라요.</p>
+    </div>
+
+    <div class="segmented tabs" id="tabs">
+      <button type="button" data-tab="calc" aria-pressed="true">점수 계산</button>
+      <button type="button" data-tab="table" aria-pressed="false">점수표</button>
+      <button type="button" data-tab="prac" aria-pressed="false">연습</button>
+    </div>
+
+    <section id="pCalc">
+      <div class="layout">
+        <div class="col">
+          <div class="card stack">
+            <div>
+              <div class="clabel">손패 <span class="muted small">패를 누르면 빼요</span></div>
+              <div id="chand"></div>
+              <div class="inds"><span class="muted small">도라 표시</span><span id="cdora"></span><span class="muted small">뒷도라 표시</span><span id="cura"></span></div>
+            </div>
+            <div>
+              <div class="targets" id="target"></div>
+              <p class="muted small hint" id="tgHint"></p>
+              <div class="palette" id="palette"></div>
+            </div>
+            <div class="notation">
+              <input class="input" id="nota" placeholder="예: 123m456p55m789s23s+4s 퐁777z" autocomplete="off" spellcheck="false" aria-label="손패 표기">
+              <button class="btn" id="notaGo" type="button">넣기</button>
+            </div>
+            <div class="row"><button class="btn ghost small" id="clear" type="button">모두 지우기</button><button class="btn ghost small" id="example" type="button">무작위 예시</button></div>
+          </div>
+
+          <div class="card stack sit-card">
+            <div class="srow"><span class="sl">화료</span><div class="segmented" id="sWin"></div></div>
+            <div class="srow"><span class="sl">장풍</span><div class="segmented" id="sRound"></div></div>
+            <div class="srow"><span class="sl">자풍</span><div class="segmented" id="sSeat"></div></div>
+            <div class="flags" id="flags"></div>
+            <div class="steps">
+              <div class="step"><span>적도라</span><div class="stepper" data-k="aka"><button type="button" data-d="-1" aria-label="적도라 빼기">−</button><b id="n_aka">0</b><button type="button" data-d="1" aria-label="적도라 더하기">＋</button></div></div>
+              <div class="step"><span>본장</span><div class="stepper" data-k="honba"><button type="button" data-d="-1" aria-label="본장 빼기">−</button><b id="n_honba">0</b><button type="button" data-d="1" aria-label="본장 더하기">＋</button></div></div>
+              <div class="step"><span>공탁</span><div class="stepper" data-k="kyoutaku"><button type="button" data-d="-1" aria-label="공탁 빼기">−</button><b id="n_kyoutaku">0</b><button type="button" data-d="1" aria-label="공탁 더하기">＋</button></div></div>
+            </div>
+            <details class="setbox"><summary>규칙 설정</summary><div id="sets"></div></details>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card stack out" id="cout"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pTable" hidden>
+      <div class="card stack">
+        <div class="opts"><div class="segmented" id="tDealer"></div><div class="segmented" id="tWin"></div></div>
+        <div id="ptable"></div>
+      </div>
+    </section>
+
+    <section id="pPrac" hidden>
+      <div class="card stack">
+        <div class="opts"><div class="segmented" id="prMode"></div><div class="segmented" id="prOpen"></div></div>
+        <div class="statline" id="pstats"></div>
+      </div>
+      <div class="card stack" style="margin-top:16px" id="prob"></div>
+    </section>
+
+    <div class="card help" style="margin-top:16px">
+      <dl style="margin:0">
+        <dt>넣는 법</dt><dd>위쪽 칸에서 무엇을 넣을지(손패·화료패·치·퐁·깡·안깡·도라 표시)를 고르고 아래 패를 눌러요. 닫힌 패가 다 차면 다음 패는 화료패가 돼요. 화료패를 비워 두면 기다리는 패마다 점수를 보여 줘요.</dd>
+        <dt>표기</dt><dd><code>m</code> 만수 · <code>p</code> 통수 · <code>s</code> 삭수 · <code>z</code> 자패(1동 2남 3서 4북 5백 6발 7중). <code>+</code> 뒤가 화료패(없으면 마지막 패). 부로는 빈칸 뒤에 <code>치234m</code> <code>퐁555z</code> <code>깡1111s</code> <code>안깡9999p</code>. <code>0</code>은 적도라 5.</dd>
+        <dt>판·부</dt><dd>판은 역과 도라를 더한 수, 부는 손패 모양으로 정해요: 부저 20부 + 멘젠 론 10부 / 쯔모 2부 + 몸통(명각 2·암각 4·명깡 8·안깡 16, 1·9·자패는 두 배) + 역패 머리 2부 + 간짱·변짱·단기 대기 2부, 10부 단위로 올림. 핑후 쯔모는 20부, 치또이츠는 25부, 부로한 핑후꼴은 30부.</dd>
+        <dt>점수</dt><dd>기본점 = 부 × 2<sup>판+2</sup>. 2000을 넘거나 5판이면 만관(2000), 6~7판 하네만(3000), 8~10판 배만(4000), 11~12판 삼배만(6000), 13판↑ 헤아림 역만(8000). 론은 자 ×4 · 친 ×6, 쯔모는 자 ×1씩 · 친 ×2, 100점 단위로 올려요. 본장 하나마다 300점, 공탁은 1000점씩 가져가요.</dd>
+      </dl>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
