@@ -1,6 +1,6 @@
 // node tools/char3d/test/check.mjs : 데이터·조각·뼈대 점검
 import fs from 'fs';
-import { OPT, PRESETS, KITS, POSES, ANIMS, NUM, norm, random, label } from '../js/model.js';
+import { OPT, JOBS, PRESETS, KITS, POSES, ANIMS, NUM, norm, random, label } from '../js/model.js';
 import { boneQuats, animPose, ANIM } from '../js/anim.js';
 import { decode } from '../js/kit.js';
 import { makeRig, refit, regions, hideIdx, faceInfo, faceWarp, hairWarp, ALIAS } from '../js/rig.js';
@@ -24,6 +24,9 @@ for (const p in man.part) { const d = get(p), B = d.bones.length + d.extra.lengt
 const look = (c, m) => { for (const l of layers(c)) { ok(man.part[l.part], m + ' 조각 ' + l.part); for (const f of [...(l.img || []), ...(l.px || [])]) ok(file(f + '.webp'), m + ' 그림 ' + f); for (const g of man.part[l.part].g) { const q = l.look(g[0], c); ok(q && q.kind, m + ' 재질 ' + l.part + '/' + g[0]); if (q.img) ok(l.img.includes(q.img), m + ' 준비 안 한 그림 ' + q.img); } } };
 const where = { base: 'body.base', face: 'face.base', iris: 'face.iris', lash: 'face.lash', brow: 'face.brow', hf: 'hair.f', hb: 'hair.b', hx: 'hair.x', top: 'wear.top', bot: 'wear.bot', neck: 'wear.neck', shoe: 'wear.shoe', sock: 'wear.sock' };
 for (const sex of ['f', 'm']) for (const k in where) for (const [v] of OPT[k]) { const c = norm({ body: { base: sex } }), [a, b] = where[k].split('.'); c[a][b] = v; look(c, `${sex} ${k}=${v}`); }
+// 직업 의상: 직업 × 체형 × 아래옷 × 모자
+for (const [job] of OPT.job) { ok(JOBS[job], job); for (const sex of ['f', 'm']) for (const [jb] of OPT.jb) for (const jhat of [true, false]) { const c = same({ body: { base: sex }, hair: { x: 'cat' }, wear: { set: 'job', job, jb, jhat } }, job); ok(c.wear.jC === JOBS[job].c.C && c.wear.jhat === jhat, job + ' 처음 색'); look(c, `${job} ${sex} ${jb}`); const k = layers(c).map((l) => l.key); ok(k.includes('hat') === (jhat && !!JOBS[job].hat), job + ' 모자'); ok(k.includes('hx') !== k.includes('hat'), job + ' 머리 장식'); ok(new Set(k).size === k.length, job + ' 겹친 열쇠 ' + k); } }
+ok(norm({ wear: { top: 'vest' } }).wear.set === 'basic', '예전 저장은 기본 옷'); ok(norm({ wear: { set: 'job', job: 'fire', jC: '#123456' } }).wear.jC === '#123456', '고른 색');
 for (const [v] of OPT.expr) ok(v === 'none' || EXPR[v], '표정 ' + v); for (const [v] of OPT.mouth) ok(v === 'auto' || MOUTH[v], '입 ' + v);
 for (const [b] of OPT.face) { const m = get('face_' + b).mor; for (const E of [...Object.values(EXPR), ...Object.values(MOUTH)]) for (const k in E) ok(m[k], `${b} 얼굴에 ${k}`); }
 
@@ -31,7 +34,7 @@ for (const [b] of OPT.face) { const m = get('face_' + b).mor; for (const E of [.
 const ext = [{}, ...Object.entries(NUM.body).flatMap(([k, [a, b]]) => [{ [k]: a }, { [k]: b }])];
 for (const sex of ['f', 'm']) for (const e of ext) {
   const c = norm({ body: { base: sex, ...e } }), D = makeRig(man.rig, { ...c.body, fh: man.rig.vic.leftFoot[2] }); ok(Math.abs(D.J.head[1] + 0.222 * D.head - c.body.h / 100) < 0.02, `키 ${sex} ${JSON.stringify(e)}`);
-  for (const p of Object.keys(e).length && !/^(h|w|head|limb)$/.test(Object.keys(e)[0]) ? ['body_' + sex, 'hoodie', 'pants'] : Object.keys(man.part)) { const r = refit(get(p), man.rig, D, { skirt: /^(skirt|pleat)/.test(p) }); let fin = true, lo = 9, hi = -9; for (let i = 0; i < r.pos.length; i++) { const v = r.pos[i]; if (!isFinite(v)) fin = false; if (i % 3 === 1) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } ok(fin && lo > -0.12 && hi < D.J.head[1] + 0.45 * D.head, `${p} ${sex} ${JSON.stringify(e)} ${lo.toFixed(2)} ${hi.toFixed(2)}`); }
+  for (const p of Object.keys(e).length && !/^(h|w|head|limb)$/.test(Object.keys(e)[0]) ? ['body_' + sex, 'hoodie', 'pants'] : Object.keys(man.part)) { const r = refit(get(p), man.rig, D, { skirt: /^(skirt|pleat)|^j_mage_low|_cape_/.test(p) }); let fin = true, lo = 9, hi = -9; for (let i = 0; i < r.pos.length; i++) { const v = r.pos[i]; if (!isFinite(v)) fin = false; if (i % 3 === 1) { lo = Math.min(lo, v); hi = Math.max(hi, v); } } ok(fin && lo > -0.12 && hi < D.J.head[1] + (/^j_hat/.test(p) ? 0.56 : 0.45) * D.head, `${p} ${sex} ${JSON.stringify(e)} ${lo.toFixed(2)} ${hi.toFixed(2)}`); }
 }
 // 가슴: 기본값은 그대로, 몸과 옷이 같이 움직이고 남자 체형은 안 바뀐다
 for (const sex of ['f', 'm']) for (const bu of NUM.body.bu) { const mk = (v) => makeRig(man.rig, { ...norm({ body: { base: sex, bu: v } }).body, fh: 0.09 }), A = mk(1), B = mk(bu); for (const p of ['body_' + sex, 'blouse', 'hoodie', 'tee', 'vest_' + sex]) { const a = refit(get(p), man.rig, A, {}), b = refit(get(p), man.rig, B, {}); let m = 0; for (let i = 0; i < a.pos.length; i++) { const d = b.pos[i] - a.pos[i]; if (Math.abs(d) > Math.abs(m)) m = d; } ok(sex === 'm' || bu === 1 ? m === 0 : m * (bu - 1) > 0 && Math.abs(m) > 0.012 && Math.abs(m) < 0.035, `가슴 ${p} ${bu} ${m}`); ok(b.nor.every(isFinite), '가슴 법선 ' + p); } }

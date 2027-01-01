@@ -123,4 +123,14 @@ export function faceWarp(f, I) {
   };
 }
 // 뒷머리 길이·숱
-export function hairWarp(h, back) { return (v) => { const k = 1 + (h.vol - 1) * 0.5, cy = 0.11; v[0] *= k; v[1] = cy + (v[1] - cy) * (v[1] > cy ? k : 1); v[2] = (v[2] - 0.0) * (v[2] > 0 ? 1 + (k - 1) * 0.5 : k); const y = back ? 0.05 : 0.06; if (v[1] < y) { const d = y - v[1], L = back ? h.len : h.flen; v[1] = y - d * L; if (back && L > 1) v[2] -= d * (L - 1) * 0.03; } }; }
+// hat: 모자에 눌리는 머리 { y 모자 테 높이, r 안쪽 반지름, h 안쪽 높이, side 옆·뒤까지 덮음 } (머리뼈 기준 미터)
+export function hairWarp(h, back, hat) {
+  return (v) => {
+    const k = 1 + (h.vol - 1) * 0.5, cy = 0.11; v[0] *= k; v[1] = cy + (v[1] - cy) * (v[1] > cy ? k : 1); v[2] = (v[2] - 0.0) * (v[2] > 0 ? 1 + (k - 1) * 0.5 : k); const y = back ? 0.05 : 0.06;
+    if (v[1] < y) { const d = y - v[1], L = back ? h.len : h.flen; v[1] = y - d * L; if (back && L > 1) v[2] -= d * (L - 1) * 0.03; }
+    if (!hat) return;
+    const cz = -0.014, up = v[1] - hat.y; if (up > 0) v[1] = hat.y + hat.h * 0.94 * Math.tanh(up / hat.h);
+    const t = clamp((v[1] - hat.y) / hat.h, 0, 1), a = Math.abs(Math.atan2(v[0], v[2] - cz)), lim = Math.sqrt(1 - t * t), rx = hat.r * lim, rz = hat.r * 1.08 * lim, q = Math.hypot(v[0] / (rx || 1e-6), (v[2] - cz) / (rz || 1e-6));
+    let f = smooth(hat.y - 0.035, hat.y - 0.004, v[1]); if (hat.side) f = Math.max(f, smooth(0.8, 1.05, a) * smooth(-0.045, -0.01, v[1])); if (q > 1 && f) { const s = 1 + (1 / q - 1) * f; v[0] *= s; v[2] = cz + (v[2] - cz) * s; }
+  };
+}

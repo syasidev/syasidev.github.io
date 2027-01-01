@@ -1,7 +1,7 @@
 // 조각 파일(parts/*.bin)과 그림(parts/*.webp) 읽기
 export const BASE = new URL('../parts/', import.meta.url).href;
 let man = null; const got = new Map(), img = new Map(), px = new Map();
-export const VER = '2';
+export const VER = '3';
 const get = async (f, t = 'arrayBuffer') => { const r = await fetch(BASE + f + '?v=' + VER); if (!r.ok) throw new Error('파일을 읽지 못했어요 (' + f + ')'); return r[t](); };
 export async function manifest() { return man || (man = await get('parts.json', 'json')); }
 export const rigs = () => man.rig;

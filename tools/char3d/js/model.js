@@ -13,6 +13,9 @@ export const OPT = {
   hb: [['shibu', '단발'], ['shino', '긴 머리'], ['vic', '옆으로 묶은 머리'], ['vita', '보브컷'], ['hsf', '양갈래'], ['saku', '숏컷'], ['hsm', '짧은 머리'], ['pony', '포니테일'], ['low', '낮게 묶은 머리'], ['half', '긴 반묶음'], ['twin', '낮은 양갈래'], ['vtwin', '물결 양갈래'], ['vivi', '둥근 단발'], ['none', '없음']],
   hx: [['none', '없음'], ['cat', '고양이 귀'], ['horn', '작은 뿔'], ['pin', '머리핀'], ['band', '머리띠'], ['bow', '뒤쪽 큰 리본'], ['bun', '양쪽 당고']],
   top: [['hoodie', '후드티'], ['sweat', '맨투맨'], ['tee', '오버핏 반팔'], ['vest', '교복 조끼'], ['blouse', '블라우스'], ['hoodie_s', '반팔 후드'], ['poly', '목폴라'], ['tank', '민소매'], ['blouse_s', '반팔 블라우스'], ['blouse_n', '민소매 블라우스'], ['dress', '원피스'], ['dress_s', '반팔 원피스'], ['dress_n', '민소매 원피스'], ['rose', '장미 드레스'], ['night', '밤꽃 드레스'], ['folk', '앞치마 드레스']],
+  set: [['basic', '기본'], ['job', '특수 (직업 의상)']],
+  job: [['doctor', '의사'], ['nurse', '간호사'], ['police', '경찰관'], ['fire', '소방관'], ['office', '회사원'], ['cafe', '카페 직원'], ['knight', '기사'], ['mage', '마법사']],
+  jb: [['pants', '바지'], ['skirt', '치마']],
   bot: [['pants', '긴바지'], ['short', '반바지'], ['pleat', '주름치마'], ['skirt', '퍼지는 치마'], ['crop', '칠부바지'], ['slim', '레깅스'], ['pleatl', '긴 주름치마'], ['skirtl', '발목 치마']],
   neck: [['none', '없음'], ['bow', '리본'], ['tie', '넥타이']],
   sock: [['none', '없음'], ['ankle', '발목 양말'], ['mid', '중간 양말'], ['knee', '무릎 양말'], ['thigh', '긴 양말'], ['tights', '타이츠']],
@@ -25,6 +28,18 @@ export const OPT = {
   mat: [['matte', '보통'], ['gloss', '반짝'], ['metal', '금속'], ['glow', '빛남'], ['glass', '유리']]
 };
 export const DRESS = ['dress', 'dress_s', 'dress_n', 'rose', 'night', 'folk'], FIXED = ['rose', 'night', 'folk'];
+// 직업 의상: 처음 색(C 겉옷, C2·C3 둘째·셋째, n 안쪽 옷, t 목 장식, b 아래옷, s 신발)과 색 이름. hat 모자 이름, bot 아래옷을 고를 수 있는지
+export const JOBS = {
+  doctor: { c: { C: '#ffffff', C2: '#5c8fd6', C3: '#c8ccd6', n: '#cfe0f4', t: '#3d4a9a', b: '#3d4a6a', s: '#4a3530' }, t: { C: '가운 색', n: '셔츠 색', t: '넥타이 색', b: '아래옷 색', s: '신발 색' }, bot: true },
+  nurse: { c: { C: '#fff4f6', C2: '#f4a0b8', C3: '#e0526a', n: '#ffffff', t: '#e0526a', b: '#ffffff', s: '#ffffff' }, t: { C: '옷 색', C2: '테두리 색', C3: '십자 색', b: '바지 색', s: '신발 색' }, hat: '간호사 모자', bot: true },
+  police: { c: { C: '#a9c4ea', C2: '#2c3862', C3: '#e8b84a', n: '#ffffff', t: '#232b4a', b: '#2c3862', s: '#2b2b33' }, t: { C: '셔츠 색', C2: '모자 색', C3: '배지 색', t: '넥타이 색', b: '아래옷 색', s: '신발 색' }, hat: '경찰 모자', bot: true },
+  fire: { c: { C: '#39405c', C2: '#f2d43c', C3: '#d9483b', n: '#33323c', t: '#33323c', b: '#39405c', s: '#33323c' }, t: { C: '방화복 색', C2: '띠 색', C3: '헬멧 색', b: '바지 색', s: '신발 색' }, hat: '소방 헬멧' },
+  office: { c: { C: '#3b4564', C2: '#3b4564', C3: '#ffffff', n: '#ffffff', t: '#b8404e', b: '#3b4564', s: '#33282a' }, t: { C: '재킷 색', n: '셔츠 색', t: '넥타이 색', b: '아래옷 색', s: '신발 색' }, bot: true },
+  cafe: { c: { C: '#ffffff', C2: '#4a6a52', C3: '#fff2dc', n: '#ffffff', t: '#6b4636', b: '#33323c', s: '#4a3530' }, t: { C: '셔츠 색', C2: '앞치마·모자 색', C3: '그림 색', t: '리본 색', b: '아래옷 색', s: '신발 색' }, hat: '빵모자', bot: true },
+  knight: { c: { C: '#dfe4ee', C2: '#b8324a', C3: '#e8b84a', n: '#33323c', t: '#33323c', b: '#4a4f5e', s: '#c9cfdc' }, t: { C: '갑옷 색', C2: '망토·깃털 색', C3: '장식 색', b: '바지 색', s: '장화 색' }, hat: '투구' },
+  mage: { c: { C: '#5a4a9c', C2: '#2e2760', C3: '#6fe0d8', n: '#2e2760', t: '#2e2760', b: '#2e2760', s: '#4a3530' }, t: { C: '로브 색', C2: '어깨 망토 색', C3: '보석 색', s: '신발 색' }, hat: '뾰족 모자' }
+};
+export const jobWear = (job, sex) => ({ ...Object.fromEntries(Object.entries(JOBS[job].c).map(([k, v]) => [k[0] === 'C' ? 'j' + k : 'j' + k + 'C', v])), jb: job === 'nurse' && sex !== 'm' ? 'skirt' : 'pants', jhat: true });
 export const has = (k, v) => OPT[k].some((o) => o[0] === v);
 export const label = (k, v) => (OPT[k].find((o) => o[0] === v) || ['', v])[1];
 
@@ -39,7 +54,7 @@ const SEL = {
   body: { base: 'base' },
   face: { base: 'face', iris: 'iris', lash: 'lash', brow: 'brow', expr: 'expr', mouth: 'mouth' },
   hair: { f: 'hf', b: 'hb', x: 'hx' },
-  wear: { top: 'top', topP: 'pat', bot: 'bot', botP: 'pat', neck: 'neck', sock: 'sock', sockP: 'pat', shoe: 'shoe' },
+  wear: { top: 'top', topP: 'pat', bot: 'bot', botP: 'pat', neck: 'neck', sock: 'sock', sockP: 'pat', shoe: 'shoe', set: 'set', job: 'job', jb: 'jb' },
   pose: { hl: 'hand', hr: 'hand' },
   view: { style: 'style' }
 };
@@ -111,6 +126,7 @@ export function norm(d) {
     for (const k in SEL[s] || {}) c[s][k] = has(SEL[s][k], q[k]) ? q[k] : OPT[SEL[s][k]][0][0];
   }
   const dw = d.wear || {}, df = d.face || {};
+  const jw = jobWear(c.wear.job, c.body.base); for (const k in jw) c.wear[k] = k === 'jhat' ? dw.jhat !== false : k === 'jb' ? (has('jb', dw.jb) ? dw.jb : jw.jb) : hex(dw[k], jw[k]);
   if (!has('sock', dw.sock)) c.wear.sock = 'mid';
   if (!has('face', df.base) && c.body.base === 'm') c.face.base = 'saku';
   c.wear.txt = String(dw.txt || '').slice(0, 6);
@@ -137,18 +153,26 @@ export const PRESETS = [
   ['분홍 머리', { name: '지우', body: { h: 161 }, face: { base: 'shino', iris: 'dark', eyeC: '#d8607a', blush: 0.5, expr: 'wink' }, hair: { f: 'shino', b: 'shino', c: '#f09ab4', c2: '#b48ae0', grad: 0.8, len: 1.5 }, wear: { top: 'sweat', topC: '#a98ae0', topC2: '#ffffff', txt: '♥', bot: 'pleat', botC: '#ffffff', botP: 'check', botC2: '#a98ae0', sock: 'mid', sockC: '#ffffff', shoe: 'sneaker', shoeC: '#f4a8c0' }, pose: { hr: 'v' } }],
   ['스포츠', { name: '레오', body: { base: 'm', h: 176, skin: '#c98d64', w: 1.05 }, face: { base: 'hsm', iris: 'saku', lash: 'none', brow: 'vic', eyeC: '#b87a34', blush: 0 }, hair: { f: 'hsm', b: 'saku', c: '#2b2833' }, wear: { top: 'tee', topC: '#d9483b', topC2: '#ffffff', txt: '7', bot: 'short', botC: '#ffffff', sock: 'mid', sockC: '#ffffff', sockP: 'stripe', sockC2: '#d9483b', shoe: 'sneaker', shoeC: '#33323c' } }],
   ['숲속 가게', { name: '나래', body: { h: 158 }, face: { base: 'vita', iris: 'shibu', lash: 'vic', eyeC: '#3a9fc8', blush: 0.6, expr: 'smile' }, hair: { f: 'vivi', b: 'vivi', x: 'bun', c: '#f6f0e6', c2: '#b48ae0', c3: '#e0588a', grad: 0.5 }, wear: { top: 'folk', shoe: 'boots', shoeC: '#8a6650', sock: 'none' } }],
-  ['포니테일', { name: '소라', body: { h: 167 }, face: { base: 'shibu', iris: 'vic', eyeC: '#b87a34' }, hair: { f: 'bang', b: 'pony', x: 'bow', c: '#4a3a3c', c3: '#d9483b', len: 1.5 }, wear: { top: 'poly', topC: '#d9a441', bot: 'skirtl', botC: '#6b4636', shoe: 'boots', shoeC: '#4a3530', sock: 'none' } }]
+  ['포니테일', { name: '소라', body: { h: 167 }, face: { base: 'shibu', iris: 'vic', eyeC: '#b87a34' }, hair: { f: 'bang', b: 'pony', x: 'bow', c: '#4a3a3c', c3: '#d9483b', len: 1.5 }, wear: { top: 'poly', topC: '#d9a441', bot: 'skirtl', botC: '#6b4636', shoe: 'boots', shoeC: '#4a3530', sock: 'none' } }],
+  ['의사', { name: '도윤', body: { base: 'm', h: 178 }, face: { base: 'hsm', iris: 'shibu', lash: 'none', brow: 'saku', eyeC: '#5a7fd6' }, hair: { f: 'saku', b: 'saku', c: '#4a3a3c' }, wear: { set: 'job', job: 'doctor' } }],
+  ['간호사', { name: '하나', body: { h: 160 }, face: { base: 'hsf', iris: 'vic', lash: 'vic', eyeC: '#b87a34', blush: 0.5, expr: 'smile' }, hair: { f: 'bang', b: 'low', c: '#a06a44' }, wear: { set: 'job', job: 'nurse', sock: 'tights', sockC: '#ffffff' } }],
+  ['경찰관', { name: '지안', body: { h: 167 }, face: { base: 'vita', iris: 'shibu', lash: 'vic', eyeC: '#3a9fc8' }, hair: { f: 'shino', b: 'pony', c: '#2b2833' }, wear: { set: 'job', job: 'police' } }],
+  ['소방관', { name: '태오', body: { base: 'm', h: 181, w: 1.06 }, face: { base: 'hsm', iris: 'saku', lash: 'saku', brow: 'vic', eyeC: '#b87a34', blush: 0 }, hair: { f: 'hsm', b: 'hsm', c: '#6b4636' }, wear: { set: 'job', job: 'fire' } }],
+  ['회사원', { name: '수아', body: { h: 165 }, face: { base: 'shibu', iris: 'shibu', eyeC: '#6a4a3a' }, hair: { f: 'open', b: 'shibu', c: '#4a3a3c' }, wear: { set: 'job', job: 'office', jb: 'skirt', sock: 'tights', sockC: '#33323c' } }],
+  ['카페 직원', { name: '준', body: { base: 'm', h: 174 }, face: { base: 'saku', iris: 'vic', lash: 'saku', brow: 'saku', eyeC: '#5a9a50', expr: 'smile', ek: 0.6 }, hair: { f: 'saku', b: 'saku', c: '#c98a5a' }, wear: { set: 'job', job: 'cafe' } }],
+  ['기사', { name: '엘라', body: { h: 168 }, face: { base: 'shino', iris: 'shibu', eyeC: '#5a7fd6' }, hair: { f: 'shibu', b: 'shino', c: '#f2d99a' }, wear: { set: 'job', job: 'knight' } }],
+  ['마법사', { name: '로이', body: { h: 158 }, face: { base: 'vic', iris: 'dark', lash: 'vic', eyeC: '#8a62d0', blush: 0.5 }, hair: { f: 'vic', b: 'twin', c: '#b48ae0' }, wear: { set: 'job', job: 'mage' } }]
 ];
 
 export function random(rnd = Math.random) {
-  const pick = (a) => a[(rnd() * a.length) | 0], o = (k, skip = []) => pick(OPT[k].filter((x) => !skip.includes(x[0])))[0], r = (a, b) => a + (b - a) * rnd(), ch = (p) => rnd() < p, m = ch(0.4);
+  const pick = (a) => a[(rnd() * a.length) | 0], o = (k, skip = []) => pick(OPT[k].filter((x) => !skip.includes(x[0])))[0], r = (a, b) => a + (b - a) * rnd(), ch = (p) => rnd() < p, m = ch(0.4), job = ch(0.2) ? o('job') : null;
   const a = pick(CLOTHS), b = pick(CLOTHS), e = pick(EYES), top = m ? pick(['hoodie', 'sweat', 'tee', 'vest']) : o('top');
   return norm({
     v: 2, name: pick(['도윤', '하준', '이안', '서아', '지우', '유나', '레오', '미나', '준', '소라', '나래', '가온', '다온', '로이', '엘라']),
     body: { base: m ? 'm' : 'f', h: m ? r(165, 185) : r(152, 172), w: r(0.95, 1.08), leg: r(0.95, 1.06), skin: pick(SKINS.slice(0, 7)) },
     face: { base: m ? pick(['saku', 'hsm', 'saku', 'shino']) : pick(['shibu', 'vic', 'shino', 'vita', 'dark', 'hsf']), iris: o('iris'), lash: m ? pick(['saku', 'none']) : pick(['shibu', 'vic', 'vita']), brow: o('brow', ['none']), eyeC: e, odd: ch(0.06), eyeR: pick(EYES), es: r(0.94, 1.1), et: r(-0.4, 0.4), ex: r(-0.3, 0.3), jaw: r(0.85, 1.1), chin: r(0.8, 1.2), blush: r(0, 0.7), expr: pick(['none', 'none', 'smile', 'smile', 'happy', 'wink']) },
     hair: { f: o('hf', ['none']), b: m ? pick(['saku', 'hsm', 'vita']) : pick(['shibu', 'shino', 'vic', 'vita', 'hsf']), c: pick(HAIRS), c2: pick(HAIRS), c3: pick(CLOTHS), grad: ch(0.35) ? r(0.5, 1) : 0, len: m ? 1 : r(0.8, 1.9), vol: r(1, 1.1) },
-    wear: { top, topC: a, topC2: b, topC3: pick(CLOTHS), topP: ch(0.3) ? o('pat') : 'plain', hue: r(-180, 180), bot: m ? pick(['pants', 'pants', 'short']) : o('bot'), botC: pick(CLOTHS), botC2: b, botP: ch(0.25) ? o('pat') : 'plain', neck: top === 'vest' ? (m ? 'tie' : 'bow') : 'none', neckC: pick(CLOTHS), sock: m ? pick(['ankle', 'mid']) : o('sock', ['none']), sockC: pick(CLOTHS), shoe: m ? pick(['sneaker', 'loafer']) : o('shoe'), shoeC: pick(CLOTHS) }
+    wear: { ...(job ? { set: 'job', job, jb: m ? 'pants' : o('jb') } : {}), top, topC: a, topC2: b, topC3: pick(CLOTHS), topP: ch(0.3) ? o('pat') : 'plain', hue: r(-180, 180), bot: m ? pick(['pants', 'pants', 'short']) : o('bot'), botC: pick(CLOTHS), botC2: b, botP: ch(0.25) ? o('pat') : 'plain', neck: top === 'vest' ? (m ? 'tie' : 'bow') : 'none', neckC: pick(CLOTHS), sock: m ? pick(['ankle', 'mid']) : o('sock', ['none']), sockC: pick(CLOTHS), shoe: m ? pick(['sneaker', 'loafer']) : o('shoe'), shoeC: pick(CLOTHS) }
   });
 }
 

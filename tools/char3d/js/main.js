@@ -1,7 +1,7 @@
 // 화면과 입력
 import { T, Person } from './scene.js';
 import { UNALIAS } from './rig.js';
-import { OPT, NUM, POSE, POSES, ANIMS, PRESETS, KITS, SKINS, HAIRS, EYES, CLOTHS, MAX_PARTS, norm, normPart, clone, random, label, DRESS, FIXED } from './model.js';
+import { OPT, NUM, POSE, POSES, ANIMS, PRESETS, KITS, SKINS, HAIRS, EYES, CLOTHS, MAX_PARTS, norm, normPart, clone, random, label, JOBS, jobWear, DRESS, FIXED } from './model.js';
 import { glb, stl, save, fileName } from './export.js';
 
 const $ = (s, r = document) => r.querySelector(s), el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const n in a) { if (n.startsWith('on')) e.addEventListener(n.slice(2), a[n]); else if (n === 'text') e.textContent = a[n]; else if (a[n] !== undefined && a[n] !== false) e.setAttribute(n, a[n] === true ? '' : a[n]); } e.append(...k.filter((x) => x !== null && x !== undefined)); return e; };
@@ -158,6 +158,27 @@ function color(t, path, pal) {
 const check = (t, path) => { const i = el('input', { type: 'checkbox', onchange: () => { change(path, i.checked); panel(); } }); i.checked = gp(path); return el('label', { class: 'c3-ck' }, i, t); };
 const fold = (t, open, ...k) => el('details', { class: 'c3-g', open }, el('summary', { text: t }), el('div', {}, ...k));
 const A = el('div');
+function sockPanel() {
+  const o = [choose('양말', 'wear.sock', 'sock')]; if (c.wear.sock !== 'none') o.push(group('', color('양말 색', 'wear.sockC', CLOTHS), color('무늬 색', 'wear.sockC2', CLOTHS), chips(OPT.pat, c.wear.sockP, (v) => { change('wear.sockP', v); panel(); }, 'sm'))); return o;
+}
+function jobPanel() {
+  const w = c.wear, J = JOBS[w.job], skirt = J.bot && w.jb === 'skirt', o = [group('직업', chips(OPT.job, w.job, (v) => { Object.assign(w, jobWear(v, c.body.base)); change('wear.job', v); panel(); }), el('p', { class: 'muted', text: '기본에서 고른 옷은 그대로 남아 있어요.' }))];
+  if (J.hat) o.push(group('모자', check(J.hat + ' 쓰기', 'wear.jhat'), w.jhat && c.hair.x !== 'none' ? el('p', { class: 'muted', text: '모자를 쓰는 동안 머리 장식은 숨겨져요.' }) : null));
+  if (J.bot) o.push(choose('아래옷', 'wear.jb', 'jb'));
+  o.push(group('색', ...Object.entries(J.t).filter(([k]) => !(k === 'b' && w.job === 'nurse' && skirt)).map(([k, t]) => color(t, 'wear.' + (k[0] === 'C' ? 'j' + k : 'j' + k + 'C'), CLOTHS)), el('button', { type: 'button', class: 'btn', onclick: () => { const { jb, jhat, ...q } = jobWear(w.job); Object.assign(w, q); rebuild(); commit(); panel(); }, text: '처음 색으로' })));
+  if (skirt) o.push(...sockPanel()); return o;
+}
+function basicPanel() {
+  const t = c.wear.top, dress = DRESS.includes(t), fixed = FIXED.includes(t), o = [choose('윗옷', 'wear.top', 'top')], pat = (p) => chips(OPT.pat, gp(p), (v) => { change(p, v); panel(); }, 'sm');
+  if (fixed) o.push(group('', slider('색 바꾸기', 'wear.hue', 'wear', 'hue', (v) => Math.round(v) + '°'), el('p', { class: 'muted', text: '무늬가 그려진 옷이라 전체 색을 한꺼번에 돌려요.' })));
+  else { o.push(group('', color(t === 'vest' ? '조끼 색' : '옷 색', 'wear.topC', CLOTHS), t === 'vest' ? color('셔츠 색', 'wear.topC2', CLOTHS) : color('무늬·글자 색', 'wear.topC2', CLOTHS), t === 'vest' ? color('깃 줄 색', 'wear.topC3', CLOTHS) : null, pat('wear.topP')));
+    o.push(group('가슴 글자', (() => { const i = el('input', { class: 'input', maxlength: 6, placeholder: '예: 7, LOVE, ⭐ (비우면 없음)', value: c.wear.txt, 'aria-label': '가슴 글자', oninput: () => change('wear.txt', i.value, true), onchange: commit }); return i; })())); }
+  o.push(dress ? group('아래옷', el('p', { class: 'muted', text: '원피스와 드레스는 아래옷까지 한 벌이에요.' })) : choose('아래옷', 'wear.bot', 'bot'));
+  if (!dress) o.push(group('', color('아래옷 색', 'wear.botC', CLOTHS), color('무늬 색', 'wear.botC2', CLOTHS), pat('wear.botP')));
+  o.push(choose('목 장식', 'wear.neck', 'neck')); if (c.wear.neck !== 'none') o.push(group('', color('목 장식 색', 'wear.neckC', CLOTHS)));
+  o.push(...sockPanel());
+  o.push(choose('신발', 'wear.shoe', 'shoe')); if (['sneaker', 'loafer', 'boots'].includes(c.wear.shoe)) o.push(group('', color('신발 색', 'wear.shoeC', CLOTHS))); return o;
+}
 const TABS = {
   start() {
     return [group('예시에서 시작', el('p', { class: 'muted', text: '고르면 새 캐릭터로 시작해요. 지금 캐릭터는 저장돼 있어요.' }), chips(PRESETS.map((p, i) => [i, p[0]]), null, (i) => { load(PRESETS[i][1]); refocus = 'front'; toast(`'${PRESETS[i][0]}'로 시작했어요`); })),
@@ -176,15 +197,8 @@ const TABS = {
     group('볼', slider('볼 터치', 'face.blush', 'face', 'blush'), color('볼 색', 'face.blushC', ['#ff8f8f', '#ff9a76', '#ff8fc0', '#e07a6a']), slider('주근깨', 'face.frec', 'face', 'frec'))],
   hair: () => [choose('앞머리', 'hair.f', 'hf'), choose('뒷머리', 'hair.b', 'hb'), choose('머리 장식', 'hair.x', 'hx'), group('색', color('머리색', 'hair.c', HAIRS), slider('끝 색 섞기', 'hair.grad', 'hair', 'grad'), c.hair.grad > 0 ? color('끝 색', 'hair.c2', HAIRS) : null, c.hair.x !== 'none' ? color('장식 색', 'hair.c3', CLOTHS) : null), group('모양', slider('앞머리 길이', 'hair.flen', 'hair', 'flen'), slider('뒷머리 길이', 'hair.len', 'hair', 'len'), slider('숱', 'hair.vol', 'hair', 'vol'))],
   wear: () => {
-    const t = c.wear.top, dress = DRESS.includes(t), fixed = FIXED.includes(t), o = [choose('윗옷', 'wear.top', 'top')], pat = (p) => chips(OPT.pat, gp(p), (v) => { change(p, v); panel(); }, 'sm');
-    if (fixed) o.push(group('', slider('색 바꾸기', 'wear.hue', 'wear', 'hue', (v) => Math.round(v) + '°'), el('p', { class: 'muted', text: '무늬가 그려진 옷이라 전체 색을 한꺼번에 돌려요.' })));
-    else { o.push(group('', color(t === 'vest' ? '조끼 색' : '옷 색', 'wear.topC', CLOTHS), t === 'vest' ? color('셔츠 색', 'wear.topC2', CLOTHS) : color('무늬·글자 색', 'wear.topC2', CLOTHS), t === 'vest' ? color('깃 줄 색', 'wear.topC3', CLOTHS) : null, pat('wear.topP')));
-      o.push(group('가슴 글자', (() => { const i = el('input', { class: 'input', maxlength: 6, placeholder: '예: 7, LOVE, ⭐ (비우면 없음)', value: c.wear.txt, 'aria-label': '가슴 글자', oninput: () => change('wear.txt', i.value, true), onchange: commit }); return i; })())); }
-    o.push(dress ? group('아래옷', el('p', { class: 'muted', text: '원피스와 드레스는 아래옷까지 한 벌이에요.' })) : choose('아래옷', 'wear.bot', 'bot'));
-    if (!dress) o.push(group('', color('아래옷 색', 'wear.botC', CLOTHS), color('무늬 색', 'wear.botC2', CLOTHS), pat('wear.botP')));
-    o.push(choose('목 장식', 'wear.neck', 'neck')); if (c.wear.neck !== 'none') o.push(group('', color('목 장식 색', 'wear.neckC', CLOTHS)));
-    o.push(choose('양말', 'wear.sock', 'sock')); if (c.wear.sock !== 'none') o.push(group('', color('양말 색', 'wear.sockC', CLOTHS), color('무늬 색', 'wear.sockC2', CLOTHS), pat('wear.sockP')));
-    o.push(choose('신발', 'wear.shoe', 'shoe')); if (['sneaker', 'loafer', 'boots'].includes(c.wear.shoe)) o.push(group('', color('신발 색', 'wear.shoeC', CLOTHS))); return o;
+    const kind = group('옷 종류', el('div', { class: 'c3-seg' }, ...OPT.set.map(([v, t]) => el('button', { type: 'button', 'aria-pressed': String(v === c.wear.set), onclick: () => { change('wear.set', v); panel(); }, text: t }))));
+    return [kind, ...(c.wear.set === 'job' ? jobPanel() : basicPanel())];
   },
   parts() {
     const p = part(), o = [group('도형 붙이기', el('p', { class: 'muted', text: '도형을 고르고 캐릭터에서 붙일 곳을 톡 누르세요.' }), el('div', { class: 'c3-shapes' }, ...OPT.shape.map(([k, t]) => el('button', { type: 'button', 'aria-pressed': String(place === k), onclick: () => startPlace(k), title: t }, el('img', { src: icon(k), alt: '', width: 44, height: 44 }), el('span', { text: t })))))];

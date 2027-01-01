@@ -37,3 +37,12 @@ npm i three@0.188.0 esbuild
 # e.js: export * from 'three'; 그리고 three/addons의 OrbitControls, TransformControls, GLTFExporter, RoundedBoxGeometry
 npx esbuild e.js --bundle --minify --format=esm --legal-comments=inline --outfile=three.min.js
 ```
+
+## 옷 종류: 기본과 특수(직업 의상) (2027-01-01 사용자 요청)
+
+- `wear.set` = `basic`(예전 옷 전부, 드레스 셋 포함) / `job`. 서로의 고른 값은 그대로 남는다. 예전 저장은 `basic`.
+- 직업 8개 `OPT.job`: 의사·간호사·경찰관·소방관·회사원·카페 직원·기사·마법사. 처음 색과 색 이름은 `model.js`의 `JOBS`, 저장은 `wear.job`·`jb`(바지/치마)·`jhat`(모자)·색 `jC`/`jC2`/`jC3`/`jnC`(셔츠)/`jtC`(목 장식)/`jbC`(아래옷)/`jsC`(신발).
+- 조각 목록은 `wear.js`의 `JOB`·`jobLayers`: 윗도리 `j_<직업>_top_<f|m>`, 아랫자락 `_low`/앞치마 `_ap`, 망토 `_cape`, 셔츠 앞판 `j_inner_top`, 통 좁은 치마 `j_pencil_tight`, 모자 `j_hat_<직업>`. 바지·신발·넥타이·리본은 기본 조각을 다시 쓴다. 그림의 둘째 그림 `_z`는 R 둘째 색, G 셋째 색, B 넷째 색(금속·띠).
+- 만드는 법: 바깥 재료 없이 몸 조각에서 재단한다. `tools/jobs.py`(몸을 따라 띄우기 `top`, 깃 `collar`, 얹은 조각 `patch`, 아랫자락 `low`, 주름·박음선 그림), `jobs2.py`(직업마다의 본), `hats.py`(모자·치마). 작업 폴더에서 `python3 jobs2.py <모델 폴더> oj_<직업> <직업>`, 모자는 `hat`, 셔츠 앞판은 `inner`, 끝으로 `python3 merge.py`. 바꾸면 `kit.js`의 `VER`를 올린다.
+- 아랫자락과 좁은 치마는 허벅지 뼈를 따라가서 앉아도 다리가 뚫고 나오지 않는다. 긴 로브만 치마 뼈.
+- 모자를 쓰면 머리카락을 모자 안쪽으로 누르고(`wear.js`의 `PRESS`, `rig.js`의 `hairWarp`) 머리 장식은 숨긴다.

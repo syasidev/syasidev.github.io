@@ -23,13 +23,13 @@ const hueRot = (d, deg) => { const a = (deg * Math.PI) / 180, c = Math.cos(a), s
 export function cloth(cv, src, zone, o) {
   const W = src.width, H = src.height; cv.width = W; cv.height = H; const x = cv.getContext('2d', { willReadFrequently: true }), im = new ImageData(new Uint8ClampedArray(src.data), W, H), d = im.data;
   if (o.cols) {
-    const [a, b, c] = o.cols.map(rgb), T = o.pat && o.pat !== 'plain' ? tile(o.pat) : null, tx = T ? (256 * o.tile[0]) / W : 0, ty = T ? (256 * o.tile[1]) / H : 0, z = zone && zone.data, zw = zone && zone.width, kx = zone ? zone.width / W : 0, ky = zone ? zone.height / H : 0;
+    const [a, b, c, c4] = o.cols.map(rgb), T = o.pat && o.pat !== 'plain' ? tile(o.pat) : null, tx = T ? (256 * o.tile[0]) / W : 0, ty = T ? (256 * o.tile[1]) / H : 0, z = zone && zone.data, zw = zone && zone.width, kx = zone ? zone.width / W : 0, ky = zone ? zone.height / H : 0;
     let tc = null; if (o.text) { const q = canvas(W, H), y = q.getContext('2d', { willReadFrequently: true }); text(y, o.text, o.at[0] * W, o.at[1] * H, o.at[2] * W, o.at[3]); tc = y.getImageData(0, 0, W, H).data; }
     for (let j = 0, i = 0; j < H; j++) for (let k = 0; k < W; k++, i += 4) {
-      const g = d[i] / 255; let r = a[0], e = a[1], f = a[2], m = 0;
+      let g = d[i] / 255; if (o.soft) g += (0.93 - g) * o.soft; let r = a[0], e = a[1], f = a[2], m = 0;
       if (T) m = T[(((j * ty) & 255) * 256 + ((k * tx) & 255)) * 4] / 255; if (tc && tc[i + 3]) m = Math.max(m, tc[i + 3] / 255);
       if (m) { r += (b[0] - r) * m; e += (b[1] - e) * m; f += (b[2] - f) * m; }
-      if (z) { const q = (((j * ky) | 0) * zw + ((k * kx) | 0)) * 4, p = z[q] / 255, s = z[q + 1] / 255; if (p) { r += (b[0] - r) * p; e += (b[1] - e) * p; f += (b[2] - f) * p; } if (s) { r += (c[0] - r) * s; e += (c[1] - e) * s; f += (c[2] - f) * s; } }
+      if (z) { const q = (((j * ky) | 0) * zw + ((k * kx) | 0)) * 4, p = z[q] / 255, s = z[q + 1] / 255; if (p) { r += (b[0] - r) * p; e += (b[1] - e) * p; f += (b[2] - f) * p; } if (s) { r += (c[0] - r) * s; e += (c[1] - e) * s; f += (c[2] - f) * s; } const w = c4 ? z[q + 2] / 255 : 0; if (w) { r += (c4[0] - r) * w; e += (c4[1] - e) * w; f += (c4[2] - f) * w; } }
       // 어두운 음영은 조금 진한 색으로
       const u = g * (0.82 + 0.18 * g) * 1.03; d[i] = r * u; d[i + 1] = e * u; d[i + 2] = f * (u * 0.97 + 0.03 * g);
     }
@@ -43,7 +43,7 @@ function text(x, s, cx, cy, w, rot) { let fs = w * 0.62; const font = () => (x.f
 // 몸: 살갗 + 민무늬 나시·반바지 + 양말. sock = 다리에서 양말이 시작하는 세로 자리(1이면 없음)
 const SOCK = { none: 9, ankle: 0.965, mid: 0.9, knee: 0.765, thigh: 0.655, tights: 0 };
 export function bodyTex(cv, src, zone, c) {
-  const W = src.width, H = src.height; cv.width = W; cv.height = H; const x = cv.getContext('2d'), im = x.createImageData(W, H), d = im.data, s = src.data, z = zone.data, zw = zone.width, k = zw / W, sk = rgb(c.body.skin).map((v) => v / 0.9), un = rgb(/^(blouse|dress|poly|tank)/.test(c.wear.top) ? c.wear.topC : { rose: '#f4dcc4', folk: '#fbf3dc' }[c.wear.top] || '#3a3648').map((v) => v / 0.9), so = rgb(c.wear.sockC).map((v) => v / 0.9), s2 = rgb(c.wear.sockC2).map((v) => v / 0.9), y0 = SOCK[c.wear.sock], T = c.wear.sockP !== 'plain' && c.wear.sock !== 'none' ? tile(c.wear.sockP) : null, tights = c.wear.sock === 'tights', hr = c.hair.b === 'none' ? null : rgb(mix(c.hair.c, '#2a1838', 0.28));
+  const W = src.width, H = src.height; cv.width = W; cv.height = H; const x = cv.getContext('2d'), im = x.createImageData(W, H), d = im.data, s = src.data, z = zone.data, zw = zone.width, k = zw / W, sk = rgb(c.body.skin).map((v) => v / 0.9), un = rgb(c.wear.set === 'job' ? c.wear.jnC : /^(blouse|dress|poly|tank)/.test(c.wear.top) ? c.wear.topC : { rose: '#f4dcc4', folk: '#fbf3dc' }[c.wear.top] || '#3a3648').map((v) => v / 0.9), so = rgb(c.wear.sockC).map((v) => v / 0.9), s2 = rgb(c.wear.sockC2).map((v) => v / 0.9), y0 = SOCK[c.wear.sock], T = c.wear.sockP !== 'plain' && c.wear.sock !== 'none' ? tile(c.wear.sockP) : null, tights = c.wear.sock === 'tights', hr = c.hair.b === 'none' ? null : rgb(mix(c.hair.c, '#2a1838', 0.28));
   for (let j = 0, i = 0; j < H; j++) for (let q = 0; q < W; q++, i += 4) {
     const u = q / W, v = j / H; if (hr && v > 0.785 && u > 0.375 && u < 0.625) { d[i] = hr[0]; d[i + 1] = hr[1]; d[i + 2] = hr[2]; d[i + 3] = 255; continue; } const zi = (((j * k) | 0) * zw + ((q * k) | 0)) * 4, leg = v > 0.528 && (u < 0.2373 || u > 0.7625); let f = (z[zi + 1] / 255) * (y0 < 9 ? 1 : 0), b = z[zi] / 255; if (leg && v >= y0 - 0.0005) f = 1; if (tights && b > 0 && v > 0.3) f = Math.max(f, b);
     for (let e = 0; e < 3; e++) { let t = s[i + e] / 255, m = sk[e] + (un[e] - sk[e]) * b; if (f) { let g = so[e]; if (T) g += (s2[e] - g) * (T[((((v * 256 * 9) | 0) & 255) * 256 + (((u * 256 * 9) | 0) & 255)) * 4] / 255); if (!tights && leg && v < y0 + 0.012) g *= 0.88; m += (g - m) * f; t += (0.9 * (0.75 + 0.25 * t) - t) * f * 0.5; } d[i + e] = t * m; } d[i + 3] = 255;

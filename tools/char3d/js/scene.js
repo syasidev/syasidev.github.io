@@ -96,7 +96,7 @@ export class Person {
   drop(k) { const l = this.lay.get(k); if (!l) return; for (const m of l.mesh) this.kill(m); for (const b of l.ex) b.removeFromParent(); this.lay.delete(k); }
   kill(m) { m.removeFromParent(); if (m.userData.out) { m.userData.out.removeFromParent(); m.userData.out.material.dispose(); } m.geometry.dispose(); m.material.dispose(); }
   layer(l, c, L) {
-    const p = this.P[l.part], D = this.D, warp = l.key === 'face' ? faceWarp(c.face, p.info) : l.hair ? hairWarp(c.hair, l.hair === 'b') : null, r = refit(p, this.rigs, D, { grow: l.grow, skirt: l.skirt, warp }); if (l.tuck) this.tuck(r.pos, l.tuck);
+    const p = this.P[l.part], D = this.D, warp = l.key === 'face' ? faceWarp(c.face, p.info) : l.hair ? hairWarp(c.hair, l.hair === 'b', l.press) : null, r = refit(p, this.rigs, D, { grow: l.grow, skirt: l.skirt, warp }); if (l.tuck) this.tuck(r.pos, l.tuck); if (l.dz) for (let i = 2; i < r.pos.length; i += 3) r.pos[i] += l.dz * D.k;
     let s = this.lay.get(l.key); if (s && s.part !== l.part) { this.drop(l.key); s = null; }
     if (!s) {
       s = { part: l.part, mesh: [], ex: [] }; this.lay.set(l.key, s);
@@ -116,7 +116,7 @@ export class Person {
       if (l.key === 'face') { const names = (this.morphs = Object.keys(p.mor)); g.morphAttributes.position = names.map((n) => { const a = new T.BufferAttribute(p.mor[n].map((v) => v * D.head), 3); a.name = n; return a; }); g.morphTargetsRelative = true; }
       m.geometry.dispose(); m.geometry = g; m.userData.layer = l.key; if (l.key === 'face') m.updateMorphTargets(); if (m.parent !== this.group) this.group.add(m); m.bind(sk, new T.Matrix4());
     }
-    if (l.hair) for (const b of s.ex) this.springs.push(b); if (l.skirt) for (const b of s.ex) { const q = /_([LR])_Skirt(Front|Back|Side)/.exec(b.name); if (q) this.skirt.push([b, q[1], q[2], { pleat: 0.05, pleatl: 0.1, skirtl: 0.25 }[l.part] || 0.42]); }
+    if (l.hair) for (const b of s.ex) this.springs.push(b); if (l.skirt) for (const b of s.ex) { const q = /_([LR])_Skirt(Front|Back|Side)/.exec(b.name); if (q) this.skirt.push([b, q[1], q[2], { pleat: 0.05, pleatl: 0.1, skirtl: 0.25 }[l.part] || (l.key === 'low' ? 0.3 : 0.42)]); }
   }
   // 헐렁한 윗옷 안으로 치마 윗부분을 모은다
   tuck(pos, f) { const h = this.D.J.hips, k = this.D.k, y1 = h[1] - 0.10 * k, y0 = y1 - 0.11 * k; for (let i = 0; i < pos.length; i += 3) { const s = 1 - f * (pos[i + 2] < h[2] ? 0.35 : 1) * smooth(y0, y1, pos[i + 1]); pos[i] = h[0] + (pos[i] - h[0]) * s; pos[i + 2] = h[2] + (pos[i + 2] - h[2]) * s; } }
@@ -129,7 +129,7 @@ export class Person {
     for (const s of this.lay.values()) for (const m of s.mesh) {
       const q = s.l.look(m.userData.slot, c); let map = null, key = q.kind + '|' + st + '|' + (q.c || '') + '|' + (q.vc ? 1 : 0);
       if (q.img) map = this.itex(q.img); else if (q.cloth) map = this.ctex(s.l.key + m.userData.slot, JSON.stringify(q.cloth), (cv) => cloth(cv, X[q.cloth.tex], q.cloth.zone && X[q.cloth.zone], q.cloth));
-      else if (q.body) map = this.ctex('body', [c.hair.b === 'none' || c.hair.c, c.body.skin, c.wear.top, c.wear.topC, c.wear.sock, c.wear.sockC, c.wear.sockC2, c.wear.sockP].join(), (cv) => bodyTex(cv, X.skin_body, X.skin_body_z, c));
+      else if (q.body) map = this.ctex('body', [c.hair.b === 'none' || c.hair.c, c.body.skin, c.wear.set, c.wear.jnC, c.wear.top, c.wear.topC, c.wear.sock, c.wear.sockC, c.wear.sockC2, c.wear.sockP].join(), (cv) => bodyTex(cv, X.skin_body, X.skin_body_z, c));
       else if (q.face) map = this.ctex('face', [q.face, q.scalp, c.hair.c, c.body.skin, c.face.blush, c.face.blushC, c.face.frec].join(), (cv) => { cv.width = cv.height = 1024; faceTex(cv, this.I[q.face], c, q.face.endsWith('m'), q.scalp && this.I[q.scalp]); });
       else if (q.iris) map = this.ctex('iris', [q.iris, c.face.eyeC, c.face.odd && c.face.eyeR].join(), (cv) => irisTex(cv, X[q.iris], c.face.eyeC, c.face.odd ? c.face.eyeR : c.face.eyeC));
       m.visible = !q.none; m.renderOrder = q.order || 0; m.castShadow = !q.order; key += '|' + (map ? map.uuid : '');
