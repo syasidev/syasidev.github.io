@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1430">
+  <title>케모미미 타자 연습 · 케모미미 프렌즈</title>
+  <!-- seo -->
+  <meta name="description" content="한글 두벌식과 영어 자판 타자 연습. 자리 연습, 낱말, 짧은 글, 케모미미 친구 이야기 긴 글로 타수와 정확도를 기르고, 틀린 자모와 약한 키를 알려 줘요.">
+  <link rel="canonical" href="https://syasidev.github.io/tools/typing/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="케모미미 프렌즈">
+  <meta property="og:title" content="케모미미 타자 연습 - 케모미미 프렌즈">
+  <meta property="og:description" content="한글 두벌식과 영어 자판 타자 연습. 자리 연습, 낱말, 짧은 글, 케모미미 친구 이야기 긴 글로 타수와 정확도를 기르고, 틀린 자모와 약한 키를 알려 줘요.">
+  <meta property="og:url" content="https://syasidev.github.io/tools/typing/">
+  <meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
+  <!-- pwa -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="케모미미">
+  <!-- /pwa -->
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="../../assets/js/common.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../"><span class="brand-mark">S</span><span class="brand-name">케모미미 프렌즈</span><span class="crumb-sep">/</span><span class="crumb">케모미미 타자 연습</span></a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="page-head" id="head">
+      <div class="page-icon g-sky">⌨️</div>
+      <h1>케모미미 타자 연습</h1>
+      <p class="page-desc">한글 두벌식과 영어 자판을 연습해요. 한글 타수는 자모 하나를 1타로 세요 (겹모음·겹받침은 2타).</p>
+    </div>
+
+    <div class="segmented tabs" id="tabs">
+      <button type="button" data-tab="play" aria-pressed="true">연습</button>
+      <button type="button" data-tab="rec" aria-pressed="false">기록</button>
+    </div>
+
+    <!-- 고르기 -->
+    <section id="pSetup">
+      <div class="card stack">
+        <div class="segmented" id="lang">
+          <button type="button" data-v="ko">한글 (두벌식)</button>
+          <button type="button" data-v="en">English</button>
+        </div>
+        <div class="segmented modes" id="mode">
+          <button type="button" data-v="drill">자리 연습</button>
+          <button type="button" data-v="word">낱말</button>
+          <button type="button" data-v="short">짧은 글</button>
+          <button type="button" data-v="long">긴 글</button>
+        </div>
+        <div id="modePanel"></div>
+      </div>
+      <div class="card stack" style="margin-top:16px">
+        <div class="setrow">
+          <label class="check"><input type="checkbox" id="optKb"> 화면 키보드</label>
+          <label class="check"><input type="checkbox" id="optStrict"> 틀리면 못 넘어감</label>
+          <label class="friendpick">응원 친구 <select class="input" id="optFriend"></select></label>
+        </div>
+        <div id="weakBox"></div>
+      </div>
+    </section>
+
+    <!-- 치기 -->
+    <section id="pPlay" hidden>
+      <div class="card play">
+        <div class="playhead">
+          <div class="ptitle" id="pTitle"></div>
+          <button class="btn ghost small" id="quit" type="button">그만하기</button>
+        </div>
+        <div class="live">
+          <div class="lv"><span>타수</span><b id="lvCpm">0</b></div>
+          <div class="lv"><span>정확도</span><b id="lvAcc">100%</b></div>
+          <div class="lv"><span>시간</span><b id="lvTime">0:00</b></div>
+          <div class="lv"><span>줄</span><b id="lvLine">1/1</b></div>
+        </div>
+        <div class="bar"><i id="lvBar"></i></div>
+        <div class="cheer"><canvas id="chibi" width="160" height="160" aria-hidden="true"></canvas><div class="bubble" id="bubble"></div></div>
+        <div class="target" id="target" aria-live="polite"></div>
+        <form id="form" class="typebox" autocomplete="off">
+          <input class="input" id="inp" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="여기에 치세요">
+          <button class="btn" id="nextBtn" type="submit">다음 ⏎</button>
+        </form>
+        <div class="hint" id="hint"></div>
+        <div class="kb" id="kb"></div>
+      </div>
+    </section>
+
+    <!-- 결과 -->
+    <section id="pResult" hidden>
+      <div class="card stack" id="result"></div>
+    </section>
+
+    <!-- 기록 -->
+    <section id="pRec" hidden>
+      <div class="card stack">
+        <div class="segmented" id="rLang">
+          <button type="button" data-v="ko">한글</button>
+          <button type="button" data-v="en">English</button>
+        </div>
+        <div class="recsum" id="rSum"></div>
+        <h3 class="sub">날마다 최고 타수</h3>
+        <div id="cCpm"></div>
+        <h3 class="sub">날마다 평균 정확도</h3>
+        <div id="cAcc"></div>
+      </div>
+      <div class="card stack" style="margin-top:16px">
+        <h3 class="sub">연습별 최고 기록</h3>
+        <div id="rBest"></div>
+      </div>
+      <div class="card stack" style="margin-top:16px">
+        <h3 class="sub">약한 키 지도 <small class="muted">진할수록 자주 틀림</small></h3>
+        <div class="kb small" id="rKb"></div>
+        <div id="rWeak"></div>
+      </div>
+      <div class="card stack" style="margin-top:16px">
+        <h3 class="sub">최근 연습</h3>
+        <div id="rList"></div>
+        <div class="row"><button class="btn ghost small" id="reset" type="button">기록 모두 지우기</button></div>
+      </div>
+    </section>
+
+    <div class="card help" style="margin-top:16px" id="help">
+      <dl style="margin:0">
+        <dt>타수</dt><dd>1분 동안 맞게 친 자모(영어는 글자) 수예요. '닭'은 ㄷ·ㅏ·ㄹ·ㄱ 4타, '과'는 ㄱ·ㅗ·ㅏ 3타, 쌍자음 'ㄲ'과 'ㅒ·ㅖ'는 Shift와 함께 1타로 세요. 영어는 타수 ÷ 5 = WPM도 보여요.</dd>
+        <dt>정확도</dt><dd>누른 키 중 맞게 누른 키의 비율이에요. 지우고 다시 친 키도 누른 키로 셉니다.</dd>
+        <dt>조합 중인 글자</dt><dd>'하나'를 칠 때 '한'이 잠깐 보이는 것처럼, 조합 중인 글자는 지금까지 친 자모가 맞으면 틀린 걸로 보지 않아요.</dd>
+        <dt>한/영</dt><dd>한글 연습에서 영어 자판 상태로 쳐도 두벌식 자리대로 한글로 바꿔 줘요. 영어 연습에서 한글 상태로 쳐도 자리대로 읽어요.</dd>
+        <dt>줄 넘기기</dt><dd>줄 끝까지 치고 Enter나 띄어쓰기를 누르면 다음 줄로 가요. 쉬는 시간(5초 넘게)은 시간에 넣지 않아요.</dd>
+      </dl>
+    </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
