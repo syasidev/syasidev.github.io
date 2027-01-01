@@ -114,7 +114,11 @@ window.CATALOG = {
     { href: 'tools/nanikiru/', name: '나니키루 연습', desc: "리치마작 '무엇을 버릴까(何切る)' 문제를 끝없이 풀고, 샹텐 수와 유효패로 정답과 해설을 보는 학습 도구. 내 손패를 넣으면 버림패마다 계산해 주는 분석기도", emoji: '🀄', color: 'g-green',
       group: 'tools', keywords: '마작 리치마작 나니키루 何切る 샹텐 유효패 우케이레 패효율 연습 mahjong riichi nanikiru shanten' },
     { href: 'tools/mahjong-score/', name: '마작 점수 계산기', desc: '리치마작 화료 손패의 역·판수·부수·점수를 계산하는 학습 도구. 손패 나누기를 모두 해 보고 가장 높은 점수를 고르고, 부수 내역·점수표·점수 맞히기 연습까지', emoji: '🀄', color: 'g-orange',
-      group: 'tools', keywords: '마작 리치마작 점수 계산 점수계산기 부수 판수 역 역만 만관 점수표 부계산 mahjong riichi score calculator fu han yaku' }
+      group: 'tools', keywords: '마작 리치마작 점수 계산 점수계산기 부수 판수 역 역만 만관 점수표 부계산 mahjong riichi score calculator fu han yaku' },
+    { href: 'tools/focus/', name: '케모미미 집중 타이머', desc: '친구와 같이 공부하는 뽀모도로 타이머. 할 일 목록, 날마다 집중한 시간 달력과 연속 기록, 빗소리·모닥불·카페 배경 소리, 큰 시계 집중 모드', emoji: '🍅', color: 'g-rose',
+      group: 'tools', keywords: '집중 타이머 뽀모도로 공부 할일 투두 스톱워치 백색소음 빗소리 공부시간 기록 pomodoro focus timer study todo' },
+    { href: 'tools/gacha/', name: '가챠 시뮬레이터 · 천장 계산기', desc: '천장·소프트 천장·픽업 50/50·반천장·10연 보장·천장 교환까지 규칙을 만들어, 원하는 캐릭터 N장까지 필요한 뽑기 수의 평균·중앙값·운 나쁜 10%를 정확히 계산하고 누적 확률 그래프와 기대 비용을 보는 도구. 카드를 직접 뽑아 보는 시뮬레이터도', emoji: '🎰', color: 'g-yellow',
+      group: 'tools', keywords: '가챠 뽑기 천장 소프트천장 픽업 반천장 확률 기댓값 돌파 명함 10연 계산기 시뮬레이터 gacha pity soft pity banner rate simulator calculator' }
   ]
 };
 
@@ -166,5 +170,7 @@ window.CATALOG_EN = {
   "tools/qrcode.html": ["QR Code Maker", "Turn a link or text into a QR code."],
   "tools/encoder.html": ["Encoder / Decoder", "Encode and decode URL and Base64 text."],
   "tools/nanikiru/": ["Nanikiru Practice", "Endless riichi mahjong \"what to discard\" problems with answers and explanations by shanten and tile acceptance, plus a hand analyzer. (Korean only)"],
-  "tools/mahjong-score/": ["Mahjong Score Calculator", "Calculate yaku, han, fu and points of a winning riichi mahjong hand, trying every way to split the hand. With a fu breakdown, score table and scoring practice. (Korean only)"]
+  "tools/mahjong-score/": ["Mahjong Score Calculator", "Calculate yaku, han, fu and points of a winning riichi mahjong hand, trying every way to split the hand. With a fu breakdown, score table and scoring practice. (Korean only)"],
+  "tools/focus/": ["Kemomimi Focus Timer", "A pomodoro timer with a friend who studies beside you: to-do list, daily focus calendar and streaks, rain/campfire/cafe ambience and a big-clock focus mode. (Korean only)"],
+  "tools/gacha/": ["Gacha Simulator & Pity Calculator", "Build banner rules with hard pity, soft pity, 50/50 with guarantee, 10-pull guarantees and sparks, then get exact pull-count odds for N copies, a cumulative chart and expected cost, plus a card-pulling simulator. (Korean only)"]
 };
