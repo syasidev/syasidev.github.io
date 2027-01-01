@@ -1,0 +1,39 @@
+/* 케모미미 별빛 달리기 */
+#cv { touch-action: none; }
+.wallet { display: flex; justify-content: center; gap: 14px; font-weight: 800; color: var(--gold); margin: 0 0 12px; }
+.lead.small, .small { font-size: 12px; }
+.title .lead.small { margin: 12px 0 0; }
+.badge { display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #fff; font-size: 11px; margin-left: 4px; }
+.sec { font-size: 14px; margin: 14px 0 8px; color: var(--pink); }
+.sec .muted { font-weight: 500; font-size: 12px; }
+.prep { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pick { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); }
+.pick:hover { border-color: var(--pink); }
+.pick canvas { width: 64px; height: 64px; }
+.pick .sub { font-size: 12px; color: var(--muted); }
+.list li .ic { font-size: 22px; width: 28px; text-align: center; }
+.list li .cost { font-size: 13px; font-weight: 700; color: var(--gold); white-space: nowrap; }
+.boosts li { cursor: pointer; }
+.boosts li.on .cost::before { content: '✓ '; color: var(--good); }
+.list li .act { display: flex; flex-direction: column; gap: 4px; align-items: flex-end; flex: none; }
+.list li.lock { opacity: .85; }
+.list li canvas { flex: none; }
+.tag { font-size: 12px; font-weight: 700; color: var(--pink); padding: 3px 8px; border: 1px solid var(--pink); border-radius: 8px; white-space: nowrap; }
+.pink { color: var(--pink); }
+.heroes .sub { margin-top: 2px; line-height: 1.45; }
+.eps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ep { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); min-height: 74px; }
+.ep:hover:not(:disabled) { border-color: var(--pink); }
+.ep:disabled { opacity: .45; }
+.ep .no { font-size: 11px; color: var(--muted); }
+.ep b { font-size: 13px; line-height: 1.25; text-align: center; word-break: keep-all; }
+.ep .st { color: var(--gold); letter-spacing: 1px; }
+.stars3 { display: flex; justify-content: center; gap: 8px; font-size: 44px; color: #4a3f70; margin: 4px 0 6px; }
+.stars3 .on { color: var(--gold); text-shadow: 0 0 14px rgba(255,210,122,.6); }
+.starwhy { list-style: none; padding: 0; margin: 0 0 12px; font-size: 13px; color: var(--muted); }
+.starwhy li { padding: 2px 0; }
+.starwhy li::before { content: '☆ '; }
+.starwhy li.on { color: var(--text); }
+.starwhy li.on::before { content: '★ '; color: var(--gold); }
+.bar { display: block; height: 6px; border-radius: 3px; background: rgba(255,255,255,.1); margin: 6px 0 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--pink); border-radius: 3px; }
