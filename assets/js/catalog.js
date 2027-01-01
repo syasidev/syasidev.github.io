@@ -118,7 +118,9 @@ window.CATALOG = {
     { href: 'tools/focus/', name: '케모미미 집중 타이머', desc: '친구와 같이 공부하는 뽀모도로 타이머. 할 일 목록, 날마다 집중한 시간 달력과 연속 기록, 빗소리·모닥불·카페 배경 소리, 큰 시계 집중 모드', emoji: '🍅', color: 'g-rose',
       group: 'tools', keywords: '집중 타이머 뽀모도로 공부 할일 투두 스톱워치 백색소음 빗소리 공부시간 기록 pomodoro focus timer study todo' },
     { href: 'tools/gacha/', name: '가챠 시뮬레이터 · 천장 계산기', desc: '천장·소프트 천장·픽업 50/50·반천장·10연 보장·천장 교환까지 규칙을 만들어, 원하는 캐릭터 N장까지 필요한 뽑기 수의 평균·중앙값·운 나쁜 10%를 정확히 계산하고 누적 확률 그래프와 기대 비용을 보는 도구. 카드를 직접 뽑아 보는 시뮬레이터도', emoji: '🎰', color: 'g-yellow',
-      group: 'tools', keywords: '가챠 뽑기 천장 소프트천장 픽업 반천장 확률 기댓값 돌파 명함 10연 계산기 시뮬레이터 gacha pity soft pity banner rate simulator calculator' }
+      group: 'tools', keywords: '가챠 뽑기 천장 소프트천장 픽업 반천장 확률 기댓값 돌파 명함 10연 계산기 시뮬레이터 gacha pity soft pity banner rate simulator calculator' },
+    { href: 'tools/pixel/', name: '케모미미 도트 그림판', desc: '한 칸씩 찍는 도트(픽셀 아트) 그림판. 레이어·애니메이션 프레임·양파 껍질·대칭 그리기·선택 돌리기, PNG·스프라이트 시트·GIF로 내보내기. 친구들 얼굴 예시 그림도', emoji: '🎨', color: 'g-pink',
+      group: 'tools', keywords: '도트 픽셀 픽셀아트 그림판 그림 그리기 애니메이션 스프라이트 gif png 레이어 pixel art editor sprite animation drawing' }
   ]
 };
 
@@ -172,5 +174,6 @@ window.CATALOG_EN = {
   "tools/nanikiru/": ["Nanikiru Practice", "Endless riichi mahjong \"what to discard\" problems with answers and explanations by shanten and tile acceptance, plus a hand analyzer. (Korean only)"],
   "tools/mahjong-score/": ["Mahjong Score Calculator", "Calculate yaku, han, fu and points of a winning riichi mahjong hand, trying every way to split the hand. With a fu breakdown, score table and scoring practice. (Korean only)"],
   "tools/focus/": ["Kemomimi Focus Timer", "A pomodoro timer with a friend who studies beside you: to-do list, daily focus calendar and streaks, rain/campfire/cafe ambience and a big-clock focus mode. (Korean only)"],
-  "tools/gacha/": ["Gacha Simulator & Pity Calculator", "Build banner rules with hard pity, soft pity, 50/50 with guarantee, 10-pull guarantees and sparks, then get exact pull-count odds for N copies, a cumulative chart and expected cost, plus a card-pulling simulator. (Korean only)"]
+  "tools/gacha/": ["Gacha Simulator & Pity Calculator", "Build banner rules with hard pity, soft pity, 50/50 with guarantee, 10-pull guarantees and sparks, then get exact pull-count odds for N copies, a cumulative chart and expected cost, plus a card-pulling simulator. (Korean only)"],
+  "tools/pixel/": ["Kemomimi Pixel Art Editor", "Pixel art editor with layers, animation frames, onion skin, symmetry, selection transforms, and PNG / sprite sheet / GIF export. Includes friend face samples. (Korean only)"]
 };

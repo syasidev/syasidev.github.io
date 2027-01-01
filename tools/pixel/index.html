@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a1430">
+  <title>케모미미 도트 그림판 · 케모미미 프렌즈</title>
+  <!-- seo -->
+  <meta name="description" content="휴대폰과 컴퓨터에서 쓰는 도트(픽셀 아트) 그림판. 레이어, 애니메이션 프레임, 대칭 그리기, 선택·돌리기, PNG·스프라이트 시트·GIF 내보내기까지.">
+  <link rel="canonical" href="https://syasidev.github.io/tools/pixel/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="케모미미 프렌즈">
+  <meta property="og:title" content="케모미미 도트 그림판 - 케모미미 프렌즈">
+  <meta property="og:description" content="휴대폰과 컴퓨터에서 쓰는 도트(픽셀 아트) 그림판. 레이어, 애니메이션 프레임, 대칭 그리기, 선택·돌리기, PNG·스프라이트 시트·GIF 내보내기까지.">
+  <meta property="og:url" content="https://syasidev.github.io/tools/pixel/">
+  <meta property="og:image" content="https://syasidev.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- /seo -->
+  <!-- pwa -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="케모미미">
+  <!-- /pwa -->
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="../../assets/js/common.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../../"><span class="brand-mark">S</span><span class="brand-name">케모미미 프렌즈</span><span class="crumb-sep">/</span><span class="crumb">도트 그림판</span></a>
+      <button class="theme-toggle" type="button" aria-label="밝게/어둡게 바꾸기"></button>
+    </div>
+  </header>
+
+  <main class="page px-page">
+    <div class="page-head">
+      <div class="page-icon g-pink">🎨</div>
+      <h1>케모미미 도트 그림판</h1>
+      <p class="page-desc">한 칸씩 찍는 도트 그림을 그리고, 움직이는 그림(GIF)까지 만들어요. 그림은 이 브라우저에 자동으로 저장돼요.</p>
+    </div>
+
+    <div class="px-app" id="app">
+      <div class="px-bar">
+        <button class="btn ghost small" id="bGallery" type="button">📁 그림 목록</button>
+        <button class="px-name" id="docName" type="button" title="이름 바꾸기"></button>
+        <span class="px-save" id="saveDot" title="저장 상태"></span>
+        <span class="sp"></span>
+        <button class="px-ib" id="bUndo" type="button" title="되돌리기 (Ctrl+Z)" aria-label="되돌리기"></button>
+        <button class="px-ib" id="bRedo" type="button" title="다시 하기 (Ctrl+Shift+Z)" aria-label="다시 하기"></button>
+      </div>
+
+      <div class="px-tools" id="tools" role="toolbar" aria-label="도구"></div>
+
+      <div class="px-stage" id="stage">
+        <canvas id="cv" aria-label="그림판"></canvas>
+        <div class="px-hud" id="hud"></div>
+        <div class="px-zoom">
+          <button class="px-ib" id="zOut" type="button" aria-label="축소">−</button>
+          <button class="px-zl" id="zFit" type="button" title="화면에 맞추기 (0)">100%</button>
+          <button class="px-ib" id="zIn" type="button" aria-label="확대">＋</button>
+          <button class="px-ib" id="vGrid" type="button" title="격자 (#)" aria-label="격자"></button>
+          <button class="px-ib" id="vOnion" type="button" title="양파 껍질 (앞뒤 프레임 비쳐 보기)" aria-label="양파 껍질"></button>
+        </div>
+        <div class="px-warn" id="warn" hidden></div>
+      </div>
+
+      <div class="px-opts" id="opts"></div>
+
+      <div class="px-right">
+      <div class="px-colors" id="colors"></div>
+
+      <div class="px-side">
+        <div class="segmented px-tabs" id="ptabs">
+          <button type="button" data-p="layers" aria-pressed="true">레이어</button>
+          <button type="button" data-p="frames" aria-pressed="false">프레임</button>
+          <button type="button" data-p="file" aria-pressed="false">파일</button>
+        </div>
+        <section class="px-panel" id="pLayers"></section>
+        <section class="px-panel" id="pFrames" hidden></section>
+        <section class="px-panel" id="pFile" hidden></section>
+      </div>
+      </div>
+    </div>
+
+    <div class="card help" style="margin-top:16px">
+      <dl style="margin:0">
+        <dt>손가락으로</dt><dd>한 손가락으로 그리고, 두 손가락으로 벌리거나 오므리면 확대·축소, 끌면 이동이에요. 손 도구로도 옮길 수 있어요.</dd>
+        <dt>마우스로</dt><dd>휠로 확대·축소, 가운데 버튼이나 스페이스를 누른 채 끌면 이동. 오른쪽 버튼은 지우개, Alt를 누르고 누르면 스포이드예요.</dd>
+        <dt>단축키</dt><dd><code>B</code> 펜 · <code>E</code> 지우개 · <code>G</code> 채우기 · <code>L</code> 선 · <code>U</code> 네모 · <code>O</code> 원 · <code>I</code> 스포이드 · <code>M</code> 선택 · <code>H</code> 손 · <code>[</code> <code>]</code> 펜 크기 · <code>X</code> 투명/색 바꾸기 · <code>#</code> 격자 · <code>0</code> 화면에 맞추기 · <code>,</code> <code>.</code> 앞뒤 프레임 · <code>Enter</code> 재생<br><code>Ctrl+Z</code> 되돌리기 · <code>Ctrl+Shift+Z</code>/<code>Ctrl+Y</code> 다시 하기 · <code>Ctrl+A</code> 모두 선택 · <code>Ctrl+C</code>/<code>X</code>/<code>V</code> 복사·잘라내기·붙여넣기 · 화살표 한 칸 옮기기 · <code>Delete</code> 지우기 · <code>Esc</code> 선택 풀기. 도형은 <code>Shift</code>로 정사각형·정원·45도.</dd>
+        <dt>저장</dt><dd>그림은 이 브라우저에 자동 저장돼요 (로그인하면 다른 기기와도 맞춰져요). 그림 하나가 90만 자를 넘으면 저장할 수 없으니 알려 드려요. 프레임·레이어가 아주 많은 큰 그림은 '파일 → 프로젝트 파일 저장'으로 따로 보관하세요.</dd>
+      </dl>
+    </div>
+  </main>
+
+  <dialog class="px-dlg" id="dlg">
+    <form method="dialog" class="px-dlg-in">
+      <div class="px-dlg-head"><h2 id="dlgTitle"></h2><button class="px-ib" value="cancel" aria-label="닫기">✕</button></div>
+      <div class="px-dlg-body" id="dlgBody"></div>
+      <div class="px-dlg-foot" id="dlgFoot"></div>
+    </form>
+  </dialog>
+
+  <input type="file" id="fileIn" accept="image/*,.gif,.png,.jpg,.jpeg,.webp,.bmp" hidden>
+  <input type="file" id="projIn" accept=".txt,.pxl,text/plain" hidden>
+  <input type="color" id="colorIn" hidden>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
