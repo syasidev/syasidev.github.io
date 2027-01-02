@@ -1,6 +1,6 @@
 // node tools/char3d/test/check.mjs : 데이터·조각·뼈대 점검
 import fs from 'fs';
-import { OPT, JOBS, PRESETS, KITS, POSES, ANIMS, NUM, norm, random, label } from '../js/model.js';
+import { OPT, JOBS, THEMES, PRESETS, KITS, POSES, ANIMS, NUM, norm, random, label } from '../js/model.js';
 import { boneQuats, animPose, ANIM, qmul } from '../js/anim.js';
 import { decode } from '../js/kit.js';
 import { makeRig, refit, regions, hideIdx, faceInfo, faceWarp, hairWarp, ALIAS } from '../js/rig.js';
@@ -25,6 +25,7 @@ const look = (c, m) => { for (const l of layers(c)) { ok(man.part[l.part], m + '
 const where = { base: 'body.base', face: 'face.base', iris: 'face.iris', lash: 'face.lash', brow: 'face.brow', hf: 'hair.f', hb: 'hair.b', hx: 'hair.x', top: 'wear.top', bot: 'wear.bot', neck: 'wear.neck', shoe: 'wear.shoe', sock: 'wear.sock' };
 for (const sex of ['f', 'm']) for (const k in where) for (const [v] of OPT[k]) { const c = norm({ body: { base: sex } }), [a, b] = where[k].split('.'); c[a][b] = v; look(c, `${sex} ${k}=${v}`); }
 // 직업 의상: 직업 × 체형 × 아래옷 × 모자
+for (const k of THEMES) ok(JOBS[k] && OPT.job.some((q) => q[0] === k), '특수 의상 갈래 ' + k); ok(Object.keys(JOBS).length === OPT.job.length, '의상 표와 고르기 수');
 for (const [job] of OPT.job) { ok(JOBS[job], job); for (const sex of ['f', 'm']) for (const [jb] of OPT.jb) for (const jhat of [true, false]) { const c = same({ body: { base: sex }, hair: { x: 'cat' }, wear: { set: 'job', job, jb, jhat } }, job); ok(c.wear.jC === JOBS[job].c.C && c.wear.jhat === jhat, job + ' 처음 색'); look(c, `${job} ${sex} ${jb}`); const k = layers(c).map((l) => l.key); ok(k.includes('hat') === (jhat && !!JOBS[job].hat), job + ' 모자'); ok(JOBS[job].light ? k.includes('hx') : k.includes('hx') !== k.includes('hat'), job + ' 머리 장식'); ok(k.includes('hold') === !!JOBS[job].hold, job + ' 들기'); ok(new Set(k).size === k.length, job + ' 겹친 열쇠 ' + k); } }
 ok(norm({ wear: { top: 'vest' } }).wear.set === 'basic', '예전 저장은 기본 옷'); ok(norm({ wear: { set: 'job', job: 'fire', jC: '#123456' } }).wear.jC === '#123456', '고른 색');
 for (const [v] of OPT.expr) ok(v === 'none' || EXPR[v], '표정 ' + v); for (const [v] of OPT.mouth) ok(v === 'auto' || MOUTH[v], '입 ' + v);

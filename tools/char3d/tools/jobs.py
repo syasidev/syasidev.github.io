@@ -4,7 +4,7 @@ with contextlib.redirect_stdout(io.StringIO()) if 0 else contextlib.nullcontext(
 import build as BB
 pi=np.pi; sst=lambda a,b,v:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1))
 T_,A_,E_,O_=(0,0,1,.5),(0,.5,.7,.25),(.7,.5,.3,.25),(0,.75,1,.25)
-DIL=('teacher','attendant','navy','idol','pirate','ninja','priest'); LONG=('mage','priest')  # 치마 뼈를 쓰는 긴 옷
+DIL=('teacher','attendant','navy','idol','pirate','ninja','priest','school','pleats','bandage','swim','skate','santa'); LONG=('mage','priest')  # 치마 뼈를 쓰는 긴 옷
 def unit(N): return N/np.maximum(np.linalg.norm(N,axis=1,keepdims=True),1e-9)
 def vnorm(P,T):
     n=np.cross(P[T[:,1]]-P[T[:,0]],P[T[:,2]]-P[T[:,0]]); N=np.zeros_like(P)
@@ -210,7 +210,7 @@ class G:
             if q[0] in('low','ap','tight','frill') and s.name not in LONG: s.legs(q)
         if s.reg is not None and s.name in DIL: # 그림 가장자리를 바깥으로 번지게 (이음새에 바탕색이 비치지 않게)
             f=s.reg!=''; f[int(E_[1]*s.S):int((E_[1]+E_[3])*s.S),int(E_[0]*s.S):]=True
-            for _ in range(8):
+            for _ in range(24 if s.name in ('school','pleats','bandage','swim','skate','santa') else 8):
                 for d in((0,1),(0,-1),(1,1),(1,-1)): g=np.roll(f,d[1],d[0])&~f; s.L[g]=np.roll(s.L,d[1],d[0])[g]; s.Z[g]=np.roll(s.Z,d[1],d[0])[g]; f|=g
         n='j_%s_%s%s'%(s.name,s.sex,suffix); R=lambda a,q:Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8)).resize((q,q),Image.LANCZOS); g=np.dstack([s.L]*3); R(g if s.A.min()==1 else np.dstack([g,s.A]),1024).save('%s/%s.webp'%(OUT,n),quality=84,method=6); R(s.Z,512).save('%s/%s_z.webp'%(OUT,n),quality=88,method=6)
         for grp in sorted({q[0] for q in s.soup}):

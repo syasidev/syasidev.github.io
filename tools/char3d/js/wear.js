@@ -58,30 +58,41 @@ const JOB = {
   idol: { low: 'low', own: true, tie: 'bow', shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, '#8fe0f4'], hat: (w) => [w.jC2, w.jC, '#4a4658', '#8a8698'], face: 'mic', arm: { f: 0.4, m: 1.7 }, glove: { f: 1.55, m: 1.85 } },
   pirate: { low: 'low', inner: true, shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, GOLD], hat: (w) => [w.jC3, w.jC2, '#f6f2ea', GOLD] },
   ninja: { low: 'low', shoe: 'sneaker', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, SILVER], hat: (w) => [w.jC, w.jC2, w.jC3, SILVER], mask: true, glove: { f: 1.9, m: 1.9 } },
-  priest: { low: 'low', shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, '#6fc8ea'], hat: (w) => [w.jC, w.jC2, w.jC3, '#6fc8ea'] }
+  priest: { low: 'low', shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, '#6fc8ea'], hat: (w) => [w.jC, w.jC2, w.jC3, '#6fc8ea'] },
+  school: { low: 'low', inner: true, tie: 'tie', bow: true, shoe: 'loafer', cols: (w) => [w.jC, w.jC2, w.jC2, w.jC3] },
+  santa: { low: 'low', shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, GOLD], hat: (w) => [w.jC, w.jC2, w.jC3, GOLD], glove: { f: 1.9, m: 1.9 } },
+  swim: { low: 'low', shoe: 'slide', cols: (w) => [w.jC, w.jC2, w.jC3, SILVER], hat: (w) => [w.jC2, '#33384a', '#9fe4f4', SILVER], arm: { f: 0.8, m: 0.8 } },
+  skate: { low: 'low', own: true, shoe: 'boots', slim: true, cols: (w) => [w.jC, w.jC2, w.jC3, mix(w.jC, '#1a1440', 0.35)], arm: 1.96 },
+  bandage: { low: 'low', shoe: 'leg', cols: (w) => [w.jC, w.jC2, w.jC3, SILVER], hat: (w) => [w.jC, w.jC2, w.jC3, SILVER], glove: { f: 1.8, m: 1.8 } }
 };
 const SHORTS = { t: [[-9, 0.02]], l: [[-1, 0.34]] }; // 속바지 자리 (몸에서 떼어 쓴다)
 const LONG = ['mage', 'priest'];
-const PRESS = { attendant: { y: 0.192, r: 0.1, h: 0.052 }, navy: { y: 0.137, r: 0.115, h: 0.082 }, pirate: { y: 0.137, r: 0.115, h: 0.105 }, ninja: { y: 0.123, r: 0.1155, band: 0.016 }, priest: { y: 0.137, r: 0.114, h: 0.1 }, nurse: { y: 0.172, r: 0.115, h: 0.068 }, police: { y: 0.13, r: 0.117, h: 0.098 }, fire: { y: 0.122, r: 0.124, h: 0.132 }, cafe: { y: 0.137, r: 0.114, h: 0.094 }, knight: { y: 0.13, r: 0.12, h: 0.13, side: true }, mage: { y: 0.148, r: 0.114, h: 0.16 } };
+const PRESS = { santa: { y: 0.15, r: 0.113, h: 0.1 }, swim: { y: 0.114, r: 0.1155, band: 0.014 }, bandage: { y: 0.118, r: 0.1145, band: 0.03 }, attendant: { y: 0.192, r: 0.1, h: 0.052 }, navy: { y: 0.137, r: 0.115, h: 0.082 }, pirate: { y: 0.137, r: 0.115, h: 0.105 }, ninja: { y: 0.123, r: 0.1155, band: 0.016 }, priest: { y: 0.137, r: 0.114, h: 0.1 }, nurse: { y: 0.172, r: 0.115, h: 0.068 }, police: { y: 0.13, r: 0.117, h: 0.098 }, fire: { y: 0.122, r: 0.124, h: 0.132 }, cafe: { y: 0.137, r: 0.114, h: 0.094 }, knight: { y: 0.13, r: 0.12, h: 0.13, side: true }, mage: { y: 0.148, r: 0.114, h: 0.16 } };
 const RUBBER = { part: 'boots', tex: 'j_rubber', hide: { l: [[1.2, 9]], f: [[0, 9]] } };
 function jobLayers(c, sex) {
   const w = c.wear, id = w.job, J = JOB[id], tex = `j_${id}_${sex}`, o = [], skirt = w.jb === 'skirt' && JOBS[id].bot, fb = c.face.base, cut = { tex, zone: tex + '_z' }, cols = (d) => ({ cols: J.cols(d.wear) });
   o.push(fab('top', { part: `j_${id}_top_${sex}`, ...cut, hide: { t: [[J.t0 || -0.04, 0.97]], a: [[-1, (J.arm && J.arm[sex]) || J.arm || 1.8], ...(J.glove ? [[J.glove[sex], 99]] : [])] } }, sex, cols));
   if (J.inner) o.push(fab('inner', { part: `j_inner_top_${sex}`, tex: `j_inner_${sex}`, zone: `j_inner_${sex}_z` }, sex, (d) => ({ cols: [d.wear.jnC, d.wear.jnC, d.wear.jnC] }), { back: true }));
-  if (J.low && (!J.own || skirt)) o.push(fab('low', { part: `j_${id}_${J.low}_${sex}`, ...cut, skirt: LONG.includes(id) }, sex, cols, LONG.includes(id) || id === 'pirate' ? {} : { sit: id === 'idol' ? 0.014 : 0.008 }));
+  if (J.low && (!J.own || skirt)) o.push(fab('low', { part: `j_${id}_${J.low}_${sex}`, ...cut, skirt: LONG.includes(id) }, sex, cols, LONG.includes(id) || id === 'pirate' ? {} : { sit: J.own ? 0.014 : id === 'school' ? 0.022 : ['santa', 'swim', 'bandage'].includes(id) ? 0.017 : 0.008, lap: ['santa', 'skate'].includes(id) ? 0.1 : 0 }));
   if (id === 'knight') o.push(fab('cape', { part: 'j_knight_cape_' + sex, ...cut, skirt: true }, sex, cols));
-  if (J.own && skirt) o.push(fab('frill', { part: `j_${id}_frill_${sex}`, ...cut }, sex, cols, { sit: 0.007 }));
-  if (skirt) o.push({ key: 'under', part: 'body_' + sex, keep: SHORTS, hide: SHORTS, look: () => ({ kind: 'cloth', two: true, c: '#3a3a4a' }) }); // 속바지
+  if (J.own && skirt) o.push(fab('frill', { part: `j_${id}_frill_${sex}`, ...cut }, sex, cols, { sit: 0.007, lap: id === 'skate' ? 0.1 : 0 }));
+  if (skirt) o.push({ key: 'under', part: 'body_' + sex, keep: SHORTS, hide: SHORTS, look: () => ({ kind: 'cloth', two: true, c: J.own && id !== 'idol' ? c.wear.jC : '#3a3a4a' }) }); // 속바지
   if (id === 'pirate') o.push(fab('jabot', { part: 'j_pirate_jabot_' + sex, ...cut }, sex, (d) => ({ cols: [d.wear.jnC, d.wear.jnC, d.wear.jnC] })));
   const bc = (d) => ({ cols: [d.wear.jbC, d.wear.jC2, SILVER], soft: ['nurse', 'navy', 'idol'].includes(id) ? 0.6 : 0 });
-  if (!skirt) o.push(fab('bot', id === 'fire' ? { ...BOT.pants, zone: 'j_firepants_z' } : J.slim ? BOT.slim : BOT.pants, sex, bc, { grow: J.slim ? 1 : sex === 'f' ? 1.1 : 1, back: true }));
-  else if (id !== 'nurse' && !J.own) o.push(fab('bot', { part: `j_pencil_tight_${sex}`, tex: `j_pencil_${sex}`, zone: `j_pencil_${sex}_z`, hide: { t: [[-9, 0.02]], l: [[-1, 0.8]] } }, sex, bc, { back: true }));
-  if (J.tie) o.push(fab('neck', { part: J.tie, tex: 'c_' + J.tie }, sex, (d) => ({ cols: [d.wear.jtC, '#ffffff', '#ffffff'] }), { dz: sex === 'm' ? 0.016 : 0.008 }));
-  o.push(fab('shoe', id === 'knight' ? RUBBER : SHOE[J.shoe], sex, (d) => ({ cols: [d.wear.jsC, J.shoe === 'boots' ? mix(d.wear.jsC, '#ffc890', 0.75) : '#ffffff', '#ffffff'] })));
+  if (id === 'swim') o.push(fab('bot', { ...BOT.short, zone: 'j_swimshort_z' }, sex, (d) => ({ cols: [d.wear.jbC, d.wear.jC3, '#ffffff'] }), { grow: sex === 'f' ? 1.1 : 1 }));
+  else if (id === 'bandage') {} // 다리 붕대는 아래 '신발' 조각이 발까지 감싼다
+  else if (!skirt) o.push(fab('bot', id === 'fire' ? { ...BOT.pants, zone: 'j_firepants_z' } : J.slim ? BOT.slim : BOT.pants, sex, bc, { grow: J.slim ? 1 : sex === 'f' ? 1.1 : 1, back: true }));
+  else if (id === 'school') o.push(fab('bot', { part: 'j_pleats_tight_' + sex, tex: 'j_pleats_' + sex, zone: `j_pleats_${sex}_z`, hide: {} }, sex, bc, { sit: 0.012, lap: 0.1 }));
+  else if (!['nurse', 'santa'].includes(id) && !J.own) o.push(fab('bot', { part: `j_pencil_tight_${sex}`, tex: `j_pencil_${sex}`, zone: `j_pencil_${sex}_z`, hide: { t: [[-9, 0.02]], l: [[-1, 0.8]] } }, sex, bc, { back: true }));
+  if (J.tie) o.push(fab('neck', { part: J.bow && skirt ? 'bow' : J.tie, tex: J.bow && skirt ? 'c_bow' : 'c_' + J.tie }, sex, (d) => ({ cols: [d.wear.jtC, '#ffffff', '#ffffff'] }), { dz: sex === 'm' ? 0.016 : 0.008 }));
+  if (J.shoe === 'slide') o.push(fab('shoe', { part: 'j_swim_shoe_' + sex, tex: 'j_swim_shoe', zone: 'j_swim_shoe_z' }, sex, (d) => ({ cols: [d.wear.jsC, mix(d.wear.jsC, '#1a1440', 0.3), '#ffffff'] })));
+  else if (J.shoe === 'leg') o.push(fab('shoe', { part: 'j_bandleg_leg_' + sex, tex: 'j_bandleg_' + sex, zone: `j_bandleg_${sex}_z`, hide: { t: [[-9, 0]], l: [[-1, 9]], f: [[0, 9]] } }, sex, cols));
+  else o.push(fab('shoe', id === 'knight' ? RUBBER : id === 'skate' ? { ...SHOE.boots, tex: 'j_skateboot' } : SHOE[J.shoe], sex, (d) => ({ cols: [d.wear.jsC, id === 'skate' ? mix(d.wear.jsC, '#8a90b8', 0.4) : J.shoe === 'boots' ? mix(d.wear.jsC, '#ffc890', 0.75) : '#ffffff', '#ffffff'] })));
+  if (id === 'skate') o.push(fab('blade', { part: 'j_blade', tex: 'j_blade', zone: 'j_blade_z' }, sex, (d) => ({ cols: ['#dfe6f0', mix(d.wear.jsC, '#2a2440', 0.55), '#ffffff'] })));
   const hc = (d) => ({ cols: J.hat(d.wear) }), on = (k) => ({ part: `j_${k}_${fb}`, tex: 'j_' + k, zone: `j_${k}_z` }); // on: 얼굴마다 맞춘 소품
   if (J.hat && w.jhat) o.push(J.face ? fab('hat', on(J.face), sex, hc, { onface: true }) : fab('hat', { part: 'j_hat_' + id, tex: 'j_hat_' + id, zone: `j_hat_${id}_z` }, sex, hc));
   if (J.mask && w.jhat) o.push(fab('mask', on('mask'), sex, hc, { onface: true }));
-  if (JOBS[id].hold && w.jhold) o.push(fab('hold', { part: 'j_staff', tex: 'j_staff', zone: 'j_staff_z' }, sex, (d) => ({ cols: ['#9a7048', d.wear.jC3, '#6fc8ea'] })));
+  if (JOBS[id].hold && w.jhold) o.push(id === 'santa' ? fab('hold', { part: 'j_cane', tex: 'j_cane', zone: 'j_cane_z' }, sex, (d) => ({ cols: [d.wear.jC2, d.wear.jC, '#4fae74'] })) : fab('hold', { part: 'j_staff', tex: 'j_staff', zone: 'j_staff_z' }, sex, (d) => ({ cols: ['#9a7048', d.wear.jC3, '#6fc8ea'] })));
   return o;
 }
 

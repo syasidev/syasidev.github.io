@@ -97,7 +97,7 @@ export class Person {
   kill(m) { m.removeFromParent(); if (m.userData.out) { m.userData.out.removeFromParent(); m.userData.out.material.dispose(); } m.geometry.dispose(); m.material.dispose(); }
   layer(l, c, L) {
     const p = this.P[l.part], D = this.D, fi = l.onface && this.P['face_' + c.face.base].info, fw = fi && faceWarp(c.face, fi), warp = fw ? (v) => fw(v, -1) : l.key === 'face' ? faceWarp(c.face, p.info) : l.hair ? hairWarp(c.hair, l.hair === 'b', l.press) : null, r = refit(p, this.rigs, D, { grow: l.grow, skirt: l.skirt, warp }); if (l.tuck) this.tuck(r.pos, l.tuck); if (l.dz) for (let i = 2; i < r.pos.length; i += 3) r.pos[i] += l.dz * D.k;
-    if (l.key === 'body') this.slice(r.pos); const sit = l.sit ? this.sitMorph(r.pos, l.sit) : null;
+    if (l.key === 'body') this.slice(r.pos); const sit = l.sit ? this.sitMorph(r.pos, l.sit, l.lap) : null;
     let s = this.lay.get(l.key); if (s && s.part !== l.part) { this.drop(l.key); s = null; }
     if (!s) {
       s = { part: l.part, mesh: [], ex: [] }; this.lay.set(l.key, s);
@@ -124,12 +124,13 @@ export class Person {
   // 허벅지 둘레를 높이마다 재 둔다 (앉을 때 치마가 내려앉을 자리)
   slice(pos) { const h = this.D.J.hips[1] + 0.06, s = (this.girth = Array.from({ length: 40 }, () => [0, -9, 9])); for (let i = 0; i < pos.length; i += 3) { const q = s[Math.floor((h - pos[i + 1]) / 0.02)]; if (!q) continue; q[0] = Math.max(q[0], Math.abs(pos[i])); q[1] = Math.max(q[1], pos[i + 2]); q[2] = Math.min(q[2], pos[i + 2]); } for (let i = 1; i < 40; i++) if (s[i][1] < -8) s[i] = s[i - 1]; }
   // 퍼진 치마가 들뜨지 않게: 다리를 굽힌 만큼 허벅지에 붙는 모양 (왼쪽·오른쪽), gap 살에서 띄울 거리
-  sitMorph(pos, gap) {
+  // lap: 앞자락을 무릎 쪽으로 더 내리는 길이 (짧은 치마)
+  sitMorph(pos, gap, lap = 0) {
     const h = this.D.J.hips[1] + 0.06, k = this.D.k, o = [new Float32Array(pos.length), new Float32Array(pos.length)];
     for (let i = 0; i < pos.length; i += 3) {
       const [x, y, z] = [pos[i], pos[i + 1], pos[i + 2]], q = this.girth[clamp(Math.floor((h - y) / 0.02), 0, 39)], t = smooth(h - 0.03 * k, h - 0.12 * k, y), l = smooth(-0.075 * k, 0.075 * k, x); if (q[1] < -8 || !t) continue;
       const rx = q[0] + gap * 1.5, zc = (q[1] + q[2]) / 2, rz = (q[1] - q[2]) / 2 + gap, a = clamp(x / rx, -1, 1), b = clamp((z - zc) / rz, -1, 1), m = Math.max(1, Math.pow(a ** 4 + b ** 4, 0.25)), dx = ((a * rx) / m - x) * t, dz = (zc + (b * rz) / m - z) * t; // 모서리가 둥근 네모
-      o[0][i] = dx * l; o[0][i + 2] = dz * l; o[1][i] = dx * (1 - l); o[1][i + 2] = dz * (1 - l);
+      o[0][i] = dx * l; o[0][i + 2] = dz * l; o[1][i] = dx * (1 - l); o[1][i + 2] = dz * (1 - l); if (lap) { const dy = -lap * k * smooth(h - 0.08 * k, h - 0.3 * k, y) * smooth(q[2], q[1], z); o[0][i + 1] = dy * l; o[1][i + 1] = dy * (1 - l); }
     }
     return o;
   }
@@ -144,7 +145,7 @@ export class Person {
     for (const s of this.lay.values()) for (const m of s.mesh) {
       const q = s.l.look(m.userData.slot, c); let map = null, key = q.kind + '|' + st + '|' + (q.c || '') + '|' + (q.vc ? 1 : 0);
       if (q.img) map = this.itex(q.img); else if (q.cloth) map = this.ctex(s.l.key + m.userData.slot, JSON.stringify(q.cloth), (cv) => cloth(cv, X[q.cloth.tex], q.cloth.zone && X[q.cloth.zone], q.cloth));
-      else if (q.body) map = this.ctex('body', [c.hair.b === 'none' || c.hair.c, c.body.skin, c.wear.set, c.wear.jnC, c.wear.top, c.wear.topC, c.wear.sock, c.wear.sockC, c.wear.sockC2, c.wear.sockP].join(), (cv) => bodyTex(cv, X.skin_body, X.skin_body_z, c));
+      else if (q.body) map = this.ctex('body', [c.hair.b === 'none' || c.hair.c, c.body.skin, c.wear.set, c.wear.job === 'swim', c.wear.jnC, c.wear.top, c.wear.topC, c.wear.sock, c.wear.sockC, c.wear.sockC2, c.wear.sockP].join(), (cv) => bodyTex(cv, X.skin_body, X.skin_body_z, c));
       else if (q.face) map = this.ctex('face', [q.face, q.scalp, c.hair.c, c.body.skin, c.face.blush, c.face.blushC, c.face.frec].join(), (cv) => { cv.width = cv.height = 1024; faceTex(cv, this.I[q.face], c, q.face.endsWith('m'), q.scalp && this.I[q.scalp]); });
       else if (q.iris) map = this.ctex('iris', [q.iris, c.face.eyeC, c.face.odd && c.face.eyeR].join(), (cv) => irisTex(cv, X[q.iris], c.face.eyeC, c.face.odd ? c.face.eyeR : c.face.eyeC));
       m.visible = !q.none; m.renderOrder = q.order || 0; m.castShadow = !q.order; key += '|' + (map ? map.uuid : '');
@@ -196,7 +197,7 @@ export class Person {
     this.bones.hips.position.set(...D.J.hips); this.group.updateMatrixWorld(true);
     // 가장 낮은 곳이 바닥에 닿게
     const t = new T.Vector3(); let lo = 1e9; const gy = this.group.matrixWorld.elements[13], at = (b, x, yy, z) => { t.set(x, yy, z).applyMatrix4(this.bones[b].matrixWorld); lo = Math.min(lo, t.y - gy); };
-    for (const s of ['left', 'right']) { at(s + 'Foot', 0, -D.ay, -0.05 * D.foot); at(s + 'Foot', 0, -D.ay, 0.15 * D.foot); at(s + 'LowerLeg', 0, 0, D.g.LowerLeg[1]); at(s + 'LowerLeg', 0, 0, -D.g.LowerLeg[1]); at(s + 'Hand', 0, 0, 0); } at('hips', 0, -D.g.hips[1] * 1.25, -D.g.hips[1] * 0.5);
+    const ay = D.ay + (this.lay.has('blade') ? 0.034 * D.foot : 0); for (const s of ['left', 'right']) { at(s + 'Foot', 0, -ay, -0.05 * D.foot); at(s + 'Foot', 0, -ay, 0.15 * D.foot); at(s + 'LowerLeg', 0, 0, D.g.LowerLeg[1]); at(s + 'LowerLeg', 0, 0, -D.g.LowerLeg[1]); at(s + 'Hand', 0, 0, 0); } at('hips', 0, -D.g.hips[1] * 1.25, -D.g.hips[1] * 0.5);
     this.bones.hips.position.y += y * D.L - lo; this.bones.hips.updateMatrixWorld(true);
   }
   face(blink = 0) {

@@ -1,7 +1,7 @@
 // 화면과 입력
 import { T, Person } from './scene.js';
 import { UNALIAS } from './rig.js';
-import { OPT, NUM, POSE, POSES, ANIMS, PRESETS, KITS, SKINS, HAIRS, EYES, CLOTHS, MAX_PARTS, norm, normPart, clone, random, label, JOBS, jobWear, DRESS, FIXED } from './model.js';
+import { OPT, NUM, POSE, POSES, ANIMS, PRESETS, KITS, SKINS, HAIRS, EYES, CLOTHS, MAX_PARTS, norm, normPart, clone, random, label, JOBS, THEMES, jobWear, DRESS, FIXED } from './model.js';
 import { glb, stl, save, fileName } from './export.js';
 
 const $ = (s, r = document) => r.querySelector(s), el = (t, a = {}, ...k) => { const e = document.createElement(t); for (const n in a) { if (n.startsWith('on')) e.addEventListener(n.slice(2), a[n]); else if (n === 'text') e.textContent = a[n]; else if (a[n] !== undefined && a[n] !== false) e.setAttribute(n, a[n] === true ? '' : a[n]); } e.append(...k.filter((x) => x !== null && x !== undefined)); return e; };
@@ -163,11 +163,11 @@ function sockPanel() {
   const o = [choose('양말', 'wear.sock', 'sock')]; if (c.wear.sock !== 'none') o.push(group('', color('양말 색', 'wear.sockC', CLOTHS), color('무늬 색', 'wear.sockC2', CLOTHS), chips(OPT.pat, c.wear.sockP, (v) => { change('wear.sockP', v); panel(); }, 'sm'))); return o;
 }
 function jobPanel() {
-  const w = c.wear, J = JOBS[w.job], skirt = J.bot && w.jb === 'skirt', o = [group('직업', chips(OPT.job, w.job, (v) => { Object.assign(w, jobWear(v, c.body.base)); change('wear.job', v); panel(); }), el('p', { class: 'muted', text: '기본에서 고른 옷은 그대로 남아 있어요.' }))];
+  const w = c.wear, J = JOBS[w.job], skirt = J.bot && w.jb === 'skirt', o = [...[['직업', false], ['교복·산타·운동·변장', true]].map(([t, th]) => group(t, chips(OPT.job.filter(([k]) => THEMES.includes(k) === th), w.job, (v) => { Object.assign(w, jobWear(v, c.body.base)); change('wear.job', v); panel(); }), th ? el('p', { class: 'muted', text: '기본에서 고른 옷은 그대로 남아 있어요.' }) : null))];
   if (J.hat) o.push(group(J.light ? '소품' : '모자', check(J.hat + ' 쓰기', 'wear.jhat'), w.jhat && !J.light && c.hair.x !== 'none' ? el('p', { class: 'muted', text: '모자를 쓰는 동안 머리 장식은 숨겨져요.' }) : null));
   if (J.hold) o.push(group('손에 들기', check(J.hold + ' 들기', 'wear.jhold'), w.jhold ? el('p', { class: 'muted', text: '드는 동안 오른팔은 ' + J.hold + '를 세워 들어요.' }) : null));
   if (J.bot) o.push(choose('아래옷', 'wear.jb', 'jb'));
-  o.push(group('색', ...Object.entries(J.t).filter(([k]) => !(k === 'b' && ['nurse', 'idol'].includes(w.job) && skirt)).map(([k, t]) => color(t, 'wear.' + (k[0] === 'C' ? 'j' + k : 'j' + k + 'C'), CLOTHS)), el('button', { type: 'button', class: 'btn', onclick: () => { const { jb, jhat, jhold, ...q } = jobWear(w.job); Object.assign(w, q); rebuild(); commit(); panel(); }, text: '처음 색으로' })));
+  o.push(group('색', ...Object.entries(J.t).filter(([k]) => !(k === 'b' && ['nurse', 'idol', 'skate', 'santa'].includes(w.job) && skirt)).map(([k, t]) => color(t, 'wear.' + (k[0] === 'C' ? 'j' + k : 'j' + k + 'C'), CLOTHS)), el('button', { type: 'button', class: 'btn', onclick: () => { const { jb, jhat, jhold, ...q } = jobWear(w.job); Object.assign(w, q); rebuild(); commit(); panel(); }, text: '처음 색으로' })));
   if (skirt) o.push(...sockPanel()); return o;
 }
 function basicPanel() {
